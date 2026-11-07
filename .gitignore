@@ -1,0 +1,23 @@
+# Generated ROS 2 workspace files
+build/
+install/
+log/
+.colcon/
+# Python and editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+# Backups and temporary files
+*.bak
+*.backup
+*_backup
+*.before_*
+*.swp
+*.tmp
+*~
+.DS_Store
+Thumbs.db
