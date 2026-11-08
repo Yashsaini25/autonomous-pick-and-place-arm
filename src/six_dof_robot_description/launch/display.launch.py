@@ -12,7 +12,7 @@ def generate_launch_description():
        		 PathJoinSubstitution([
  	          	 FindPackageShare('six_dof_robot_description'),
         	   	 'urdf',
-           		 'robot_2.urdf'
+           		 'robot_gripper_corrected.urdf'
        		 ])
    	 ]),
 	value_type = str
