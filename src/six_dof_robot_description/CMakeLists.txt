@@ -8,4 +8,13 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+
+install(
+  PROGRAMS
+    scripts/gripper_fourbar.py
+    scripts/gripper_joint_state_node.py
+    scripts/arm_preview_joint_states.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
