@@ -27,3 +27,7 @@ moveit_simple_controller_manager:
     joints:
       - gripper_joint_1
       - gripper_joint_2
+      - gripper_joint_3
+      - gripper_joint_4
+      - gripper_guide_left_joint
+      - gripper_guide_right_joint

@@ -1,7 +1,7 @@
 moveit_setup_assistant_config:
   urdf:
     package: six_dof_robot_description
-    relative_path: urdf/robot_2.urdf
+    relative_path: urdf/robot_fourbar_moveit.urdf
   srdf:
     relative_path: config/Robotic Arm Assembly.srdf
   package_settings:

@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: six_dof_robot_description
+    relative_path: urdf/robot_2.urdf
+  srdf:
+    relative_path: config/Robotic Arm Assembly.srdf
+  package_settings:
+    author_name: Yash
+    author_email: saini.yash154@gmail.com
+    generated_timestamp: 1793988254
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
