@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
 		'arm_controller = robot_arm_control.arm_controller:main',
+            'pick_place_coordinator = robot_arm_control.pick_place_coordinator:main',
         ],
     },
 )
