@@ -209,6 +209,15 @@
         <color rgba="0.13 0.14 0.17 1" />
       </material>
     </visual>
+  
+    <collision name="finger_1_box_collision">
+      <origin xyz="-0.00527654 -0.02715206 0.01325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02055 0.06430 0.00850" />
+      </geometry>
+    </collision>
+
+    
   </link>
   <link name="guide_right">
     <inertial>
@@ -281,6 +290,15 @@
         <color rgba="0.13 0.14 0.17 1" />
       </material>
     </visual>
+  
+    <collision name="finger_2_box_collision">
+      <origin xyz="0.00435377 -0.02741030 0.01325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01870 0.06482 0.00850" />
+      </geometry>
+    </collision>
+
+    
   </link>
   <link name="guide_left">
     <inertial>

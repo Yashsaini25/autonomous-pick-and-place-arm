@@ -195,6 +195,13 @@
     </visual>
     </link>
   <link name="finger_1">
+    <collision name="finger_1_box_collision">
+      <origin xyz="-0.00527654 -0.02715206 0.01325" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.02055 0.06430 0.00850"/>
+      </geometry>
+    </collision>
+
     <inertial>
       <origin xyz="-0.00705977 -0.025150803 0.01325" rpy="0 0 0" />
       <mass value="0.03531" />
@@ -267,6 +274,13 @@
     </visual>
     </link>
   <link name="finger_2">
+    <collision name="finger_2_box_collision">
+      <origin xyz="0.00435377 -0.02741030 0.01325" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01870 0.06482 0.00850"/>
+      </geometry>
+    </collision>
+
     <inertial>
       <origin xyz="0.006142362 -0.025389985 0.01325" rpy="0 0 0" />
       <mass value="0.03531" />
