@@ -55,7 +55,7 @@
     <parent link="base_link" />
     <child link="link_1" />
     <axis xyz="0 0 1" />
-    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="0.5"/>
+    <limit lower="-1.5708" upper="1.5708" effort="10.0" velocity="0.5"/>
     <dynamics damping="0.1" friction="0.0" />
   </joint>
   <link name="link_2">
