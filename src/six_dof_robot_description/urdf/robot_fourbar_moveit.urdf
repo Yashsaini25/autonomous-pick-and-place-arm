@@ -2,7 +2,8 @@
 <robot name="robotic_arm_assembly">
   <link name="world" />
   <joint name="world_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="-1.5708 0 0" />
+    <!-- Match the existing Gazebo model spawn height in world coordinates. -->
+    <origin xyz="0 0 0.05" rpy="-1.5708 0 0" />
     <parent link="world" />
     <child link="base_link" />
   </joint>
@@ -193,6 +194,12 @@
         <color rgba="0.28 0.29 0.31 1" />
       </material>
     </visual>
+    <collision name="gear_1_mesh_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://six_dof_robot_description/meshes/gear_1.stl" />
+      </geometry>
+    </collision>
   </link>
   <link name="finger_1">
     <inertial>
@@ -234,6 +241,12 @@
         <color rgba="0.85 0.57 0.28 1" />
       </material>
     </visual>
+    <collision name="guide_right_mesh_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://six_dof_robot_description/meshes/guide_right.stl" />
+      </geometry>
+    </collision>
   </link>
   <joint name="gripper_joint_1" type="revolute">
     <origin xyz="0.002548312 -0.03800273 0" rpy="0 0 0" />
@@ -274,6 +287,12 @@
         <color rgba="0.28 0.29 0.31 1" />
       </material>
     </visual>
+    <collision name="gear_2_mesh_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://six_dof_robot_description/meshes/gear_2.stl" />
+      </geometry>
+    </collision>
   </link>
   <link name="finger_2">
     <inertial>
@@ -315,6 +334,12 @@
         <color rgba="0.85 0.57 0.28 1" />
       </material>
     </visual>
+    <collision name="guide_left_mesh_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://six_dof_robot_description/meshes/guide_left.stl" />
+      </geometry>
+    </collision>
   </link>
   <joint name="gripper_joint_2" type="revolute">
     <origin xyz="-0.024351688 -0.03800273 0" rpy="0 0 0" />
@@ -355,10 +380,35 @@
         <color rgba="0.75 0.43 0.16 1" />
       </material>
     </visual>
+    <collision name="gripper_servo_fixed_mesh_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://six_dof_robot_description/meshes/gripper_servo_fixed.stl" />
+      </geometry>
+    </collision>
   </link>
   <joint name="gripper_servo_mount" type="fixed">
     <origin xyz="0 0 0" rpy="0 0 0" />
     <parent link="link_5" />
     <child link="gripper_servo_fixed" />
+  </joint>
+  <!-- Approximate open-gripper midpoint; a planning frame with no geometry.
+       The frame stays fixed as the fingers move, so this calibration applies
+       to the open-gripper pre-grasp configuration only. -->
+  <link name="grasp_midpoint" />
+  <joint name="grasp_midpoint_joint" type="fixed">
+    <origin xyz="-0.010638 -0.075639 0.013250" rpy="0 0 0" />
+    <parent link="link_5" />
+    <child link="grasp_midpoint" />
+  </joint>
+  <!-- Provisional 20 mm cube contact station from finger collision boxes and
+       four-bar geometry at openness 0.267565. This is a fixed nominal tool
+       reference, not the instantaneous fingertip position while closing.
+       Physical contact calibration and grasp validation are still required. -->
+  <link name="grasp_contact" />
+  <joint name="grasp_contact_joint" type="fixed">
+    <origin xyz="-0.009400889555118164 -0.12084581491708515 0.01325" rpy="0 0 0" />
+    <parent link="link_5" />
+    <child link="grasp_contact" />
   </joint>
 </robot>

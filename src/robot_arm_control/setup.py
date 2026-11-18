@@ -25,6 +25,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'pregrasp_diagnostics = robot_arm_control.pregrasp_diagnostics:main',
 		'arm_controller = robot_arm_control.arm_controller:main',
             'pick_place_coordinator = robot_arm_control.pick_place_coordinator:main',
         ],

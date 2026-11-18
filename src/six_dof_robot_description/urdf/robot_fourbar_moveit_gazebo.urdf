@@ -357,6 +357,25 @@
     <parent link="link_5" />
     <child link="gripper_servo_fixed" />
   </joint>
+  <!-- Approximate open-gripper midpoint; a planning frame with no geometry.
+       The frame stays fixed as the fingers move, so this calibration applies
+       to the open-gripper pre-grasp configuration only. -->
+  <link name="grasp_midpoint" />
+  <joint name="grasp_midpoint_joint" type="fixed">
+    <origin xyz="-0.010638 -0.075639 0.013250" rpy="0 0 0" />
+    <parent link="link_5" />
+    <child link="grasp_midpoint" />
+  </joint>
+  <!-- Provisional 20 mm cube contact station from finger collision boxes and
+       four-bar geometry at openness 0.267565. This is a fixed nominal tool
+       reference, not the instantaneous fingertip position while closing.
+       Physical contact calibration and grasp validation are still required. -->
+  <link name="grasp_contact" />
+  <joint name="grasp_contact_joint" type="fixed">
+    <origin xyz="-0.009400889555118164 -0.12084581491708515 0.01325" rpy="0 0 0" />
+    <parent link="link_5" />
+    <child link="grasp_contact" />
+  </joint>
   <ros2_control name="GazeboSimSystem" type="system">
     <hardware>
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
