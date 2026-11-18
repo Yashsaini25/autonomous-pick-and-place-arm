@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Release the cube onto its support and return the arm to pick start.
 
-The script uses the existing Gazebo, MoveIt, and ros2_control processes. It
-opens the gripper, waits for the cube to settle, updates the MoveIt cube pose,
-plans back to the saved arm start joints, and executes that plan.
+The script lowers a lifted cube to the release height, opens the gripper,
+updates MoveIt with the settled cube pose, and returns to the saved arm start.
 """
 
 import math
 import sys
 import threading
-import time
 from copy import deepcopy
 from pathlib import Path
 
@@ -18,13 +16,11 @@ from action_msgs.msg import GoalStatus
 from control_msgs.action import FollowJointTrajectory
 from geometry_msgs.msg import Pose
 from moveit_msgs.action import MoveGroup, ExecuteTrajectory
-from moveit_msgs.msg import (
-    CollisionObject, Constraints, JointConstraint, PlanningScene,
-)
+from moveit_msgs.msg import CollisionObject, Constraints, JointConstraint, MotionPlanResponse
 from moveit_msgs.srv import ApplyPlanningScene, GetPlanningScene
 from rclpy.action import ActionClient
+from rclpy.serialization import deserialize_message
 from rclpy.node import Node
-from shape_msgs.msg import SolidPrimitive
 from trajectory_msgs.msg import JointTrajectoryPoint
 from builtin_interfaces.msg import Duration
 
@@ -84,6 +80,67 @@ class ResetPickStart(Node):
         request.components.components = 1023
         return self.call(GetPlanningScene, '/get_planning_scene', request).scene
 
+    def lower_cube_for_release(self, scene):
+        """Lower the held cube to the validated release height before opening."""
+        if __package__:
+            from . import held_cube_lift
+        else:
+            import held_cube_lift
+
+        measured = held_cube_lift.read_gazebo_poses()
+        cube = measured[held_cube_lift.CUBE_ID]
+        support = measured[held_cube_lift.SUPPORT_ID]
+        seated_height = support.position.z + (
+            held_cube_lift.SUPPORT_SIZE[2] + held_cube_lift.CUBE_SIZE[2]) / 2
+        above_seat = cube.position.z - seated_height
+        if (math.dist((support.position.x, support.position.y), SUPPORT_XY) > 0.0001 or
+                abs(seated_height - SUPPORT_TOP - 0.01) > 0.0001 or
+                math.dist((cube.position.x, cube.position.y), SUPPORT_XY) > 0.0003 or
+                not -0.0003 <= above_seat <= 0.027):
+            raise RuntimeError('Gazebo cube or support is outside the saved reset layout')
+        height = held_cube_lift.RELEASE_HEIGHT
+        if above_seat <= height + 0.0005:
+            return
+
+        state = scene.robot_state
+        joints = dict(zip(state.joint_state.name, state.joint_state.position))
+        sys.path.insert(0, str(DESCRIPTION_SCRIPTS))
+        import gripper_fourbar
+        nearest_grasp = gripper_fourbar.joint_positions(0.266)
+        if max(abs(joints[name] - nearest_grasp[name]) for name in GRIPPER) > 0.025:
+            raise RuntimeError('Gripper is outside the expected hold position')
+
+        pose = held_cube_lift.read_tool_pose(self.call, state)
+        model, kin = held_cube_lift.load_models(self.call, state)
+        trajectory, clearance = held_cube_lift.plan_vertical_move(
+            scene, model, kin, pose, measured, height - above_seat)
+        current = self.scene()
+        current_joints = dict(zip(current.robot_state.joint_state.name,
+                                  current.robot_state.joint_state.position))
+        if (current.world != scene.world or
+                current.allowed_collision_matrix != scene.allowed_collision_matrix or
+                current.robot_state.attached_collision_objects or
+                max(abs(current_joints[name] - joints[name])
+                    for name in ARM + GRIPPER) > 0.001):
+            raise RuntimeError('Robot or scene changed during reset planning')
+
+        self.get_logger().info(
+            f'Lowering the cube to the 5 mm release height '
+            f'with {clearance*1000:.2f} mm minimum predicted support clearance')
+        result = self.action(
+            FollowJointTrajectory, '/arm_controller/follow_joint_trajectory',
+            FollowJointTrajectory.Goal(trajectory=trajectory))
+        if result.status != GoalStatus.STATUS_SUCCEEDED or result.result.error_code != 0:
+            raise RuntimeError('Could not lower the cube to the release height')
+        lowered = held_cube_lift.read_gazebo_poses()[held_cube_lift.CUBE_ID]
+        endpoint = held_cube_lift.read_tool_pose(self.call, self.scene().robot_state)
+        if (abs(lowered.position.z - seated_height - height) > 0.0005 or
+                math.dist((lowered.position.x, lowered.position.y), SUPPORT_XY) > 0.0003 or
+                math.dist((lowered.position.x, lowered.position.y, lowered.position.z),
+                          (endpoint.position.x, endpoint.position.y, endpoint.position.z))
+                > 0.0007):
+            raise RuntimeError('Gazebo did not confirm the cube followed the lowering move')
+
     def open_gripper(self):
         sys.path.insert(0, str(DESCRIPTION_SCRIPTS))
         import gripper_fourbar
@@ -133,12 +190,13 @@ class ResetPickStart(Node):
         def receive(message):
             for pose in message.pose:
                 if pose.name == 'pick_cube_01':
-                    samples.append((time.monotonic(), pose.position.x,
-                                    pose.position.y, pose.position.z))
+                    samples.append(pose)
                     if len(samples) >= 6:
                         recent = samples[-6:]
-                        if max(math.dist(x[1:], recent[-1][1:])
-                               for x in recent) < 0.00002:
+                        point = pose.position
+                        if max(math.dist(
+                                (p.position.x, p.position.y, p.position.z),
+                                (point.x, point.y, point.z)) for p in recent) < 0.00002:
                             event.set()
 
         transport.subscribe(Pose_V, '/world/empty/pose/info', receive)
@@ -147,20 +205,28 @@ class ResetPickStart(Node):
                 raise TimeoutError('Cube did not settle in Gazebo')
         finally:
             transport.unsubscribe('/world/empty/pose/info')
-        x, y, z = samples[-1][1:]
+        measured = samples[-1]
+        x, y, z = measured.position.x, measured.position.y, measured.position.z
         if (math.dist((x, y), SUPPORT_XY) > 0.0003 or
                 abs(z - (SUPPORT_TOP + 0.01)) > 0.0003):
             raise RuntimeError('Cube did not settle on the expected support')
-        return x, y, z
+        pose = Pose()
+        pose.position.x, pose.position.y, pose.position.z = x, y, z
+        pose.orientation.x = measured.orientation.x
+        pose.orientation.y = measured.orientation.y
+        pose.orientation.z = measured.orientation.z
+        pose.orientation.w = measured.orientation.w
+        return pose
 
-    def synchronize_cube(self, position):
+    def synchronize_cube(self, pose):
         scene = self.scene()
         objects = {obj.id: obj for obj in scene.world.collision_objects}
         if not {'pick_cube_01', 'pick_cube_support_01',
                 'ground_plane'} <= objects.keys():
             raise RuntimeError('Required cube, support or ground is missing')
         cube = deepcopy(objects['pick_cube_01'])
-        cube.pose.position.x, cube.pose.position.y, cube.pose.position.z = position
+        cube.pose = pose
+        cube.operation = CollisionObject.ADD
         request = ApplyPlanningScene.Request()
         request.scene.is_diff = True
         request.scene.robot_state.is_diff = True
@@ -168,6 +234,87 @@ class ResetPickStart(Node):
         response = self.call(ApplyPlanningScene, '/apply_planning_scene', request)
         if not response.success:
             raise RuntimeError('MoveIt did not accept the settled cube pose')
+
+    def retreat_after_release(self):
+        """Move open fingers up to pre-grasp before planning the return."""
+        import numpy as np
+        from moveit.core.collision_detection import CollisionRequest, CollisionResult
+        from moveit.core.planning_scene import PlanningScene
+
+        if __package__:
+            from . import held_cube_lift
+        else:
+            import held_cube_lift
+
+        scene = self.scene()
+        state = scene.robot_state
+        tool = held_cube_lift.read_tool_pose(self.call, state).position
+        if (math.dist((tool.x, tool.y), SUPPORT_XY) > 0.002 or
+                not SUPPORT_TOP + 0.008 <= tool.z <= SUPPORT_TOP + 0.018):
+            return
+
+        joints = dict(zip(state.joint_state.name, state.joint_state.position))
+        saved = Path(__file__).resolve().parent / 'data/descent_plan.cdr'
+        plan = deserialize_message(saved.read_bytes(), MotionPlanResponse)
+        descent = plan.trajectory.joint_trajectory
+        if plan.error_code.val != 1 or descent.joint_names != ARM or not descent.points:
+            raise RuntimeError('The saved descent is unavailable for the reset retreat')
+        start = np.array([joints[name] for name in ARM])
+        target = np.array(descent.points[0].positions)
+        acm = scene.allowed_collision_matrix
+        if (max(abs(joints[name]) for name in GRIPPER) > 0.01 or
+                max(abs(target - start)) > 0.4 or state.attached_collision_objects or
+                scene.world.octomap.octomap.data or acm.default_entry_names or
+                any(p.padding != 0 for p in scene.link_padding) or
+                any(s.scale != 1 for s in scene.link_scale)):
+            raise RuntimeError('The release state differs from the validated retreat setup')
+        model, kin = held_cube_lift.load_models(self.call, state)
+        local = PlanningScene(model)
+        for obj in scene.world.collision_objects:
+            local.apply_collision_object(obj)
+        for row, name in enumerate(acm.entry_names):
+            for other, allowed in zip(acm.entry_names, acm.entry_values[row].enabled):
+                local.allowed_collision_matrix.set_entry(name, other, bool(allowed))
+
+        goal = ExecuteTrajectory.Goal(controller_names=['arm_controller'])
+        trajectory = goal.trajectory.joint_trajectory
+        trajectory.joint_names = ARM
+        sample = deepcopy(state)
+        indices = [sample.joint_state.name.index(name) for name in ARM]
+        request = CollisionRequest()
+        height = kin.fk(start)[0][2]
+        for tick in range(281):
+            u = tick / 280
+            blend = u**3 * (10 + u * (-15 + 6*u))
+            arm = start + blend * (target - start)
+            for index, value in zip(indices, arm):
+                sample.joint_state.position[index] = float(value)
+            local.set_current_state(sample)
+            result = CollisionResult()
+            local.check_collision(request, result)
+            current_height = kin.fk(arm)[0][2]
+            if (result.collision or current_height < height - 0.000001 or
+                    np.any(arm < kin.low) or np.any(arm > kin.high)):
+                raise RuntimeError('Could not verify a clear retreat from the release pose')
+            height = max(height, current_height)
+            duration_ns = tick * 50_000_000
+            trajectory.points.append(JointTrajectoryPoint(
+                positions=arm.tolist(),
+                time_from_start=Duration(sec=duration_ns // 1_000_000_000,
+                                         nanosec=duration_ns % 1_000_000_000)))
+
+        current = self.scene()
+        measured = dict(zip(current.robot_state.joint_state.name,
+                            current.robot_state.joint_state.position))
+        if (current.world != scene.world or
+                current.allowed_collision_matrix != scene.allowed_collision_matrix or
+                max(abs(measured[name] - joints[name]) for name in ARM + GRIPPER) > 0.001):
+            raise RuntimeError('Robot or scene changed while checking the reset retreat')
+        self.get_logger().info('Retreating to pre-grasp before returning to start')
+        result = self.action(ExecuteTrajectory, '/execute_trajectory', goal)
+        if (result.status != GoalStatus.STATUS_SUCCEEDED or
+                result.result.error_code.val != 1):
+            raise RuntimeError('The retreat to pre-grasp did not complete')
 
     def plan_and_return_arm(self):
         scene = self.scene()
@@ -226,9 +373,11 @@ class ResetPickStart(Node):
         if not {'pick_cube_01', 'pick_cube_support_01',
                 'ground_plane'} <= objects:
             raise RuntimeError('Required pick scene objects are missing')
+        self.lower_cube_for_release(scene)
         self.open_gripper()
-        position = self.wait_for_settled_cube()
-        self.synchronize_cube(position)
+        pose = self.wait_for_settled_cube()
+        self.synchronize_cube(pose)
+        self.retreat_after_release()
         self.plan_and_return_arm()
         self.get_logger().info(
             'Reset complete. Arm initial, gripper open, cube on support.')

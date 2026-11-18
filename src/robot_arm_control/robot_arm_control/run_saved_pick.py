@@ -236,6 +236,77 @@ class SavedPick(Node):
                 result.result.error_code != 0):
             raise RuntimeError('The 5 mm lift did not complete successfully')
 
+    def lift_another_twenty_mm(self):
+        """Verify the cube is held, then lift it 20 mm more in Gazebo."""
+        if __package__:
+            from . import held_cube_lift
+        else:
+            import held_cube_lift
+
+        def read_service(service_type, name, request):
+            client = self.create_client(service_type, name)
+            try:
+                if not client.wait_for_service(timeout_sec=5):
+                    raise RuntimeError(f'Service unavailable: {name}')
+                response = self.wait(self, client.call_async(request), seconds=8)
+                if response is None:
+                    raise RuntimeError(f'No response from {name}')
+                return response
+            finally:
+                self.destroy_client(client)
+
+        measured = held_cube_lift.read_gazebo_poses()
+        scene = self.scene()
+        initial_pose = held_cube_lift.read_tool_pose(read_service, scene.robot_state)
+        model, kin = held_cube_lift.load_models(read_service, scene.robot_state)
+        trajectory, clearance = held_cube_lift.plan_vertical_move(
+            scene, model, kin, initial_pose, measured, held_cube_lift.EXTRA_LIFT)
+        action = ActionClient(
+            self, FollowJointTrajectory, '/arm_controller/follow_joint_trajectory')
+        try:
+            if not action.wait_for_server(timeout_sec=5):
+                raise RuntimeError('Arm trajectory action is unavailable')
+            current = self.scene()
+            start = dict(zip(scene.robot_state.joint_state.name,
+                             scene.robot_state.joint_state.position))
+            now = dict(zip(current.robot_state.joint_state.name,
+                           current.robot_state.joint_state.position))
+            if (current.world != scene.world or
+                    current.allowed_collision_matrix != scene.allowed_collision_matrix or
+                    current.robot_state.attached_collision_objects or
+                    max(abs(now[name] - start[name]) for name in ARM + GRIPPER) > 0.001):
+                raise RuntimeError('Robot or scene changed during extra lift planning')
+            self.get_logger().info(
+                f'Lifting 20 mm more with {1000 * clearance:.2f} mm '
+                'minimum predicted support clearance')
+            goal = FollowJointTrajectory.Goal(trajectory=trajectory)
+            handle = self.wait(self, action.send_goal_async(goal), seconds=8)
+            if not handle.accepted:
+                raise RuntimeError('Arm controller rejected the extra lift')
+            result = self.wait(self, handle.get_result_async())
+            if (result.status != GoalStatus.STATUS_SUCCEEDED or
+                    result.result.error_code != 0):
+                raise RuntimeError('The extra lift did not complete successfully')
+        finally:
+            action.destroy()
+
+        final = held_cube_lift.read_gazebo_poses()
+        end = held_cube_lift.read_tool_pose(read_service, self.scene().robot_state)
+        cube = final[held_cube_lift.CUBE_ID]
+        previous_cube = measured[held_cube_lift.CUBE_ID]
+        cube_rise = cube.position.z - previous_cube.position.z
+        if (abs(cube_rise - held_cube_lift.EXTRA_LIFT) > 0.0015 or
+                abs(end.position.z - initial_pose.position.z -
+                    held_cube_lift.EXTRA_LIFT) > 0.001 or
+                math.dist((cube.position.x, cube.position.y, cube.position.z),
+                          (end.position.x, end.position.y, end.position.z)) > 0.0015):
+            raise RuntimeError('Gazebo did not confirm the cube followed the extra lift')
+        clearance = held_cube_lift.cube_clearance(
+            held_cube_lift.pose_transform(cube), final[held_cube_lift.SUPPORT_ID])
+        self.get_logger().info(
+            f'Gazebo confirmed an extra {1000 * cube_rise:.2f} mm of cube travel '
+            f'and {1000 * clearance:.2f} mm of final clearance')
+
     def run(self):
         scene = self.scene()
         objects = {obj.id: obj for obj in scene.world.collision_objects}
@@ -280,10 +351,11 @@ class SavedPick(Node):
         self.close_gripper()
         self.get_logger().info('Lifting cube 5 mm slowly')
         self.lift_five_mm()
+        self.lift_another_twenty_mm()
 
 
 def main():
-    """Run the saved approach and close, refusing an unexpected start state."""
+    """Run the saved pick and both lifts from the expected start state."""
     rclpy.init()
     node = SavedPick()
     try:
