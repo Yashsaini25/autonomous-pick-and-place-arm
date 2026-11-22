@@ -1,0 +1,18 @@
+[WARN] [1795372506.697890367] [moveit_4260741296]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795372506.698169844] [moveit_4260741296]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795372506.698196846] [moveit_4260741296.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795372506.698211555] [moveit_4260741296.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+R2A3 IK samples 26
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+R2A3 11 [(0, 5, True)]

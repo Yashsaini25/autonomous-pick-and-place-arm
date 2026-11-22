@@ -1,0 +1,69 @@
+[WARN] [1795373909.079109619] [moveit_129255123]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795373909.080238901] [moveit_129255123]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795373909.080278028] [moveit_129255123.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373909.080298446] [moveit_129255123.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795373909.228091464] [moveit_129255123.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373909.228395401] [moveit_129255123.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+WRIST saved -45 ['pass', 36.3753075501393, 0.5864739880404123, 0.605956442222226, 8.86139858799927, 8.463366000064994]
+WRIST saved -40 ['pass', 38.58175244257709, 0.5845646104420577, 0.62589344349618, 8.87916755708082, 8.52619945226892]
+WRIST saved -35 ['pass', 40.31539046546704, 0.582310456698823, 0.6486283256178724, 8.899809663217955, 8.598541296379624]
+WRIST saved -30 ['pass', 41.53029332643724, 0.5797473897662996, 0.6733817160727702, 8.922177951498387, 8.629713970489535]
+WRIST saved -25 ['pass', 42.20033995728601, 0.5769839818511313, 0.6991328603140639, 8.945061844456554, 8.521593179638108]
+WRIST saved -20 ['pass', 42.31579568493279, 0.5741121149749702, 0.7246949291590707, 8.967384758719616, 8.424425001731507]
+WRIST saved -15 ['pass', 41.86341360645848, 0.5714307736706511, 0.7477131593688039, 8.986747719959826, 8.344278617647918]
+WRIST saved -10 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST saved -5 ['contact geometry only', '', '', '', '', '']
+WRIST saved 0 ['pass', 1.7698883467342583, 0.5924172356039921, 0.537424901715823, 9.702468074073305, 9.90811172977276]
+WRIST saved 5 ['pass', 6.2193552000471275, 0.5923268498206085, 0.5385267918987495, 9.70135394558438, 9.909701981320193]
+WRIST saved 10 ['pass', 9.83998401470346, 0.40772545445922154, 1.5224145357500876, 4.027635397816595, 6.713629564935558]
+WRIST saved 15 ['contact geometry only', '', '', '', '', '']
+WRIST saved 20 ['contact geometry only', '', '', '', '', '']
+WRIST saved 25 ['contact geometry only', '', '', '', '', '']
+WRIST saved 30 ['contact geometry only', '', '', '', '', '']
+WRIST saved 35 ['pass', 38.12533264863436, 0.5816293423563083, 0.6553394976235849, 8.905794774991767, 8.620172524992164]
+WRIST saved 40 ['pass', 41.77623354771577, 0.5783808814149324, 0.6862923919349907, 8.933664754339226, 8.574090381296935]
+WRIST saved 45 ['pass', 36.3753075501393, 0.5864739880404123, 0.605956442222226, 8.861398587999627, 8.463366000064969]
+WRIST R1A1 -45 ['pass', 38.33395383607748, 0.5696855237774087, 0.7622487058691876, 8.998534844018186, 8.29685212554086]
+WRIST R1A1 -40 ['pass', 39.901395164604764, 0.5658342903324495, 0.7932331929471733, 9.022018837434063, 8.203188440710178]
+WRIST R1A1 -35 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 -30 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 -25 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 -20 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 -15 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 -10 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 -5 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 0 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 5 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 10 ['clear open contact; no verified approach', '', '', '', '', '']
+WRIST R1A1 15 ['aligned IK only', '', '', '', '', '']
+WRIST R1A1 20 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 25 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 30 ['pass', -17.40437860803247, 0.0930266523669523, 1.0299325386487097, 7.025343907436728, 8.929052606545048]
+WRIST R1A1 35 ['contact geometry only', '', '', '', '', '']
+WRIST R1A1 40 ['pass', 36.355067163373846, 0.5732146770089545, 0.7325094355178731, 8.974031941023982, 8.396485033443499]
+WRIST R1A1 45 ['pass', 38.33395383607748, 0.5696855237774087, 0.7622487058682312, 8.998534844017499, 8.296852125541244]
+WRIST R1A2 -45 ['contact geometry only', '', '', '', '', '']
+Traceback (most recent call last):
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 168, in <module>
+    try:main()
+        ~~~~^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 158, in main
+    result=study.case(x,y,yaw,seeds)
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 119, in case
+    closed=self.close(q,axis,ct,face)
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/workspace_preview.py", line 122, in close
+    arm,opening,state,gaps,lead=p.choose_balanced_grasp(
+                                ~~~~~~~~~~~~~~~~~~~~~~~^
+        self.kin,self.base,arm,axis,ct,self.jaw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/src/robot_arm_control/robot_arm_control/plan_measured_pick.py", line 310, in choose_balanced_grasp
+    gaps = finger_gaps(kin, state, cube)
+  File "/home/yash/autonomous_pick_place_ws/src/robot_arm_control/robot_arm_control/plan_measured_pick.py", line 143, in finger_gaps
+    distances.append(box_separation(box, half, cube, np.full(3, .01)))
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/src/robot_arm_control/robot_arm_control/validate_local_grasps.py", line 77, in box_separation
+    axes += [np.cross(a[:3, i], b[:3, j])
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/_core/numeric.py", line 1711, in cross
+    cp = empty(shape, dtype)
+KeyboardInterrupt

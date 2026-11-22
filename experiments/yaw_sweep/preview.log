@@ -1,0 +1,223 @@
+[WARN] [1795350235.194349665] [moveit_1714966356]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795350235.195109295] [moveit_1714966356]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795350235.195140130] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350235.195156589] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350255.953245427] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350255.953554279] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350256.777456155] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350256.777605456] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350257.559391147] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350257.559517697] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350258.219134503] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350258.219212341] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350259.009396709] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350259.009453088] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350260.165421567] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350260.165677958] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350261.497371286] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350261.497463875] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+-8 [(5.0, -3.0)]
+[INFO] [1795350282.531638246] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350282.531804964] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350298.364594269] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350298.365005710] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350298.975219889] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350298.975359397] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350299.601136771] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350299.601735266] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350300.708605886] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350300.709086498] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350301.424977434] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350301.425152569] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350322.793801370] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350322.794048344] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+-6 [(3.0, -3.0)]
+[INFO] [1795350323.964509356] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350323.964654781] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350339.502370444] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350339.502693464] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350344.391958136] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350344.395142874] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350345.033576161] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350345.033781174] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350366.041739586] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350366.041943932] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350366.517244450] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350366.517493841] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350367.503058992] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350367.503117579] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+-4 [(1.5, -2.5)]
+[INFO] [1795350368.829245191] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350368.829322529] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350385.356109434] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350385.356314197] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350406.331599261] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350406.332305304] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350414.363565109] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350414.363671157] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350414.848151283] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350414.848233372] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350416.019184331] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350416.019220875] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350417.268869478] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350417.268918440] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+-2 [(0.0, -2.0)]
+[INFO] [1795350418.873521891] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350418.873545184] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350438.182405651] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350438.182568453] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350457.287173650] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350457.287490378] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350475.653207143] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350475.653278856] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350476.581232927] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350476.581339350] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350477.519928733] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350477.520053699] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350479.285973504] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350479.286061343] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+0 [(-1.5, -1.515), (-3.0, -3.0)]
+[INFO] [1795350480.852478664] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350480.852525542] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350496.416431463] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350496.416751691] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350514.940352122] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350514.940680184] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350516.908067091] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350516.908147263] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350518.708508242] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350518.708589580] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350520.166395601] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350520.166483065] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+2 [(-5.0, -3.0)]
+[INFO] [1795350520.904760665] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350520.904832503] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350536.048176899] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350536.048390037] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350544.144296948] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350544.144580549] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350545.704038948] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350545.704154872] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350547.095508526] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350547.095680995] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+4 []
+[INFO] [1795350548.619206963] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350548.619257758] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350563.566812646] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350563.566954655] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350565.003420047] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350565.003517970] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350571.861888729] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350571.864431467] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350573.428139582] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350573.428729035] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350575.058251853] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350575.058320566] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+6 []
+[INFO] [1795350577.345305996] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350577.345368750] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350593.761765555] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350593.761883437] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795350612.664386476] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350612.664475940] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350615.734904409] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350615.735114504] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795350617.849949561] [moveit_1714966356.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350617.850091611] [moveit_1714966356.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+8 [(-10.0, -2.0)]

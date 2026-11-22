@@ -1,0 +1,410 @@
+[WARN] [1795370680.262092981] [moveit_4279743411]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795370680.262214030] [moveit_4279743411]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795370680.262618596] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370680.262652765] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+JOINT gripper_joint_1 mimic False
+JOINT gripper_joint_2 mimic False
+JOINT gripper_joint_3 mimic False
+JOINT gripper_joint_4 mimic False
+GRIPPER [('gripper_joint_1', -0.83448, -0.8344799887207776, -1.1279222444926518e-08), ('gripper_joint_2', 0.8344799999999997, 0.833929427862342, 0.0005505721376576345), ('gripper_joint_3', -0.8165724581773091, -0.8165724810066468, 2.282933775354934e-08), ('gripper_joint_4', 0.8328479685873845, 0.8328479867786498, -1.819126527191628e-08), ('gripper_guide_left_joint', 0.8336325707690618, 0.8336325707624124, 6.64945876138745e-12), ('gripper_guide_right_joint', -0.8276984747508765, -0.8276984747592486, 8.372080806395843e-12)]
+FOURBAR MODEL {'gripper_joint_1': -0.83448, 'gripper_joint_2': 0.83448, 'gripper_joint_4': 0.8328479685873852, 'gripper_joint_3': -0.8165724581773085, 'gripper_guide_right_joint': -0.8276984747508767, 'gripper_guide_left_joint': 0.8336325707690624}
+INITIAL CLEARANCE MM 23.297815056458965
+[INFO] [1795370696.613337387] [yaw_sweep_batch3]: Executing lower to 0.5 mm release clearance
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370741.535469522] [yaw_sweep_batch3]: Executing release cube
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370756.403747131] [yaw_sweep_batch3]: Executing retreat
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370783.813299168] [yaw_sweep_batch3]: Executing return to ready
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+INITIAL RECOVERY COMPLETE
+START {'trial': 'B3.1', 'notes': 'target yaw -4°'}
+[INFO] [1795370809.633865265] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370809.634476971] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370842.849672740] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370842.851882586] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370844.526169818] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370844.526594787] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370845.631674168] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370845.632337768] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370876.658911633] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370876.659557357] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370877.929505977] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370877.929693023] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370879.975365388] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370879.975578935] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370882.349324528] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795370882.350674270] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795370884.619052928] [yaw_sweep_batch3]: Executing transit to pre-grasp
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370900.750210194] [yaw_sweep_batch3]: Executing descent
+[INFO] [1795370931.477592443] [yaw_sweep_batch3]: Executing close
+[INFO] [1795370943.982966412] [yaw_sweep_batch3]: Executing first 5 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370959.486339092] [yaw_sweep_batch3]: Executing extra 20 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795370997.626138701] [yaw_sweep_batch3]: Executing lower to 0.5 mm release clearance
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371035.042953948] [yaw_sweep_batch3]: Executing release cube
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371048.435280100] [yaw_sweep_batch3]: Executing retreat
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371072.699237720] [yaw_sweep_batch3]: Executing return to ready
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+RESULT {'trial': 'B3.1', 'notes': 'target yaw -4°; measured start XYZ (m) [0.0697456, 0.1413979, 0.05]', 'cube_yaw_measured': -4.0, 'heading': 1.5, 'jaw_axis_yaw': -2.500000254824069, 'pad_angle_f1': 1.5924637079094888, 'edge_dist_f1_mm': 7.579474460032566, 'pad_angle_f2': 0.5110381337949843, 'edge_dist_f2_mm': 4.183535253163651, 'closure_shift_mm': np.float64(0.09732033067434252), 'closure_rotation_deg': 0.5229733777831448, 'rise_5mm_mm': 4.99907182948027, 'rise_total_mm': 24.98971689742592, 'outcome': 'pass', 'clearance_after_lowering_mm': 1.7540793520125635, 'yaw_after_lowering_deg': -3.4036506360464465}
+START {'trial': 'B3.2', 'notes': 'target yaw -6°'}
+[INFO] [1795371095.685271894] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371095.685982640] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371122.419722951] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371122.422983954] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371123.596246477] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371123.597776140] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371124.343303783] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371124.343917440] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371125.104927100] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371125.105058398] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371125.891052988] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371125.891114116] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371158.302279362] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371158.302526359] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371160.107764847] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371160.107856144] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371196.015652976] [yaw_sweep_batch3]: Executing transit to pre-grasp
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371209.589143007] [yaw_sweep_batch3]: Executing descent
+[INFO] [1795371235.502199640] [yaw_sweep_batch3]: Executing close
+[INFO] [1795371243.860831981] [yaw_sweep_batch3]: Executing first 5 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371258.831063795] [yaw_sweep_batch3]: Executing release cube
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371272.748005398] [yaw_sweep_batch3]: Executing retreat
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371306.261835551] [yaw_sweep_batch3]: Executing return to ready
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+RESULT {'trial': 'B3.2', 'notes': 'target yaw -6°; measured start XYZ (m) [0.0697722, 0.1414529, 0.05]; less than 4 mm of rise after initial lift', 'cube_yaw_measured': -5.999999999999997, 'heading': 3.0, 'jaw_axis_yaw': -3.0000006264748955, 'pad_angle_f1': 3.0936647239274144, 'edge_dist_f1_mm': 5.668029537253315, 'pad_angle_f2': 2.0063317645892416, 'edge_dist_f2_mm': 1.6857039830498153, 'closure_shift_mm': np.float64(0.06981049900928304), 'closure_rotation_deg': 0.7124901726004783, 'rise_5mm_mm': 5.689143600662305e-09, 'rise_total_mm': 5.689143600662305e-09, 'outcome': 'failed lift', 'clearance_after_lowering_mm': -1.918354051305693e-05, 'yaw_after_lowering_deg': -4.460908117697333}
+START {'trial': 'B3.3', 'notes': 'target yaw +0°; requested heading -3°'}
+[INFO] [1795371337.448139814] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371337.451080766] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371360.659610382] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371360.660816406] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371393.310676792] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371393.312715903] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371418.241297709] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371418.241468469] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371421.160870355] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371421.161197999] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371423.279932233] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371423.280085325] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371426.870407443] [moveit_4279743411.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795371426.870590412] [moveit_4279743411.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795371429.750922068] [yaw_sweep_batch3]: Executing transit to pre-grasp
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371445.745390657] [yaw_sweep_batch3]: Executing descent
+[INFO] [1795371473.230298906] [yaw_sweep_batch3]: Executing close
+[INFO] [1795371483.254286772] [yaw_sweep_batch3]: Executing first 5 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371500.344786569] [yaw_sweep_batch3]: Executing release cube
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371514.724321436] [yaw_sweep_batch3]: Executing retreat
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795371539.043454760] [yaw_sweep_batch3]: Executing return to ready
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+RESULT {'trial': 'B3.3', 'notes': 'target yaw +0°; requested heading -3°; measured start XYZ (m) [0.0697571, 0.1416524, 0.05]; less than 4 mm of rise after initial lift', 'cube_yaw_measured': 7.4617265253010015e-19, 'heading': -3.0, 'jaw_axis_yaw': -3.0000006297150015, 'pad_angle_f1': 2.9052889155355115, 'edge_dist_f1_mm': 1.369466768957774, 'pad_angle_f2': 3.9946556454811684, 'edge_dist_f2_mm': 3.6531463932546564, 'closure_shift_mm': np.float64(0.11597626329884099), 'closure_rotation_deg': 0.6532870380779419, 'rise_5mm_mm': 0.03096429605851936, 'rise_total_mm': 0.03096429605851936, 'outcome': 'failed lift', 'clearance_after_lowering_mm': -2.429014629712345e-05, 'yaw_after_lowering_deg': -1.0116257005971412}
+START {'trial': 'B3.4', 'notes': 'target yaw -8°'}
+RESULT {'trial': 'B3.4', 'notes': 'target yaw -8°', 'outcome': 'not run: predicted outside the window'}
+START {'trial': 'B3.5', 'notes': 'target yaw +2°; requested heading -5°'}
+RESULT {'trial': 'B3.5', 'notes': 'target yaw +2°; requested heading -5°', 'outcome': 'not run: predicted outside the window'}
+START {'trial': 'B3.6', 'notes': 'target yaw +8°'}
+RESULT {'trial': 'B3.6', 'notes': 'target yaw +8°', 'outcome': 'not run: predicted outside the window'}
+RESTORED YAW -2.5000000000000013

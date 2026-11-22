@@ -1,0 +1,46 @@
+[WARN] [1795350638.470703485] [moveit_4254262176]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795350638.470831743] [moveit_4254262176]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795350638.470862453] [moveit_4254262176.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795350638.470873870] [moveit_4254262176.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+Traceback (most recent call last):
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 289, in <module>
+    main()
+    ~~~~^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 266, in main
+    sweep.recover()
+    ~~~~~~~~~~~~~^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 126, in recover
+    cube = deepcopy(self.objects[held.CUBE_ID])
+           ^^^^^^^^
+NameError: name 'deepcopy' is not defined
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python/gz/transport/__init__.py", line 115, in cb_deserialize
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 46, in watch_footprint
+    pose = held.Pose()
+           ^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/geometry_msgs/msg/_pose.py", line 118, in __init__
+ImportError: sys.meta_path is None, Python is likely shutting down
+ <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python/gz/transport/__init__.py", line 115, in cb_deserialize
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 46, in watch_footprint
+    pose = held.Pose()
+           ^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/geometry_msgs/msg/_pose.py", line 118, in __init__
+ImportError: sys.meta_path is None, Python is likely shutting down
+ <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python/gz/transport/__init__.py", line 113, in cb_deserialize
+  File "/usr/lib/python3/dist-packages/google/protobuf/internal/python_message.py", line 513, in init
+TypeError: 'NoneType' object is not callable
+ <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python/gz/transport/__init__.py", line 113, in cb_deserialize
+  File "/usr/lib/python3/dist-packages/google/protobuf/internal/python_message.py", line 513, in init
+TypeError: 'NoneType' object is not callable
+ <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python/gz/transport/__init__.py", line 113, in cb_deserialize
+  File "/usr/lib/python3/dist-packages/google/protobuf/internal/python_message.py", line 513, in init
+TypeError: 'NoneType' object is not callable
+ <_io.TextIOWrapper name='<stderr>' mode='w' encoding='utf-8'>

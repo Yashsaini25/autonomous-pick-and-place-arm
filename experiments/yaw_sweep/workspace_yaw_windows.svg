@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" font-size="13" fill="#1d2d3f">
+<text x="32" y="32" font-size="19">Modeled grasp screening by site and cube yaw</text>
+<text x="32" y="55">Green: full pass   Blue: open approach only   Gray: no open approach found</text>
+<text x="32" y="108">saved 0°</text>
+<text x="165" y="84" text-anchor="middle">-45</text>
+<rect x="150" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -45°</title></rect>
+<text x="204" y="84" text-anchor="middle">-40</text>
+<rect x="189" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -40°</title></rect>
+<text x="243" y="84" text-anchor="middle">-35</text>
+<rect x="228" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -35°</title></rect>
+<text x="282" y="84" text-anchor="middle">-30</text>
+<rect x="267" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -30°</title></rect>
+<text x="321" y="84" text-anchor="middle">-25</text>
+<rect x="306" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -25°</title></rect>
+<text x="360" y="84" text-anchor="middle">-20</text>
+<rect x="345" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -20°</title></rect>
+<text x="399" y="84" text-anchor="middle">-15</text>
+<rect x="384" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -15°</title></rect>
+<text x="438" y="84" text-anchor="middle">-10</text>
+<rect x="423" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -10°</title></rect>
+<text x="477" y="84" text-anchor="middle">-5</text>
+<rect x="462" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw -5°</title></rect>
+<text x="516" y="84" text-anchor="middle">0</text>
+<rect x="501" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 0°</title></rect>
+<text x="555" y="84" text-anchor="middle">5</text>
+<rect x="540" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 5°</title></rect>
+<text x="594" y="84" text-anchor="middle">10</text>
+<rect x="579" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 10°</title></rect>
+<text x="633" y="84" text-anchor="middle">15</text>
+<rect x="618" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 15°</title></rect>
+<text x="672" y="84" text-anchor="middle">20</text>
+<rect x="657" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 20°</title></rect>
+<text x="711" y="84" text-anchor="middle">25</text>
+<rect x="696" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 25°</title></rect>
+<text x="750" y="84" text-anchor="middle">30</text>
+<rect x="735" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 30°</title></rect>
+<text x="789" y="84" text-anchor="middle">35</text>
+<rect x="774" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 35°</title></rect>
+<text x="828" y="84" text-anchor="middle">40</text>
+<rect x="813" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 40°</title></rect>
+<text x="867" y="84" text-anchor="middle">45</text>
+<rect x="852" y="93" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 0° yaw 45°</title></rect>
+<text x="32" y="133">saved 10°</text>
+<rect x="150" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -45°</title></rect>
+<rect x="189" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -40°</title></rect>
+<rect x="228" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -35°</title></rect>
+<rect x="267" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -30°</title></rect>
+<rect x="306" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -25°</title></rect>
+<rect x="345" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -20°</title></rect>
+<rect x="384" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -15°</title></rect>
+<rect x="423" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -10°</title></rect>
+<rect x="462" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw -5°</title></rect>
+<rect x="501" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 0°</title></rect>
+<rect x="540" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 5°</title></rect>
+<rect x="579" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 10°</title></rect>
+<rect x="618" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 15°</title></rect>
+<rect x="657" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 20°</title></rect>
+<rect x="696" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 25°</title></rect>
+<rect x="735" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 30°</title></rect>
+<rect x="774" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 35°</title></rect>
+<rect x="813" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 40°</title></rect>
+<rect x="852" y="118" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 10° yaw 45°</title></rect>
+<text x="32" y="158">saved 20°</text>
+<rect x="150" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -45°</title></rect>
+<rect x="189" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -40°</title></rect>
+<rect x="228" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -35°</title></rect>
+<rect x="267" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -30°</title></rect>
+<rect x="306" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -25°</title></rect>
+<rect x="345" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -20°</title></rect>
+<rect x="384" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -15°</title></rect>
+<rect x="423" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -10°</title></rect>
+<rect x="462" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw -5°</title></rect>
+<rect x="501" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 0°</title></rect>
+<rect x="540" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 5°</title></rect>
+<rect x="579" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 10°</title></rect>
+<rect x="618" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 15°</title></rect>
+<rect x="657" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 20°</title></rect>
+<rect x="696" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 25°</title></rect>
+<rect x="735" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 30°</title></rect>
+<rect x="774" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 35°</title></rect>
+<rect x="813" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 40°</title></rect>
+<rect x="852" y="143" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>saved 20° yaw 45°</title></rect>
+<text x="32" y="183">saved 30°</text>
+<rect x="150" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -45°</title></rect>
+<rect x="189" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -40°</title></rect>
+<rect x="228" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -35°</title></rect>
+<rect x="267" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -30°</title></rect>
+<rect x="306" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -25°</title></rect>
+<rect x="345" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -20°</title></rect>
+<rect x="384" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -15°</title></rect>
+<rect x="423" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -10°</title></rect>
+<rect x="462" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw -5°</title></rect>
+<rect x="501" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 0°</title></rect>
+<rect x="540" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 5°</title></rect>
+<rect x="579" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 10°</title></rect>
+<rect x="618" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 15°</title></rect>
+<rect x="657" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 20°</title></rect>
+<rect x="696" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 25°</title></rect>
+<rect x="735" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 30°</title></rect>
+<rect x="774" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 35°</title></rect>
+<rect x="813" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 40°</title></rect>
+<rect x="852" y="168" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>saved 30° yaw 45°</title></rect>
+<text x="32" y="208">R1A1</text>
+<rect x="150" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -45°</title></rect>
+<rect x="189" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -40°</title></rect>
+<rect x="228" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -35°</title></rect>
+<rect x="267" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -30°</title></rect>
+<rect x="306" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -25°</title></rect>
+<rect x="345" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -20°</title></rect>
+<rect x="384" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -15°</title></rect>
+<rect x="423" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -10°</title></rect>
+<rect x="462" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw -5°</title></rect>
+<rect x="501" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 0°</title></rect>
+<rect x="540" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 5°</title></rect>
+<rect x="579" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 10°</title></rect>
+<rect x="618" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 15°</title></rect>
+<rect x="657" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 20°</title></rect>
+<rect x="696" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 25°</title></rect>
+<rect x="735" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 30°</title></rect>
+<rect x="774" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 35°</title></rect>
+<rect x="813" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 40°</title></rect>
+<rect x="852" y="193" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A1 yaw 45°</title></rect>
+<text x="32" y="233">R1A2</text>
+<rect x="150" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -45°</title></rect>
+<rect x="189" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -40°</title></rect>
+<rect x="228" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -35°</title></rect>
+<rect x="267" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -30°</title></rect>
+<rect x="306" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -25°</title></rect>
+<rect x="345" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -20°</title></rect>
+<rect x="384" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -15°</title></rect>
+<rect x="423" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -10°</title></rect>
+<rect x="462" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw -5°</title></rect>
+<rect x="501" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 0°</title></rect>
+<rect x="540" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 5°</title></rect>
+<rect x="579" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 10°</title></rect>
+<rect x="618" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 15°</title></rect>
+<rect x="657" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 20°</title></rect>
+<rect x="696" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 25°</title></rect>
+<rect x="735" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 30°</title></rect>
+<rect x="774" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 35°</title></rect>
+<rect x="813" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 40°</title></rect>
+<rect x="852" y="218" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A2 yaw 45°</title></rect>
+<text x="32" y="258">R1A3</text>
+<rect x="150" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -45°</title></rect>
+<rect x="189" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -40°</title></rect>
+<rect x="228" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -35°</title></rect>
+<rect x="267" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -30°</title></rect>
+<rect x="306" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -25°</title></rect>
+<rect x="345" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -20°</title></rect>
+<rect x="384" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -15°</title></rect>
+<rect x="423" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -10°</title></rect>
+<rect x="462" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw -5°</title></rect>
+<rect x="501" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 0°</title></rect>
+<rect x="540" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 5°</title></rect>
+<rect x="579" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 10°</title></rect>
+<rect x="618" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 15°</title></rect>
+<rect x="657" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 20°</title></rect>
+<rect x="696" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 25°</title></rect>
+<rect x="735" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 30°</title></rect>
+<rect x="774" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 35°</title></rect>
+<rect x="813" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 40°</title></rect>
+<rect x="852" y="243" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R1A3 yaw 45°</title></rect>
+<text x="32" y="283">R2A1</text>
+<rect x="150" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -45°</title></rect>
+<rect x="189" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -40°</title></rect>
+<rect x="228" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -35°</title></rect>
+<rect x="267" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -30°</title></rect>
+<rect x="306" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -25°</title></rect>
+<rect x="345" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -20°</title></rect>
+<rect x="384" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -15°</title></rect>
+<rect x="423" y="268" width="32" height="19" rx="2" fill="#15815b" stroke="#eff1f5"><title>R2A1 yaw -10°</title></rect>
+<rect x="462" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw -5°</title></rect>
+<rect x="501" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 0°</title></rect>
+<rect x="540" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 5°</title></rect>
+<rect x="579" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 10°</title></rect>
+<rect x="618" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 15°</title></rect>
+<rect x="657" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 20°</title></rect>
+<rect x="696" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 25°</title></rect>
+<rect x="735" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 30°</title></rect>
+<rect x="774" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 35°</title></rect>
+<rect x="813" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 40°</title></rect>
+<rect x="852" y="268" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A1 yaw 45°</title></rect>
+<text x="32" y="308">R2A2</text>
+<rect x="150" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -45°</title></rect>
+<rect x="189" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -40°</title></rect>
+<rect x="228" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -35°</title></rect>
+<rect x="267" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -30°</title></rect>
+<rect x="306" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -25°</title></rect>
+<rect x="345" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -20°</title></rect>
+<rect x="384" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -15°</title></rect>
+<rect x="423" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -10°</title></rect>
+<rect x="462" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw -5°</title></rect>
+<rect x="501" y="293" width="32" height="19" rx="2" fill="#15815b" stroke="#eff1f5"><title>R2A2 yaw 0°</title></rect>
+<rect x="540" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 5°</title></rect>
+<rect x="579" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 10°</title></rect>
+<rect x="618" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 15°</title></rect>
+<rect x="657" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 20°</title></rect>
+<rect x="696" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 25°</title></rect>
+<rect x="735" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 30°</title></rect>
+<rect x="774" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 35°</title></rect>
+<rect x="813" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 40°</title></rect>
+<rect x="852" y="293" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A2 yaw 45°</title></rect>
+<text x="32" y="333">R2A3</text>
+<rect x="150" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -45°</title></rect>
+<rect x="189" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -40°</title></rect>
+<rect x="228" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -35°</title></rect>
+<rect x="267" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -30°</title></rect>
+<rect x="306" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -25°</title></rect>
+<rect x="345" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -20°</title></rect>
+<rect x="384" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -15°</title></rect>
+<rect x="423" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -10°</title></rect>
+<rect x="462" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw -5°</title></rect>
+<rect x="501" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 0°</title></rect>
+<rect x="540" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 5°</title></rect>
+<rect x="579" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 10°</title></rect>
+<rect x="618" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 15°</title></rect>
+<rect x="657" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 20°</title></rect>
+<rect x="696" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 25°</title></rect>
+<rect x="735" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 30°</title></rect>
+<rect x="774" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 35°</title></rect>
+<rect x="813" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 40°</title></rect>
+<rect x="852" y="318" width="32" height="19" rx="2" fill="#609bcf" stroke="#eff1f5"><title>R2A3 yaw 45°</title></rect>
+<text x="32" y="358">R3A1</text>
+<rect x="150" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -45°</title></rect>
+<rect x="189" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -40°</title></rect>
+<rect x="228" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -35°</title></rect>
+<rect x="267" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -30°</title></rect>
+<rect x="306" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -25°</title></rect>
+<rect x="345" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -20°</title></rect>
+<rect x="384" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -15°</title></rect>
+<rect x="423" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -10°</title></rect>
+<rect x="462" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw -5°</title></rect>
+<rect x="501" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 0°</title></rect>
+<rect x="540" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 5°</title></rect>
+<rect x="579" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 10°</title></rect>
+<rect x="618" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 15°</title></rect>
+<rect x="657" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 20°</title></rect>
+<rect x="696" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 25°</title></rect>
+<rect x="735" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 30°</title></rect>
+<rect x="774" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 35°</title></rect>
+<rect x="813" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 40°</title></rect>
+<rect x="852" y="343" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A1 yaw 45°</title></rect>
+<text x="32" y="383">R3A2</text>
+<rect x="150" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -45°</title></rect>
+<rect x="189" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -40°</title></rect>
+<rect x="228" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -35°</title></rect>
+<rect x="267" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -30°</title></rect>
+<rect x="306" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -25°</title></rect>
+<rect x="345" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -20°</title></rect>
+<rect x="384" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -15°</title></rect>
+<rect x="423" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -10°</title></rect>
+<rect x="462" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw -5°</title></rect>
+<rect x="501" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 0°</title></rect>
+<rect x="540" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 5°</title></rect>
+<rect x="579" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 10°</title></rect>
+<rect x="618" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 15°</title></rect>
+<rect x="657" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 20°</title></rect>
+<rect x="696" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 25°</title></rect>
+<rect x="735" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 30°</title></rect>
+<rect x="774" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 35°</title></rect>
+<rect x="813" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 40°</title></rect>
+<rect x="852" y="368" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A2 yaw 45°</title></rect>
+<text x="32" y="408">R3A3</text>
+<rect x="150" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -45°</title></rect>
+<rect x="189" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -40°</title></rect>
+<rect x="228" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -35°</title></rect>
+<rect x="267" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -30°</title></rect>
+<rect x="306" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -25°</title></rect>
+<rect x="345" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -20°</title></rect>
+<rect x="384" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -15°</title></rect>
+<rect x="423" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -10°</title></rect>
+<rect x="462" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw -5°</title></rect>
+<rect x="501" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 0°</title></rect>
+<rect x="540" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 5°</title></rect>
+<rect x="579" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 10°</title></rect>
+<rect x="618" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 15°</title></rect>
+<rect x="657" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 20°</title></rect>
+<rect x="696" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 25°</title></rect>
+<rect x="735" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 30°</title></rect>
+<rect x="774" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 35°</title></rect>
+<rect x="813" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 40°</title></rect>
+<rect x="852" y="393" width="32" height="19" rx="2" fill="#d6dae1" stroke="#eff1f5"><title>R3A3 yaw 45°</title></rect>
+</g></svg>

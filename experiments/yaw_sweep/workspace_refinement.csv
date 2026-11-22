@@ -1,0 +1,2 @@
+position,x_m,y_m,cube_yaw_deg,tilt_deg,ik_yaw_samples,approach_ik_paths_considered,open_approach_yaw_samples,jaw_min_deg,jaw_max_deg,passing_grasp,passing_jaw_deg,approach_azimuth_deg,pad1_deg,pad2_deg,edge1_mm,edge2_mm,support_buffer_mm
+R2A3,0.032226312076752715,0.15161287811373986,11,0,26,6,5,11.999999978310427,13.99247136353793,yes,11.999999978310434,0,1.0917611124898667,0.17748778993249906,9.161612124362765,7.83291065140005,8.0

@@ -1,0 +1,5 @@
+[WARN] [1795372077.813049213] [moveit_3617250723]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795372077.816836803] [moveit_3617250723]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795372077.816890015] [moveit_3617250723.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795372077.817396092] [moveit_3617250723.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+DESTINATION PASS 0.135 0.07 jaw yaw target -36 tool xyz [0.1349999999357152, 0.07000000003635105, 0.050499999990048255] joint endpoint [0.9157557775274983, 0.7178487658006245, 0.8208739426601672, 0.31446413276543306, 0.6926521001531081] open approach length 40mm support buffer lower bound mm 8.0

@@ -1,0 +1,150 @@
+[WARN] [1795375246.543856653] [moveit_1876007320]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795375246.544158047] [moveit_1876007320]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795375246.544197299] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375246.544217800] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375247.566800581] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375247.566918380] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375278.641931811] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375278.643582327] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375315.046214557] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375315.050392557] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375316.393722701] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375316.393806748] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375318.141430008] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375318.141562891] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375319.647900608] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375319.648128122] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375322.039417593] [moveit_1876007320.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795375322.040597997] [moveit_1876007320.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795375325.786678172] [place_trial5_verified_setup]: Executing place trial transit to pre-grasp
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375342.022850592] [place_trial5_verified_setup]: Executing place trial descent
+[INFO] [1795375365.392725069] [place_trial5_verified_setup]: Executing place trial close
+[INFO] [1795375375.230250271] [place_trial5_verified_setup]: Executing place trial 5 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375391.419973958] [place_trial5_verified_setup]: Executing place trial 20 mm lift
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375430.403647376] [place_trial5_verified_setup]: Executing transfer to destination
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375451.244630186] [place_trial5_verified_setup]: Executing lower to destination release clearance
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[INFO] [1795375478.159601247] [place_trial5_verified_setup]: Executing open at destination
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+RESULT {'trial': 5, 'target_pick_yaw_deg': -3.0, 'notes': 'Gazebo set_pose reply did not confirm success; independent pose read verified the approved +1 mm setup before using it.; No valid transit, MoveIt 99999', 'pick_xyz_m': [0.0714613924, 0.1410042092, 0.04999916391577275], 'pick_yaw_deg': -3.0, 'pick_jaw_yaw_deg': -3.0000001517319577, 'pick_relative_yaw_deg': 1.517319603294709e-07, 'first_rise_mm': 5.002158074887589, 'total_rise_mm': 24.99642364568217, 'release_cube_yaw_deg': -36.90592651958187, 'release_jaw_yaw_deg': -36.00000012455426, 'release_relative_yaw_deg': -0.9059263950276062, 'release_clearance_mm': 0.6967719881832493, 'final_xyz_m': [np.float64(0.13506450590987565), np.float64(0.07019176891385265), np.float64(0.04999998081049871)], 'final_yaw_deg': -36.90850803830738, 'dx_mm': np.float64(0.06450590987563953), 'dy_mm': np.float64(0.19176891385264128), 'dz_mm': np.float64(-1.9189501293537248e-05), 'xy_error_mm': 0.20232728122797944, 'yaw_error_deg': -0.0025815187255133765, 'footprint_margin_mm': 15.806886309555498, 'outcome': 'batch stopped'}
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/place_trials.py", line 347, in trial_place
+    self.return_ready(state,settled)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/place_trials.py", line 253, in return_ready
+    ret=self.transit(p.state_at(state,knots[-1]),local,np.array(INITIAL),cube)
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/place_trials.py", line 170, in transit
+    require(result.error_code.val==1 and path.points and path.joint_names==p.ARM,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f'No valid transit, MoveIt {result.error_code.val}')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/run.py", line 20, in require
+    raise RuntimeError(message)
+RuntimeError: No valid transit, MoveIt 99999

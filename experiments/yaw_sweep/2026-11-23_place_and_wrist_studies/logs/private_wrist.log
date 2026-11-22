@@ -1,0 +1,32 @@
+[WARN] [1795373803.014897568] [moveit_668510292]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795373803.017203051] [moveit_668510292]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795373803.017227761] [moveit_668510292.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373803.017451651] [moveit_668510292.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795373803.212579118] [moveit_668510292.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373803.212621829] [moveit_668510292.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+WRIST saved -45 ['pass', 36.13091800558084, 0.09303467534800533, 1.0299245158219277, 6.863550167975588, 8.681501968869833]
+Traceback (most recent call last):
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 168, in <module>
+    try:main()
+        ~~~~^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 158, in main
+    result=study.case(x,y,yaw,seeds)
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 106, in case
+    q=self.kin.solve(ct[:3,3],None,seed,65,closing_axis=axis)
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 67, in solve
+    err,_=task(trial)
+          ~~~~^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/experiments/yaw_sweep/wrist_preview.py", line 50, in task
+    x,d,J,Jd,cl,Jc=self.fk(q,True)
+                   ~~~~~~~^^^^^^^^
+  File "/home/yash/autonomous_pick_place_ws/src/robot_arm_control/robot_arm_control/validate_local_grasps.py", line 128, in fk
+    jp = np.column_stack([np.cross(a, p-c)
+                          ~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/_core/numeric.py", line 1691, in cross
+    b = moveaxis(b, axisb, -1)
+  File "/usr/lib/python3/dist-packages/numpy/_core/numeric.py", line 1537, in moveaxis
+    source = normalize_axis_tuple(source, a.ndim, 'source')
+  File "/usr/lib/python3/dist-packages/numpy/_core/numeric.py", line 1470, in normalize_axis_tuple
+    if not allow_duplicate and len(set(axis)) != len(axis):
+                                   ~~~^^^^^^
+KeyboardInterrupt

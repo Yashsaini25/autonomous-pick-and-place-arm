@@ -1,0 +1,31 @@
+[WARN] [1795373747.081721154] [moveit_98111944]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795373747.081977837] [moveit_98111944]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795373747.082005381] [moveit_98111944.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373747.082023799] [moveit_98111944.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1795373748.461723829] [moveit_98111944.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795373748.466474513] [moveit_98111944.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+PREVIEW PASS 7.74194931 20.0

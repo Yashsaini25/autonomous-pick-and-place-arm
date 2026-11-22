@@ -18,6 +18,9 @@
 <circle cx="212.33333333333331" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.1</title></circle>
 <circle cx="212.33333333333331" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.2</title></circle>
 <circle cx="187.33333333333331" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>B2.3</title></circle>
+<circle cx="187.33333333333331" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B3.1</title></circle>
+<circle cx="154.00000000000006" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>B3.2</title></circle>
+<circle cx="254.0" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>B3.3</title></circle>
 <text x="541" y="69" text-anchor="end">Pass</text><line x1="549" y1="65" x2="849" y2="65" stroke="#ccd5dd"/>
 <text x="541" y="119" text-anchor="end">Lift failed</text><line x1="549" y1="115" x2="849" y2="115" stroke="#ccd5dd"/>
 <text x="541" y="169" text-anchor="end">No lift result</text><line x1="549" y1="165" x2="849" y2="165" stroke="#ccd5dd"/>
@@ -35,4 +38,7 @@
 <circle cx="583.3310966967645" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.1</title></circle>
 <circle cx="583.3310970107486" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.2</title></circle>
 <circle cx="602.0818060523657" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>B2.3</title></circle>
+<circle cx="602.0821235969829" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B3.1</title></circle>
+<circle cx="652.1221574642472" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>B3.2</title></circle>
+<circle cx="682.1551881827056" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>B3.3</title></circle>
 </g></svg>

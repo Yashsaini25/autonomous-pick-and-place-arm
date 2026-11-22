@@ -1,0 +1,136 @@
+[WARN] [1795372187.108037997] [moveit_3289345458]: exception thrown while creating node for logging: failed to create guard condition: context argument is null, at ./src/rcl/guard_condition.c:58
+[WARN] [1795372187.108404022] [moveit_3289345458]: if rclcpp::init was not called, messages from this logger may be missing from /rosout
+[INFO] [1795372187.108440524] [moveit_3289345458.moveit.core.robot_model]: Loading robot model 'robotic_arm_assembly'...
+[INFO] [1795372187.108511987] [moveit_3289345458.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-4, -2.5, 0, 1, 1, 8.0, 'yes', 0, 1.5925532244174179, 0.5079731068834085, 7.579166775037783, 4.18125462344143] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-4, -2.5, 10, 8, 3, 8.0, 'yes', 90, 1.5925532244174179, 0.5079731068834085, 7.579166775037783, 4.18125462344143] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-4, -2.5, 20, 6, 1, 8.0, 'yes', 270, 1.5925532244174179, 0.5079731068834085, 7.579166775037783, 4.18125462344143] closure/lift rejection None
+REFERENCE [-4, -2.5, 30, 6, 0, '', 'no', '', 1.5925532244174179, 0.5079731068834085, 7.579166775037783, 4.18125462344143] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2.5, -2.5, 0, 1, 1, 8.0, 'yes', 0, 0.09302643317449373, 1.0299327578370354, 6.978548971634294, 8.576352369225406] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2.5, -2.5, 10, 8, 3, 8.0, 'yes', 90, 0.09302643317449373, 1.0299327578370354, 6.978548971634294, 8.576352369225406] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2.5, -2.5, 20, 6, 1, 8.0, 'yes', 270, 0.09302643317449373, 1.0299327578370354, 6.978548971634294, 8.576352369225406] closure/lift rejection None
+REFERENCE [-2.5, -2.5, 30, 6, 0, '', 'no', '', 0.09302643317449373, 1.0299327578370354, 6.978548971634294, 8.576352369225406] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2, -2, 0, 1, 1, 8.0, 'yes', 0, 0.09302655549011601, 1.0299326355190652, 6.981281892216839, 8.573846648813037] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2, -2, 10, 7, 3, 8.0, 'yes', 120, 0.09302655549011601, 1.0299326355190652, 6.981281892216839, 8.573846648813037] closure/lift rejection None
+
+>>> [rcutils|error_handling.c:109] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'Handle's typesupport identifier (rosidl_typesupport_cpp) is not supported by this library, at ./src/type_support_dispatch.hpp:114'
+
+with this new error message:
+
+  'Handle's typesupport identifier (rosidl_typesupport_c) is not supported by this library, at ./src/type_support_dispatch.hpp:116'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+REFERENCE [-2, -2, 20, 6, 1, 8.0, 'yes', 270, 0.09302655549011601, 1.0299326355190652, 6.981281892216839, 8.573846648813037] closure/lift rejection None
+REFERENCE [-2, -2, 30, 6, 0, '', 'no', '', 0.09302655549011601, 1.0299326355190652, 6.981281892216839, 8.573846648813037] closure/lift rejection None

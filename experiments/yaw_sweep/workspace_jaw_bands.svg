@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" font-size="13" fill="#1d2d3f">
+<text x="32" y="32" font-size="19">Jaw heading bands along clear open approaches</text>
+<text x="32" y="55">World yaw extrema across sampled cube orientations (degrees)</text>
+<line x1="188.0" x2="188.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="188.0" y="75" text-anchor="middle">-40°</text>
+<line x1="268.0" x2="268.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="268.0" y="75" text-anchor="middle">-30°</text>
+<line x1="348.0" x2="348.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="348.0" y="75" text-anchor="middle">-20°</text>
+<line x1="428.0" x2="428.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="428.0" y="75" text-anchor="middle">-10°</text>
+<line x1="508.0" x2="508.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="508.0" y="75" text-anchor="middle">0°</text>
+<line x1="588.0" x2="588.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="588.0" y="75" text-anchor="middle">10°</text>
+<line x1="668.0" x2="668.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="668.0" y="75" text-anchor="middle">20°</text>
+<line x1="748.0" x2="748.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="748.0" y="75" text-anchor="middle">30°</text>
+<line x1="828.0" x2="828.0" y1="81" y2="420" stroke="#d6dae1"/>
+<text x="828.0" y="75" text-anchor="middle">40°</text>
+<text x="32" y="100">saved 0°</text>
+<line x1="483.99999980628877" x2="495.8780654795157" y1="96" y2="96" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>-3.00° to -1.52°</title></line>
+<text x="32" y="125">saved 10°</text>
+<line x1="475.999999860147" x2="495.8780654795157" y1="121" y2="121" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>-4.00° to -1.52°</title></line>
+<text x="32" y="150">saved 20°</text>
+<line x1="475.999999860147" x2="495.8780654795157" y1="146" y2="146" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>-4.00° to -1.52°</title></line>
+<text x="32" y="175">saved 30°</text>
+<text x="150" y="175" fill="#677787">No sampled open approach</text>
+<text x="32" y="200">R1A1</text>
+<text x="150" y="200" fill="#677787">No sampled open approach</text>
+<text x="32" y="225">R1A2</text>
+<text x="150" y="225" fill="#677787">No sampled open approach</text>
+<text x="32" y="250">R1A3</text>
+<text x="150" y="250" fill="#677787">No sampled open approach</text>
+<text x="32" y="275">R2A1</text>
+<line x1="427.9999997358466" x2="443.9393840036896" y1="271" y2="271" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>-10.00° to -8.01°</title></line>
+<text x="32" y="300">R2A2</text>
+<line x1="515.9999998264805" x2="531.9395597971479" y1="296" y2="296" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>+1.00° to +2.99°</title></line>
+<text x="32" y="325">R2A3</text>
+<line x1="603.9999998264834" x2="619.9397709083034" y1="321" y2="321" stroke="#3183bf" stroke-width="6" stroke-linecap="round"><title>+12.00° to +13.99°</title></line>
+<text x="32" y="350">R3A1</text>
+<text x="150" y="350" fill="#677787">No sampled open approach</text>
+<text x="32" y="375">R3A2</text>
+<text x="150" y="375" fill="#677787">No sampled open approach</text>
+<text x="32" y="400">R3A3</text>
+<text x="150" y="400" fill="#677787">No sampled open approach</text>
+</g></svg>
