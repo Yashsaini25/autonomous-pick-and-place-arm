@@ -1,0 +1,7 @@
+trial,cube_yaw_measured,heading,jaw_axis_yaw,pad_angle_f1,pad_angle_f2,edge_dist_f1_mm,edge_dist_f2_mm,closure_shift_mm,closure_rotation_deg,rise_5mm_mm,rise_total_mm,outcome,notes,clearance_after_lowering_mm,yaw_after_lowering_deg
+B3.1,-4.0,1.5,-2.500000254824069,1.5924637079094888,0.5110381337949843,7.579474460032566,4.183535253163651,0.09732033067434252,0.5229733777831448,4.99907182948027,24.98971689742592,pass,"target yaw -4°; measured start XYZ (m) [0.0697456, 0.1413979, 0.05]",1.7540793520125635,-3.4036506360464465
+B3.2,-5.999999999999997,3.0,-3.0000006264748955,3.0936647239274144,2.0063317645892416,5.668029537253315,1.6857039830498153,0.06981049900928304,0.7124901726004783,5.689143600662305e-09,5.689143600662305e-09,failed lift,"target yaw -6°; measured start XYZ (m) [0.0697722, 0.1414529, 0.05]; less than 4 mm of rise after initial lift",-1.918354051305693e-05,-4.460908117697333
+B3.3,7.4617265253010015e-19,-3.0,-3.0000006297150015,2.9052889155355115,3.9946556454811684,1.369466768957774,3.6531463932546564,0.11597626329884099,0.6532870380779419,0.03096429605851936,0.03096429605851936,failed lift,"target yaw +0°; requested heading -3°; measured start XYZ (m) [0.0697571, 0.1416524, 0.05]; less than 4 mm of rise after initial lift",-2.429014629712345e-05,-1.0116257005971412
+B3.4,,,,,,,,,,,,not run: predicted outside the window,target yaw -8°,,
+B3.5,,,,,,,,,,,,not run: predicted outside the window,target yaw +2°; requested heading -5°,,
+B3.6,,,,,,,,,,,,not run: predicted outside the window,target yaw +8°,,
