@@ -8,6 +8,7 @@ world or move the cube back to those start conditions.
 
 import math
 from pathlib import Path
+import time
 
 import rclpy
 from action_msgs.msg import GoalStatus
@@ -31,6 +32,36 @@ GRIPPER = [
 DATA = Path(__file__).resolve().parent / 'data'
 PICK_CENTER = (0.0704613924, 0.1410042092, 0.0499991640)
 CUBE_START_TOLERANCE = 0.0003
+PREGRASP_SPEED_MULTIPLIER = 2
+
+
+def speed_up_pregrasp(trajectory):
+    """Scale the saved pre-grasp timing and its derivatives together."""
+    for point in trajectory.points:
+        duration = point.time_from_start
+        time_ns = duration.sec * 1_000_000_000 + duration.nanosec
+        duration.sec, duration.nanosec = divmod(
+            time_ns // PREGRASP_SPEED_MULTIPLIER, 1_000_000_000)
+        point.velocities = [v * PREGRASP_SPEED_MULTIPLIER for v in point.velocities]
+        point.accelerations = [
+            a * PREGRASP_SPEED_MULTIPLIER**2 for a in point.accelerations
+        ]
+
+
+def wait_for_arm_to_settle(read_scene, target, destination):
+    """Allow controller position feedback to settle within 0.002 rad."""
+    deadline = time.monotonic() + 3.0
+    consecutive = 0
+    while time.monotonic() < deadline:
+        joint_state = read_scene().robot_state.joint_state
+        joints = dict(zip(joint_state.name, joint_state.position))
+        error = max(abs(joints[name] - value)
+                    for name, value in zip(ARM, target, strict=True))
+        consecutive = consecutive + 1 if error <= 0.002 else 0
+        if consecutive == 2:
+            return joints
+        time.sleep(0.1)
+    raise RuntimeError(f'Arm did not settle at {destination}')
 
 
 class SavedPick(Node):
@@ -307,6 +338,19 @@ class SavedPick(Node):
             f'Gazebo confirmed an extra {1000 * cube_rise:.2f} mm of cube travel '
             f'and {1000 * clearance:.2f} mm of final clearance')
 
+    def finish_pick(self, descent):
+        """Wait for the arm to settle at pre-grasp, then pick and lift."""
+        target = descent.trajectory.joint_trajectory.points[0].positions
+        wait_for_arm_to_settle(self.scene, target, 'the saved descent start')
+
+        self.get_logger().info('Executing validated 40 mm descent')
+        self.execute_arm(descent)
+        self.get_logger().info('Closing gripper slowly to modeled contact')
+        self.close_gripper()
+        self.get_logger().info('Lifting cube 5 mm slowly')
+        self.lift_five_mm()
+        self.lift_another_twenty_mm()
+
     def run(self):
         scene = self.scene()
         objects = {obj.id: obj for obj in scene.world.collision_objects}
@@ -337,21 +381,10 @@ class SavedPick(Node):
         )) > 0.002:
             raise RuntimeError('Arm is not at the validated initial pose')
 
-        self.get_logger().info('Executing validated pre-grasp path')
+        speed_up_pregrasp(plans[0].trajectory.joint_trajectory)
+        self.get_logger().info('Executing validated pre-grasp path at double speed')
         self.execute_arm(plans[0])
-        current = self.scene().robot_state.joint_state
-        values = dict(zip(current.name, current.position))
-        descent_start = plans[1].trajectory.joint_trajectory.points[0]
-        if max(abs(values[name] - value) for name, value in zip(
-                ARM, descent_start.positions)) > 0.002:
-            raise RuntimeError('Arm did not stop at the saved descent start')
-        self.get_logger().info('Executing validated 40 mm descent')
-        self.execute_arm(plans[1])
-        self.get_logger().info('Closing gripper slowly to modeled contact')
-        self.close_gripper()
-        self.get_logger().info('Lifting cube 5 mm slowly')
-        self.lift_five_mm()
-        self.lift_another_twenty_mm()
+        self.finish_pick(plans[1])
 
 
 def main():

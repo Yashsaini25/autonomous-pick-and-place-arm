@@ -24,6 +24,11 @@ from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectoryPoint
 from builtin_interfaces.msg import Duration
 
+if __package__:
+    from .run_saved_pick import wait_for_arm_to_settle
+else:
+    from run_saved_pick import wait_for_arm_to_settle
+
 
 ARM = [f'joint_{index}' for index in range(1, 6)]
 GRIPPER = [
@@ -42,8 +47,8 @@ DESCRIPTION_SCRIPTS = (Path(__file__).resolve().parents[2] /
 class ResetPickStart(Node):
     """Perform the approved reset using the running simulation stack."""
 
-    def __init__(self):
-        super().__init__('reset_pick_start')
+    def __init__(self, node_name='reset_pick_start'):
+        super().__init__(node_name)
 
     def call(self, service_type, name, request, timeout=8.0):
         client = self.create_client(service_type, name)
@@ -328,8 +333,8 @@ class ResetPickStart(Node):
         request.start_state.is_diff = False
         request.num_planning_attempts = 3
         request.allowed_planning_time = 8.0
-        request.max_velocity_scaling_factor = 0.1
-        request.max_acceleration_scaling_factor = 0.1
+        request.max_velocity_scaling_factor = 0.2
+        request.max_acceleration_scaling_factor = 0.4
         constraints = Constraints()
         constraints.name = 'return_to_pick_start'
         for name, position in zip(ARM, INITIAL):
@@ -357,11 +362,7 @@ class ResetPickStart(Node):
         if (executed.status != GoalStatus.STATUS_SUCCEEDED or
                 executed.result.error_code.val != 1):
             raise RuntimeError('Arm return trajectory failed')
-        final = self.scene().robot_state.joint_state
-        values = dict(zip(final.name, final.position))
-        if max(abs(values[name] - target)
-               for name, target in zip(ARM, INITIAL)) > 0.002:
-            raise RuntimeError('Arm stopped outside the initial joint tolerance')
+        values = wait_for_arm_to_settle(self.scene, INITIAL, 'the saved start')
         if max(abs(values[name]) for name in GRIPPER) > 0.01:
             raise RuntimeError('Gripper is not open at the reset endpoint')
         if max(abs(current[name] - values[name]) for name in ARM) < 0.001:

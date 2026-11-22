@@ -134,9 +134,13 @@ class Kinematics:
             return p, d, jp, jd, closing, jclosing
         return p, d, jp, jd
 
-    def solve(self, target, direction, seed, iterations):
-        """Solve position plus tool approach with projected damped steps."""
+    def solve(self, target, direction, seed, iterations, *, closing_axis=None):
+        """Solve position and the requested tool axis with projected damped steps."""
         def task(q):
+            if closing_axis is not None:
+                p, _, jp, _, closing, jc = self.fk(q, include_closing=True)
+                return (np.r_[target-p, .10*(closing_axis-closing)],
+                        np.vstack([jp, .10*jc]))
             if direction is None:
                 p, _, jp, _, closing, jc = self.fk(q, include_closing=True)
                 # Four scalar constraints leave one arm degree of freedom.

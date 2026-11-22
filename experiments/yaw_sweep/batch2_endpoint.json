@@ -1,0 +1,26 @@
+{
+  "cube_xyz_m": [
+    0.06964933664248332,
+    0.14143418818542738,
+    0.07500763359425099
+  ],
+  "cube_yaw_deg": -2.1931138706346047,
+  "clearance_mm": 23.64778056940341,
+  "footprint_extent_mm": [
+    12.53580825665454,
+    10.847518624254539
+  ],
+  "support_half_extent_mm": [
+    12.5,
+    12.5
+  ],
+  "tool_cube_distance_mm": 0.1111649939191645,
+  "gripper_joints": {
+    "gripper_joint_1": -0.8344799887207688,
+    "gripper_joint_2": 0.8339295021077944,
+    "gripper_joint_3": -0.8165724810066418,
+    "gripper_joint_4": 0.8328479867786666,
+    "gripper_guide_left_joint": 0.833632570762412,
+    "gripper_guide_right_joint": -0.8276984747592485
+  }
+}

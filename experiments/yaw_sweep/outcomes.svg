@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="275" viewBox="0 0 900 275">
+<rect width="900" height="275" fill="white"/>
+<g font-family="sans-serif" font-size="12" fill="#202a34">
+<text x="96" y="69" text-anchor="end">Pass</text><line x1="104" y1="65" x2="404" y2="65" stroke="#ccd5dd"/>
+<text x="96" y="119" text-anchor="end">Lift failed</text><line x1="104" y1="115" x2="404" y2="115" stroke="#ccd5dd"/>
+<text x="96" y="169" text-anchor="end">No lift result</text><line x1="104" y1="165" x2="404" y2="165" stroke="#ccd5dd"/>
+<text x="104" y="190" text-anchor="middle">-9.0</text>
+<text x="179" y="190" text-anchor="middle">-4.5</text>
+<text x="254" y="190" text-anchor="middle">0.0</text>
+<text x="329" y="190" text-anchor="middle">4.5</text>
+<text x="404" y="190" text-anchor="middle">9.0</text>
+<text x="254" y="218" text-anchor="middle">Measured cube yaw (degrees)</text>
+<circle cx="212.33333333333331" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.1</title></circle>
+<circle cx="212.33333333333331" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.2</title></circle>
+<circle cx="212.33333333333331" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.3</title></circle>
+<circle cx="254.0" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>2.1</title></circle>
+<circle cx="220.66666666666669" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>2.2</title></circle>
+<circle cx="212.33333333333331" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.1</title></circle>
+<circle cx="212.33333333333331" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.2</title></circle>
+<circle cx="187.33333333333331" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>B2.3</title></circle>
+<text x="541" y="69" text-anchor="end">Pass</text><line x1="549" y1="65" x2="849" y2="65" stroke="#ccd5dd"/>
+<text x="541" y="119" text-anchor="end">Lift failed</text><line x1="549" y1="115" x2="849" y2="115" stroke="#ccd5dd"/>
+<text x="541" y="169" text-anchor="end">No lift result</text><line x1="549" y1="165" x2="849" y2="165" stroke="#ccd5dd"/>
+<text x="549" y="190" text-anchor="middle">0.0</text>
+<text x="624" y="190" text-anchor="middle">2.2</text>
+<text x="699" y="190" text-anchor="middle">4.5</text>
+<text x="774" y="190" text-anchor="middle">6.8</text>
+<text x="849" y="190" text-anchor="middle">9.0</text>
+<text x="699" y="218" text-anchor="middle">Maximum finger pad angle (degrees)</text>
+<circle cx="583.3310975571216" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.1</title></circle>
+<circle cx="583.3310972639579" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.2</title></circle>
+<circle cx="583.3310969763386" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>1.3</title></circle>
+<circle cx="632.7768568638264" cy="115" r="5" fill="#be3232" fill-opacity=".7"><title>2.1</title></circle>
+<circle cx="583.331089509136" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>2.2</title></circle>
+<circle cx="583.3310966967645" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.1</title></circle>
+<circle cx="583.3310970107486" cy="65" r="5" fill="#168046" fill-opacity=".7"><title>B2.2</title></circle>
+<circle cx="602.0818060523657" cy="165" r="5" fill="#77558c" fill-opacity=".7"><title>B2.3</title></circle>
+</g></svg>
