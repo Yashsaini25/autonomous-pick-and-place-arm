@@ -242,12 +242,30 @@ finished within 0.001474 rad of the saved start and the read-only start
 check passed. The gripper is open. Gazebo reported unchanged cube and
 support positions and orientations.
 
+The no-contact posture bisection closed successfully at 50% and 75%
+of the saved transit's joint-space arc length. The right guide stalled
+from the open position at 87.5% and 81.25%, with errors of 0.102180
+and 0.101702 rad in magnitude while remaining at numerical zero. The
+gripper reopened and the arm reset after each trial. At the first
+stalling pose (87.5%), a 0.025 rad pre-close at the saved start allowed
+both joint 1 and the right guide to complete closure. A repeat from
+fully open at pre-grasp stalled both joints. All tests were clear of
+the cube. The paired 87.5% result implicates starting aperture at that
+posture. The recorded states do not identify the actual DART constraint
+or actuator forces. [Traces, jaw plot, and validation results](experiments/yaw_sweep/2026-11-24_gripper_stall_bisection/README.md)
+
+The final 40 mm retreat and OMPL return passed exact-trajectory
+validation with the gripper open. Peak arm tracking errors were
+0.007476 and 0.009292 rad. The maximum final error from the saved start
+was 0.000931 rad, and the saved runner's read-only start check passed.
+The gripper was open within 0.000157 rad. The cube and supports retained
+their Gazebo positions and orientations.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain approval for a no-contact posture bisection. Compare closures at
-intermediate saved-transit poses and paired wrist offsets, with adequate
-clearance from the cube. A separate small off-limit aperture test can
-distinguish a zero-limit start effect from a posture-dependent stall.
+The arm is at the saved start. Review the paired 87.5% traces before
+approving any further motion. The remaining diagnosis is whether joint
+loading at the open stop accounts for the pose dependence.
