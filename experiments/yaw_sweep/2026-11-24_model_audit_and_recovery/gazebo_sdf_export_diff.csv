@@ -1,0 +1,123 @@
+path,historical_URDF_converted_today,live_Gazebo_export,category
+model/@name,robotic_arm_assembly,robotic_arm,"spawn name, pose, or model default"
+model/joint[gripper_guide_left_joint]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_guide_left_joint]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_guide_left_joint]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_guide_left_joint]/pose,-0.016351688 -0.058002730000000002 0 0 0 0,2.7755575615628914e-17 -1.6653345369377348e-16 -2.7755575615628914e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_guide_left_joint]/pose/@relative_to,link_5,<absent>,live pose or frame representation
+model/joint[gripper_guide_right_joint]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_guide_right_joint]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_guide_right_joint]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_guide_right_joint]/pose,-0.0063516880000000003 -0.058002730000000002 0 0 0 0,-2.7755575615628914e-17 -1.3877787807814457e-16 -1.3877787807814457e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_guide_right_joint]/pose/@relative_to,link_5,<absent>,live pose or frame representation
+model/joint[gripper_joint_1]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_joint_1]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_joint_1]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_joint_1]/pose,0.0025483120000000001 -0.038002729999999998 0 0 0 0,2.7755575615628914e-17 -1.3877787807814457e-16 -2.7755575615628914e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_joint_1]/pose/@relative_to,link_5,<absent>,live pose or frame representation
+model/joint[gripper_joint_2]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_joint_2]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_joint_2]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_joint_2]/pose,-0.024351688 -0.038002729999999998 0 0 0 0,5.5511151231257827e-17 -1.2490009027033011e-16 -2.7755575615628914e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_joint_2]/pose/@relative_to,link_5,<absent>,live pose or frame representation
+model/joint[gripper_joint_3]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_joint_3]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_joint_3]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_joint_3]/pose,-0.028150000000000001 -0.01238 0 0 0 0,0 -1.6653345369377348e-16 -2.7755575615628914e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_joint_3]/pose/@relative_to,gear_2,<absent>,live pose or frame representation
+model/joint[gripper_joint_4]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[gripper_joint_4]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[gripper_joint_4]/axis/xyz,0 0 1,-8.5822324465085729e-17 3.3154833486329232e-17 1,live pose or frame representation
+model/joint[gripper_joint_4]/pose,0.029600000000000001 -0.0083300000000000006 0 0 0 0,2.7755575615628914e-17 -1.3877787807814457e-16 -5.5511151231257827e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[gripper_joint_4]/pose/@relative_to,gear_1,<absent>,live pose or frame representation
+model/joint[joint_1]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[joint_1]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[joint_1]/axis/xyz,0 0 1,-6.4430932574030209e-22 -5.247188692431533e-22 1,live pose or frame representation
+model/joint[joint_1]/pose,0 -0.056000000000000001 0 1.5708 0.41971000000000036 3.1415853071795872,0 5.2939559203393771e-23 1.3877787807814457e-17 5.247188692431533e-22 -6.4430932574030209e-22 2.4779390324407364e-18,live pose or frame representation
+model/joint[joint_1]/pose/@relative_to,base_link,<absent>,live pose or frame representation
+model/joint[joint_2]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[joint_2]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[joint_2]/axis/xyz,0 0 1,-2.6144603761666749e-17 8.0415311776577808e-17 1,live pose or frame representation
+model/joint[joint_2]/pose,0.01391 0 -0.04428 -1.5708 0.35447000000000017 -1.3257849307678101e-17,3.4694469519536142e-17 6.9388939039072284e-17 -5.6105133085519905e-17 -8.0415311776577808e-17 -2.6144603761666749e-17 -2.8286539202876954e-17,live pose or frame representation
+model/joint[joint_2]/pose/@relative_to,link_1,<absent>,live pose or frame representation
+model/joint[joint_3]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[joint_3]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[joint_3]/axis/xyz,0 0 1,5.7985712343687095e-18 -4.6599541794562822e-17 1,live pose or frame representation
+model/joint[joint_3]/pose,0 0.11275 0 0 0 2.8191999999999999,1.3877787807814457e-17 -8.3266726846886741e-17 -7.6798856053546808e-17 4.6599541794562834e-17 5.798571234368711e-18 8.4484248316238726e-18,live pose or frame representation
+model/joint[joint_3]/pose/@relative_to,link_2,<absent>,live pose or frame representation
+model/joint[joint_4]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[joint_4]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[joint_4]/axis/xyz,0 0 1,3.4524886512430376e-17 -1.3898939253028181e-16 1,live pose or frame representation
+model/joint[joint_4]/pose,0.083457000000000003 0.0053 0.012500000000000001 1.5708000000000011 -1.3886000000000003 1.5707999999999993,-5.5511151231257827e-17 5.5511151231257827e-17 -6.9388939039072284e-17 1.3898939253028186e-16 3.4524886512430388e-17 4.7421111044022815e-18,live pose or frame representation
+model/joint[joint_4]/pose/@relative_to,link_3,<absent>,live pose or frame representation
+model/joint[joint_5]/axis/limit/dissipation,<absent>,1,exported or omitted element
+model/joint[joint_5]/axis/limit/stiffness,<absent>,100000000,exported or omitted element
+model/joint[joint_5]/axis/xyz,1 0 0,1 1.416765522186196e-17 8.5822324465085729e-17,live pose or frame representation
+model/joint[joint_5]/pose,-0.0050000000000000001 0 0.041243000000000002 -0.82418999999999998 2.4922692575649002e-17 1.5708,0 -9.7144514654701197e-17 -2.7755575615628914e-17 -3.3154833486329232e-17 -8.5822324465085729e-17 1.416765522186196e-17,live pose or frame representation
+model/joint[joint_5]/pose/@relative_to,link_4,<absent>,live pose or frame representation
+model/joint[world_joint]/pose,0 0 0 -1.5708 0 0,0 0 0 -3.3167079764858647e-19 0 0,live pose or frame representation
+model/joint[world_joint]/pose/@relative_to,__model__,<absent>,live pose or frame representation
+model/link[base_link]/collision[base_link_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/base_link.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/base_link.STL,resolved mesh URI
+model/link[base_link]/enable_wind,<absent>,false,exported or omitted element
+model/link[base_link]/pose,0 0 0 0 0 0,0 0 0 -1.5708 0 0,live pose or frame representation
+model/link[base_link]/pose/@relative_to,world_joint,<absent>,live pose or frame representation
+model/link[base_link]/visual[base_link_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/base_link.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/base_link.STL,resolved mesh URI
+model/link[finger_1]/collision[finger_1_box_collision_collision]/surface/bounce,<absent>,<empty>,exported or omitted element
+model/link[finger_1]/collision[finger_1_box_collision_collision]/surface/contact,<absent>,<empty>,exported or omitted element
+model/link[finger_1]/collision[finger_1_box_collision_collision]/surface/friction/ode,<absent>,<empty>,exported or omitted element
+model/link[finger_1]/enable_wind,<absent>,false,exported or omitted element
+model/link[finger_1]/pose,0 0 0 0 0 0,0.10997216365086404 0.064243548543138837 0.038713040862060608 -2.955484108905138 0.050983111500700055 -0.29133935908318465,live pose or frame representation
+model/link[finger_1]/pose/@relative_to,gripper_joint_4,<absent>,live pose or frame representation
+model/link[finger_1]/visual[finger_1_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/finger_1.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/finger_1.stl,resolved mesh URI
+model/link[finger_2]/collision[finger_2_box_collision_collision]/surface/bounce,<absent>,<empty>,exported or omitted element
+model/link[finger_2]/collision[finger_2_box_collision_collision]/surface/contact,<absent>,<empty>,exported or omitted element
+model/link[finger_2]/collision[finger_2_box_collision_collision]/surface/friction/ode,<absent>,<empty>,exported or omitted element
+model/link[finger_2]/enable_wind,<absent>,false,exported or omitted element
+model/link[finger_2]/pose,0 0 0 0 0 0,0.029961495448724163 0.077294759604482136 0.040839070474495129 -2.948708134169685 0.0010770778264179617 -0.03253126582608213,live pose or frame representation
+model/link[finger_2]/pose/@relative_to,gripper_joint_3,<absent>,live pose or frame representation
+model/link[finger_2]/visual[finger_2_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/finger_2.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/finger_2.stl,resolved mesh URI
+model/link[gear_1]/enable_wind,<absent>,false,exported or omitted element
+model/link[gear_1]/pose,0 0 0 0 0 0,0.080163479499259713 0.05686541969518269 0.03711523239912036 -2.9487051979969237 -3.4224510672965689e-05 -0.026842641292740704,live pose or frame representation
+model/link[gear_1]/pose/@relative_to,gripper_joint_1,<absent>,live pose or frame representation
+model/link[gear_1]/visual[gear_1_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/gear_1.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/gear_1.stl,resolved mesh URI
+model/link[gear_2]/enable_wind,<absent>,false,exported or omitted element
+model/link[gear_2]/pose,0 0 0 0 0 0,0.053273145613353702 0.05758739953197331 0.037114312015962464 -2.9555103968713548 0.051080013082850449 -0.29185471424443343,live pose or frame representation
+model/link[gear_2]/pose/@relative_to,gripper_joint_2,<absent>,live pose or frame representation
+model/link[gear_2]/visual[gear_2_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/gear_2.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/gear_2.stl,resolved mesh URI
+model/link[guide_left]/enable_wind,<absent>,false,exported or omitted element
+model/link[guide_left]/pose,0 0 0 0 0 0,0.061796966471603723 0.076994712938053281 0.040948456553489929 -2.9554969698906608 0.051030543898575031 -0.29159161087873392,live pose or frame representation
+model/link[guide_left]/pose/@relative_to,gripper_guide_left_joint,<absent>,live pose or frame representation
+model/link[guide_left]/visual[guide_left_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/guide_left.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/guide_left.stl,resolved mesh URI
+model/link[guide_right]/enable_wind,<absent>,false,exported or omitted element
+model/link[guide_right]/pose,0 0 0 0 0 0,0.071793388015918863 0.076726319220574726 0.040948799745965769 -2.9487051979969237 -3.4224510667986586e-05 -0.026842641292766194,live pose or frame representation
+model/link[guide_right]/pose/@relative_to,gripper_guide_right_joint,<absent>,live pose or frame representation
+model/link[guide_right]/visual[guide_right_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/guide_right.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/guide_right.stl,resolved mesh URI
+model/link[link_1]/collision[link_1_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_1.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_1.STL,resolved mesh URI
+model/link[link_1]/enable_wind,<absent>,false,exported or omitted element
+model/link[link_1]/pose,0 0 0 0 0 0,-5.2227035109866359e-24 2.0569948574936084e-07 0.055999999999622171 -3.1415843447046439 7.6519444921334293e-06 -2.9865514790408318,live pose or frame representation
+model/link[link_1]/pose/@relative_to,joint_1,<absent>,live pose or frame representation
+model/link[link_1]/visual[link_1_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_1.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_1.STL,resolved mesh URI
+model/link[link_2]/collision[link_2_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_2.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_2.STL,resolved mesh URI
+model/link[link_2]/enable_wind,<absent>,false,exported or omitted element
+model/link[link_2]/pose,0 0 0 0 0 0,-0.013743543019180534 -0.0021474794995352971 0.10027989355827753 1.5708064357834803 -1.0688197260241323 -2.9865613735762673,live pose or frame representation
+model/link[link_2]/pose/@relative_to,joint_2,<absent>,live pose or frame representation
+model/link[link_2]/visual[link_2_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_2.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_2.STL,resolved mesh URI
+model/link[link_3]/collision[link_3_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_3.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_3.STL,resolved mesh URI
+model/link[link_3]/enable_wind,<absent>,false,exported or omitted element
+model/link[link_3]/pose,0 0 0 0 0 0,0.083911250702992213 0.013115687105367244 0.15453060330728058 -1.6841518296376417 1.5707533252321175 0.041684595980144686,live pose or frame representation
+model/link[link_3]/pose/@relative_to,joint_3,<absent>,live pose or frame representation
+model/link[link_3]/visual[link_3_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_3.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_3.STL,resolved mesh URI
+model/link[link_4]/collision[link_4_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_4.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_4.STL,resolved mesh URI
+model/link[link_4]/enable_wind,<absent>,false,exported or omitted element
+model/link[link_4]/pose,0 0 0 0 0 0,0.076748136626809974 0.024647481608403049 0.071073305834565573 3.1415571507871363 -9.0706189613013011e-07 1.5439572362887097,live pose or frame representation
+model/link[link_4]/pose/@relative_to,joint_4,<absent>,live pose or frame representation
+model/link[link_4]/visual[link_4_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_4.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_4.STL,resolved mesh URI
+model/link[link_5]/collision[link_5_collision]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_5.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_5.STL,resolved mesh URI
+model/link[link_5]/enable_wind,<absent>,false,exported or omitted element
+model/link[link_5]/pose,0 0 0 0 0 0,0.076615279136616768 0.019649281957741786 0.029830265165386144 -2.9487051979969245 -3.4224510687327018e-05 -0.026842641292667866,live pose or frame representation
+model/link[link_5]/pose/@relative_to,joint_5,<absent>,live pose or frame representation
+model/link[link_5]/visual[link_5_fixed_joint_lump__gripper_servo_fixed_visual_1]/geometry/mesh/uri,model://six_dof_robot_description/meshes/gripper_servo_fixed.stl,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/gripper_servo_fixed.stl,resolved mesh URI
+model/link[link_5]/visual[link_5_visual]/geometry/mesh/uri,model://six_dof_robot_description/meshes/link_5.STL,file:///home/yash/autonomous_pick_place_ws/install/six_dof_robot_description/share/six_dof_robot_description/meshes/link_5.STL,resolved mesh URI
+model/pose,<absent>,0 0 0.050000000000000003 -5.8171865763278685e-16 0 0,"spawn name, pose, or model default"
+model/self_collide,<absent>,false,"spawn name, pose, or model default"
+model/static,<absent>,false,"spawn name, pose, or model default"

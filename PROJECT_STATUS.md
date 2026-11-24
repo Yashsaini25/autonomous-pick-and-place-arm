@@ -222,12 +222,32 @@ state with no contacts, and the saved runner's read-only start check
 reported `Gripper must be open before running the sequence`. The cube,
 supports, and ground did not move.
 
+The live URDF and SRDF and the published Gazebo TF description matched
+the `df0694c` inputs and historical launch substitutions. The expanded
+Gazebo SDF matched the tracked joint limits, collision geometry, and
+gripper pivots within 0.284 µm of declared position. The running physics
+step was 1.000 ms. No old live robot SDF or direct pre-crash step
+measurement was retained. Gazebo disables internal robot self-collision.
+No pair among the 32 disabled in MoveIt was enabled in Gazebo. Joint 1
+and the right guide remained at their zero upper limits after the abort.
+The [model audit](experiments/yaw_sweep/2026-11-24_model_audit_and_recovery/README.md)
+includes the field-level SDF differences and the full collision-pair list.
+
+The approved reopen left the arm stationary and moved no scene object.
+Joint 1 and the right guide were already at their open targets. Peak
+tracking error on the moving joints was 0.011483 rad. Both stages of the
+40 mm rise and OMPL return passed exact-trajectory validation before
+being sent. Peak tracking errors were 0.007459 and 0.009205 rad. The arm
+finished within 0.001474 rad of the saved start and the read-only start
+check passed. The gripper is open. Gazebo reported unchanged cube and
+support positions and orientations.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain approval to reopen at pre-grasp and revalidate the staged return
-with the gripper open. Diagnose why joint 1 and the right guide remain
-at their open positions during pre-grasp closure before proposing
-controller or closure changes.
+Obtain approval for a no-contact posture bisection. Compare closures at
+intermediate saved-transit poses and paired wrist offsets, with adequate
+clearance from the cube. A separate small off-limit aperture test can
+distinguish a zero-limit start effect from a posture-dependent stall.
