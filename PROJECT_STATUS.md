@@ -180,11 +180,31 @@ same adapter that rejected the earlier candidate when it found the cube
 and `finger_2` in collision at state 41 of 110. The upstream cause of
 that colliding waypoint is undetermined.
 
+Two approved no-contact full closures and reopens completed with the arm
+stationary at the saved start. MoveIt found no closed-state contacts.
+Minimum modeled finger clearance from the scene was about 140 mm over
+the sampled closure profile. The active URDF gives all six gripper joints
+the same effort and velocity limits, damping, and zero friction. Gazebo's
+position gain is 0.1 and generates a velocity setpoint, so actual drive
+torque cannot be calculated from position error alone.
+
+Peak closure error across the joints was 0.035828 rad in run 1 and
+0.035337 rad in run 2. Both runs reached the 0.002 rad target band at
+about 3.90 s and stayed there through the closed hold. The jaw gap settled
+from 55.381 mm open to 19.784 mm closed. In both runs, `finger_2` reached
+90% of its own travel about 0.033 s earlier and traveled about 3.52 mm
+farther than `finger_1`. The resulting midpoint shift toward `finger_1`
+was 1.759 mm, about 0.30 mm larger than the earlier projected cube offset
+at the interrupted grasp pose. Both runs ended with the gripper open and
+no measured movement of the cube, supports, or ground. See the
+[joint and pad traces](experiments/yaw_sweep/2026-11-24_full_gripper_closure/README.md).
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the no-contact tracking excursion before proposing controller or
-closure changes. The arm is back at the saved start with the gripper
-open. Obtain separate approval for any new pick or controller changes.
+Compare the no-contact data from the saved arm pose with the earlier
+pre-grasp excursion before proposing controller or closure changes. The
+arm remains at the saved start with the gripper open. Obtain separate
+approval for any pick or controller change.
