@@ -11,6 +11,9 @@ import xml.etree.ElementTree as ET
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / 'src/robot_arm_control'))
+from robot_arm_control.ground_geometry import GROUND_CENTER, GROUND_FRAME, GROUND_ID, GROUND_SIZE
+
 ASSETS = HERE / '2026-11-24_scene_restore'
 WORLD = '/world/empty'
 # Supports must be created before the dynamic cube.
@@ -120,24 +123,30 @@ def restore_gazebo(definitions):
 
 def sync_moveit(definitions, measured):
     """Apply the original world-object diff using the project's scene service client."""
-    sys.path.insert(0, str(HERE.parents[1] / 'src/robot_arm_control'))
     import rclpy
     from geometry_msgs.msg import Pose
     from moveit_msgs.msg import CollisionObject
     from moveit_msgs.srv import ApplyPlanningScene
     from shape_msgs.msg import SolidPrimitive
-    from robot_arm_control.planning_ground import same_ground
+    from robot_arm_control.planning_ground import ground_object, same_ground
     from robot_arm_control.reset_pick_start import ResetPickStart
 
     rclpy.init(args=['--ros-args', '--disable-external-lib-logs', '--disable-rosout-logs'])
     node = ResetPickStart('restore_pick_place_scene')
     try:
         before = node.scene()
-        if any(obj.object.id in TARGETS for obj in before.robot_state.attached_collision_objects):
+        ground = ground_object()
+        restore_ids = {*TARGETS, ground.id}
+        if any(obj.object.id in restore_ids for obj in before.robot_state.attached_collision_objects):
             raise RuntimeError('A restore object is attached in MoveIt')
+        existing_ground = next((obj for obj in before.world.collision_objects
+                                if obj.id == ground.id), None)
+        if existing_ground is not None and not same_ground(existing_ground, ground):
+            raise RuntimeError('Existing MoveIt ground differs from the standard definition')
         request = ApplyPlanningScene.Request()
         request.scene.is_diff = True
         request.scene.robot_state.is_diff = True
+        objects = [ground]
         for name, pose in measured.items():
             obj = CollisionObject(id=name, operation=CollisionObject.ADD)
             obj.header.frame_id = 'world'
@@ -150,14 +159,15 @@ def sync_moveit(definitions, measured):
             local_pose = Pose()
             local_pose.orientation.w = 1.
             obj.primitive_poses = [local_pose]
-            request.scene.world.collision_objects.append(obj)
+            objects.append(obj)
+        request.scene.world.collision_objects = objects if existing_ground is None else objects[1:]
         if not node.call(ApplyPlanningScene, '/apply_planning_scene', request).success:
             raise RuntimeError('MoveIt rejected the restored objects')
         after = {obj.id: obj for obj in node.scene().world.collision_objects}
-        for obj in request.scene.world.collision_objects:
+        for obj in objects:
             if obj.id not in after or not same_ground(after[obj.id], obj):
-                raise RuntimeError(f'MoveIt readback did not match Gazebo for {obj.id}')
-        print('Verified all three objects in MoveIt.', flush=True)
+                raise RuntimeError(f'MoveIt readback did not match the expected pose and box for {obj.id}')
+        print('Verified the three Gazebo objects and the standard ground in MoveIt.', flush=True)
     finally:
         node.destroy_node()
         rclpy.shutdown()
@@ -174,6 +184,8 @@ def main():
             for name, (_, size) in definitions.items():
                 xyz, yaw = TARGETS[name]
                 print(f'{name}: box {size} m at {xyz} m, yaw {yaw:g}°, from {name}.sdf')
+            print(f'{GROUND_ID}: box {GROUND_SIZE} m at {GROUND_CENTER} m in {GROUND_FRAME}, '
+                  'yaw 0°, top z=0 m, MoveIt only')
             return 0
         measured = restore_gazebo(definitions)
         try:

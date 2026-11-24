@@ -47,14 +47,16 @@ The arm remained at zero, up to 0.09993 rad from the saved pick's start.
 
 MoveIt was brought up with the standard `move_group.launch.py` and
 `allow_trajectory_execution:=false`. The `/move_group` node appeared and
-`/get_planning_scene` responded. The restore command synced the three
-objects. Independent readback found 0.000 mm position difference between
-Gazebo and MoveIt at each pose below, with matching orientations. The
-shared MoveIt scene contains these three collision objects. Its ground
-collision object is absent.
+`/get_planning_scene` responded. Independent readback found 0.000 mm
+position difference and matching orientations between Gazebo and MoveIt
+for the cube and both supports. The shared scene also contains the
+standard 100 × 100 × 0.1 m ground box, centered at z = −0.05 m with its
+top at z = 0. The restore command now syncs this ground using the same
+definition as the private checks and prints it in `--dry-run` output.
 
 | Collision object | World XYZ (m) | Yaw |
 | --- | --- | --- |
+| `ground_plane` | `(0.0, 0.0, -0.05)` | 0° |
 | `pick_cube_01` | `(0.070461393, 0.141004210, 0.049999421)` | −2.500000° |
 | `pick_cube_support_01` | `(0.070461393, 0.141004210, 0.020000000)` | 0° |
 | `place_cube_support_01` | `(0.135000000, 0.070000000, 0.020000000)` | 0° |
@@ -80,16 +82,32 @@ This passed the 0.002 rad joint tolerance. The gripper stayed open. Gazebo
 reported 0.000 mm maximum position displacement for each of the three
 objects and matching final orientations. No stop condition occurred.
 
-The saved runner's read-only start checks on the shared scene returned
-`Expected ground, cube and cube support in scene`. The ground collision
-object is the missing prerequisite. The same checks passed on a private
-copy with the standard ground included. The pick was not executed.
+After the shared ground was added, MoveIt reported `valid=True` and no
+contacts for the exact saved start and the live start. The saved runner's
+read-only start check passed. The measured-pick plan-only preview also
+passed in the shared scene, with stage durations of 13.498, 18, 4, 8,
+and 18 s for transit, descent, close, first lift, and extra lift.
+
+The single approved saved cycle completed pre-grasp and descent, with
+maximum tracking errors of 0.009424 and 0.003001 rad. During closure,
+`gripper_joint_1` reached 0.020317 rad of tracking error, exceeding the
+0.02 rad stop limit. The gripper controller acknowledged cancellation
+and returned `CANCELED`. The 5 mm lift, 20 mm lift, and reset never
+started. Minimum available memory was 2,247 MiB.
+
+The arm is at the end of descent, 0.866185 rad from the saved start at
+the farthest joint. The gripper is partly closed, with a maximum absolute
+joint position of 0.094475 rad. The saved runner's read-only start check
+now reports `Gripper must be open before running the sequence`. The
+cube remained seated at the pose above with zero measured rise, a
+0.000257 mm center error, and effectively zero yaw error relative to
+−2.5°. Both supports retained their poses.
 
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain approval to add the standard ground collision object to the shared
-MoveIt scene. Then verify the full saved-runner start check from fresh
-feedback. Obtain separate approval before executing the pick.
+Diagnose the gripper tracking error and use fresh feedback to plan a
+collision-checked recovery from the interrupted descent pose. Obtain
+approval before sending recovery motion or another pick command.

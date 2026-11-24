@@ -16,19 +16,24 @@ from rclpy.node import Node
 from rclpy.serialization import serialize_message
 from shape_msgs.msg import SolidPrimitive
 
+if __package__:
+    from .ground_geometry import GROUND_CENTER, GROUND_FRAME, GROUND_ID, GROUND_SIZE
+else:
+    from ground_geometry import GROUND_CENTER, GROUND_FRAME, GROUND_ID, GROUND_SIZE
+
 
 def ground_object():
     """Match Gazebo's 100 m square ground with its top at world z=0."""
     ground = CollisionObject()
-    ground.id = 'ground_plane'
-    ground.header.frame_id = 'world'
+    ground.id = GROUND_ID
+    ground.header.frame_id = GROUND_FRAME
     ground.operation = CollisionObject.ADD
     ground.pose.orientation.w = 1.0
     primitive = SolidPrimitive()
     primitive.type = SolidPrimitive.BOX
-    primitive.dimensions = [100.0, 100.0, 0.1]
+    primitive.dimensions = list(GROUND_SIZE)
     pose = Pose()
-    pose.position.z = -0.05
+    pose.position.x, pose.position.y, pose.position.z = GROUND_CENTER
     pose.orientation.w = 1.0
     ground.primitives = [primitive]
     ground.primitive_poses = [pose]
