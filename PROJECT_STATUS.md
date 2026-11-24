@@ -199,12 +199,35 @@ at the interrupted grasp pose. Both runs ended with the gripper open and
 no measured movement of the cube, supports, or ground. See the
 [joint and pad traces](experiments/yaw_sweep/2026-11-24_full_gripper_closure/README.md).
 
+The next saved pre-grasp transit completed, with peak tracking error
+0.009245 rad and zero measured cube displacement. The jaw axis at the
+saved start is nearly vertical, at 169.411° to down. At pre-grasp it is
+nearly horizontal, at 90.002°. The open finger longitudinal axis changes
+from 81.600° to 101.052° to down. No live Gazebo contact topic or service
+was advertised for the fingers.
+
+The pre-grasp no-contact closure had 23.237 mm minimum modeled
+finger–cube clearance in the shared scene. Joint 1 reached 0.302089 rad
+tracking error at 1.722 s and the controller acknowledged cancellation.
+Joint 1 and the right guide stayed near zero despite the moving
+commands. At 0.850 s they had about four times the tracking error seen
+at the saved start. The final measured jaw gap was 49.930 mm and the
+midpoint shifted 1.962 mm toward `finger_1`. See the
+[comparison plot and traces](experiments/yaw_sweep/2026-11-24_pregrasp_gripper_repeat/README.md).
+
+No reopen, repeat, or staged return followed the stop. The arm remains
+at pre-grasp with the gripper partly closed and is 1.016164 rad from
+the saved start at the farthest joint. MoveIt reported a valid current
+state with no contacts, and the saved runner's read-only start check
+reported `Gripper must be open before running the sequence`. The cube,
+supports, and ground did not move.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Compare the no-contact data from the saved arm pose with the earlier
-pre-grasp excursion before proposing controller or closure changes. The
-arm remains at the saved start with the gripper open. Obtain separate
-approval for any pick or controller change.
+Obtain approval to reopen at pre-grasp and revalidate the staged return
+with the gripper open. Diagnose why joint 1 and the right guide remain
+at their open positions during pre-grasp closure before proposing
+controller or closure changes.
