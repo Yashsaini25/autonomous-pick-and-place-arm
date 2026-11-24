@@ -123,12 +123,36 @@ start joint error of 1.016164 rad. The shared collision check reports
 `valid=True` with no contacts for the actual pose. The saved runner's
 read-only check reports `Arm is not at the validated initial pose`.
 
+Five repeat OMPL/RRTConnect requests from pre-grasp passed MoveIt
+validation. None reproduced the earlier `99999`. Two plan-only staged
+returns also passed sampled collision checks with the open gripper. The
+40 mm additional vertical retreat followed by OMPL took 22.247 s and
+had 23.237 mm minimum modeled finger–cube clearance. A +20° joint-1 turn
+at pre-grasp height followed by OMPL took 17.404 s and had 13.979 mm
+clearance. Both had 0.010000 rad maximum joint steps. Neither ran.
+
+The no-contact gripper test at pre-grasp verified at least 23.237 mm
+of modeled finger clearance throughout the saved 4.0 s closure profile.
+Joint 1 crossed the diagnostic 0.05 rad limit at 0.850 s of controller
+simulation time. Cancellation was acknowledged, and the last sample
+recorded 0.051739 rad at 0.860 s. The right guide also reached 0.051318
+rad at that sample. The excursion occurred without finger–cube contact.
+The arm remained at pre-grasp and the cube moved 0.000 mm. Reopening
+was skipped, leaving the gripper partly closed with a maximum absolute
+joint position of 0.039292 rad. The final whole-robot state was valid
+with no contacts. The closure rule and tolerances were unchanged.
+
+The [100 Hz diagnostic trace](experiments/yaw_sweep/2026-11-24_gripper_no_contact/gripper_controller_trace.csv)
+contains commanded and measured positions and errors for all six gripper
+joints. Gazebo ran at 0.706 times wall speed over the 30.4 s baseline,
+0.740 during return planning, and 0.708 during the recorded closure.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Plan a collision-checked return from the current pre-grasp pose that
-keeps `finger_2` clear of the cube, then obtain approval before sending
-it. Capture synchronized desired and actual gripper positions, contact
-timing, and cube pose before setting a post-contact closure criterion.
+Review the no-contact tracking excursion before proposing controller or
+closure changes. Obtain approval to reopen the gripper, then revalidate
+the start state and one staged return before any arm execution. The
+staged return previews used the open gripper.
