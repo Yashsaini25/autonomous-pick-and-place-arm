@@ -261,11 +261,41 @@ was 0.000931 rad, and the saved runner's read-only start check passed.
 The gripper was open within 0.000157 rad. The cube and supports retained
 their Gazebo positions and orientations.
 
+The next aperture-offset batch stopped at its read-only clearance gate.
+Commanding joints 1 and 3 and the right guide to −0.01 rad in the model,
+with the other three held at zero, reduced the projected open jaw gap
+from 55.395 mm to 54.668 mm. At pre-grasp the exact box distances from
+the two fingers to the cube were 27.935 and 30.559 mm at the offset.
+At 81.25% of the saved transit, `finger_2` was only 14.216 mm from the
+cube, below the approved 15 mm cutoff. The fully open clearance there
+was 14.449 mm. Both offset configurations were collision-free in
+MoveIt. Across 101 sampled configurations of the modeled offset closure
+at pre-grasp, minimum exact box clearance was 23.238 mm.
+
+The static URDF gravity moments at open pre-grasp, in joint-coordinate
+order 1, 2, 3, 4, left guide, right guide, were +1.674, −1.628,
++0.407, −0.469, −0.106, and +0.112 mN·m. Gravity pointed toward the
+limit on the open side for all six. Joints 1, 3, and the right guide
+were at the upper limit, and the other three were 0.01 rad above their
+lower limits. Joint 3 tracked in the earlier stalled closures even
+though gravity pushed it toward the same type of limit.
+
+No goals were sent. The arm remained within 0.000889 rad of the saved
+start, the read-only runner check passed, and Gazebo read back unchanged
+cube and support poses. The four requested runs produced no new
+tracking or pad measurements.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-The arm is at the saved start. Review the paired 87.5% traces before
-approving any further motion. The remaining diagnosis is whether joint
-loading at the open stop accounts for the pose dependence.
+The arm is at the saved start. The 81.25% offset test requires a
+clearance-qualified pose or a revised test scope before execution.
+For review only, the proposed pick rule monitors all six joints at
+0.06 rad until the measured gap reaches about 21 mm or cube motion is
+detected, then uses the existing measured-lift verification. Prior
+no-contact closures peaked near 0.036 rad and open-limit stalls exceeded
+0.1 rad. The 20 mm cube and approximately 19.8 mm full closure support
+21 mm as a candidate transition with 1 mm of nominal margin. Neither
+the gap nor initial cube motion confirms that the cube is held.
