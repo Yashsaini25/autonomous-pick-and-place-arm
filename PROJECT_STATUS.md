@@ -329,15 +329,28 @@ gripper was open, and the saved runner's read-only start check
 passed. Peak arm tracking error for the whole cycle was 0.009208 rad.
 [Synchronized closure and lift traces](experiments/yaw_sweep/2026-11-24_first_monitored_saved_pick/README.md)
 
+The ten-cycle jitter schedule was fixed before the open-gripper pilot.
+The saved pickup rejected eight target poses, including cycle 1, in
+read-only checks on copies of the live scene. Its 0.300 mm fixed-center
+gate conflicts with the prescribed XY corner offsets. No Gazebo pose
+request, jittered pick, or place was attempted. There are no observed
+success rates, placement errors, or physical pass/fail boundary.
+
+The open-gripper pilot completed at the requested 2× scaling. Peak
+arm tracking errors for the pre-grasp transit, 40 mm retreat and
+OMPL return were 0.009277, 0.014900 and 0.017795 rad. The return
+exceeded the 0.015 rad pilot threshold, so the selected batch speed
+is 1.5×. There were zero pilot replans. The arm returned within
+0.001073 rad of the saved start, the read-only start check passed,
+and the cube and supports retained their Gazebo poses.
+[Fixed schedule, start checks, and pilot metrics](experiments/yaw_sweep/2026-11-24_jitter_batch_preflight/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the single monitored pick before authorizing any further motion.
-The result verifies one loaded closure at the nominal starting cube
-pose. Generalizing the 0.06 rad and 23 mm thresholds requires traces
-across expected localization and yaw errors, including failed contacts
-and pushes. The temporary wrapper left the saved runner and its
-tolerances unchanged. Jitter trials and trial 5 recovery remain pending
-separate approval.
+Confirm whether to use the existing measured-pose pickup routine from
+the prior place study for the fixed jitter schedule. The saved pickup's
+center tolerance prevents the requested corner trials. The 23 mm
+monitor has one verified loaded closure at the nominal cube position.

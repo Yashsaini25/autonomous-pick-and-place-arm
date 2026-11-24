@@ -1,0 +1,57 @@
+{
+  "live_current_start_check": "PASS",
+  "saved_center_tolerance_mm": 0.3,
+  "definition": "Live scene copy evaluated by the saved runner, with no Gazebo or MoveIt mutation",
+  "hypotheticals": [
+    {
+      "cycle": 1,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 2,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 3,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 4,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 5,
+      "read_only_check": "PASS",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 6,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 7,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 8,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 9,
+      "read_only_check": "FAIL: Cube is not at the validated stand position",
+      "pick_attempted": false
+    },
+    {
+      "cycle": 10,
+      "read_only_check": "PASS",
+      "pick_attempted": false
+    }
+  ]
+}

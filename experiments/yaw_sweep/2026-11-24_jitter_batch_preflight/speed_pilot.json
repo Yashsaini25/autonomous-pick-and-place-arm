@@ -1,0 +1,120 @@
+{
+  "kind": "one open-gripper transit and staged return",
+  "phases": {
+    "pilot pre-grasp": {
+      "points": 289,
+      "duration_s": 14.387001431,
+      "factor": 2.0,
+      "velocity_scale": 0.4,
+      "acceleration_scale": 0.8,
+      "speed_checks": 1441,
+      "peak_tracking_rad": 0.009277179600698793,
+      "samples": 1449,
+      "min_finger_cube_mm": 14.402458488259498,
+      "arm_rad": [
+        0.2648669662369332,
+        0.7140587619202465,
+        0.8237577577385627,
+        0.36395892773655925,
+        1.0168033994822938
+      ],
+      "time_scale": 0.5
+    },
+    "pilot 40 mm retreat": {
+      "points": 221,
+      "sample_checks": 1109,
+      "duration_s": 5.5,
+      "max_step_rad": 0.004089828432145559,
+      "min_finger_cube_mm": 23.22295703567536,
+      "max_start_error_rad": 0.00033579328437549627,
+      "vertical_rise_mm": 40.001227631246444,
+      "factor": 2.0,
+      "velocity_scale": 0.4,
+      "acceleration_scale": 0.8,
+      "speed_checks": 1101,
+      "peak_tracking_rad": 0.014900376906994361,
+      "samples": 1109,
+      "arm_rad": [
+        0.26140581910994637,
+        0.23702993286175594,
+        1.0393733411896704,
+        0.41048095735080825,
+        0.9628714886387562
+      ],
+      "time_scale": 0.5
+    },
+    "pilot OMPL return": {
+      "points": 167,
+      "sample_checks": 843,
+      "duration_s": 5.9783333160000005,
+      "max_step_rad": 0.008847493899581935,
+      "min_finger_cube_mm": 28.010522090554915,
+      "max_start_error_rad": 2.5125366811679095e-05,
+      "vertical_rise_mm": null,
+      "factor": 2.0,
+      "velocity_scale": 0.4,
+      "acceleration_scale": 0.8,
+      "speed_checks": 835,
+      "peak_tracking_rad": 0.01779482436552071,
+      "samples": 843,
+      "arm_rad": [
+        0.09971568031737499,
+        0.06035141141166143,
+        -0.0596575256113009,
+        0.0011091494287520118,
+        0.0016885413003250491
+      ],
+      "time_scale": 1.0404
+    }
+  },
+  "rejected_plans": [],
+  "selected_multiplier": 1.5,
+  "initial_max_arm_error_rad": 0.0009906394182132017,
+  "final_max_arm_error_rad": 0.0010731935501439667,
+  "gripper_max_abs_rad": 0.00022151322909009756,
+  "start_check": "PASS",
+  "final_objects": {
+    "pick_cube_support_01": {
+      "xyz": [
+        0.07046139264003744,
+        0.14100420986549217,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "place_cube_support_01": {
+      "xyz": [
+        0.135,
+        0.07,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pick_cube_01": {
+      "xyz": [
+        0.07055080330313562,
+        0.1409630366753555,
+        0.049999987875177114
+      ],
+      "xyzw": [
+        -1.8705978347345326e-09,
+        -1.1002007480179545e-07,
+        -0.023466421856804042,
+        0.9997246256070851
+      ]
+    }
+  },
+  "wall_seconds": 94.34273941300125,
+  "minimum_mem_mib": 2347.953125,
+  "peak_object_displacement_mm": 0.0
+}
