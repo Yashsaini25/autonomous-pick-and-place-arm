@@ -147,12 +147,44 @@ contains commanded and measured positions and errors for all six gripper
 joints. Gazebo ran at 0.706 times wall speed over the 30.4 s baseline,
 0.740 during return planning, and 0.708 during the recorded closure.
 
+All six joints lagged the closure command in that trace. The signed error
+was negative for joints 1 and 3 and the right guide, and positive for
+joints 2 and 4 and the left guide, above the numerical noise floor.
+Joint 1 and the right guide were still near zero position at the 0.850 s
+stop, while their targets had moved about 0.05 rad. Their tracking errors
+were still growing. Joint 3 peaked at 0.679 s and was already recovering.
+The active URDF and controller independently position-command all six
+joints. The four-bar code couples their targets through one software
+closure parameter. The observed error grouping does not follow that
+mapping. [Closure error plot](experiments/yaw_sweep/2026-11-24_gripper_reopen_and_return/closure_error.svg)
+
+The approved reopen completed with the arm stationary and no measured
+cube displacement. Peak absolute tracking error was 0.001674 rad
+across the six joints in the synchronized controller trace. The new
+[reopen trace](experiments/yaw_sweep/2026-11-24_gripper_reopen_and_return/gripper_reopen_trace.csv)
+contains 408 motion-phase samples at approximately 100 Hz in simulation.
+
+The approved staged return then executed both exact trajectories after
+independent sampled validation with the gripper open. The 40 mm vertical
+segment used 221 waypoints over 11.000 s and peaked at 0.007420 rad tracking
+error. The OMPL segment used 114 waypoints over 11.244 s and peaked at
+0.009190 rad. The two segments passed 1,109 and 732 sampled checks with
+23.237 mm minimum modeled finger–cube clearance across the combined path.
+The arm finished within 0.001056 rad of the saved joints. The gripper was
+open, and the saved runner's read-only start check passed. The cube and
+both supports retained their poses, with 0.000 mm position change.
+
+The MoveIt log confirms that each of the five earlier successful direct
+replans called `ValidateSolution` after time parameterization. This is the
+same adapter that rejected the earlier candidate when it found the cube
+and `finger_2` in collision at state 41 of 110. The upstream cause of
+that colliding waypoint is undetermined.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
 Review the no-contact tracking excursion before proposing controller or
-closure changes. Obtain approval to reopen the gripper, then revalidate
-the start state and one staged return before any arm execution. The
-staged return previews used the open gripper.
+closure changes. The arm is back at the saved start with the gripper
+open. Obtain separate approval for any new pick or controller changes.
