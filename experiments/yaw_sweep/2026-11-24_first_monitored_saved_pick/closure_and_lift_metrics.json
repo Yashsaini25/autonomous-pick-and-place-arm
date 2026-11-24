@@ -1,0 +1,236 @@
+{
+  "contact_definition": "first detectable cube movement (proxy); no exact contact sensor in current world",
+  "estimated_first_box_overlap": {
+    "sim_stamp_ns": 10210314000000,
+    "finger_signed_separating_axis_mm": {
+      "finger_1": -0.000577964986477747,
+      "finger_2": 0.06907624662394127
+    },
+    "gap_mm": 20.05580175479088,
+    "xyz": [
+      0.0704606733089174,
+      0.14100424130583145,
+      0.050000709968664125
+    ],
+    "elapsed_sim_s": 3.7190000000000003
+  },
+  "closure_reference_sim_ns": 10206595000000,
+  "first_motion": {
+    "sim_stamp_ns": 10210314000000,
+    "gap_mm": 20.05580175479088,
+    "midpoint_shift_mm": 1.6852840922824823,
+    "translation_mm": 0.0014767700710066973,
+    "orientation_change_deg": 0.0041247008382658806,
+    "cube_xyz": [
+      0.0704606733089174,
+      0.14100424130583145,
+      0.050000709968664125
+    ],
+    "cube_yaw_deg": -2.4999997578248916
+  },
+  "threshold_crossings": {
+    "0.005": {
+      "joint": "gripper_joint_1",
+      "error_rad": -0.005109233657742879,
+      "phase": "closure",
+      "elapsed_sim_s": 0.47000000000000003,
+      "controller_sim_stamp_ns": 10207065000000,
+      "gazebo_sim_stamp_ns": 10207062000000,
+      "gap_mm": 54.599822326911905,
+      "cube_xyz": [
+        0.07046139264003744,
+        0.14100420986549217,
+        0.04999942061840627
+      ],
+      "cube_yaw_deg": -2.500000000000042,
+      "cube_translation_mm": 0.0,
+      "cube_orientation_change_deg": 0.0
+    }
+  },
+  "gripper_joint_by_contact": {
+    "gripper_joint_1": {
+      "before_first_cube_motion": {
+        "error_rad": -0.034518820069163736,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": -0.003198958841662769,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": -0.003198958841662769,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    },
+    "gripper_joint_2": {
+      "before_first_cube_motion": {
+        "error_rad": 0.03451882007112028,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": 0.0031989588412036918,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": 0.0031989588412036918,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    },
+    "gripper_joint_3": {
+      "before_first_cube_motion": {
+        "error_rad": -0.03377596256614779,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": -0.0031301160845250697,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": -0.0031301160845250697,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    },
+    "gripper_joint_4": {
+      "before_first_cube_motion": {
+        "error_rad": 0.03445675594071529,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": 0.003193207171990453,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": 0.003193207171990453,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    },
+    "gripper_guide_left_joint": {
+      "before_first_cube_motion": {
+        "error_rad": 0.03449102719531899,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": 0.0031963831957978472,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": 0.0031963831957978472,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    },
+    "gripper_guide_right_joint": {
+      "before_first_cube_motion": {
+        "error_rad": -0.03423864752524053,
+        "elapsed_sim_s": 2.091,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_through_extra_lift": {
+        "error_rad": -0.003172994440197474,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      },
+      "after_first_cube_motion_during_close": {
+        "error_rad": -0.003172994440197474,
+        "elapsed_sim_s": 3.72,
+        "phase": "closure"
+      }
+    }
+  },
+  "stage_pose_delta": {
+    "after_first_lift_pose": {
+      "xyz": [
+        0.07045548799349732,
+        0.14103953888925091,
+        0.055020186293047356
+      ],
+      "yaw_deg": -2.3607586569119356,
+      "cube_offset_mm": [
+        -0.0059046465401141335,
+        0.03532902375874558,
+        5.0207656746410825
+      ],
+      "yaw_change_deg": 0.13924134308810654,
+      "translation_mm": 5.020893442847063
+    },
+    "after_extra_lift_pose": {
+      "xyz": [
+        0.07040937867799195,
+        0.1410432126556264,
+        0.07501201584930642
+      ],
+      "yaw_deg": -1.54544449120712,
+      "cube_offset_mm": [
+        -0.05201396204548847,
+        0.03900279013421826,
+        25.012595230900146
+      ],
+      "yaw_change_deg": 0.9545555087929223,
+      "translation_mm": 25.0126797215879
+    },
+    "final_objects": {
+      "xyz": [
+        0.07055080330313562,
+        0.1409630366753555,
+        0.049999987875177114
+      ],
+      "yaw_deg": -2.6893007247204697,
+      "cube_offset_mm": [
+        0.08941066309818557,
+        -0.041173190136661875,
+        0.0005672567708406295
+      ],
+      "yaw_change_deg": -0.18930072472042747,
+      "translation_mm": 0.09843688354438604
+    }
+  },
+  "transition": {
+    "elapsed_sim_s": 3.1980000000000004,
+    "reason": "23 mm gap",
+    "sim_stamp_ns": 10209793000000,
+    "gap_mm": 22.960084828458612,
+    "midpoint_shift_mm": 1.6111669482816449,
+    "translation_mm": 0.0,
+    "orientation_change_deg": 0.0,
+    "cube_xyz": [
+      0.07046139264003744,
+      0.14100420986549217,
+      0.04999942061840627
+    ],
+    "cube_yaw_deg": -2.500000000000042
+  },
+  "first_cube_motion": {
+    "elapsed_sim_s": 3.7190000000000003,
+    "sim_stamp_ns": 10210314000000,
+    "gap_mm": 20.05580175479088,
+    "midpoint_shift_mm": 1.6852840922824823,
+    "translation_mm": 0.0014767700710066973,
+    "orientation_change_deg": 0.0041247008382658806,
+    "cube_xyz": [
+      0.0704606733089174,
+      0.14100424130583145,
+      0.050000709968664125
+    ],
+    "cube_yaw_deg": -2.4999997578248916
+  },
+  "sync": {
+    "rows": 3311,
+    "peak_arm_timestamp_skew_ms": 3.0,
+    "peak_gazebo_timestamp_skew_ms": 9.0,
+    "median_gripper_period_ms": 10.0
+  }
+}

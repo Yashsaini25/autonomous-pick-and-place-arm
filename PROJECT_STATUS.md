@@ -310,23 +310,34 @@ and the gripper was open within 0.000106 rad. The saved runner's
 read-only start check passed. Gazebo verified unchanged positions and
 orientations for the cube and both supports.
 
+One approved saved pick and reset completed with the coordinated
+0.025 rad pre-close and the temporary 0.06 rad gripper monitor.
+The monitor switched over at a 22.960 mm gap with the cube stationary.
+The first detectable cube motion and first modeled finger–cube box
+overlap occurred at a 20.056 mm gap. Peak gripper tracking error
+was 0.034519 rad before first cube movement and 0.003199 rad from
+then through the extra lift. The 0.06 rad limit would not have
+tripped under load in this cycle.
+
+Gazebo measured 5.021 mm cube rise after the first lift and
+25.013 mm total after the extra lift. Yaw after the extra lift was
+−1.545°, up 0.955° from the initial yaw. After the saved reset,
+the cube was 0.09844 mm from the saved center at −2.689° yaw, a
+−0.189° change from the starting yaw. Both supports retained their
+poses. The arm returned within 0.001157 rad of the saved start, the
+gripper was open, and the saved runner's read-only start check
+passed. Peak arm tracking error for the whole cycle was 0.009208 rad.
+[Synchronized closure and lift traces](experiments/yaw_sweep/2026-11-24_first_monitored_saved_pick/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-For review only, monitor all six gripper joints at 0.06 rad absolute
-tracking error until the measured gap reaches about 21 mm or the cube
-moves, then use the existing measured-lift verification. On a threshold
-breach during closure, cancel the gripper goal, confirm hold, and leave
-the arm stationary at the grasp pose and the gripper at the aperture
-where cancellation settles. Do not issue a lift, reopen, or retreat
-automatically. Trace replay would trip at 0.869 s at pre-grasp and
-0.881 s at 81.25%, about 0.19 s before each observed stall threshold.
-The 0.06 rad limit separates these stalls from the approximately
-0.036 rad unloaded peaks. The 21 mm transition leaves 1 mm nominal
-space around the 20 mm cube and does not prove contact. Before using
-the thresholds, collect synchronized joint, jaw and cube traces from
-approved loaded picks across expected localization offsets and yaw.
-Include failed contacts or pushes and verify the runner's measured lift
-and the state the controller holds on cancellation.
+Review the single monitored pick before authorizing any further motion.
+The result verifies one loaded closure at the nominal starting cube
+pose. Generalizing the 0.06 rad and 23 mm thresholds requires traces
+across expected localization and yaw errors, including failed contacts
+and pushes. The temporary wrapper left the saved runner and its
+tolerances unchanged. Jitter trials and trial 5 recovery remain pending
+separate approval.
