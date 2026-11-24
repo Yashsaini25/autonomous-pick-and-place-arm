@@ -45,12 +45,41 @@ were restored and independently verified in Gazebo. The cube settled at
 `(0.070461393, 0.141004210, 0.049999421)` m with yaw −2.500000°.
 The arm remained at zero, up to 0.09993 rad from the saved pick's start.
 
-MoveIt was absent from the ROS graph. Scene sync and the plan-only pick
-require its planning-scene service. The restore command, SDF provenance,
-and readback are in the [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
+MoveIt was brought up with the standard `move_group.launch.py` and
+`allow_trajectory_execution:=false`. The `/move_group` node appeared and
+`/get_planning_scene` responded. The restore command synced the three
+objects. Independent readback found 0.000 mm position difference between
+Gazebo and MoveIt at each pose below, with matching orientations. The
+shared MoveIt scene contains these three collision objects. Its ground
+collision object is absent.
+
+| Collision object | World XYZ (m) | Yaw |
+| --- | --- | --- |
+| `pick_cube_01` | `(0.070461393, 0.141004210, 0.049999421)` | −2.500000° |
+| `pick_cube_support_01` | `(0.070461393, 0.141004210, 0.020000000)` | 0° |
+| `place_cube_support_01` | `(0.135000000, 0.070000000, 0.020000000)` | 0° |
+
+The measured-pick preview succeeded from live joint feedback. It reported
+stage durations of 10.136 s for transit, 18.0 s for descent, 4.0 s for
+closure, 8.0 s for initial lift, and 18.0 s for extra lift. The separate
+saved-runner start comparison failed its 0.002 rad tolerance by measuring
+a maximum error of 0.099929667 rad. The measured planner accepts the live
+start, and the saved runner still requires the saved start pose.
+
+An arm-only MoveIt return preview included the standard ground in the
+request's private collision scene. The trajectory had 14 waypoints,
+1.249 s duration, and a 0.010000 rad maximum per-joint step between
+adjacent waypoints. The sampled interpolation passed 81 collision
+checks and ended within 0.000667 rad of the saved joint target. The arm
+remained at zero with the gripper open. The VM had 2,394 MiB of available
+memory at the end of planning.
+
+The restore command and SDF provenance are in the
+[scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-When MoveIt is available, rerun the restore command to sync the verified
-Gazebo objects and run the measured pick's plan-only preview from the live
-joint state. Obtain explicit approval before commanding any arm motion.
+Obtain explicit approval for the planned arm-only return. Before any
+approved execution, recheck the live start joints, open gripper, and scene,
+and preserve the ground collision check. Verify the saved 0.002 rad start
+tolerance from fresh feedback after the return.
