@@ -66,20 +66,30 @@ saved-runner start comparison failed its 0.002 rad tolerance by measuring
 a maximum error of 0.099929667 rad. The measured planner accepts the live
 start, and the saved runner still requires the saved start pose.
 
-An arm-only MoveIt return preview included the standard ground in the
-request's private collision scene. The trajectory had 14 waypoints,
-1.249 s duration, and a 0.010000 rad maximum per-joint step between
-adjacent waypoints. The sampled interpolation passed 81 collision
-checks and ended within 0.000667 rad of the saved joint target. The arm
-remained at zero with the gripper open. The VM had 2,394 MiB of available
-memory at the end of planning.
+The approved arm-only return used the 14-waypoint, 1.249 s trajectory with
+a 0.010000 rad maximum joint step. Immediately before sending it, all 81
+sampled states passed against the cube, both supports, and the standard
+ground in a private collision scene. The direct `FollowJointTrajectory`
+goal on `/arm_controller/follow_joint_trajectory` succeeded with code 0.
+MoveIt execution stayed disabled. Maximum controller tracking error was
+0.009130 rad across 39 feedback samples, below the 0.02 rad stop limit.
+
+Fresh arm joint feedback was `(0.099474007, 0.059120262, -0.060592113,
+-0.000228381, 0.001573180)` rad, within 0.000662 rad of the saved start.
+This passed the 0.002 rad joint tolerance. The gripper stayed open. Gazebo
+reported 0.000 mm maximum position displacement for each of the three
+objects and matching final orientations. No stop condition occurred.
+
+The saved runner's read-only start checks on the shared scene returned
+`Expected ground, cube and cube support in scene`. The ground collision
+object is the missing prerequisite. The same checks passed on a private
+copy with the standard ground included. The pick was not executed.
 
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain explicit approval for the planned arm-only return. Before any
-approved execution, recheck the live start joints, open gripper, and scene,
-and preserve the ground collision check. Verify the saved 0.002 rad start
-tolerance from fresh feedback after the return.
+Obtain approval to add the standard ground collision object to the shared
+MoveIt scene. Then verify the full saved-runner start check from fresh
+feedback. Obtain separate approval before executing the pick.
