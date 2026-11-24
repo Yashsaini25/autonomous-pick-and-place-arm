@@ -285,17 +285,48 @@ start, the read-only runner check passed, and Gazebo read back unchanged
 cube and support poses. The four requested runs produced no new
 tracking or pad measurements.
 
+The rerun used the approved 5 mm clearance cutoff. At pre-grasp,
+the −0.01 rad command left joints 1 and 3 and the right guide at
+numerical zero. Joint 1 stalled at −0.100619 rad tracking error.
+The gripper reopened, and the other two identical pre-grasp trials
+were skipped. An intermediate reverse-transit goal was rejected
+before motion because of nonzero final waypoint velocity. Its
+corrected zero-velocity endpoint passed validation and the reset
+completed.
+
+The single coordinated 0.025 rad fallback was established at the
+saved start and held on the way to pre-grasp. It closed cleanly,
+with 0.034635 rad peak tracking error and a 19.784 mm final jaw gap,
+then reopened. At 81.25% transit, joints 1 and 3 reached −0.01 rad
+but the right guide stayed at zero and stalled at −0.102180 rad.
+It reopened successfully. The minimum checked finger–cube clearance
+across the diagnostics was 14.216 mm. No scene object moved.
+[Synchronized traces, peak errors by joint, and pad geometry](experiments/yaw_sweep/2026-11-24_gripper_open_offset/README.md)
+
+From 81.25%, both the 40 mm rise and OMPL return passed revalidation
+with the gripper open. Peak arm tracking errors were 0.005534 and
+0.009322 rad. The arm finished within 0.000896 rad of the saved start
+and the gripper was open within 0.000106 rad. The saved runner's
+read-only start check passed. Gazebo verified unchanged positions and
+orientations for the cube and both supports.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-The arm is at the saved start. The 81.25% offset test requires a
-clearance-qualified pose or a revised test scope before execution.
-For review only, the proposed pick rule monitors all six joints at
-0.06 rad until the measured gap reaches about 21 mm or cube motion is
-detected, then uses the existing measured-lift verification. Prior
-no-contact closures peaked near 0.036 rad and open-limit stalls exceeded
-0.1 rad. The 20 mm cube and approximately 19.8 mm full closure support
-21 mm as a candidate transition with 1 mm of nominal margin. Neither
-the gap nor initial cube motion confirms that the cube is held.
+For review only, monitor all six gripper joints at 0.06 rad absolute
+tracking error until the measured gap reaches about 21 mm or the cube
+moves, then use the existing measured-lift verification. On a threshold
+breach during closure, cancel the gripper goal, confirm hold, and leave
+the arm stationary at the grasp pose and the gripper at the aperture
+where cancellation settles. Do not issue a lift, reopen, or retreat
+automatically. Trace replay would trip at 0.869 s at pre-grasp and
+0.881 s at 81.25%, about 0.19 s before each observed stall threshold.
+The 0.06 rad limit separates these stalls from the approximately
+0.036 rad unloaded peaks. The 21 mm transition leaves 1 mm nominal
+space around the 20 mm cube and does not prove contact. Before using
+the thresholds, collect synchronized joint, jaw and cube traces from
+approved loaded picks across expected localization offsets and yaw.
+Include failed contacts or pushes and verify the runner's measured lift
+and the state the controller holds on cancellation.

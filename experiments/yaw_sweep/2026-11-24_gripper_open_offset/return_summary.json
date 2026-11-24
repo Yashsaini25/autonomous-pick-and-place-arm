@@ -1,0 +1,95 @@
+{
+  "arm": [
+    0.09929914927805517,
+    0.059936790030592026,
+    -0.059607349111076915,
+    0.0001826648838750235,
+    0.0010720576121483827
+  ],
+  "saved_error_rad": 0.0008960264313932903,
+  "gripper_max_abs_rad": 0.0001060583888708265,
+  "start_check": "PASS",
+  "objects": {
+    "pick_cube_support_01": {
+      "xyz": [
+        0.07046139264003744,
+        0.14100420986549217,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_delta_mm": 0.0,
+      "orientation_changed": false
+    },
+    "place_cube_support_01": {
+      "xyz": [
+        0.135,
+        0.07,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_delta_mm": 0.0,
+      "orientation_changed": false
+    },
+    "pick_cube_01": {
+      "xyz": [
+        0.07046139264003744,
+        0.14100420986549217,
+        0.04999942061840627
+      ],
+      "xyzw": [
+        2.7196915338442685e-18,
+        2.8054929684522633e-19,
+        -0.021814885034561488,
+        0.999762027079909
+      ],
+      "position_delta_mm": 0.0,
+      "orientation_changed": false
+    }
+  },
+  "tracking": {
+    "stage_peak_rad": {
+      "40 mm up": 0.005533912536102137,
+      "OMPL return": 0.009322267204010748
+    },
+    "stage_feedback_count": {
+      "40 mm up": 277,
+      "OMPL return": 230
+    },
+    "completed_motion_stages": [
+      "40 mm up",
+      "OMPL return"
+    ]
+  },
+  "min_available_mib": 2341.62109375,
+  "peak_gazebo_object_translation_mm": 0.0,
+  "planned_segments": [
+    {
+      "points": 221,
+      "sample_checks": 1109,
+      "duration_s": 11.0,
+      "max_step_rad": 0.003047462693673675,
+      "min_finger_cube_mm": 14.448228022601546,
+      "max_start_error_rad": 0.0,
+      "vertical_rise_mm": 40.000000037416186
+    },
+    {
+      "points": 90,
+      "sample_checks": 584,
+      "duration_s": 8.804845088,
+      "max_step_rad": 0.010000000000007944,
+      "min_finger_cube_mm": 40.89426962090211,
+      "max_start_error_rad": 0.0,
+      "vertical_rise_mm": null
+    }
+  ]
+}

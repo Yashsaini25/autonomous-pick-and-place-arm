@@ -1,0 +1,147 @@
+{
+  "pregrasp_1": {
+    "hypothetical_0p06_trip": {
+      "joint": "gripper_joint_1",
+      "sim_s": 0.8690000000000001,
+      "error_rad": -0.06026868114652177,
+      "nearest_gap_mm": 54.419936764049474
+    },
+    "outcome": "stall",
+    "offset_max_error_rad": 0.010000000000100377,
+    "measured_offset_rad": {
+      "gripper_joint_1": 7.440150415164259e-14,
+      "gripper_joint_2": -5.988145025588423e-12,
+      "gripper_joint_3": 2.0274290243137958e-14,
+      "gripper_joint_4": -3.4378600849437644e-12,
+      "gripper_guide_left_joint": -4.892218547902729e-12,
+      "gripper_guide_right_joint": 1.0037710716724174e-13
+    },
+    "stall_elapsed_sim_s": 1.0610000000000002,
+    "peak_by_joint": {
+      "gripper_joint_1": {
+        "error_rad": -0.10061943399544293,
+        "sim_s": 1.0610000000000002
+      },
+      "gripper_joint_2": {
+        "error_rad": 0.019271743922929088,
+        "sim_s": 1.0610000000000002
+      },
+      "gripper_joint_3": {
+        "error_rad": -0.02587609503522016,
+        "sim_s": 0.639
+      },
+      "gripper_joint_4": {
+        "error_rad": 0.019234349698865644,
+        "sim_s": 1.0610000000000002
+      },
+      "gripper_guide_left_joint": {
+        "error_rad": 0.019252661883352437,
+        "sim_s": 1.0610000000000002
+      },
+      "gripper_guide_right_joint": {
+        "error_rad": -0.09980129143455033,
+        "sim_s": 1.0610000000000002
+      }
+    },
+    "gap_at_measured_start_mm": 55.394689999846165,
+    "final_gap_mm": 53.8622005678883,
+    "final_midpoint_shift_mm": 0.4195843534493121,
+    "positive_axis_towards": "finger_1",
+    "approx_controller_hz": 100.0
+  },
+  "fallback_pregrasp": {
+    "hypothetical_0p06_trip": null,
+    "outcome": "closed",
+    "offset_max_error_rad": 9.893738606159275e-12,
+    "measured_offset_rad": {
+      "gripper_joint_1": -0.024999999992740454,
+      "gripper_joint_2": 0.02499999999387967,
+      "gripper_joint_3": -0.024493653837648354,
+      "gripper_joint_4": 0.024835907590600385,
+      "gripper_guide_left_joint": 0.024825066574750584,
+      "gripper_guide_right_joint": -0.02478491821204594
+    },
+    "stall_elapsed_sim_s": null,
+    "peak_by_joint": {
+      "gripper_joint_1": {
+        "error_rad": -0.03463476359871631,
+        "sim_s": 2.0130000000000003
+      },
+      "gripper_joint_2": {
+        "error_rad": 0.03463476359931106,
+        "sim_s": 2.0130000000000003
+      },
+      "gripper_joint_3": {
+        "error_rad": -0.033889410946515874,
+        "sim_s": 2.0130000000000003
+      },
+      "gripper_joint_4": {
+        "error_rad": 0.03457249100245752,
+        "sim_s": 2.0130000000000003
+      },
+      "gripper_guide_left_joint": {
+        "error_rad": 0.03460687736956941,
+        "sim_s": 2.0130000000000003
+      },
+      "gripper_guide_right_joint": {
+        "error_rad": -0.03435364999959051,
+        "sim_s": 2.0130000000000003
+      }
+    },
+    "gap_at_measured_start_mm": 54.81892916666492,
+    "final_gap_mm": 19.784330265899623,
+    "final_midpoint_shift_mm": 1.6917091471766592,
+    "positive_axis_towards": "finger_1",
+    "approx_controller_hz": 100.0
+  },
+  "arc_8125": {
+    "hypothetical_0p06_trip": {
+      "joint": "gripper_guide_right_joint",
+      "sim_s": 0.881,
+      "error_rad": -0.06196022534416783,
+      "nearest_gap_mm": 53.64120761607661
+    },
+    "outcome": "stall",
+    "offset_max_error_rad": 0.010000000000020836,
+    "measured_offset_rad": {
+      "gripper_joint_1": -0.009999992329241293,
+      "gripper_joint_2": -2.7890779647546268e-11,
+      "gripper_joint_3": -0.009999992345679547,
+      "gripper_joint_4": -2.2714343380875576e-11,
+      "gripper_guide_left_joint": -9.394331310563893e-12,
+      "gripper_guide_right_joint": 2.083517226478033e-14
+    },
+    "stall_elapsed_sim_s": 1.0710000000000002,
+    "peak_by_joint": {
+      "gripper_joint_1": {
+        "error_rad": -0.01918912472743156,
+        "sim_s": 1.0710000000000002
+      },
+      "gripper_joint_2": {
+        "error_rad": 0.019421225075113985,
+        "sim_s": 1.0710000000000002
+      },
+      "gripper_joint_3": {
+        "error_rad": -0.01877190782231293,
+        "sim_s": 1.0710000000000002
+      },
+      "gripper_joint_4": {
+        "error_rad": 0.019383540794704113,
+        "sim_s": 1.0710000000000002
+      },
+      "gripper_guide_left_joint": {
+        "error_rad": 0.019401995007920142,
+        "sim_s": 1.0710000000000002
+      },
+      "gripper_guide_right_joint": {
+        "error_rad": -0.10217982949679327,
+        "sim_s": 1.0710000000000002
+      }
+    },
+    "gap_at_measured_start_mm": 54.668470250245846,
+    "final_gap_mm": 52.80837270195099,
+    "final_midpoint_shift_mm": 0.17596394096833223,
+    "positive_axis_towards": "finger_1",
+    "approx_controller_hz": 100.0
+  }
+}
