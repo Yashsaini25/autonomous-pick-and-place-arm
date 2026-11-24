@@ -38,24 +38,19 @@ next step. Use Git history for the full list of changes.
 
 ## Current simulator state and recovery
 
-The last read-only check found the gripper closed and the cube stationary
-about 23.408 mm above the support at −2.193° yaw. The shared MoveIt scene
-still contains an older seated cube pose. The support matches Gazebo.
-Remeasure the live state before using any of these observations.
+After the VM restart, Gazebo contained the arm and ground. The arm and
+gripper controllers and joint state broadcaster were active. The arm
+was at zero and the gripper was open. The three archived scene objects
+were restored and independently verified in Gazebo. The cube settled at
+`(0.070461393, 0.141004210, 0.049999421)` m with yaw −2.500000°.
+The arm remained at zero, up to 0.09993 rad from the saved pick's start.
 
-A private collision preview found a 19.792 mm initial descent with
-4.712 mm of modeled inspection clearance, followed by a short descent
-to 0.698 mm of modeled release clearance. Opening and upward retreat
-passed against hypothetical touchdown poses. Direct interpolation from
-pre-grasp to ready collided. The archived pre-grasp transit reversed at
-half speed passed against the same hypothetical poses. The checks cover
-geometry only. Recovery has not been executed and must be replanned from
-fresh measurements at each stage, especially after opening.
+MoveIt was absent from the ROS graph. Scene sync and the plan-only pick
+require its planning-scene service. The restore command, SDF provenance,
+and readback are in the [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain explicit approval before commanding recovery motion or synchronizing
-the shared MoveIt scene. Once recovery is complete, validate measured-pose
-picks at several positions with cube yaw initially controlled. Then add
-transfer to a fixed destination and verify release and return to ready.
-Keep the existing controllers and saved pickup as a reference.
+When MoveIt is available, rerun the restore command to sync the verified
+Gazebo objects and run the measured pick's plan-only preview from the live
+joint state. Obtain explicit approval before commanding any arm motion.
