@@ -95,19 +95,40 @@ maximum tracking errors of 0.009424 and 0.003001 rad. During closure,
 and returned `CANCELED`. The 5 mm lift, 20 mm lift, and reset never
 started. Minimum available memory was 2,247 MiB.
 
-The arm is at the end of descent, 0.866185 rad from the saved start at
-the farthest joint. The gripper is partly closed, with a maximum absolute
-joint position of 0.094475 rad. The saved runner's read-only start check
-now reports `Gripper must be open before running the sequence`. The
-cube remained seated at the pose above with zero measured rise, a
-0.000257 mm center error, and effectively zero yaw error relative to
-−2.5°. Both supports retained their poses.
+At the end of the stopped pick, the arm was at the descent endpoint and
+the gripper was partly closed. Subsequent held joint positions were
+`(-0.092577, 0.092577, -0.090596, 0.092398, 0.092485, -0.091824)` rad
+for gripper joints 1–4 and the left and right guide joints, respectively.
+The modeled finger-to-cube gaps were 15.287 and 17.849 mm. This supports
+a pre-contact tracking excursion. No contact timestamp was recorded.
+
+The yaw-sweep records contain four full-lift passes. The placement study
+contains five successful full lifts, including a trial that stopped
+before transfer. The records contain no closure tracking time series
+for these trials, so a historical peak range and outlier comparison
+cannot be calculated. The single Batch 3 joint-1 reading was from a
+settled hold before the batch trials, with absolute error 1.13e-8 rad.
+
+Approved recovery opened the gripper with peak tracking error 0.003941
+rad and no observable arm change. The checked reverse of the saved
+descent then raised the tool 39.992 mm with peak arm tracking error
+0.002995 rad. Its sampled tool path deviated 0.007631 mm laterally.
+The cube moved 0.000 mm during both steps and remained at the pose in
+the table. The return was stopped before sending a trajectory. MoveIt
+returned `99999` after `ValidateSolution` found a `finger_2` collision
+with the cube at state 41 of 110 in the candidate path.
+
+The arm remains at pre-grasp, with the gripper open and a maximum saved
+start joint error of 1.016164 rad. The shared collision check reports
+`valid=True` with no contacts for the actual pose. The saved runner's
+read-only check reports `Arm is not at the validated initial pose`.
 
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Diagnose the gripper tracking error and use fresh feedback to plan a
-collision-checked recovery from the interrupted descent pose. Obtain
-approval before sending recovery motion or another pick command.
+Plan a collision-checked return from the current pre-grasp pose that
+keeps `finger_2` clear of the cube, then obtain approval before sending
+it. Capture synchronized desired and actual gripper positions, contact
+timing, and cube pose before setting a post-contact closure criterion.
