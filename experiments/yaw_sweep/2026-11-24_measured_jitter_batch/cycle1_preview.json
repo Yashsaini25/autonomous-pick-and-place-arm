@@ -1,0 +1,118 @@
+{
+  "kind": "plan-only, no writes to Gazebo or MoveIt",
+  "cycle": {
+    "cycle": "1",
+    "dx_mm": "-0.98",
+    "dy_mm": "-0.97",
+    "yaw_offset_deg": "-0.98",
+    "target_yaw_deg": "-3.48",
+    "xy_radius_mm": "1.378876",
+    "saved_center_gate_possible": "False"
+  },
+  "candidate_results": [
+    {
+      "face": "+X",
+      "heading": 0.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -1.5,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": 1.5,
+      "jaw_axis_yaw": -1.9800001295000549,
+      "pad_angle_f1": 1.5925060296344027,
+      "edge_dist_f1_mm": 7.579327736654998,
+      "pad_angle_f2": 0.5095936586773594,
+      "edge_dist_f2_mm": 4.182459584906578,
+      "preclose_validation": {
+        "samples": {
+          "transit": 489,
+          "descent": 1801,
+          "close_from_preclose": 401
+        },
+        "minimum_transit_and_descent_clearance_mm": 0.24731625091253817
+      }
+    },
+    {
+      "face": "+X",
+      "heading": -3.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -5.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -7.5,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    }
+  ],
+  "cube_xyz_m": [
+    0.06948139240000001,
+    0.1400342092,
+    0.05
+  ],
+  "cube_yaw_deg": -3.4800000000000004,
+  "selected_candidate": {
+    "face": "+X",
+    "heading": 1.5,
+    "jaw_axis_yaw": -1.9800001295000549,
+    "pad_angle_f1": 1.5925060296344027,
+    "edge_dist_f1_mm": 7.579327736654998,
+    "pad_angle_f2": 0.5095936586773594,
+    "edge_dist_f2_mm": 4.182459584906578
+  },
+  "plan": {
+    "cube_xyz_m": [
+      0.06948139240000001,
+      0.1400342092,
+      0.05
+    ],
+    "cube_xyzw": [
+      0.0,
+      0.0,
+      -0.030364061224136367,
+      0.9995389055889605
+    ],
+    "grasp_face": "+X",
+    "grasp_yaw_adjustment_deg": 1.5,
+    "approach_tilt_deg": 0.0,
+    "gripper_contact_opening": 0.268,
+    "finger_gaps_m": [
+      -0.00011556624332345611,
+      -7.838555047342231e-05
+    ],
+    "contact_prediction": "collision_geometry_only",
+    "grasp_xyz_m": [
+      0.06948139221179643,
+      0.14003420915734716,
+      0.04999999997785205
+    ],
+    "first_contact_lead_m": 4.5160814894487644e-05,
+    "min_extra_lift_clearance_m": 0.004768117410445999,
+    "checked_samples": {
+      "transit": 461,
+      "descent": 1801,
+      "close": 401,
+      "initial_lift": 801
+    }
+  },
+  "duration_sim_s": {
+    "transit": 7.50696587,
+    "descent": 18.0,
+    "close": 4.0,
+    "initial_lift": 8.0,
+    "extra_lift": 18.0
+  },
+  "outcome": "PASS",
+  "moveit_codes": [
+    1
+  ],
+  "wall_seconds": 57.31867251699987
+}

@@ -1,0 +1,71 @@
+{
+  "objects": {
+    "pick_cube_support_01": {
+      "xyz": [
+        0.07046139264003744,
+        0.14100420986549217,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "place_cube_support_01": {
+      "xyz": [
+        0.135,
+        0.07,
+        0.02
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pick_cube_01": {
+      "xyz": [
+        0.06942463087628516,
+        0.14012921654067687,
+        0.0550219537991415
+      ],
+      "xyzw": [
+        -0.00011653751005326042,
+        -0.012748979738363449,
+        -0.02405538478990008,
+        0.9996293254988319
+      ]
+    }
+  },
+  "arm_rad": {
+    "joint_1": 0.22652012885598485,
+    "joint_2": 0.6443726207970323,
+    "joint_3": 0.8708601157321487,
+    "joint_4": 0.40639318056646623,
+    "joint_5": 0.6678939435831682
+  },
+  "gripper_rad": {
+    "gripper_joint_1": -0.8344799887392431,
+    "gripper_joint_2": 0.8339295727639993,
+    "gripper_joint_3": -0.8165724810149617,
+    "gripper_joint_4": 0.8328479867742968,
+    "gripper_guide_left_joint": 0.8336325707684051,
+    "gripper_guide_right_joint": -0.8276984747548868
+  },
+  "cube_center_rise_from_setup_mm": 5.022789883368753,
+  "cube_bottom_clearance_mm": 4.7664599070083025,
+  "cube_horizontal_offset_from_setup_mm": 0.1106718815098266,
+  "max_saved_start_error_rad": 0.9313634917321487,
+  "reset_completed": false,
+  "extra_lift_plan_only": {
+    "status": "PASS",
+    "waypoints": 361,
+    "interpolation": "linear position only",
+    "min_modeled_clearance_mm": 4.766459907008295,
+    "duration_sim_s": 18.0,
+    "max_linear_joint_speed_rad_s": 0.02462670065948434
+  }
+}

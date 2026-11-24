@@ -1,0 +1,125 @@
+{
+  "started_cycles": 1,
+  "pickup_attempts": 1,
+  "scheduled_cycles": 10,
+  "rates": {
+    "pick": {
+      "successes": 0,
+      "started_trials": 1,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    "pick_and_place": {
+      "successes": 0,
+      "started_trials": 1,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.7934506856227626
+      ]
+    }
+  },
+  "place_sample_count": 0,
+  "place_mean_mm": null,
+  "place_max_mm": null,
+  "replanned_cycles": 0,
+  "replans": 0,
+  "rows": [
+    {
+      "cycle": "1",
+      "dx_mm": "-0.98",
+      "dy_mm": "-0.97",
+      "target_yaw_deg": "-3.48",
+      "cycle_outcome": "stopped",
+      "stop": "operands could not be broadcast together with shapes (5,) (0,) ",
+      "set_pose_reply_confirmed": true,
+      "pick_success": false,
+      "pick_and_place_success": false,
+      "first_rise_mm": 4.999289612823622,
+      "total_rise_mm": null,
+      "pick_delta_xyz_mm": null,
+      "pick_yaw_delta_deg": null,
+      "place_xy_error_mm": null,
+      "footprint_margin_mm": null,
+      "release_yaw_deg": null,
+      "monitor": "23 mm gap",
+      "switch_gap_mm": 22.91604909605413,
+      "peak_before_contact_rad": 0.03460491546708161,
+      "peak_after_contact_rad": 0.002715553298252904,
+      "replans": 0,
+      "saved_start_error_rad": null,
+      "pregrasp_peak_rad": 0.012821769595067506,
+      "retreat_peak_rad": null,
+      "return_peak_rad": null,
+      "wall_seconds": 163.2055934960008,
+      "wall_seconds_excluding_sped_up_controller_calls": 152.52080220500102,
+      "sped_up_controller_calls_wall_s": 10.684791290999783
+    },
+    {
+      "cycle": "2",
+      "dx_mm": "0.97",
+      "dy_mm": "0.98",
+      "target_yaw_deg": "-1.56",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "3",
+      "dx_mm": "-0.82",
+      "dy_mm": "0.82",
+      "target_yaw_deg": "-2.0",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "4",
+      "dx_mm": "0.81",
+      "dy_mm": "-0.83",
+      "target_yaw_deg": "-3.01",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "5",
+      "dx_mm": "0.08",
+      "dy_mm": "-0.12",
+      "target_yaw_deg": "-2.22",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "6",
+      "dx_mm": "-0.57",
+      "dy_mm": "0.55",
+      "target_yaw_deg": "-2.8",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "7",
+      "dx_mm": "0.53",
+      "dy_mm": "-0.58",
+      "target_yaw_deg": "-1.77",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "8",
+      "dx_mm": "-0.33",
+      "dy_mm": "0.35",
+      "target_yaw_deg": "-3.27",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "9",
+      "dx_mm": "0.29",
+      "dy_mm": "-0.32",
+      "target_yaw_deg": "-2.42",
+      "cycle_outcome": "not run"
+    },
+    {
+      "cycle": "10",
+      "dx_mm": "-0.14",
+      "dy_mm": "0.13",
+      "target_yaw_deg": "-2.64",
+      "cycle_outcome": "not run"
+    }
+  ]
+}

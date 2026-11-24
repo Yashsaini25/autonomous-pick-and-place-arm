@@ -345,12 +345,31 @@ is 1.5×. There were zero pilot replans. The arm returned within
 and the cube and supports retained their Gazebo poses.
 [Fixed schedule, start checks, and pilot metrics](experiments/yaw_sweep/2026-11-24_jitter_batch_preflight/README.md)
 
+The approved measured-pose preview passed for cycle 1 of the fixed
+jitter schedule at −0.98 mm X, −0.97 mm Y, and −3.48° yaw. Gazebo
+confirmed the `set_pose` request and independent readback verified it.
+The 1.5× pre-grasp peaked at 0.012822 rad. The monitor switched at a
+22.916 mm jaw gap with the cube stationary. Peak gripper tracking
+error was 0.034605 rad before first cube motion and 0.002716 rad
+afterward through the stop. The first measured lift passed at
+4.999 mm.
+
+The batch stopped before the extra lift because the temporary
+wrapper passed the position-only trajectory to a spline check that
+expects velocities. Read-only revalidation using the original
+linear interpolation passed. The arm and gripper remain at the
+paused lift, with the cube held 5.023 mm above its setup position
+at −2.757° yaw. No full pick, place, return, or reset completed.
+Cycles 2–10 did not start. Both completion counts are 0/1, with
+Wilson 95% intervals of 0–79.35%. This is a wrapper stop and leaves
+physical success at the cycle 1 jitter undetermined.
+[Preview, traces, and stopped-state readback](experiments/yaw_sweep/2026-11-24_measured_jitter_batch/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Confirm whether to use the existing measured-pose pickup routine from
-the prior place study for the fixed jitter schedule. The saved pickup's
-center tolerance prevents the requested corner trials. The 23 mm
-monitor has one verified loaded closure at the nominal cube position.
+Obtain approval before any further motion. Cycle 1 remains interrupted
+with the cube held after the first lift. The remaining lift passed
+read-only validation with the documented position-only interpolation.

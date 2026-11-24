@@ -1,0 +1,11 @@
+cycle,dx_mm,dy_mm,target_yaw_deg,cycle_outcome,stop,set_pose_reply_confirmed,pick_success,pick_and_place_success,first_rise_mm,total_rise_mm,pick_delta_xyz_mm,pick_yaw_delta_deg,place_xy_error_mm,footprint_margin_mm,release_yaw_deg,monitor,switch_gap_mm,peak_before_contact_rad,peak_after_contact_rad,replans,saved_start_error_rad,pregrasp_peak_rad,retreat_peak_rad,return_peak_rad,wall_seconds,wall_seconds_excluding_sped_up_controller_calls,sped_up_controller_calls_wall_s
+1,-0.98,-0.97,-3.48,stopped,"operands could not be broadcast together with shapes (5,) (0,) ",True,False,False,4.999289612823622,,,,,,,23 mm gap,22.91604909605413,0.03460491546708161,0.002715553298252904,0,,0.012821769595067506,,,163.2055934960008,152.52080220500102,10.684791290999783
+2,0.97,0.98,-1.56,not run,,,,,,,,,,,,,,,,,,,,,,,
+3,-0.82,0.82,-2.0,not run,,,,,,,,,,,,,,,,,,,,,,,
+4,0.81,-0.83,-3.01,not run,,,,,,,,,,,,,,,,,,,,,,,
+5,0.08,-0.12,-2.22,not run,,,,,,,,,,,,,,,,,,,,,,,
+6,-0.57,0.55,-2.8,not run,,,,,,,,,,,,,,,,,,,,,,,
+7,0.53,-0.58,-1.77,not run,,,,,,,,,,,,,,,,,,,,,,,
+8,-0.33,0.35,-3.27,not run,,,,,,,,,,,,,,,,,,,,,,,
+9,0.29,-0.32,-2.42,not run,,,,,,,,,,,,,,,,,,,,,,,
+10,-0.14,0.13,-2.64,not run,,,,,,,,,,,,,,,,,,,,,,,
