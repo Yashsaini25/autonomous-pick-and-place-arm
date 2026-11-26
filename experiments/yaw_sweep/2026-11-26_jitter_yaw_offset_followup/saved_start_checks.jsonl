@@ -1,0 +1,4 @@
+{"cycle": 1, "arm_error_rad": 0.0009570397424239331, "gripper_abs_rad": 0.00015785570986301962, "saved_runner_start_check": "PASS"}
+{"cycle": 2, "arm_error_rad": 0.0008268163708486966, "gripper_abs_rad": 0.0001313609321458553, "saved_runner_start_check": "PASS"}
+{"cycle": 3, "arm_error_rad": 0.0009517179050884811, "gripper_abs_rad": 0.0002746732101071194, "saved_runner_start_check": "PASS"}
+{"cycle": 4, "arm_error_rad": 0.0008320267503642783, "gripper_abs_rad": 0.0001420280833145884, "saved_runner_start_check": "PASS"}

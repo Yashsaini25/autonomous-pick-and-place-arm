@@ -393,12 +393,38 @@ and 0.000216 rad maximum open-gripper error. Gazebo verified the
 nominal cube pose and both support poses.
 [Completed batch, clearances, readback, and per-cycle results](experiments/yaw_sweep/2026-11-24_measured_jitter_batch/README.md)
 
+The earlier ten-cycle records show that pad angle separated the
+sole failed pick in that sample. Its angle was 2.512° and all nine
+successful picks were below 1.600°. The exact edge-distance bands
+did not separate the runs. The failed pick was at 2.126 mm and two
+passes were just below 4.200 mm. The high clearances for cycles 5
+and 9 were from the preview transit routes. The executed-plan
+clearances at those same poses were 10.417 and 1.313 mm. The earlier
+cycle 2 switch sample showed pad-to-cube gaps of 1.164 and 1.300 mm
+at a 22.862 mm jaw gap. The first cube movement coincided with
+near-edge contact on the +X side in the modeled reconstruction.
+
+The fixed follow-up reproduced the original cycle 2 failure twice.
+All five attempted cases at (+0.97, +0.98) mm failed the first
+lift across sampled yaws from −1.80° to −1.00°. They all selected
+the −1.5° heading adjustment and near-identical vertical approaches.
+The first four completed the approved recovery and reset. In case
+5 the reopen and retreat succeeded, then feedback stopped during the
+OMPL return and the controller acknowledged cancellation. Cases 6–8
+did not start, so the position controls and the −2.20° yaw are
+unmeasured. Completed-cycle pick and pick-and-place rates were both
+0/4 with Wilson 95% intervals of 0–48.99%.
+
+The arm remains at the cancellation pose, 0.099606 rad from the
+saved start at the farthest joint. The gripper is open. The cube
+is seated 0.084797 mm from the case 5 jittered setup.
+[Prior geometry, follow-up traces, and stopped-state readback](experiments/yaw_sweep/2026-11-26_jitter_yaw_offset_followup/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the completed fixed-schedule dataset. The single observed grasp
-failure at the positive XY corner is insufficient to establish an
-offset or clearance boundary. The arm is at the saved start with the
-cube reset to its nominal pose.
+Obtain approval before any further motion. The stopped arm and cube
+poses are recorded. The position controls were not reached, leaving
+the effects of offset and the selected grasp geometry unresolved.
