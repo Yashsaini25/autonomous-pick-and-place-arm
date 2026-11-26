@@ -1,0 +1,67 @@
+{
+  "pose_comparison_tolerance_deg": 0.01,
+  "reset": {
+    "interpolation": "none, single Gazebo pose service request",
+    "pose_schema": "PASS",
+    "saved_start_collision_check": "PASS",
+    "service_request_sent": false
+  },
+  "extra_lift": {
+    "interpolation": "linear position only",
+    "checks": 1081,
+    "waypoints": 361,
+    "duration_sim_s": 18.0,
+    "clearance_mm": 4.746662506080044
+  },
+  "moveit_codes": [
+    {
+      "stage": "carry plan",
+      "code": 1
+    },
+    {
+      "stage": "OMPL return planning",
+      "code": 1
+    }
+  ],
+  "carry": {
+    "interpolation": "quintic",
+    "checks": 500,
+    "waypoints": 78,
+    "duration_sim_s": 7.663470344,
+    "geometry_checks": 507
+  },
+  "placement_descent": {
+    "interpolation": "cubic",
+    "checks": 2001,
+    "waypoints": 401,
+    "duration_sim_s": 20.0,
+    "geometry_checks": 2008,
+    "release_gap_mm": 0.6998976829178521,
+    "release_margin_mm": 15.823655913777039
+  },
+  "release": {
+    "interpolation": "cubic",
+    "checks": 401,
+    "waypoints": 81,
+    "duration_sim_s": 4.0
+  },
+  "retreat": {
+    "interpolation": "cubic",
+    "checks": 1101,
+    "waypoints": 221,
+    "duration_sim_s": 7.333333333,
+    "geometry_checks": 1108,
+    "replans": []
+  },
+  "return": {
+    "interpolation": "quintic",
+    "checks": 532,
+    "waypoints": 77,
+    "duration_sim_s": 8.039717879,
+    "geometry_checks": 539,
+    "replans": []
+  },
+  "outcome": "PASS",
+  "wall_seconds": 49.764286428999185,
+  "min_mem_mib": 2175.2421875
+}

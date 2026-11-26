@@ -365,11 +365,40 @@ Wilson 95% intervals of 0–79.35%. This is a wrapper stop and leaves
 physical success at the cycle 1 jitter undetermined.
 [Preview, traces, and stopped-state readback](experiments/yaw_sweep/2026-11-24_measured_jitter_batch/README.md)
 
+Before the approved resume, the first held-state readback measured
+0.012242 mm cube drift, 0.000550 rad peak gripper error, and numerical
+zero arm drift. The repeat before motion measured 0.044469 mm cube
+drift. The temporary wrapper now compares pose orientations using a
+0.01° quaternion angular tolerance. Read-only validation passed for
+all seven remaining operation types. All ten jittered pickup
+previews passed, with modeled approach clearances from 0.486 to
+15.770 mm. The saved zero-jitter approach measured 14.410 mm with
+the gripper open and 14.539 mm with the pre-close.
+
+The fixed schedule completed all ten cycles. Cycle 1 resumed between
+lifts and finished without a duplicate pick. Nine of ten picks and
+nine of ten pick-and-place cycles succeeded, both with Wilson 95%
+intervals of 59.58–98.21%. Cycle 2 failed the measured first lift
+at 0.022 mm and completed the approved seated-cube recovery and reset.
+Mean and maximum successful placement XY error were 0.178 and
+0.326 mm. The 23 mm switch-over worked in all cycles, with zero
+tracking-limit trips. All setup and reset requests were confirmed
+and independently verified.
+
+No staged-return replan or speed fallback was needed. Six rejected
+MoveIt pickup requests in cycles 3 and 10 were followed by passing
+solutions. Peak accelerated-phase tracking error was 0.013361 rad.
+The final saved-start check passed at 0.000775 rad maximum arm error
+and 0.000216 rad maximum open-gripper error. Gazebo verified the
+nominal cube pose and both support poses.
+[Completed batch, clearances, readback, and per-cycle results](experiments/yaw_sweep/2026-11-24_measured_jitter_batch/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain approval before any further motion. Cycle 1 remains interrupted
-with the cube held after the first lift. The remaining lift passed
-read-only validation with the documented position-only interpolation.
+Review the completed fixed-schedule dataset. The single observed grasp
+failure at the positive XY corner is insufficient to establish an
+offset or clearance boundary. The arm is at the saved start with the
+cube reset to its nominal pose.

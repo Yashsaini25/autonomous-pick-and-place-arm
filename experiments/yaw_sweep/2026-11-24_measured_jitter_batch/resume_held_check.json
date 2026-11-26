@@ -1,0 +1,66 @@
+{
+  "cube_xyz_m": [
+    0.06942494241825536,
+    0.14012920094510445,
+    0.05500971530501481
+  ],
+  "cube_xyzw": [
+    -4.852137098945774e-05,
+    -0.012750615876860404,
+    -0.02405452194512672,
+    0.999629331009464
+  ],
+  "cube_yaw_deg": -2.7573125750026555,
+  "cube_change_mm": [
+    0.0003115419702076627,
+    -1.559557241681553e-05,
+    -0.012238494126688704
+  ],
+  "cube_drift_mm": 0.012242468709785367,
+  "cube_rotation_drift_deg": 0.007796957087241361,
+  "arm_delta_rad": {
+    "joint_1": 0.0,
+    "joint_2": 0.0,
+    "joint_3": 0.0,
+    "joint_4": -2.7755575615628914e-16,
+    "joint_5": 0.0
+  },
+  "max_arm_held_delta_rad": 2.7755575615628914e-16,
+  "gripper_delta_rad": {
+    "gripper_joint_1": -1.1102230246251565e-16,
+    "gripper_joint_2": -3.257928371525054e-09,
+    "gripper_joint_3": 3.3306690738754696e-16,
+    "gripper_joint_4": 7.771561172376096e-16,
+    "gripper_guide_left_joint": 2.220446049250313e-16,
+    "gripper_guide_right_joint": -2.220446049250313e-16
+  },
+  "max_gripper_error_rad": 0.0005504304939292215,
+  "gripper_controller": {
+    "stamp_ns": 12022204000000,
+    "error_rad": {
+      "gripper_joint_1": -1.1260756771491742e-08,
+      "gripper_joint_2": 0.0005504304939292215,
+      "gripper_joint_3": 2.2837652435825362e-08,
+      "gripper_joint_4": -1.818691330868205e-08,
+      "gripper_guide_left_joint": 6.566969190657801e-13,
+      "gripper_guide_right_joint": 4.0103476095509905e-12
+    },
+    "commanded_rad": {
+      "gripper_joint_1": -0.83448,
+      "gripper_joint_2": 0.8344800000000001,
+      "gripper_joint_3": -0.816572458177309,
+      "gripper_joint_4": 0.8328479685873843,
+      "gripper_guide_left_joint": 0.833632570769062,
+      "gripper_guide_right_joint": -0.8276984747508767
+    },
+    "feedback_rad": {
+      "gripper_joint_1": -0.8344799887392432,
+      "gripper_joint_2": 0.8339295695060709,
+      "gripper_joint_3": -0.8165724810149614,
+      "gripper_joint_4": 0.8328479867742976,
+      "gripper_guide_left_joint": 0.8336325707684054,
+      "gripper_guide_right_joint": -0.827698474754887
+    }
+  },
+  "outcome": "PASS"
+}

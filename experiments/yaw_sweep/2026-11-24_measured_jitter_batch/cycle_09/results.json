@@ -1,0 +1,279 @@
+{
+  "cycle": 9,
+  "jitter": {
+    "cycle": "9",
+    "dx_mm": "0.29",
+    "dy_mm": "-0.32",
+    "yaw_offset_deg": "0.08",
+    "target_yaw_deg": "-2.42",
+    "xy_radius_mm": "0.431856",
+    "saved_center_gate_possible": "False"
+  },
+  "pick_success": true,
+  "placed": true,
+  "cycle_outcome": "pass",
+  "stage_peak_rad": {
+    "pregrasp": 0.012042786368387237,
+    "place trial descent": 0.002991280674670471,
+    "place trial 5 mm lift": 0.001175725285146756,
+    "place trial 20 mm lift": 0.002234329544899105,
+    "transfer to destination": 0.009225007190864276,
+    "lower to destination release clearance": 0.0018177164946152624,
+    "retreat": 0.011122338785736818,
+    "return": 0.012829614355971353
+  },
+  "stage_feedback_count": {
+    "pregrasp": 311,
+    "place trial descent": 485,
+    "place trial 5 mm lift": 218,
+    "place trial 20 mm lift": 529,
+    "transfer to destination": 207,
+    "lower to destination release clearance": 564,
+    "retreat": 197,
+    "return": 227
+  },
+  "completed_motion_stages": [
+    "pregrasp",
+    "place trial descent",
+    "place trial 5 mm lift",
+    "place trial 20 mm lift",
+    "transfer to destination",
+    "lower to destination release clearance",
+    "retreat",
+    "return"
+  ],
+  "stage_speed": {
+    "preclose": 1.0,
+    "pregrasp": 1.5,
+    "place trial descent": 1.0,
+    "closure": 1.0,
+    "place trial 5 mm lift": 1.0,
+    "place trial 20 mm lift": 1.0,
+    "transfer to destination": 1.0,
+    "lower to destination release clearance": 1.0,
+    "open at destination": 1.0,
+    "retreat": 1.5,
+    "return": 1.5
+  },
+  "arm_action_wall_s": {
+    "pregrasp": 15.63357520199861,
+    "place trial descent": 24.38110172099914,
+    "place trial 5 mm lift": 10.97187182199923,
+    "place trial 20 mm lift": 26.546405024000705,
+    "transfer to destination": 10.450658560999727,
+    "lower to destination release clearance": 28.277827306999825,
+    "retreat": 9.927698217001307,
+    "return": 11.42904988599912
+  },
+  "speed_fallbacks": [],
+  "moveit_codes": [
+    {
+      "phase": "pickup approach plan",
+      "code": 1
+    },
+    {
+      "phase": "carry plan",
+      "code": 1
+    },
+    {
+      "phase": "OMPL return planning",
+      "code": 1
+    }
+  ],
+  "validation_samples": {
+    "pregrasp": 699,
+    "place trial descent": 1808,
+    "closure": 401,
+    "place trial 5 mm lift": 801,
+    "place trial 20 mm lift": 1081,
+    "transfer to destination": 507,
+    "lower to destination release clearance": 2008,
+    "retreat": 1108,
+    "return": 539
+  },
+  "replans": [],
+  "pickup_candidates": [
+    {
+      "face": "+X",
+      "heading": 0.0,
+      "jaw_axis_yaw": -2.4200000770753447,
+      "pad_angle_f1": 0.09302649225194073,
+      "edge_dist_f1_mm": 6.979463483940641,
+      "pad_angle_f2": 1.0299326987700814,
+      "edge_dist_f2_mm": 8.575514583551312,
+      "validation": {
+        "samples": {
+          "transit": 692,
+          "descent": 1801,
+          "close_from_preclose": 401
+        },
+        "minimum_transit_and_descent_clearance_mm": 1.3130557354444004
+      }
+    },
+    {
+      "face": "+X",
+      "heading": -1.5,
+      "rejection": "No valid measured-pose pick found. Held cube move failed verification at 6.25 s (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -3.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -5.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -7.5,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    },
+    {
+      "face": "+X",
+      "heading": -10.0,
+      "rejection": "No valid measured-pose pick found. Open gripper path collides (1)"
+    }
+  ],
+  "setup": {
+    "reply_confirmed": true,
+    "reply_stdout": "data: true",
+    "reply_stderr": "",
+    "verified_xyz_m": [
+      0.07075139240000002,
+      0.1406842092,
+      0.049998162313926724
+    ],
+    "verified_yaw_deg": -2.420000000000092,
+    "pose_error_mm": 0.00183768607327911
+  },
+  "reset": {
+    "reply_confirmed": true,
+    "reply_stdout": "data: true",
+    "reply_stderr": "",
+    "verified_xyz_m": [
+      0.07046139240000002,
+      0.1410042092,
+      0.049998162313926724
+    ],
+    "verified_yaw_deg": -2.500000000000042,
+    "pose_error_mm": 0.00183768607327911
+  },
+  "preclose_joints_rad": {
+    "gripper_joint_1": -0.024994898480206158,
+    "gripper_joint_2": 0.0249948829180511,
+    "gripper_joint_3": -0.024488664711050896,
+    "gripper_joint_4": 0.02483082410036079,
+    "gripper_guide_left_joint": 0.02481998533555293,
+    "gripper_guide_right_joint": -0.0247798473237556
+  },
+  "pick_xyz_m": [
+    0.07075139240000002,
+    0.1406842092,
+    0.04999916391577275
+  ],
+  "pick_yaw_deg": -2.420000000000092,
+  "pick_jaw_yaw_deg": -2.4200000770257004,
+  "pick_relative_yaw_deg": 7.702561077849168e-08,
+  "closure_shift_mm": 0.1368569021371394,
+  "closure_rotation_deg": 1.005434712708085,
+  "place trial 5 mm lift_pose": {
+    "xyz_m": [
+      0.07075637137159076,
+      0.14055307597216177,
+      0.055024899681996566
+    ],
+    "yaw_deg": -3.2199789819497693
+  },
+  "first_rise_mm": 5.001793767233808,
+  "place trial 20 mm lift_pose": {
+    "xyz_m": [
+      0.07071100891065288,
+      0.14055760882243148,
+      0.07501826842564925
+    ],
+    "yaw_deg": -2.2215991703646827
+  },
+  "total_rise_mm": 24.995162510886495,
+  "release_cube_yaw_deg": -36.89723185089603,
+  "release_jaw_yaw_deg": -36.000000114089,
+  "release_relative_yaw_deg": -0.8972317368070293,
+  "release_clearance_mm": 0.6961664842083798,
+  "final_xyz_m": [
+    0.1350367981156476,
+    0.07016146603458065,
+    0.04999998098910211
+  ],
+  "final_yaw_deg": -36.901310733234226,
+  "dx_mm": 0.0367981156475794,
+  "dy_mm": 0.1614660345806429,
+  "dz_mm": -1.9010897890636702e-05,
+  "xy_error_mm": 0.16560610386821495,
+  "yaw_error_deg": -0.004078882338198753,
+  "footprint_margin_mm": 15.83743682316148,
+  "finish_ready": {
+    "arm_error_rad": 0.0009028466105899663,
+    "gripper_abs_rad": 0.00026660443528952864
+  },
+  "outcome": "pass",
+  "post_reset_ready": {
+    "arm_error_rad": 0.0008942376420955772,
+    "gripper_abs_rad": 0.0002673006539832279
+  },
+  "wall_seconds": 327.2246621580016,
+  "wall_seconds_fast_controller_calls": 36.99032330499904,
+  "wall_seconds_excluding_fast_controller_calls": 290.23433885300255,
+  "tracking": {
+    "pre_contact_rad": {
+      "gripper_joint_1": 0.03464483188741807,
+      "gripper_joint_2": 0.03464483188941697,
+      "gripper_joint_3": 0.03389926256478604,
+      "gripper_joint_4": 0.034582541192723026,
+      "gripper_guide_left_joint": 0.03461693755520512,
+      "gripper_guide_right_joint": 0.034363636566464295
+    },
+    "post_contact_through_extra_lift_rad": {
+      "gripper_joint_1": 0.0034276625944758,
+      "gripper_joint_2": 0.0034276626036489066,
+      "gripper_joint_3": 0.0033538980391077944,
+      "gripper_joint_4": 0.003421499724763244,
+      "gripper_guide_left_joint": 0.0034249028095534317,
+      "gripper_guide_right_joint": 0.0033998419171229477
+    },
+    "contact_proxy": "first detectable Gazebo cube movement",
+    "monitor_trip": null,
+    "monitor_switch": {
+      "reason": "23 mm gap",
+      "sim_stamp_ns": 14487255000000,
+      "gap_mm": 22.85894530006987,
+      "midpoint_shift_mm": 1.6138614052470523,
+      "translation_mm": 0.0,
+      "orientation_change_deg": 0.0,
+      "cube_xyz": [
+        0.07075139240000002,
+        0.1406842092,
+        0.04999916391577275
+      ],
+      "cube_yaw_deg": -2.420000000000092
+    },
+    "first_cube_movement": {
+      "sim_stamp_ns": 14487753000000,
+      "gap_mm": 20.08353213259976,
+      "midpoint_shift_mm": 1.6846075359412682,
+      "translation_mm": 0.0035856137369048627,
+      "orientation_change_deg": 1.6994608935352396e-06,
+      "cube_xyz": [
+        0.07075488151072476,
+        0.14068420919323868,
+        0.049999990191889256
+      ],
+      "cube_yaw_deg": -2.4200010446940055
+    }
+  },
+  "retained_phase_multipliers": {
+    "pregrasp": 1.5,
+    "retreat": 1.5,
+    "return": 1.5
+  }
+}
