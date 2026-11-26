@@ -1,0 +1,42 @@
+{
+  "0.0": [
+    {
+      "seed": "saved grasp seed",
+      "tool_position_residual_mm": 0.27360360264045114,
+      "axis_error_deg": 0.2943995209977247,
+      "joint_2_deg": 41.96000000000001
+    },
+    {
+      "seed": "saved initial seed",
+      "tool_position_residual_mm": 0.27360368064690843,
+      "axis_error_deg": 0.29439949722814224,
+      "joint_2_deg": 41.96000000000001
+    },
+    {
+      "seed": "zero seed",
+      "tool_position_residual_mm": 0.27360256126028587,
+      "axis_error_deg": 0.29439983871886394,
+      "joint_2_deg": 41.96000000000001
+    }
+  ],
+  "-1.5": [
+    {
+      "seed": "saved grasp seed",
+      "tool_position_residual_mm": 0.9023037662373713,
+      "axis_error_deg": 0.9726876111689482,
+      "joint_2_deg": 41.96000000000001
+    },
+    {
+      "seed": "saved initial seed",
+      "tool_position_residual_mm": 0.9023050646279243,
+      "axis_error_deg": 0.9726872157615062,
+      "joint_2_deg": 41.96000000000001
+    },
+    {
+      "seed": "zero seed",
+      "tool_position_residual_mm": 0.9023039017778623,
+      "axis_error_deg": 0.9726875698890389,
+      "joint_2_deg": 41.96000000000001
+    }
+  ]
+}

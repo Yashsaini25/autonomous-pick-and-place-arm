@@ -1,0 +1,49 @@
+{
+  "moveit_codes": [
+    {
+      "phase": "recovery OMPL planning",
+      "code": 1
+    }
+  ],
+  "arm_action_wall_s": {
+    "recovery return": 1.8061368589987978
+  },
+  "stage_peak_rad": {
+    "recovery return": 0.008793310130173605
+  },
+  "stage_feedback_count": {
+    "recovery return": 34
+  },
+  "completed_motion_stages": [
+    "recovery return"
+  ],
+  "reset": {
+    "reply_confirmed": true,
+    "reply_stdout": "data: true",
+    "reply_stderr": "",
+    "verified_xyz_m": [
+      0.07046139240000002,
+      0.1410042092,
+      0.049998162313926724
+    ],
+    "verified_yaw_deg": -2.500000000000042,
+    "pose_error_mm": 0.00183768607327911
+  },
+  "validation_rejections": [],
+  "before_cube_xyz_m": [
+    0.07150919576384225,
+    0.1420179221671933,
+    0.049999974759898806
+  ],
+  "path_validation_samples": 97,
+  "duration_sim_s": 1.2998302590000002,
+  "recovery_velocity_scale": 0.2,
+  "recovery_acceleration_scale": 0.4,
+  "saved_start": {
+    "arm_error_rad": 0.0007721421125696352,
+    "gripper_abs_rad": 0.00023944035009660836,
+    "saved_runner_start_check": "PASS"
+  },
+  "outcome": "PASS",
+  "wall_s": 7.270308991999627
+}

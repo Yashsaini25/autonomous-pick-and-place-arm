@@ -420,11 +420,36 @@ saved start at the farthest joint. The gripper is open. The cube
 is seated 0.084797 mm from the case 5 jittered setup.
 [Prior geometry, follow-up traces, and stopped-state readback](experiments/yaw_sweep/2026-11-26_jitter_yaw_offset_followup/README.md)
 
+The case 5 feedback cancellation followed a concurrent 2.211 s
+Gazebo and 2.187 s gripper telemetry pause with only 12 and 11 ms
+of simulation advance. This accounts for the wrapper's 1 s
+watchdog. The initiating event is unverified. The wrapper recorded
+at least 1,976 MiB available, and the journal and process checks
+found no OOM, crash, or restart. A 30 s live read-only check passed.
+
+At the positive corner, the 17-heading plan-only sweep passed
+requested relative yaws +0.5°, +1°, +1.5°, and +2°. The 0° and
+−1.5° requests hit the planner's joint 2 cap and failed the IK
+position criterion. The +0.5° preview had 1.569° maximum pad angle
+and 5.646 mm minimum finger-edge distance. It is outside the
+automatic heading grid, and it did not run as a physical test.
+
+The revalidated recovery return completed with 0.008793 rad peak
+tracking error and a verified nominal cube reset. Both approved
+automatic position controls completed pickup, placement, return,
+and reset. At nominal XY and the opposite corner, both at −1.56°
+cube yaw, the planner selected 0° relative yaw. Maximum pad angles
+were 1.030° and minimum edge distances were 6.984 and 6.980 mm.
+Placement XY errors were 0.061 and 0.137 mm. The final saved-start
+check passed and Gazebo verified the nominal cube and both supports.
+[Feedback diagnosis, heading previews, and controls](experiments/yaw_sweep/2026-11-26_corner_heading_diagnosis/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Obtain approval before any further motion. The stopped arm and cube
-poses are recorded. The position controls were not reached, leaving
-the effects of offset and the selected grasp geometry unresolved.
+Review the completed controls. The arm is at saved start and the
+cube is reset. The measured comparison changes both offset and
+selected grasp geometry. The +0.5° result at the failing corner
+is plan-only.

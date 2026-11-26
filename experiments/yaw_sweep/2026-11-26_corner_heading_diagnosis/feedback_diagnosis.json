@@ -1,0 +1,42 @@
+{
+  "disposition": "transient update pause, recovery eligible",
+  "arm_last_controller_state": {
+    "sim_s": 16831.746,
+    "monotonic_s": 21293.798624613
+  },
+  "last_action_feedback_timestamp_retained": false,
+  "wrapper_arm_action_feedback_samples": 170,
+  "watchdog_monotonic_s": 1.0,
+  "wrapper_message": "Controller feedback stopped; cancel acknowledged=True; final status=5",
+  "gazebo_pose_gap": {
+    "wall_s": 2.210542801,
+    "simulation_advance_s": 0.012
+  },
+  "gripper_state_gap": {
+    "wall_s": 2.187053904,
+    "simulation_advance_s": 0.011
+  },
+  "arm_received_ist": "20:13:48.870",
+  "arm_canceled_ist": "20:13:59.616",
+  "post_cancel_limit_log": "joint_3 limit clamp approximately 0.010 s after cancellation",
+  "gz_pid": 2906,
+  "move_group_pid": 23158,
+  "controller_manager_process": "inside Gazebo via gz_ros2_control",
+  "last_sysstat_sample_ist": "20:10:22",
+  "last_sysstat_available_mib": 2039.375,
+  "prior_wrapper_minimum_mib": 1976.421875,
+  "last_sysstat_used_swap_mib": 1093.86328125,
+  "sysstat_swap_in_pages_s": 0.35,
+  "sysstat_swap_out_pages_s": 0.0,
+  "sysstat_cpu_idle_percent": 4.28,
+  "sysstat_run_queue": 13,
+  "cpu_count": 4,
+  "no_oom_or_process_restart_found": true,
+  "chrony_wall_clock_step_seconds": -0.003991,
+  "inference": "Several streams paused together with almost no simulation advance. Best fit is a transient Gazebo/VM update stall on a busy host. The initiating host or simulator event is unverified.",
+  "next_sysstat_sample_ist": "20:20:03",
+  "next_sysstat_available_mib": 2461.70703125,
+  "next_sysstat_swap_used_mib": 1093.86328125,
+  "bracketing_swap_in_pages_per_s": 0.72,
+  "bracketing_swap_out_pages_per_s": 0.0
+}
