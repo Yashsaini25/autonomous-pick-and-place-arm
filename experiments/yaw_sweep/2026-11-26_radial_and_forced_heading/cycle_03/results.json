@@ -1,0 +1,213 @@
+{
+  "cycle": 3,
+  "jitter": {
+    "cycle": "3",
+    "case": "positive corner +1.0",
+    "dx_mm": "+0.97",
+    "dy_mm": "+0.98",
+    "target_yaw_deg": "-1.56",
+    "forced_relative_yaw_deg": "+1.0"
+  },
+  "pick_success": false,
+  "placed": false,
+  "cycle_outcome": "failed first lift",
+  "stage_peak_rad": {
+    "pregrasp": 0.013397041440268986,
+    "place trial descent": 0.0029692766213035293,
+    "place trial 5 mm lift": 0.0011652592753901292,
+    "retreat": 0.01139904057350083,
+    "return": 0.013074743616541706
+  },
+  "stage_feedback_count": {
+    "pregrasp": 195,
+    "place trial descent": 488,
+    "place trial 5 mm lift": 277,
+    "retreat": 175,
+    "return": 213
+  },
+  "completed_motion_stages": [
+    "pregrasp",
+    "place trial descent",
+    "place trial 5 mm lift",
+    "retreat",
+    "return"
+  ],
+  "stage_speed": {
+    "preclose": 1.0,
+    "pregrasp": 1.5,
+    "place trial descent": 1.0,
+    "closure": 1.0,
+    "place trial 5 mm lift": 1.0,
+    "reopen after failed lift": 1.0,
+    "retreat": 1.5,
+    "return": 1.5
+  },
+  "arm_action_wall_s": {
+    "pregrasp": 9.829381205003301,
+    "place trial descent": 24.500608148999163,
+    "place trial 5 mm lift": 14.120428889000323,
+    "retreat": 8.845277815998998,
+    "return": 10.770590504998836
+  },
+  "speed_fallbacks": [],
+  "moveit_codes": [
+    {
+      "phase": "pickup approach plan",
+      "code": 1
+    },
+    {
+      "phase": "OMPL return planning",
+      "code": 1
+    }
+  ],
+  "validation_samples": {
+    "pregrasp": 496,
+    "place trial descent": 1808,
+    "closure": 401,
+    "place trial 5 mm lift": 801,
+    "retreat": 1108,
+    "return": 546
+  },
+  "replans": [],
+  "pickup_candidates": [
+    {
+      "face": "+X",
+      "heading": -1.0,
+      "jaw_axis_yaw": -2.560000039543096,
+      "pad_angle_f1": 0.9069233995908478,
+      "edge_dist_f1_mm": 2.5635761863828743,
+      "pad_angle_f2": 2.0177061881295004,
+      "edge_dist_f2_mm": 5.725701231643165,
+      "requested_relative_yaw_deg": 1.0,
+      "validation": {
+        "samples": {
+          "transit": 489,
+          "descent": 1801,
+          "close_from_preclose": 401
+        },
+        "minimum_transit_and_descent_clearance_mm": 0.17431640125149633
+      }
+    }
+  ],
+  "setup": {
+    "reply_confirmed": true,
+    "reply_stdout": "data: true",
+    "reply_stderr": "",
+    "verified_xyz_m": [
+      0.07143139240000002,
+      0.1419842092,
+      0.049998162313926724
+    ],
+    "verified_yaw_deg": -1.5600000000000476,
+    "pose_error_mm": 0.00183768607327911
+  },
+  "reset": {
+    "reply_confirmed": true,
+    "reply_stdout": "data: true",
+    "reply_stderr": "",
+    "verified_xyz_m": [
+      0.07046139240000002,
+      0.1410042092,
+      0.049998162313926724
+    ],
+    "verified_yaw_deg": -2.500000000000042,
+    "pose_error_mm": 0.00183768607327911
+  },
+  "preclose_joints_rad": {
+    "gripper_joint_1": -0.024997012682397023,
+    "gripper_joint_2": 0.024996983555922725,
+    "gripper_joint_3": -0.024490705429640318,
+    "gripper_joint_4": 0.024832910950264887,
+    "gripper_guide_left_joint": 0.024822071274514922,
+    "gripper_guide_right_joint": -0.024781929679504742
+  },
+  "pick_xyz_m": [
+    0.07143139240000002,
+    0.1419842092,
+    0.04999916391577275
+  ],
+  "pick_yaw_deg": -1.5600000000000631,
+  "pick_jaw_yaw_deg": -2.560000039495312,
+  "pick_relative_yaw_deg": 1.000000039495248,
+  "closure_shift_mm": 0.1365107302212208,
+  "closure_rotation_deg": 0.7473445366016993,
+  "place trial 5 mm lift_pose": {
+    "xyz_m": [
+      0.07156579662988581,
+      0.14209352045820767,
+      0.050178156036331405
+    ],
+    "yaw_deg": -2.3432441518571827
+  },
+  "first_rise_mm": 0.17816785861405476,
+  "outcome": "failed first lift",
+  "recoverable_lift_failure": true,
+  "failure_seated_xyz_m": [
+    0.07156579780252835,
+    0.1420935164341644,
+    0.05017813335120926
+  ],
+  "finish_ready": {
+    "arm_error_rad": 0.0009088613547917572,
+    "gripper_abs_rad": 0.00010430032848625712
+  },
+  "post_reset_ready": {
+    "arm_error_rad": 0.0009051495287488226,
+    "gripper_abs_rad": 0.0002673920089594395
+  },
+  "wall_seconds": 183.62904675200116,
+  "wall_seconds_fast_controller_calls": 29.445249526001135,
+  "wall_seconds_excluding_fast_controller_calls": 154.18379722600002,
+  "tracking": {
+    "pre_contact_rad": {
+      "gripper_joint_1": 0.03432827660441662,
+      "gripper_joint_2": 0.03432827660611093,
+      "gripper_joint_3": 0.033591133114078964,
+      "gripper_joint_4": 0.03426549557628544,
+      "gripper_guide_left_joint": 0.034298882253355034,
+      "gripper_guide_right_joint": 0.034049963967383245
+    },
+    "post_contact_through_extra_lift_rad": {
+      "gripper_joint_1": 0.0028754783925908356,
+      "gripper_joint_2": 0.002875478403862153,
+      "gripper_joint_3": 0.0028137321865491227,
+      "gripper_joint_4": 0.0028702195914329653,
+      "gripper_guide_left_joint": 0.0028730162021674,
+      "gripper_guide_right_joint": 0.0028521657751947593
+    },
+    "contact_proxy": "first detectable Gazebo cube movement",
+    "monitor_trip": null,
+    "monitor_switch": {
+      "reason": "23 mm gap",
+      "sim_stamp_ns": 19348342000000,
+      "gap_mm": 22.937969330530468,
+      "midpoint_shift_mm": 1.610024263638321,
+      "translation_mm": 0.0,
+      "orientation_change_deg": 0.0,
+      "cube_xyz": [
+        0.07143139240000002,
+        0.1419842092,
+        0.04999916391577275
+      ],
+      "cube_yaw_deg": -1.5600000000000631
+    },
+    "first_cube_movement": {
+      "sim_stamp_ns": 19348848000000,
+      "gap_mm": 20.29342931896165,
+      "midpoint_shift_mm": 1.6776281518165181,
+      "translation_mm": 0.0036711469468891362,
+      "orientation_change_deg": 0.004295675134705393,
+      "cube_xyz": [
+        0.07143492972290637,
+        0.1419849264934223,
+        0.04999983485295921
+      ],
+      "cube_yaw_deg": -1.5642027204855582
+    }
+  },
+  "retained_phase_multipliers": {
+    "pregrasp": 1.5,
+    "retreat": 1.5,
+    "return": 1.5
+  }
+}

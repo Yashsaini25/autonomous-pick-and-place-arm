@@ -1,0 +1,16 @@
+{
+  "outcome": "PASS",
+  "saved_radius_mm": 157.62929559908636,
+  "azimuth_deg": 63.44818477744478,
+  "radial_unit": [
+    0.4470069610614209,
+    0.8945304783866412
+  ],
+  "across_unit": [
+    -0.8945304783866412,
+    0.4470069610614209
+  ],
+  "world_scene_changed": false,
+  "support": "existing 25 mm support fixed at saved center in private previews",
+  "wall_s": 592.2815075959988
+}

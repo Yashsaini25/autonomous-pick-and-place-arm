@@ -1,0 +1,1 @@
+{"radius_mm": 157.5, "yaw_deg": -2.5, "initial_rejection": "Measured transit collides with held pre-close", "recheck": "PASS", "validation": {"samples": {"transit": 489, "descent": 1801, "close_from_preclose": 401}, "minimum_transit_and_descent_clearance_mm": 0.18342632784712834}, "attempt_wall_s": [34.987524544001644]}

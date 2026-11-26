@@ -1,0 +1,44 @@
+[
+  {
+    "cycle": 1,
+    "samples": 2982,
+    "counts": {
+      "move_group": 3,
+      "/gripper_controller/follow_joint_trajectory": 318,
+      "/arm_controller/follow_joint_trajectory": 2661
+    },
+    "max_arm_same_goal_feedback_gap_s": 0.350338766,
+    "timestamp_sources": {
+      "latest_gazebo_pose_stamp": 3,
+      "feedback_header": 2979
+    }
+  },
+  {
+    "cycle": 2,
+    "samples": 3025,
+    "counts": {
+      "move_group": 3,
+      "/gripper_controller/follow_joint_trajectory": 323,
+      "/arm_controller/follow_joint_trajectory": 2699
+    },
+    "max_arm_same_goal_feedback_gap_s": 0.713269762,
+    "timestamp_sources": {
+      "latest_gazebo_pose_stamp": 3,
+      "feedback_header": 3022
+    }
+  },
+  {
+    "cycle": 3,
+    "samples": 1697,
+    "counts": {
+      "move_group": 2,
+      "/gripper_controller/follow_joint_trajectory": 347,
+      "/arm_controller/follow_joint_trajectory": 1348
+    },
+    "max_arm_same_goal_feedback_gap_s": 0.23422008500000002,
+    "timestamp_sources": {
+      "latest_gazebo_pose_stamp": 2,
+      "feedback_header": 1695
+    }
+  }
+]

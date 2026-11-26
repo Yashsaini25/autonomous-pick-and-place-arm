@@ -1,0 +1,89 @@
+{
+  "time_ist": "2026-11-26 23:56:11",
+  "cpu_count": 4,
+  "load_average": [
+    11.53,
+    12.08,
+    13.01
+  ],
+  "sampled_run_queue": [
+    17,
+    10,
+    14
+  ],
+  "cpu_idle_percent_samples": [
+    5,
+    3,
+    3
+  ],
+  "total_ram_gib_approx": 5.3,
+  "available_ram_gib_approx": 2.6,
+  "swap_total_gib": 4,
+  "swap_used_gib_approx": 1.1,
+  "active_swap_in_out_pages_per_s": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "processes": [
+    {
+      "name": "Gazebo GUI",
+      "cpu_percent": 210,
+      "rss_kib": 344180
+    },
+    {
+      "name": "Gazebo server",
+      "cpu_percent": 61.2,
+      "rss_kib": 87156
+    },
+    {
+      "name": "GNOME Shell",
+      "cpu_percent": 33.1,
+      "rss_kib": 378824
+    },
+    {
+      "name": "MoveIt move_group",
+      "cpu_percent": 15.8,
+      "rss_kib": 168592
+    },
+    {
+      "name": "Ptyxis terminal",
+      "cpu_percent": 14.6,
+      "rss_kib": 359952
+    },
+    {
+      "name": "ROS Gazebo bridge",
+      "cpu_percent": 7.1,
+      "rss_kib": 61688
+    },
+    {
+      "name": "robot_state_publisher",
+      "cpu_percent": 4.0,
+      "rss_kib": 49420
+    },
+    {
+      "name": "Codex main",
+      "cpu_percent": 1.5,
+      "rss_kib": 257188
+    }
+  ],
+  "process_cpu_basis": "ps lifetime percentage, per-core basis",
+  "gazebo_gui": true,
+  "rviz": false,
+  "options": [
+    "Close the optional Gazebo GUI after obtaining permission.",
+    "For a future approved launch, use a headless VM or Gazebo server-only run.",
+    "Keep large analyses, builds and repository compression out of live trajectory windows.",
+    "Reduce desktop and terminal redraw or give the VM more CPU capacity if available."
+  ],
+  "changes_applied": false
+}

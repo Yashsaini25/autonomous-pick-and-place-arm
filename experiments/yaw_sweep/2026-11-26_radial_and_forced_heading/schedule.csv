@@ -1,0 +1,4 @@
+cycle,case,dx_mm,dy_mm,target_yaw_deg,forced_relative_yaw_deg
+1,positive corner +0.5 first,+0.97,+0.98,-1.56,+0.5
+2,positive corner +0.5 repeat,+0.97,+0.98,-1.56,+0.5
+3,positive corner +1.0,+0.97,+0.98,-1.56,+1.0

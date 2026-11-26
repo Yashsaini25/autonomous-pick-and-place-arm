@@ -444,12 +444,37 @@ Placement XY errors were 0.061 and 0.137 mm. The final saved-start
 check passed and Gazebo verified the nominal cube and both supports.
 [Feedback diagnosis, heading previews, and controls](experiments/yaw_sweep/2026-11-26_corner_heading_diagnosis/README.md)
 
+Joint 2's 41.96° cap is local pickup IK. Its URDF position range
+is −0.3491 to +0.7854 rad. The 62-point read-only radial sweep
+with the fixed support passed full aligned pickups at 155.5–159.5 mm
+for −2.50° cube yaw and 155.5–158.0 mm for −1.56°. Outward full-pass
+headroom on the sampled grid was 1.871 and 0.371 mm from the
+157.629 mm saved radius. Aligned IK extended farther than the
+full preview in both sweeps. Historical aligned-IK failures were
+all at the positive corner, where −2.20° yaw nevertheless passed IK.
+
+At the original failing corner, both approved +0.5° requested
+relative-yaw trials lifted and placed successfully. Their achieved
+relative yaw was +0.540°, maximum pad angle 1.569°, and minimum
+edge distance 5.646 mm. The +1.0° trial failed the first lift at
+0.178 mm with 2.018° pad angle and 2.564 mm edge distance, then
+completed the seated-cube recovery and reset. Thus failure can
+occur below the earlier 2.5° pad-angle benchmark.
+
+All 7,704 action-feedback callbacks were timestamped. The longest
+same-goal arm feedback gap was 0.713 s with the original 1 s
+watchdog. There were no monitor trips, speed fallbacks, or return
+replans. The final saved-start check passed with 0.000905 rad arm
+error and the cube reset to nominal. The pick support and planner
+settings were unchanged.
+[Radial, load, and forced-heading results](experiments/yaw_sweep/2026-11-26_radial_and_forced_heading/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the completed controls. The arm is at saved start and the
-cube is reset. The measured comparison changes both offset and
-selected grasp geometry. The +0.5° result at the failing corner
-is plan-only.
+Review the measured heading comparison and radial preview. The arm
+is at saved start and the cube is reset. The measured results at
+the positive corner distinguish the two tested headings under
+the same setup, with pad angle and edge distance still coupled.
