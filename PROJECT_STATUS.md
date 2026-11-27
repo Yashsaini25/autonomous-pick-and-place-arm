@@ -497,12 +497,54 @@ IK was unavailable. On the new grid, 138 screen-only passes exceeded the
 support footprint and 14 full-preview passes were rejected by the screen.
 [Grid, maps, geometry API and replay records](experiments/yaw_sweep/2026-11-27_alignment_region/README.md)
 
+## Revised geometry gate
+
+`graspable` now ranks the planner's balanced candidates that meet the
+1.6° maximum pad-angle limit and clear the open, preclosed, and contact
+states in a private MoveIt scene. The contact check allows only the two
+intentional finger–cube contacts. `pick_site` independently returns the
+saved support's footprint margin and seating result. The arm-only maps
+retain collision checks against both physical supports and the ground.
+
+The gate matched 17 of 17 measured historical outcomes, three of three
+forced-heading outcomes at their recorded headings, and 62 of 62 archived
+radial previews when combined with the footprint rule. Three scheduled
+historical cases were unobserved. The automatic candidate set omits the
+successful forced +0.5° heading at the outward corner. The combined gate
+agreed with 259 of 273 full grid previews. All 14 disagreements were full
+preview passes that the 1.6° cap rejected. Without the footprint rule,
+24 archived radial poses and 133 grid poses overhung the support despite
+passing the grasp-state gate. Unit tests and 375 replay evaluations passed
+their consistency checks.
+
+The rectangles below use sampled grid centers. Each entry gives the
+center and half-widths in radial/across millimetres.
+
+| Cube yaw | Grasp states | Grasp states and support |
+|---|---|---|
+| −2.5° | (−0.5, +1), ±(2.5, 2) | (0, 0), ±(1.5, 1) |
+| −1.56° | (−1.5, +1), ±(1, 2) | (−1, 0), ±(0.5, 1) |
+| −4.0° | (0, −1), ±(3, 2) | (0, 0), ±(1.5, 1) |
+| All three | (−1, +1), ±(1.5, 1) | (−1, 0), ±(0.5, 1) |
+
+The saved-center yaw sweep passed every half-degree sample from −5.5° to
+−1.5°. At −6° the best geometry failed the open-state collision check. At
+−1° and higher the pad-angle cap rejected the candidates. This gives a
+sampled yaw excursion of −3° to +1° from the saved −2.5° heading. The tests
+can regenerate the replay records and maps with `--report` and a fresh
+output directory.
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the fixed-support grid and the replay disagreements before choosing
-a localization-error policy. The saved center gives the greatest sampled
-full-preview margin. The smaller aligned-screen region and the two
-successful forced headings show the trade-off in requiring aligned IK.
+The alignment-guide proposal uses a chamfered, two-wall corner at the
+saved spot and directs residual play toward the positive across direction.
+At the saved center, the common sampled mask includes a one-sided band of
+±0.5 mm radially and 0 to +1 mm across. A proposed `cube_pose` replay draws
+from the tested radial, across and yaw grid values independently and
+uniformly. The existing records predict 220/273 arm-state passes and
+87/273 passes when support fit is also required. Validate the continuous
+seating envelope and the guide's collision geometry before any physical
+guide trial. This batch only ran local, plan-only checks.
