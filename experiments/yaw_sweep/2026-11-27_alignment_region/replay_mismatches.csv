@@ -1,0 +1,27 @@
+group,case,cube_yaw_deg,predicted,recorded,reason,aligned_recorded,aligned_replayed,recorded_preview_reason
+archived radial preview,-2.5 deg / 150.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 150.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 151.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 151.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 152.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 152.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 153.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 153.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 154.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 154.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 155.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 160.0 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-2.5 deg / 160.5 mm,-2.5,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 150.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 150.5 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 151.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 151.5 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 152.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 152.5 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 153.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 153.5 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 154.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 154.5 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+archived radial preview,-1.56 deg / 155.0 mm,-1.56,True,False,aligned IK and pad-angle screen passed,True,True,The cube must sit fully on the pickup support
+forced pick,positive corner +0.5 first,-1.56,False,True,aligned IK failed,False,False,
+forced pick,positive corner +0.5 repeat,-1.56,False,True,aligned IK failed,False,False,

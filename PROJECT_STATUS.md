@@ -469,12 +469,40 @@ error and the cube reset to nominal. The pick support and planner
 settings were unchanged.
 [Radial, load, and forced-heading results](experiments/yaw_sweep/2026-11-26_radial_and_forced_heading/README.md)
 
+## Plan-only alignment region
+
+The fixed-support sweep covered 273 private cube poses with radial offsets
+of −3 to +3 mm in 0.5 mm steps and across offsets of −3 to +3 mm in 1 mm
+steps. At yaw −2.5°, 81 of 91 points passed aligned IK and 35 passed the
+full pickup preview. The counts were 55 and 35 at −1.56°, and 91 and 31 at
+−4.0°. All 101 poses within the support footprint passed the full preview.
+The other 172 exceeded the existing support footprint check. After the
+sweep, the Gazebo poses, MoveIt collision scene and held joints passed
+their stability checks. The sweep only submitted plan-only requests.
+
+There were 31 full-preview positions in common across all three yaws. The
+largest centered rectangle for each yaw and for their intersection was
+3 mm radial by 2 mm across, centered at the saved XY. Its smaller half-width
+was 1 mm. Requiring the aligned-IK and 1.6° pad-angle screen as well left
+20 common positions and gave a 1 mm by 2 mm rectangle centered 1 mm inward
+at XY `(0.070014385, 0.140109679)` m. The support was fixed for both results.
+
+The geometry API reproduced the aligned IK recorded for all 20 historical
+cases and all 62 archived radial previews. It agreed with the 17 measured
+historical pick outcomes. Three scheduled cases have no measurement. The
+screen agreed with 38 of 62 archived radial full previews. The 24 differences
+all exceeded the support footprint. It agreed with the forced +1.0° trial's
+failed lift and rejected both successful forced +0.5° trials because aligned
+IK was unavailable. On the new grid, 138 screen-only passes exceeded the
+support footprint and 14 full-preview passes were rejected by the screen.
+[Grid, maps, geometry API and replay records](experiments/yaw_sweep/2026-11-27_alignment_region/README.md)
+
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
 ## Next step
 
-Review the measured heading comparison and radial preview. The arm
-is at saved start and the cube is reset. The measured results at
-the positive corner distinguish the two tested headings under
-the same setup, with pad angle and edge distance still coupled.
+Review the fixed-support grid and the replay disagreements before choosing
+a localization-error policy. The saved center gives the greatest sampled
+full-preview margin. The smaller aligned-screen region and the two
+successful forced headings show the trade-off in requiring aligned IK.
