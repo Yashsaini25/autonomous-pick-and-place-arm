@@ -570,6 +570,31 @@ The old destination intersects the table and is 58.42 mm from the
 proposed pick band. The live Gazebo and MoveIt scenes were read-only.
 [Cylinder model, methods, and maps](experiments/cylinder_sorting/2026-11-27_plan_only/README.md)
 
+## VM restart and checked return on 2026-11-29
+
+After a VM restart, the operator confirmed that `start_sim.sh` brought up
+Gazebo, activated all three controllers, started MoveIt, and restored the
+cube scene. Startup now prints numbered waiting messages for Gazebo, the
+controllers, and MoveIt, with the failure details and recovery advice
+reserved for a final timeout. ShellCheck, Bash syntax, and mocked retry
+and timeout checks passed.
+
+One approved `go_home.sh --execute` run began 0.099930 rad from saved
+start with the gripper open. It revalidated the exact 1.256 s arm
+trajectory with the gripper open and ran it on the existing arm controller.
+Peak tracking error was 0.009131 rad, below the 0.02 rad stop threshold.
+The controller reported success and the Gazebo pose monitor detected no
+displacement beyond 0.1 mm. The subsequent `status.sh` check measured
+0.000817 rad saved-start error against the 0.002 rad limit. The gripper
+remained open, with the largest absolute joint reading at 0.000195 rad.
+Gazebo and MoveIt kept the same process IDs throughout the return.
+
+| Gazebo object | World XYZ (m) | Quaternion (x, y, z, w) |
+|---|---|---|
+| `pick_cube_01` | (0.070461, 0.141004, 0.049999) | (0, 0, −0.021815, 0.999762) |
+| `pick_cube_support_01` | (0.070461, 0.141004, 0.020000) | (0, 0, 0, 1) |
+| `place_cube_support_01` | (0.135000, 0.070000, 0.020000) | (0, 0, 0, 1) |
+
 ## Next step
 
 Review a smaller pick table around the passing band or a separate

@@ -1,0 +1,15 @@
+# Metres and degrees in world. The box contains the complete arc plus 10 mm.
+# Populate only with sites that pass the audited placement/spacing checks.
+table:
+  id: sorting_pick_table
+  shape: rotated_box
+  yaw_deg: 85.0
+  center_z_m: 0.020
+  thickness_m: 0.040
+  margin_m: 0.010
+baskets:
+  # Verified individually at 170 mm radius and 20 degrees. No other
+  # passing site is 70 mm away, so live restoration is gated off.
+  red: [0.15974774553360443, 0.05814342436536368]
+  green: null
+  blue: null

@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# shellcheck source=./sim_common.sh
+source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
+
+scene=cube
+headless=0
+skip_scene=0
+force=0
+dry=0
+while (( $# )); do
+    case $1 in
+        --headless) headless=1 ;;
+        --no-scene) skip_scene=1 ;;
+        --force) force=1 ;;
+        --dry-run) dry=1 ;;
+        --scene)
+            (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
+            scene=$2
+            shift ;;
+        --help|-h)
+            printf 'Usage: %s [--headless] [--no-scene] [--scene cube|cylinder] [--force] [--dry-run]\n' "$0"
+            exit 0 ;;
+        *) fail "Unknown option $1. Run start_sim.sh --help." ;;
+    esac
+    shift
+done
+[[ $scene == cube || $scene == cylinder ]] || fail "Unknown scene '$scene'. Choose cube or cylinder."
+log_begin start-sim
+
+if (( dry )); then
+    printf '%s\n' "Would source $ROS_SETUP and $ROOT/install/local_setup.bash." \
+        'Would refuse duplicate Gazebo, MoveIt or controller processes unless --force is present.' \
+        'Would start the server with: gz sim -s -r empty.sdf'
+    if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
+    printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers." \
+        'Would run: ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false'
+    if (( skip_scene )); then printf '%s\n' 'Would leave the user scene empty.'
+    else printf 'Would restore the %s scene after MoveIt responds.\n' "$scene"; fi
+    exit 0
+fi
+
+source_workspace
+cd -- "$ROOT"
+exec 9>"$LOG_ROOT/sim.lock"
+flock -n 9 || fail "Another startup or shutdown is running. Wait for it to finish."
+existing=$(running_sim)
+if [[ -n $existing ]] && (( ! force )); then
+    printf '%s\n' "$existing"
+    fail "Simulation or controller processes already exist. Run scripts/status.sh, then stop the old session before starting another."
+fi
+if (( ! force )); then
+    if timeout 8s ros2 node list --no-daemon 2>/dev/null | grep -E '^/(move_group|controller_manager)$'; then
+        fail "The ROS graph already has a controller manager or MoveIt. Run scripts/status.sh and use the existing session."
+    fi
+fi
+if (( ! skip_scene )) && [[ $scene == cylinder ]]; then
+    python3 "$SCRIPTS/restore_cylinder_scene.py" --check-config ||
+        fail "The cylinder layout is incomplete. Use --scene cube or --no-scene until basket sites are validated."
+fi
+
+available=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+if (( available < 1572864 )); then
+    printf '%s\n' 'Warning: Available memory is below 1.5 GiB. Close unused VM applications if startup stalls.'
+fi
+
+robot_share=$(ros2 pkg prefix --share six_dof_robot_description) ||
+    fail "The robot description package is missing. Rebuild and source the workspace."
+resource_parent=$(dirname -- "$robot_share")
+GZ_SIM_RESOURCE_PATH="$resource_parent${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
+export GZ_SIM_RESOURCE_PATH
+
+state_dir=$LOG_ROOT/sim-processes
+mkdir -p -- "$state_dir"
+manifest=$state_dir/$timestamp.tsv
+: > "$manifest"
+
+spawn() {
+    local name=$1 pid tick pgid i
+    shift
+    # Close the startup lock descriptor in the long-lived children.
+    setsid "$@" 9>&- > "$LOG_ROOT/$timestamp-$name.log" 2>&1 < /dev/null &
+    pid=$!
+    for ((i=0; i<30; i++)); do
+        pgid=$(ps -o pgid= -p "$pid" | tr -d ' ') || true
+        if [[ $pgid == "$pid" ]] && tick=$(owned_start_tick "$pid"); then
+            printf '%s\t%s\t%s\n' "$name" "$pid" "$tick" >> "$manifest"
+            printf 'Started %s, PID %s.\n' "$name" "$pid"
+            return
+        fi
+        sleep .05
+    done
+    fail "$name failed to start as an owned process. Check $LOG_ROOT/$timestamp-$name.log and use scripts/stop_sim.sh."
+}
+
+spawn gazebo-server gz sim -s -r empty.sdf
+wait_for_probe gazebo 75 Gazebo || fail "Gazebo did not respond. Read its server log, then run scripts/stop_sim.sh before retrying."
+if (( ! headless )); then spawn gazebo-client gz sim -g; fi
+spawn robot-stack ros2 launch "$SCRIPTS/split_gazebo_robot.launch.py"
+wait_for_probe controllers 150 'all three controllers' || fail "The three controllers did not become active. Read the robot-stack and server logs and stop this session before retrying."
+spawn moveit ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false
+wait_for_probe moveit 100 'MoveIt services' || fail "MoveIt did not become reachable. Read the MoveIt log and stop this session before retrying."
+
+if (( ! skip_scene )); then
+    if [[ $scene == cube ]]; then
+        python3 "$ROOT/experiments/yaw_sweep/restore_scene.py" ||
+            fail "The cube scene restore failed. Run scripts/status.sh and inspect the messages above before retrying."
+    else
+        python3 "$SCRIPTS/restore_cylinder_scene.py" ||
+            fail "The cylinder scene restore failed. Run scripts/status.sh and inspect the messages above before retrying."
+    fi
+    printf 'The %s objects were restored.\n' "$scene"
+else
+    printf 'Scene restore was skipped.\n'
+fi
+printf '%s\n' 'Gazebo, all three controllers, and MoveIt are ready. MoveIt trajectory execution is disabled.' \
+    'Run scripts/status.sh to inspect the scene or scripts/stop_sim.sh to shut down these processes.'
