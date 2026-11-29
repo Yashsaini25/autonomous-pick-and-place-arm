@@ -1,0 +1,49 @@
+{
+  "world_ids": [
+    "ground_plane",
+    "pick_cube_01",
+    "pick_cube_support_01",
+    "place_cube_support_01"
+  ],
+  "table_center_m": [
+    0.05179166192321105,
+    0.12503613263285832
+  ],
+  "angle_deg": 67.5,
+  "full_dimensions_m": [
+    0.16892398363131805,
+    0.35320840292231875,
+    0.04
+  ],
+  "full_table": {
+    "counts": {},
+    "first": {}
+  },
+  "largest_checked_scale": 16.0,
+  "first_colliding_scale": null,
+  "largest_checked_dimensions_m": [
+    2.702783738101089,
+    5.6513344467571,
+    0.04
+  ],
+  "just_over_limit": null,
+  "positive_control": {
+    "counts": {
+      "saved start": 1,
+      "saved transit": 1860
+    },
+    "first": {
+      "saved start": {
+        "sample": 0,
+        "contact_count": 13
+      },
+      "saved transit": {
+        "sample": 1,
+        "contact_count": 13
+      }
+    }
+  },
+  "checked_states": 1861,
+  "available_mib": 2445.734375,
+  "shared_world_stable": true
+}

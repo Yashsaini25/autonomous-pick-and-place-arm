@@ -4,6 +4,13 @@ Read this file when resuming the project in a fresh session. Before each
 authorized push, update the verified results, the remaining work, and the
 next step. Use Git history for the full list of changes.
 
+## Current goal
+
+Build a simulated autonomous sorting demo. The arm picks upright colored
+cylinders from sampled positions and places them at color-matched
+destinations. The archived cube studies remain the reference for the
+collision and contact methods. The cube alignment-guide proposal is on hold.
+
 ## Working in Gazebo
 
 - The project uses ROS 2 Lyrical, Gazebo, MoveIt 2, and ros2_control. The
@@ -537,14 +544,36 @@ output directory.
 The restore command and SDF provenance are in the
 [scene restore notes](experiments/yaw_sweep/2026-11-24_scene_restore/README.md).
 
+## Cylinder sorting batch 1
+
+The 20 mm diameter, 20 mm high cylinder retains the cube's 20 g mass
+and surface parameters. Its principal inertias are 1.166667 × 10⁻⁶,
+1.166667 × 10⁻⁶ and 1.000000 × 10⁻⁶ kg·m². The private table top was
+at z = 40 mm. The 168.924 × 353.208 mm footprint cleared the saved
+start and transit over 1,861 samples. The same table at 16× the planar
+dimensions and unchanged height also cleared those samples. No horizontal
+size limit was found in the tested range.
+
+Of 506 pickup sites, 349 met the grasp IK criteria and 106 completed all
+preview stages. The failures were 156 reach/yaw failures, one cap-only IK
+failure at 100 mm and 20°, 229 descent failures, and 14 initial-lift
+failures. The successful balanced offsets were 0.00498–0.00778 mm toward
+finger 1, obtained from the finite pad–cylinder contact geometry. The
+pilot's first-contact gaps were within 0.000011 mm of zero and its
+minimum cylinder-to-table gap during the extra lift was 4.774 mm.
+
+The proposed pick band is 140–155 mm in radial distance and 50–120° in
+azimuth. It has 60 passing sample points over 2,703.1 mm² and a 5 mm
+margin to the nearest failed sample. All 506 place sites were rejected
+at the table–basket fixture check, before any carry or descent plan.
+The old destination intersects the table and is 58.42 mm from the
+proposed pick band. The live Gazebo and MoveIt scenes were read-only.
+[Cylinder model, methods, and maps](experiments/cylinder_sorting/2026-11-27_plan_only/README.md)
+
 ## Next step
 
-The alignment-guide proposal uses a chamfered, two-wall corner at the
-saved spot and directs residual play toward the positive across direction.
-At the saved center, the common sampled mask includes a one-sided band of
-±0.5 mm radially and 0 to +1 mm across. A proposed `cube_pose` replay draws
-from the tested radial, across and yaw grid values independently and
-uniformly. The existing records predict 220/273 arm-state passes and
-87/273 passes when support fit is also required. Validate the continuous
-seating envelope and the guide's collision geometry before any physical
-guide trial. This batch only ran local, plan-only checks.
+Review a smaller pick table around the passing band or a separate
+destination area. Either layout needs a new private placement preview
+and three mutually separated basket sites before the color mapping can
+be assigned. The seeded pose and color sampler is proposed in the
+cylinder study. Batch 2 awaits approval.

@@ -1,0 +1,26 @@
+{
+  "pickup_counts": {
+    "IK cap": 1,
+    "reach": 156,
+    "40 mm descent": 229,
+    "pass": 106,
+    "initial 5 mm lift": 14
+  },
+  "pick_grid_complete": true,
+  "pick_region": {
+    "radius_mm": [
+      140,
+      155
+    ],
+    "azimuth_deg": [
+      50,
+      120
+    ],
+    "area_mm2": 2703.0786790262177,
+    "passing_grid_points": 60,
+    "failing_grid_margin_mm": 5.0
+  },
+  "basket_grid_geometrically_blocked": 506,
+  "existing_destination_table_separation_mm": -40.0,
+  "existing_destination_pick_region_distance_mm": 58.4208671430043
+}

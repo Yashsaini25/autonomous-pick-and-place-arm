@@ -1,0 +1,19 @@
+{
+  "arm_rad": [
+    0.21972113866715295,
+    0.7020975036305308,
+    0.8366227047204555,
+    0.38218019247935386,
+    0.6752343138410456
+  ],
+  "first_contact_gaps_mm": [
+    1.312697924318873e-06,
+    -1.0063689744391202e-05
+  ],
+  "first_contact_offset_toward_finger_1_mm": 0.005604394879826462,
+  "inner_face_centroid_offset_toward_finger_1_mm": -0.21489050319173364,
+  "gaps_with_1p5_mm_toward_finger_1_at_same_aperture_mm": [
+    -1.494397946678277,
+    1.4941460269393396
+  ]
+}
