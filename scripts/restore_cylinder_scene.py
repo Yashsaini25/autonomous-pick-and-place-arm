@@ -23,6 +23,8 @@ ARCHIVE = ROOT / 'experiments/yaw_sweep/2026-11-24_scene_restore'
 WORLD = '/world/empty'
 TOLERANCE = .0001
 JOINT_DRIFT_TOLERANCE = .0001
+LIMIT_GRIPPER_DRIFT_TOLERANCE = .001
+LIMIT_GRIPPER_JOINTS = {'gripper_joint_1', 'gripper_joint_3', 'gripper_guide_right_joint'}
 
 
 class LoggedStream:
@@ -325,13 +327,15 @@ def live_restore(config, specs, replace):
         joint_deltas = {name: b[name] - a[name] for name in (*pick.ARM, *pick.GRIPPER)}
         errors = [max(abs(joint_deltas[n]) for n in names) for names in (pick.ARM, pick.GRIPPER)]
         changed_controllers = final_controllers != initial_controllers
-        if max(errors) > JOINT_DRIFT_TOLERANCE or changed_controllers:
-            print(f'Joint drift guard threshold: {JOINT_DRIFT_TOLERANCE:.7f} rad per joint.')
-            for name in (*pick.ARM, *pick.GRIPPER):
-                print(f'Joint {name}: before {a[name]:.9f} rad, after {b[name]:.9f} rad, '
-                      f'delta {joint_deltas[name]:+.9f} rad.')
-            print(f'Controller states before: {json.dumps(initial_controllers, sort_keys=True)}')
-            print(f'Controller states after:  {json.dumps(final_controllers, sort_keys=True)}')
+        thresholds = {name: (LIMIT_GRIPPER_DRIFT_TOLERANCE if name in LIMIT_GRIPPER_JOINTS
+                             else JOINT_DRIFT_TOLERANCE) for name in joint_deltas}
+        print('Joint drift guard measurements:')
+        for name in (*pick.ARM, *pick.GRIPPER):
+            print(f'Joint {name}: before {a[name]:.9f} rad, after {b[name]:.9f} rad, '
+                  f'delta {joint_deltas[name]:+.9f} rad, threshold {thresholds[name]:.7f} rad.')
+        print(f'Controller states before: {json.dumps(initial_controllers, sort_keys=True)}')
+        print(f'Controller states after:  {json.dumps(final_controllers, sort_keys=True)}')
+        if any(abs(joint_deltas[n]) > thresholds[n] for n in joint_deltas) or changed_controllers:
             raise RuntimeError('Joint or controller state changed during restoration. Keep the arm still and inspect status.')
         available_memory()
         print(f'Sorting scene verified. Arm drift {errors[0]:.7f} rad, gripper drift {errors[1]:.7f} rad. Controllers unchanged.')

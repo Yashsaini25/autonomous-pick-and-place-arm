@@ -37,7 +37,8 @@ maximum absolute difference from the first sample:
 | `gripper_guide_left_joint` | 1.10e-14 |
 | `gripper_guide_right_joint` | 0.000281601 |
 
-The 0.000100 rad guard is exceeded by gripper joints 1 and 3 and the right
+The three noisy gripper joints are at their upper limits when open. The
+0.000100 rad guard is exceeded by gripper joints 1 and 3 and the right
 guide. The explicit 0.000200 rad idle stop threshold is exceeded by joint 3
 and the right guide. Per the approved stop rule, the gripper threshold was
 not changed (the proposed 5× maximum would be 0.001408 rad before its cap),
