@@ -10,10 +10,11 @@ table:
 bin:
   floor_z_m: 0.026
   yaw_deg:
-    red: -10.0
-    green: -10.0
+    red: 0.0
+    green: 0.0
+    blue: 0.0
 baskets:
-  # Both sites pass carry and opening checks with the full layout present.
-  red: [0.1400592448119149, 0.03752876153986551]
-  green: [0.17202192930068827, 0.12045105163371966]
-  blue: null
+  # Combined private carry and opening previews passed at all three sites.
+  red: [-0.1362554300139567, 0.04959292078222199]
+  green: [0.13522961568046957, 0.036234666314352904]
+  blue: [-0.1414213562373095, 0.14142135623730953]

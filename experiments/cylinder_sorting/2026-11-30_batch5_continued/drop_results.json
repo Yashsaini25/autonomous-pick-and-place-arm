@@ -1,0 +1,155 @@
+{
+  "trials": [
+    {
+      "bin": "sorting_bin_red",
+      "offset_mm": [
+        0.0,
+        0.0
+      ],
+      "final_xyz_m": [
+        -0.1362554300139567,
+        0.04959292078222199,
+        0.03599914896613878
+      ],
+      "final_quaternion_xyzw": [
+        -2.2717740729617317e-18,
+        -3.202072312484126e-18,
+        -1.1612933749398462e-18,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 20.000000000000004,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 63,
+      "simulated_duration_s": 1.0150000000000006,
+      "maximum_sample_interval_s": 0.018000000000000682
+    },
+    {
+      "bin": "sorting_bin_red",
+      "offset_mm": [
+        10.0,
+        0.0
+      ],
+      "final_xyz_m": [
+        -0.1262554300139567,
+        0.04959292078222199,
+        0.03599914900598672
+      ],
+      "final_quaternion_xyzw": [
+        1.3906753587099634e-17,
+        -4.7922293002568736e-18,
+        2.2818751253959883e-18,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 9.999999999999993,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 67,
+      "simulated_duration_s": 1.027000000000001,
+      "maximum_sample_interval_s": 0.018000000000000682
+    },
+    {
+      "bin": "sorting_bin_red",
+      "offset_mm": [
+        -10.0,
+        0.0
+      ],
+      "final_xyz_m": [
+        -0.14625543001395672,
+        0.04959292078222199,
+        0.03599914900253882
+      ],
+      "final_quaternion_xyzw": [
+        5.538818331268833e-18,
+        6.07407513587937e-18,
+        -2.4326139541800876e-18,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 9.999999999999993,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 65,
+      "simulated_duration_s": 1.0180000000000007,
+      "maximum_sample_interval_s": 0.018000000000000682
+    },
+    {
+      "bin": "sorting_bin_red",
+      "offset_mm": [
+        0.0,
+        10.0
+      ],
+      "final_xyz_m": [
+        -0.1362554300139567,
+        0.05959292078222199,
+        0.03599914900075499
+      ],
+      "final_quaternion_xyzw": [
+        -9.129794512865916e-18,
+        6.253189412068163e-18,
+        -3.264516401281117e-18,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 10.0,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 61,
+      "simulated_duration_s": 1.0030000000000001,
+      "maximum_sample_interval_s": 0.018000000000000682
+    },
+    {
+      "bin": "sorting_bin_red",
+      "offset_mm": [
+        0.0,
+        -10.0
+      ],
+      "final_xyz_m": [
+        -0.1362554300139567,
+        0.039592920782221985,
+        0.035999149009321135
+      ],
+      "final_quaternion_xyzw": [
+        3.424403142213158e-18,
+        -3.987523110260935e-18,
+        -1.4169834344867165e-18,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 10.0,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 61,
+      "simulated_duration_s": 1.0039999999999978,
+      "maximum_sample_interval_s": 0.018000000000000682
+    },
+    {
+      "bin": "sorting_bin_green",
+      "offset_mm": [
+        0.0,
+        0.0
+      ],
+      "final_xyz_m": [
+        0.13522961568046957,
+        0.036234666314352904,
+        0.03599914901200478
+      ],
+      "final_quaternion_xyzw": [
+        1.782947160288251e-17,
+        1.366133684283943e-17,
+        -3.4713921368099994e-19,
+        1.0
+      ],
+      "settled": true,
+      "contained": true,
+      "nearest_sampled_wall_gap_mm": 20.000000000000004,
+      "wall_bounce": "no wall approach in pose samples",
+      "sample_count": 62,
+      "simulated_duration_s": 1.0060000000000002,
+      "maximum_sample_interval_s": 0.018000000000000682
+    }
+  ],
+  "pick_pose_restored": false
+}

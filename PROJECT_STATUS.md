@@ -11,6 +11,43 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 5 continuation, 2026-12-01
+
+The corrected per-joint restore guard was committed and pushed as `1f2f40c`.
+The private 0° bin analysis evaluated 198,011 compatible triples among 190
+eligible full-preview sites. It selected red (145 mm, 160°), green (140 mm,
+15°), and blue (200 mm, 135°), minimizing the maximum absolute joint 2
+release moment at 1.044373 N·m. All three full-layout carry/opening
+previews and all three seeded-pickup release previews passed. Table gaps
+are 30.691, 24.428, and 17.017 mm; saved-arm clearance bounds are 42.891,
+40.859, and 90.469 mm; bin gaps are 201.485, 21.828, and 209.625 mm.
+The layout YAML was updated to these sites and 0° yaw.
+
+All 60 sampled pickup positions passed private pickup previews. Maximum
+absolute URDF gravity moments over that grid were 0.912745 N·m at joint 2
+and 0.046473 N·m at joint 3 at descent, and 0.837917 and 0.070819 N·m
+at carry. These are sampled model estimates; the continuous region and the
+physical arm's masses are not established by the data. During the sweep,
+the minimum logged available memory was 2,331.7 MiB.
+
+The registered stop command removed stale entries and exited successfully.
+Headless cylinder startup restored all five objects with independent Gazebo
+and MoveIt pose readbacks within 0.1 mm; saved start was collision-free.
+The guard passed: zero reported arm drift, maximum gripper drift 0.000250362
+rad, and unchanged active controllers. Startup initialized the arm at zero,
+0.099930 rad from saved start.
+
+The cylinder-only drop test completed five red-bin drops and one green-bin
+center drop; all six settled inside, with no wall approach in pose samples.
+Gazebo did not confirm the subsequent green +10 mm `set_pose` request, so
+the test stopped. A later read-only status showed the request did take
+effect: the cylinder is in the green bin at (0.145230, 0.036235, 0.035999)
+m. MoveIt still has the pick-pose cylinder, since restore/sync did not run.
+All controllers are active; the arm remains 0.099930 rad from saved start,
+and the gripper is open. Keep the scene still and reconcile Gazebo/MoveIt
+before any motion or further drops. No home, pick cycle, or default changes
+were attempted. See the Batch 5 continuation experiment folder for records.
+
 ## Batch 5 stop point (2026-11-30)
 
 Batch 4 commit `11cbe2a` was pushed to `origin/main`. `scripts/stop_sim.sh`
@@ -786,9 +823,7 @@ drop or motion testing.
 
 ## Next step
 
-The idle trace exceeded the 0.000200 rad stop limit on two gripper joints.
-Keep the current cylinder scene still and do not change the gripper guard
-or resume site selection, restart, drop testing, or motion until this idle
-variation is reviewed. Batch 4 commit `11cbe2a` is pushed. Batch 5 contains
-only the stale-registry fix, idle trace, and status update; obtain approval
-before pushing those changes.
+Keep the scene still after the unconfirmed set_pose request. Gazebo reports
+the cylinder in the green bin and MoveIt retains its original pick pose.
+Reconcile and verify both scenes before considering any further drops or
+motion. The Batch 5 continuation changes require approval before pushing.
