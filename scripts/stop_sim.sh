@@ -20,15 +20,23 @@ fi
 incomplete=0
 for file in "${files[@]}"; do
     manifest_ok=1
+    remaining_entries=()
     while IFS=$'\t' read -r name pid tick; do
         [[ -n $name ]] || continue
         current=$(owned_start_tick "$pid" || true)
-        if [[ $current != "$tick" || -z $current ]]; then
-            if [[ $pid =~ ^[0-9]+$ ]] && kill -0 -- "-$pid" 2>/dev/null; then
-                printf '%s\n' "Cannot verify the owner of process group $pid for $name. Inspect it with ps before stopping it manually."
-                manifest_ok=0
+        if [[ -z $current ]]; then
+            if (( dry )); then
+                printf 'Would remove stale registry entry for %s: registered PID %s is gone.\n' "$name" "$pid"
             else
-                printf '%s already exited.\n' "$name"
+                printf 'Removing stale registry entry for %s: registered PID %s is gone.\n' "$name" "$pid"
+            fi
+            continue
+        fi
+        if [[ $current != "$tick" ]]; then
+            if (( dry )); then
+                printf 'Would remove stale registry entry for %s: PID %s has a different start time.\n' "$name" "$pid"
+            else
+                printf 'Removing stale registry entry for %s: PID %s has a different start time.\n' "$name" "$pid"
             fi
             continue
         fi
@@ -46,10 +54,19 @@ for file in "${files[@]}"; do
             if kill -0 -- "-$pid" 2>/dev/null; then
                 printf '%s\n' "$name exceeded the shutdown timeout. Inspect process group $pid and its log before stopping it manually."
                 manifest_ok=0
+                remaining_entries+=("$name"$'\t'"$pid"$'\t'"$tick")
             fi
         fi
     done < <(tac -- "$file")
-    if (( ! dry && manifest_ok )); then rm -- "$file"; fi
+    if (( ! dry )); then
+        if (( ${#remaining_entries[@]} == 0 )); then
+            rm -- "$file"
+        else
+            replacement=$file.tmp.$$
+            printf '%s\n' "${remaining_entries[@]}" > "$replacement"
+            mv -- "$replacement" "$file"
+        fi
+    fi
     if (( ! manifest_ok )); then incomplete=1; fi
 done
 (( ! incomplete )) || fail "Some process groups remain or could not be verified. Run scripts/status.sh and check the log."

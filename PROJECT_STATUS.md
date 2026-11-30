@@ -11,6 +11,48 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Batch 5 stop point (2026-11-30)
+
+Batch 4 commit `11cbe2a` was pushed to `origin/main`. `scripts/stop_sim.sh`
+was edited so a registered PID that is gone or has a different start time
+is reported as stale and removed from the manifest instead of causing an
+error because a process-group number happens to exist. The fix has not yet
+been exercised against the live scene.
+
+The approved read-only idle trace sampled `/joint_states` at 10 Hz for 60 s,
+with 600 samples and a maximum message age of 13.4 ms. Excursion is the
+maximum absolute difference from the first sample:
+
+| Joint | Maximum idle excursion (rad) |
+|---|---:|
+| `joint_1` | 1.98e-17 |
+| `joint_2` | 1.21e-16 |
+| `joint_3` | 2.69e-16 |
+| `joint_4` | 6.39e-15 |
+| `joint_5` | 5.81e-17 |
+| `gripper_joint_1` | 0.000164427 |
+| `gripper_joint_2` | 4.13e-14 |
+| `gripper_joint_3` | 0.000228258 |
+| `gripper_joint_4` | 3.89e-14 |
+| `gripper_guide_left_joint` | 1.10e-14 |
+| `gripper_guide_right_joint` | 0.000281601 |
+
+The 0.000100 rad guard is exceeded by gripper joints 1 and 3 and the right
+guide. The explicit 0.000200 rad idle stop threshold is exceeded by joint 3
+and the right guide. Per the approved stop rule, the gripper threshold was
+not changed (the proposed 5× maximum would be 0.001408 rad before its cap),
+and Batch 5 stopped before site selection, YAML edits, restart, drop test,
+or motion. The cylinder scene was left idle and unchanged. The trace is in
+`experiments/cylinder_sorting/2026-11-30_batch5/idle_joint_trace.csv`.
+
+An earlier valid saved-start status check measured arm error 0.000866 rad.
+Its open-gripper readings, in order `gripper_joint_1`, `gripper_joint_2`,
+`gripper_joint_3`, `gripper_joint_4`, left guide, right guide, were
+−0.000093221, −4.95e-11, −0.000086189, −4.86e-11, −1.75e-11, and
+−0.000015521 rad. A prior checked return is recorded with 0.000817 rad
+saved-start error and a largest absolute open-gripper reading of 0.000195
+rad; its per-joint vector was not preserved in that project note.
+
 ## Latest state (2026-11-30, Batch 4)
 
 The headless cylinder startup spawned and synchronized the pick table, red
@@ -743,8 +785,9 @@ drop or motion testing.
 
 ## Next step
 
-Keep the current cylinder scene still. The startup readbacks agree, but the
-restore guard stopped on small open-gripper drift and the arm is 0.099930
-rad from saved start. Do not perform drop tests or an arm cycle until the
-guard behavior and saved-start initialization are explicitly reviewed.
-The Batch 4 changes are local and committed; obtain approval before pushing.
+The idle trace exceeded the 0.000200 rad stop limit on two gripper joints.
+Keep the current cylinder scene still and do not change the gripper guard
+or resume site selection, restart, drop testing, or motion until this idle
+variation is reviewed. Batch 4 commit `11cbe2a` is pushed. Batch 5 contains
+only the stale-registry fix, idle trace, and status update; obtain approval
+before pushing those changes.
