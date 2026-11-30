@@ -11,6 +11,83 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state (2026-11-30, Batch 4)
+
+The headless cylinder startup spawned and synchronized the pick table, red
+and green bins, and seeded red cylinder. Gazebo and MoveIt returned matching
+poses and MoveIt found the saved start collision-free. Startup then stopped
+at the unchanged 0.000100 rad per-joint no-drift guard: the arm was unchanged,
+but three near-open gripper joints shifted by 0.000103925–0.000112720 rad.
+Controller states remained active and unchanged. Per the stop rule, no drop
+test or arm cycle followed. The scene remains live; the last status read
+shows 0.099930 rad saved-start arm error because a fresh simulator start
+initialized the arm at zero, and all gripper joints remain near zero/open.
+The cylinder scene did not pass the clean-start condition, so the YAML sites,
+startup defaults, status output, and README commands were not changed.
+
+The Batch 4 private map contains 891 unique points over radii 100–230 mm and
+azimuths 0–160°: 506 reused Batch 3 points and 385 newly evaluated points.
+It records 349 complete preview passes, 495 table-footprint overlaps, 26
+release IK failures, 21 carry/opening validation failures, and no pickup-cap
+only failures. The CSV has per-point IK, residual, joint 2, clearance, cap,
+and reason fields; the heatmap is beside it in the batch folder. Static
+URDF gravity moments were recovered for all 190 sites that passed the full
+preview and map clearance filters. The best alternative pair after checking
+the actual −10° bin yaw is (140 mm, 5°) and (145 mm, 155°); their bin gap is
+205.289 mm, table gaps are 43.052 and 23.134 mm, and saved-start arm
+clearances are 40.781 and 45.625 mm. Their sum of absolute joint 2 and 3
+moments is 1.7593 N·m, versus 2.3339 N·m for the current red/green sites.
+An exact-clearance three-bin example also fits: (150 mm, 0°), (160 mm,
+155°), and (190 mm, 30°). The map previews the release postures at its
+recorded bin yaw; alternate-yaw carry paths were not re-previewed. See
+`experiments/cylinder_sorting/2026-11-30_batch4_extended/` for the raw map,
+CSV, heatmap, moment table, clearance checks, and memory logs.
+
+During Batch 4's approved live restart, the independent Gazebo/MoveIt pose
+checks passed at 0.1 mm tolerance. The restore guard reported arm joint
+deltas of zero, gripper joint deltas of +0.000112720 (joint 1), +0.000109557
+(joint 3), and +0.000103925 rad (right guide); all other reported deltas
+were effectively zero. The threshold is 0.0001000 rad per joint. Controller
+state maps were identical. Final readback poses were: table
+(0.011752, 0.134328, 0.020000) m, yaw 85°; red bin
+(0.140059, 0.037529, 0) m, yaw −10°; green bin
+(0.172022, 0.120451, 0) m, yaw −10°; cylinder
+(−0.017196, 0.139312, 0.049999) m, yaw 0°. No objects were dropped and no
+motion was run. A previous stop attempt reported an unverified stale
+robot-stack process-group entry; process inspection found the old PIDs gone.
+The new session is currently running and should be inspected with
+`scripts/status.sh` before any further operation.
+
+The earlier restore transcript was stamped 2026-11-30 12:19:06 UTC
+(17:49:06 IST); the current kernel boot began at 17:57:41 IST, 8 min 35 s
+later. The post-reboot startup log confirms that the then-current scene was
+the default cube. The restore's `/tmp` log was removed by the VM restart,
+and its saved transcript contains only a generic joint/controller guard
+message, so that earlier run's changed joint, before/after values, and
+controller delta cannot be recovered. Its in-call object readbacks matched
+and MoveIt reported the saved start collision-free. The current bin sites
+are at least 40 mm from the saved arm; object contact with the arm is
+therefore unlikely. A simulator stall remains possible but is not evidenced
+by the available log. The previous-boot journal query found no OOM killer
+or memory-cgroup kill record (only `systemd-oomd.socket` starting). At the
+diagnostic sample the VM had 5,386.7 MiB total RAM, 4 GiB swap with about
+11 MiB in use, and about 2.4 GiB available. The largest process RSS values
+were Ptyxis 556 MiB, GNOME Shell 449 MiB, Codex 330 MiB, Gazebo 195 MiB,
+and MoveIt 173 MiB. Absence of a journal record cannot rule out an event
+whose journal was lost during the crash.
+
+For reference, the earlier Batch 2 placement map had 21 full previews in
+506 points (384 table overlaps, 66 upright IK failures, 35 descent
+failures). Thirteen passing sites met individual geometry and arm rules,
+but the maximum compatible set was one. Its red site was (170 mm, 20°),
+at world (159.748, 58.143) mm, with 85 mm pick-region distance and a
+72.891 mm saved-arm clearance lower bound. The old destination intersected
+the reduced table by 3.019 mm. The table is 60.319 × 197.809 × 40 mm,
+centered at (11.752, 134.328, 20) mm, yaw 85°. The seeded sampler's
+repeatability, membership and 30,000-draw distribution checks passed. The
+restore dry run and script dry runs passed; the Batch 2 live cylinder step
+was skipped because a second validated basket site did not yet exist.
+
 ## Working in Gazebo
 
 - The project uses ROS 2 Lyrical, Gazebo, MoveIt 2, and ros2_control. The
@@ -666,8 +743,8 @@ drop or motion testing.
 
 ## Next step
 
-Reconcile why the live restore readbacks and the subsequent status check
-reported different Gazebo and MoveIt scenes. The current read-only
-status shows the cube scene and a 0.099930 rad saved-start error. Do not
-run cylinder drop trials or a motion cycle until the live scene and
-saved-start state are verified.
+Keep the current cylinder scene still. The startup readbacks agree, but the
+restore guard stopped on small open-gripper drift and the arm is 0.099930
+rad from saved start. Do not perform drop tests or an arm cycle until the
+guard behavior and saved-start initialization are explicitly reviewed.
+The Batch 4 changes are local and committed; obtain approval before pushing.

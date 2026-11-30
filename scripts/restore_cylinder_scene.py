@@ -22,6 +22,7 @@ import bin_geometry as bins
 ARCHIVE = ROOT / 'experiments/yaw_sweep/2026-11-24_scene_restore'
 WORLD = '/world/empty'
 TOLERANCE = .0001
+JOINT_DRIFT_TOLERANCE = .0001
 
 
 class LoggedStream:
@@ -320,8 +321,17 @@ def live_restore(config, specs, replace):
             raise RuntimeError('MoveIt reports a collision at saved start after sync. Keep the arm still and inspect the scene.')
         print('MoveIt reported a valid saved start with no collisions.')
         a, b = pick.joint_values(before.robot_state), pick.joint_values(after.robot_state)
-        errors = [max(abs(a[n]-b[n]) for n in names) for names in (pick.ARM, pick.GRIPPER)]
-        if max(errors) > .0001 or controller_states(node) != initial_controllers:
+        final_controllers = controller_states(node)
+        joint_deltas = {name: b[name] - a[name] for name in (*pick.ARM, *pick.GRIPPER)}
+        errors = [max(abs(joint_deltas[n]) for n in names) for names in (pick.ARM, pick.GRIPPER)]
+        changed_controllers = final_controllers != initial_controllers
+        if max(errors) > JOINT_DRIFT_TOLERANCE or changed_controllers:
+            print(f'Joint drift guard threshold: {JOINT_DRIFT_TOLERANCE:.7f} rad per joint.')
+            for name in (*pick.ARM, *pick.GRIPPER):
+                print(f'Joint {name}: before {a[name]:.9f} rad, after {b[name]:.9f} rad, '
+                      f'delta {joint_deltas[name]:+.9f} rad.')
+            print(f'Controller states before: {json.dumps(initial_controllers, sort_keys=True)}')
+            print(f'Controller states after:  {json.dumps(final_controllers, sort_keys=True)}')
             raise RuntimeError('Joint or controller state changed during restoration. Keep the arm still and inspect status.')
         available_memory()
         print(f'Sorting scene verified. Arm drift {errors[0]:.7f} rad, gripper drift {errors[1]:.7f} rad. Controllers unchanged.')
