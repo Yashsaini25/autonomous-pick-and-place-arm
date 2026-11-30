@@ -570,6 +570,35 @@ The old destination intersects the table and is 58.42 mm from the
 proposed pick band. The live Gazebo and MoveIt scenes were read-only.
 [Cylinder model, methods, and maps](experiments/cylinder_sorting/2026-11-27_plan_only/README.md)
 
+## Cylinder sorting batch 2
+
+The corrected table covers the passing pick arc plus 10 mm of padding
+on each side of its rotated bounding box. It is 60.319 × 197.809 × 40 mm
+at world (11.752, 134.328, 20) mm and yaw 85°. The revalidated source
+pickup is at 155 mm radius and 65° azimuth. The private place preview
+found 21 full passes over 506 grid points, with 384 table overlaps,
+66 upright IK failures, and 35 descent failures. Some paths required a
+shorter checked descent after the carry from the full 25 mm pickup lift.
+
+Thirteen passing sites each meet the 70 mm center-to-pick-region and
+40 mm basket-to-saved-arm rules. The widest passing pair is only
+32.88 mm apart. The retained red candidate at (159.748, 58.143) mm
+is 85.00 mm from the pick region and at least 72.89 mm from the arm.
+The old destination intersects the smaller table and is only 58.42 mm
+from the pick region. The live restore condition was not met. Gazebo and
+MoveIt stayed on the cube scene with the three controllers active.
+
+The new scripts support split Gazebo server and client startup, owned-PID
+shutdown, read-only status, a separately invoked checked return, and
+configuration-driven cylinder restore. ShellCheck and dry runs passed.
+The read-only status check reported 0.000905 rad arm error at saved
+start. The seeded sampler passed its repeatability, membership, and
+30,000-draw distribution tests. No simulator process was started for
+testing. Live startup, shutdown, cylinder restore, and controller motion
+await separate tests.
+[Reduced-table placement maps](experiments/cylinder_sorting/2026-11-29_place_and_startup/README.md)
+[Beginner startup guide](scripts/README.md)
+
 ## VM restart and checked return on 2026-11-29
 
 After a VM restart, the operator confirmed that `start_sim.sh` brought up
@@ -595,10 +624,50 @@ Gazebo and MoveIt kept the same process IDs throughout the return.
 | `pick_cube_support_01` | (0.070461, 0.141004, 0.020000) | (0, 0, 0, 1) |
 | `place_cube_support_01` | (0.135000, 0.070000, 0.020000) | (0, 0, 0, 1) |
 
+## Open-bin cylinder sorting batch 3
+
+The bins use a 26 mm floor, 40 mm rim, 70 mm outside width and 5 mm
+walls. They are open on top and copy the cylinder's contact surface
+parameters. The final private drop map covers all 506 destination grid
+points. It records 404 bin/table footprint overlaps and 102 complete
+carry-and-opening previews. There are 388 positive release IK results;
+zero sites are blocked only by the unchanged 42° pickup cap. CSV,
+heatmap and summary are in
+[the open-bin study](experiments/cylinder_sorting/2026-11-29_open_bins/README.md).
+
+Two bins pass in the combined private layout. Red is centered at
+(140.059, 37.529) mm and green at (172.022, 120.451) mm; both have −10°
+yaw. Their edge gap is 17.213 mm. Table gaps are 18.041 and 24.095 mm,
+and certified lower bounds on saved-arm clearance are 40.703 and
+100.469 mm. Three bins cannot fit even under the relaxed center-disk
+bound. The proposed floor gives modeled drops of 37.684 mm for red and
+36.184 mm for green. The map is a private model and cannot establish
+real drop, bounce, tracking or cycle behavior.
+
+The approved live restore invocation reported independent Gazebo and
+MoveIt readbacks for the pick table, both bins and the first red cylinder
+pose, and reported a collision-free saved start. It then stopped at the
+restore script's joint/controller drift guard. The subsequent read-only
+status check showed the original cube scene instead. This leaves the
+live scene result unresolved, so no drop test or arm cycle was run.
+Current status reports all three controllers active, arm saved-start
+error 0.099930 rad, and an open gripper:
+
+| Gazebo object | World XYZ (m) | Quaternion (x, y, z, w) |
+|---|---|---|
+| `pick_cube_01` | (0.070461, 0.141004, 0.049999) | (0, 0, −0.021815, 0.999762) |
+| `pick_cube_support_01` | (0.070461, 0.141004, 0.020000) | (0, 0, 0, 1) |
+| `place_cube_support_01` | (0.135000, 0.070000, 0.020000) | (0, 0, 0, 1) |
+
+The read-only gripper joint readings were −0.0000837, approximately 0,
+−0.0000956, approximately 0, approximately 0, and −0.0000818 rad.
+The scene discrepancy and arm error need investigation before live
+drop or motion testing.
+
 ## Next step
 
-Review a smaller pick table around the passing band or a separate
-destination area. Either layout needs a new private placement preview
-and three mutually separated basket sites before the color mapping can
-be assigned. The seeded pose and color sampler is proposed in the
-cylinder study. Batch 2 awaits approval.
+Reconcile why the live restore readbacks and the subsequent status check
+reported different Gazebo and MoveIt scenes. The current read-only
+status shows the cube scene and a 0.099930 rad saved-start error. Do not
+run cylinder drop trials or a motion cycle until the live scene and
+saved-start state are verified.

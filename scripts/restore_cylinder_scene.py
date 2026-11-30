@@ -13,13 +13,13 @@ import time
 from xml.etree import ElementTree as ET
 
 from sorting_layout import (BLOCK_SIZE, CONFIG, CYLINDER_ID, OLD_CUBE, OLD_DEST,
-                            OLD_PICK, ROOT, TABLE_ID, arc_distance, basket_pair_valid, load, table_box,
-                            table_intersects_block)
+                            OLD_PICK, ROOT, TABLE_ID, arc_distance, load, table_box)
 from sorting_sampler import COLORS, SortingSampler
 
+sys.path.insert(0, str(ROOT / 'experiments/cylinder_sorting/2026-11-29_open_bins'))
+import bin_geometry as bins
+
 ARCHIVE = ROOT / 'experiments/yaw_sweep/2026-11-24_scene_restore'
-CYLINDER_SDF = ROOT / 'experiments/cylinder_sorting/2026-11-27_plan_only/sorting_cylinder.sdf'
-PALETTE = {'red': '0.85 0.10 0.10 1', 'green': '0.10 0.70 0.22 1', 'blue': '0.10 0.30 0.90 1'}
 WORLD = '/world/empty'
 TOLERANCE = .0001
 
@@ -45,6 +45,7 @@ class Object:
     sizes: tuple
     cylinder: bool = False
     color: str | None = None
+    floor_z_m: float | None = None
 
 
 def available_memory():
@@ -64,27 +65,38 @@ def objects(config, x=None, y=None, color=None):
         raise ValueError('The cylinder XY is outside the verified pick region. Choose a point inside the arc.')
     xyz, sizes, yaw = table_box(config)
     result = [Object(TABLE_ID, xyz, yaw, sizes)]
+    table_outline = bins.rectangle(xyz, sizes, yaw)
+    floor = config['bin']['floor_z_m']
+    yaws = config['bin'].get('yaw_deg', {})
+    bins.parts(floor)
     sites = []
     for key in COLORS:
         site = config['baskets'][key]
         if site is None:
             continue
         bx, by = site
-        if not all(map(math.isfinite, (bx, by))) or arc_distance(bx, by) < .070 - 1e-10:
-            raise ValueError(f'The {key} basket is too close to the pick region. Use a verified site at least 70 mm away.')
-        if any(not basket_pair_valid((bx, by), old) for old in sites):
-            raise ValueError(f'The {key} basket is too close to another basket. Use nonintersecting sites at least 70 mm apart.')
-        if table_intersects_block(config, bx, by):
-            raise ValueError(f'The {key} basket intersects the table. Use a verified separate site.')
-        sites.append((bx, by))
-        result.append(Object(f'sorting_basket_{key}', (bx, by, .020), 0., BLOCK_SIZE, color=key))
+        if not all(map(math.isfinite, (bx, by))):
+            raise ValueError(f'The {key} bin coordinates must be finite.')
+        yaw = math.radians(yaws.get(key, 0.))
+        if not math.isfinite(yaw):
+            raise ValueError(f'The {key} bin yaw must be finite.')
+        outline = bins.footprint((bx, by), yaw)
+        if any(bins.planar_gap(outline, old) < bins.GAP - 1e-10 for old in sites):
+            raise ValueError(f'The {key} bin needs at least 15 mm clearance to every other bin.')
+        if bins.planar_gap(outline, table_outline) < bins.GAP - 1e-10:
+            raise ValueError(f'The {key} bin needs at least 15 mm clearance to the table.')
+        sites.append(outline)
+        result.append(Object(f'sorting_bin_{key}', (bx, by, 0.),
+                             yaw, (bins.OUTER, bins.OUTER, bins.RIM), color=key, floor_z_m=floor))
     result.append(Object(CYLINDER_ID, (x, y, .050), 0., (.020, .010), cylinder=True,
                          color=color or sample.color))
     return result
 
 
 def sdf(obj):
-    path = CYLINDER_SDF if obj.cylinder else ARCHIVE / 'place_cube_support_01.sdf'
+    if obj.floor_z_m is not None:
+        return bins.sdf(obj.name, obj.xyz[:2], obj.color, obj.floor_z_m, obj.yaw)
+    path = bins.CYLINDER_SDF if obj.cylinder else ARCHIVE / 'place_cube_support_01.sdf'
     root = ET.parse(path).getroot()
     model = root.find('model')
     model.set('name', obj.name)
@@ -102,7 +114,7 @@ def sdf(obj):
             tag = material.find(name)
             if tag is None:
                 tag = ET.SubElement(material, name)
-            tag.text = PALETTE[obj.color]
+            tag.text = bins.PALETTE[obj.color]
     return ET.tostring(root, encoding='unicode')
 
 
@@ -133,7 +145,7 @@ def live_restore(config, specs, replace):
     from gz.msgs.entity_factory_pb2 import EntityFactory
     from gz.transport import Node
     from moveit_msgs.msg import CollisionObject
-    from moveit_msgs.srv import ApplyPlanningScene
+    from moveit_msgs.srv import ApplyPlanningScene, GetStateValidity
     from shape_msgs.msg import SolidPrimitive
     from robot_arm_control import plan_measured_pick as pick
     from robot_arm_control.planning_ground import ground_object, same_ground
@@ -142,21 +154,24 @@ def live_restore(config, specs, replace):
     from sim_probe import CONTROLLERS, controller_states, gazebo_models, moveit_scene
 
     def collision_object(spec, measured=None):
-        obj = CollisionObject(id=spec.name, operation=CollisionObject.ADD)
-        obj.header.frame_id = 'world'
-        obj.pose = Pose()
-        obj.pose.position.x, obj.pose.position.y, obj.pose.position.z = spec.xyz
-        obj.pose.orientation.z, obj.pose.orientation.w = math.sin(spec.yaw/2), math.cos(spec.yaw/2)
+        if spec.floor_z_m is not None:
+            obj = bins.collision_object(spec.name, spec.xyz[:2], spec.floor_z_m, spec.yaw)
+        else:
+            obj = CollisionObject(id=spec.name, operation=CollisionObject.ADD)
+            obj.header.frame_id = 'world'
+            obj.pose = Pose()
+            obj.pose.position.x, obj.pose.position.y, obj.pose.position.z = spec.xyz
+            obj.pose.orientation.z, obj.pose.orientation.w = math.sin(spec.yaw/2), math.cos(spec.yaw/2)
+            geometry = SolidPrimitive.CYLINDER if spec.cylinder else SolidPrimitive.BOX
+            obj.primitives = [SolidPrimitive(type=geometry, dimensions=list(spec.sizes))]
+            offset = Pose()
+            offset.orientation.w = 1.
+            obj.primitive_poses = [offset]
         if measured is not None:
             for key in 'xyz':
                 setattr(obj.pose.position, key, getattr(measured.position, key))
             for key in 'xyzw':
                 setattr(obj.pose.orientation, key, getattr(measured.orientation, key))
-        geometry = SolidPrimitive.CYLINDER if spec.cylinder else SolidPrimitive.BOX
-        obj.primitives = [SolidPrimitive(type=geometry, dimensions=list(spec.sizes))]
-        offset = Pose()
-        offset.orientation.w = 1.
-        obj.primitive_poses = [offset]
         return obj
 
     def checked_request(gz, service, message, kind):
@@ -194,9 +209,21 @@ def live_restore(config, specs, replace):
             for key in 'xyzw':
                 setattr(old_box.orientation, key, getattr(old.orientation, key))
             import numpy as np
-            if any(pick.box_separation(pick.pose_transform(old_box), np.array(BLOCK_SIZE)/2,
-                       pick.pose_transform(collision_object(spec).pose), np.array(spec.sizes)/2) < 0
-                   for spec in specs if not spec.cylinder):
+            old_transform = pick.pose_transform(old_box)
+
+            def overlaps_old(spec):
+                fixture = collision_object(spec)
+                transform = pick.pose_transform(fixture.pose)
+                half = np.array(BLOCK_SIZE)/2
+                if spec.cylinder:
+                    center = old_transform[:3, :3].T @ (transform[:3, 3] - old_transform[:3, 3])
+                    return (abs(center[2]) < half[2] + spec.sizes[0]/2 - 1e-9
+                            and np.linalg.norm(np.maximum(abs(center[:2]) - half[:2], 0.)) < spec.sizes[1])
+                return any(pick.box_separation(old_transform, half, transform @ pick.pose_transform(offset),
+                                               np.array(part.dimensions)/2) < 0
+                           for part, offset in zip(fixture.primitives, fixture.primitive_poses, strict=True))
+
+            if any(overlaps_old(spec) for spec in specs):
                 if not replace:
                     raise RuntimeError('The old destination intersects the sorting layout. Reconcile it before starting a fresh scene.')
                 remove.add(OLD_DEST)
@@ -219,12 +246,9 @@ def live_restore(config, specs, replace):
         local = pick.local_scene(hypothetical, model)
         if not all(pick.clear(local, state) for state in (saved, before.robot_state)):
             raise RuntimeError('MoveIt predicts a collision at saved start or the live arm pose. Review the layout before any scene change.')
-        # Independently enforce the 40 mm robot-to-basket distance on
-        # every configured block before making a world change.
-        from basket_clearance import arm_clearance
         for spec in specs:
-            if spec.name.startswith('sorting_basket_'):
-                distance = arm_clearance(pick, model, before, collision_object(spec), saved)
+            if spec.floor_z_m is not None:
+                distance = bins.saved_arm_clearance(pick, model, before, saved, spec.xyz[:2], spec.yaw)
                 if distance < .040:
                     raise RuntimeError(f'{spec.name} has only {1000*distance:.2f} mm confirmed saved-start '
                                        'arm clearance. Correct the layout.')
@@ -269,14 +293,32 @@ def live_restore(config, specs, replace):
             raise RuntimeError('MoveIt returned an unexpected object list. Inspect both scenes before proceeding.')
         print('Independent MoveIt readback')
         for spec in specs:
-            synced = objects_after[spec.name].pose
+            synced_object = objects_after[spec.name]
+            expected = collision_object(spec, measured[spec.name])
+            if (synced_object.header.frame_id != 'world' or
+                    synced_object.primitives != expected.primitives or
+                    len(synced_object.primitive_poses) != len(expected.primitive_poses)):
+                raise RuntimeError(f'{spec.name} collision geometry differs after MoveIt sync.')
+            for actual, target in zip(synced_object.primitive_poses, expected.primitive_poses, strict=True):
+                alignment = abs(math.fsum(getattr(actual.orientation, key) *
+                                          getattr(target.orientation, key) for key in 'xyzw'))
+                if (math.dist((actual.position.x, actual.position.y, actual.position.z),
+                              (target.position.x, target.position.y, target.position.z)) > TOLERANCE or
+                        2*math.acos(min(1., alignment)) > .002):
+                    raise RuntimeError(f'{spec.name} collision offsets differ after MoveIt sync.')
+            synced = synced_object.pose
             verify_pose(spec.name, synced, spec.xyz, spec.yaw)
             if math.dist([getattr(synced.position, axis) for axis in 'xyz'],
                          [getattr(measured[spec.name].position, axis) for axis in 'xyz']) > TOLERANCE:
                 raise RuntimeError(f'{spec.name} differs between Gazebo and MoveIt by more than 0.1 mm. '
                                    'Keep the arm still and inspect both scenes.')
-        if not pick.clear(pick.local_scene(after, model), saved):
+        validity = GetStateValidity.Request(robot_state=saved)
+        response = node.call(GetStateValidity, '/check_state_validity', validity)
+        if not response.valid or not pick.clear(pick.local_scene(after, model), saved):
+            for contact in response.contacts:
+                print(f'MoveIt contact {contact.contact_body_1} / {contact.contact_body_2}.')
             raise RuntimeError('MoveIt reports a collision at saved start after sync. Keep the arm still and inspect the scene.')
+        print('MoveIt reported a valid saved start with no collisions.')
         a, b = pick.joint_values(before.robot_state), pick.joint_values(after.robot_state)
         errors = [max(abs(a[n]-b[n]) for n in names) for names in (pick.ARM, pick.GRIPPER)]
         if max(errors) > .0001 or controller_states(node) != initial_controllers:
@@ -303,17 +345,21 @@ def main():
     specs = objects(config, args.x, args.y, args.color)
     missing = [color for color, xy in config['baskets'].items() if xy is None]
     if args.dry_run:
+        print(f'Open bins have 70 mm outer width, 5 mm walls, a 40 mm rim and '
+              f'a {1000*config["bin"]["floor_z_m"]:.1f} mm floor.')
         print(json.dumps([item.__dict__ for item in specs], indent=2))
         for item in specs:
             print(sdf(item))
-        print(f'Unassigned basket colors: {", ".join(missing) or "none"}')
+        print(f'Unassigned bin colors: {", ".join(missing) or "none"}')
         print('Would remove the cube and its support, plus a conflicting old destination.'
               if args.replace_cube else 'Would restore the sorting objects in a fresh scene.')
         if len(missing) > 1:
-            print('Live restoration is blocked. Configure at least two validated basket sites.')
+            print('Live restoration is blocked. Configure at least two verified open-bin sites.')
         return
     if len(missing) > 1:
-        raise ValueError('At least two verified basket sites are required. Check the placement report and update the layout YAML.')
+        raise ValueError('At least two verified open-bin sites are required. Check the drop map and update the layout YAML.')
+    if specs[-1].color in missing:
+        raise ValueError('The cylinder color needs a verified open bin before live restoration.')
     if args.check_config:
         print('Sorting layout definitions are ready.')
         return

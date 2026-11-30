@@ -7,9 +7,13 @@ table:
   center_z_m: 0.020
   thickness_m: 0.040
   margin_m: 0.010
+bin:
+  floor_z_m: 0.026
+  yaw_deg:
+    red: -10.0
+    green: -10.0
 baskets:
-  # Verified individually at 170 mm radius and 20 degrees. No other
-  # passing site is 70 mm away, so live restoration is gated off.
-  red: [0.15974774553360443, 0.05814342436536368]
-  green: null
+  # Both sites pass carry and opening checks with the full layout present.
+  red: [0.1400592448119149, 0.03752876153986551]
+  green: [0.17202192930068827, 0.12045105163371966]
   blue: null
