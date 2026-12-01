@@ -11,7 +11,15 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
-## Latest state: Batch 12 carry precheck stop, 2026-12-01
+## Latest state: Batch 13 stopped, 2026-12-01
+
+The cylinder escaped its grasp and was last observed moving on the ground
+outside the bins. No Batch 13 motion was commanded. The requested stop
+condition applies: do not resume the cycle, reset the scene, or start the
+20-trial batch without a new recovery plan and approval. See the Batch 13
+section below and `HANDOFF.md`; all live-state observations can go stale.
+
+## Previous state: Batch 12 carry precheck stop, 2026-12-01
 
 Commit `685b47e` was pushed. The user changed the 0.1 mm rule to apply to
 fixed fixtures and permitted up to 0.5 mm XY drift of the held cylinder
