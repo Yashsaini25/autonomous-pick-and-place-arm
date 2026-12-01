@@ -11,6 +11,44 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Batch 16 qualifying success and evaluation, 2026-12-02
+
+The evaluation stopped after five attempts: four SUCCESS and one ABORTED,
+with zero automatic recoveries. Trial 5 physically lifted, carried, and
+settled its blue cylinder in the correct bin and returned home, but the
+subsequent Gazebo cylinder-remove request did not receive confirmation, so
+the runner recorded ABORTED rather than SUCCESS. Independent status showed
+the cylinder absent in Gazebo but still present in MoveIt, all fixed fixtures
+matching, no attachments, open gripper, active controllers and arm 0.000355
+rad from saved start. `progress.json` is stopped with sample 6 next. Do not
+repeat sample 5 or resume before scene reconciliation and memory review.
+
+Runner RSS at the five trial boundaries was 219.0, 241.3, 254.3, 266.4 and
+279.6 MiB: sustained growth despite available memory remaining above 2.3 GiB.
+The configured growth detector required 15 MiB at each boundary and missed
+this pattern. An attempted interrupt during trial 5 planning arrived after
+the process had already stopped on reset; no signal was delivered. The
+detector has since been adjusted to 10 MiB at each of three consecutive
+boundaries; this change is mock-tested, not live-validated. Hold evaluation
+and investigate growth before another trial.
+
+The qualifying cycle succeeded for red seeded sample 1: closure stabilized,
+the cylinder rose 5.002 mm and 24.987 mm total, settled in the correct red
+bin, and the arm returned and reset the cylinder. The saved-start error was
+0.000363 rad. Available memory stayed at or above 2447 MiB, and the runner
+RSS stabilized near 216 MiB after initialization. Qualifying elapsed wall time
+was 342.5 s, including a 123.7 s hold. See the Batch 16 JSON, synchronized
+JSONL and memory records. The qualifying cycle is not an evaluation trial.
+
+The approved 20-trial evaluation started after successful qualification
+and a fresh scene readback; see `progress.json`, `trials.csv` and the
+individual attempt records. It has a three-recovery cap and initially
+required RSS growth of at least 15 MiB at each of three boundaries to pause.
+The sampled watchdog logs system
+memory, swap and process RSS; 1.5 GiB warns, 1 GiB stops. One clean
+end-to-end cylinder startup has been demonstrated; no further startup test
+is required for this batch. New work needs approval before push.
+
 ## Batch 16 startup and memory work, 2026-12-02
 
 Previous-boot kernel logs show a global OOM at 23:47:05 on December 1;

@@ -2,8 +2,10 @@
 
 import argparse
 from copy import deepcopy
+from collections import deque
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -26,7 +28,7 @@ sys.path[:0] = [str(ROOT / 'experiments/cylinder_sorting/2026-11-29_open_bins'),
                 str(ROOT / 'experiments/cylinder_sorting/2026-11-27_plan_only'),
                 str(ROOT / 'scripts'), str(ROOT / 'experiments/yaw_sweep')]
 import drop_preview as drop
-from drop_test import geometry, PoseTrace, quaternion, test_result, xyz
+from drop_test import geometry, PoseTrace as BasePoseTrace, quaternion, test_result, xyz
 from restore_cylinder_scene import available_memory, objects, sdf, verify_pose, WORLD
 from restore_scene import read_poses
 from sim_probe import CONTROLLERS, controller_states, gazebo_models
@@ -34,10 +36,17 @@ from sorting_layout import CYLINDER_ID, load
 from sorting_sampler import SortingSampler
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from set_pose_checked import apply as checked_set_pose
-from freshness import FeedbackMonitor, run_queue
+from freshness import FeedbackMonitor, run_queue, finite_slow
 from gripper_guards import check as check_gripper_tracking
 
 c, p = drop.c, drop.P
+
+class PoseTrace(BasePoseTrace):
+    """Bound pose history while retaining enough recent data for drop settling."""
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        with self.lock:
+            self.samples=deque(self.samples,maxlen=5000)
 
 
 def require(condition, message):
@@ -47,9 +56,45 @@ def require(condition, message):
 
 class PlanNode(c.PlanNode):
     def action(self, action_type, name, goal, timeout=60.):
+        if action_type is not c.MoveGroup or name != '/move_action' or not goal.planning_options.plan_only:
+            raise RuntimeError('Only private MoveGroup plan-only actions are permitted')
         goal.request.max_velocity_scaling_factor = .30
         goal.request.max_acceleration_scaling_factor = .60
-        return super().action(action_type, name, goal, timeout)
+        diff=goal.planning_options.planning_scene_diff
+        additions={o.id for o in diff.world.collision_objects}
+        diff.world.collision_objects=([deepcopy(o) for o in self.private_world if o.id not in additions]
+                                      + list(diff.world.collision_objects))
+        watch=getattr(self,'memory_watch',None)
+        if watch:watch.check()
+        client=ActionClient(self,action_type,name);handle=None;result=None
+        try:
+            require(client.wait_for_server(timeout_sec=5.),f'Action unavailable: {name}')
+            sent=client.send_goal_async(goal)
+            rclpy.spin_until_future_complete(self,sent,timeout_sec=8.)
+            require(sent.done() and sent.result() is not None,'Planning goal acknowledgement unknown; holding still')
+            handle=sent.result();require(handle.accepted,'Planning goal rejected')
+            result=handle.get_result_async();deadline=time.monotonic()+timeout
+            while not result.done():
+                if watch:watch.check()
+                require(time.monotonic()<deadline,'Planning request timed out')
+                rclpy.spin_once(self,timeout_sec=.1)
+            if watch:watch.check()
+            response=result.result()
+            require(response is not None,'Planning result unavailable')
+            require(not response.result.executed_trajectory.joint_trajectory.points,
+                    'Unexpected executed trajectory in plan-only result')
+            return response
+        except BaseException:
+            if handle is not None and handle.accepted and result is not None and not result.done():
+                cancel=handle.cancel_goal_async()
+                rclpy.spin_until_future_complete(self,cancel,timeout_sec=4.)
+                if not cancel.done() or not cancel.result().goals_canceling:
+                    raise RuntimeError('Planning cancellation not acknowledged; hold still')
+                rclpy.spin_until_future_complete(self,result,timeout_sec=4.)
+                if not result.done():
+                    raise RuntimeError('Planning cancellation did not finish; hold still')
+            raise
+        finally:client.destroy()
 
 
 def measured_pose(proto):
@@ -131,7 +176,27 @@ class OneCycle:
         self.feedback.close()
 
     def save(self):
-        self.output.write_text(json.dumps(self.record, indent=2, allow_nan=False) + '\n')
+        temporary=self.output.with_suffix(self.output.suffix+'.tmp')
+        with temporary.open('w') as stream:
+            json.dump(self.record,stream,indent=2,allow_nan=False)
+            stream.write('\n');stream.flush();os.fsync(stream.fileno())
+        os.replace(temporary,self.output)
+
+    def event(self, data):
+        data.update(wall_unix_s=time.time(),wall_monotonic_s=time.monotonic(),phase=self.phase)
+        with self.output.with_suffix('.trace.jsonl').open('a', buffering=1) as stream:
+            stream.write(json.dumps(data,allow_nan=False)+'\n')
+
+    def wait_cancel_stationary(self, timeout=10.):
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            data=self.feedback.snapshot();now=time.monotonic()
+            if (now-data.get('arm_stamp',0)<=1. and now-data.get('joint_stamp',0)<=1.
+                    and all(finite_slow(data.get(k)) for k in
+                            ('joint_velocity','command_velocity','measured_velocity'))):
+                return
+            rclpy.spin_once(self.node,timeout_sec=.05)
+        raise RuntimeError('Cancellation completed but fresh stationary arm state is unconfirmed; hold still')
 
     @staticmethod
     def joints(scene):
@@ -149,6 +214,8 @@ class OneCycle:
             self.feedback_error = 'Joint 1 reached within 1 degree of its URDF limit.'
 
     def check_pose_feed(self, seated=False):
+        if getattr(self.node,'memory_watch',None) is not None:
+            self.node.memory_watch.check()
         available_memory()
         wait=self.feedback.ensure(self.executing,self.phase)
         if wait['waited']:
@@ -207,6 +274,13 @@ class OneCycle:
             spans.append((center-extent, center+extent))
         spans.sort()
         return float(spans[1][0]-spans[0][1])
+
+    def measured_gap(self, arm, grip):
+        frames=self.preview.kin.transforms(dict(zip(p.ARM+p.GRIPPER,(*arm,*grip),strict=True)))
+        centers=[(frames[name] @ frame)[:3,3] for name,frame,_ in self.preview.geometry.pads]
+        axis=centers[1]-centers[0]
+        require(np.linalg.norm(axis)>1e-9,'Cannot determine jaw gap axis')
+        return self.gap(arm,grip,axis/np.linalg.norm(axis))
 
     def check_stabilization_collision(self, scene, arm, grip, pose):
         """Check the measured cylinder, allowing only intended finger contact."""
@@ -281,6 +355,7 @@ class OneCycle:
     def execute(self, stage, path, scene, *, collision=None, arm_cap=False,
                 closing_axis=None, seated=False, free=False):
         self.phase='validating '+stage
+        self.event({'event':'phase_start','stage':stage})
         arm, grip = self.joints(scene)
         arm_motion = path.joint_names == p.ARM
         start = arm if arm_motion else grip
@@ -342,6 +417,33 @@ class OneCycle:
             peak = max(abs(e) for e in values.error.positions)
             progress['peak_rad'] = max(progress['peak_rad'], peak)
             limit = .02 if arm_motion else .06
+            try:
+                stamp, current_pose = self.check_pose_feed()
+                axis=getattr(self,'grasp_axis',None)
+                if axis is None:
+                    jaw_gap=None
+                elif arm_motion:
+                    data=self.feedback.snapshot()
+                    require(time.monotonic()-data.get('gripper_stamp',0.)<=1.,
+                            'Stale gripper feedback while recording jaw gap')
+                    measured=dict(zip(data.get('gripper_names',[]),data.get('gripper_positions',[])))
+                    require(all(name in measured for name in p.GRIPPER),'Incomplete gripper feedback')
+                    jaw_gap=1000*self.measured_gap(values.actual.positions,[measured[name] for name in p.GRIPPER])
+                else:
+                    require(self.arm_latest and time.monotonic()-self.arm_latest[0]<=1.,
+                            'Stale arm feedback while recording jaw gap')
+                    jaw_gap=1000*self.measured_gap(self.arm_latest[1],values.actual.positions)
+                self.event({'event':'controller_feedback','stage':stage,'sim_stamp':stamp,
+                            'joint_names':list(values.joint_names),
+                            'commanded_rad':list(values.desired.positions),
+                            'actual_rad':list(values.actual.positions),
+                            'errors_rad':list(values.error.positions),
+                            'jaw_gap_mm':jaw_gap,
+                            'cylinder_xyz_m':xyz(current_pose),
+                            'cylinder_quaternion':quaternion(current_pose)})
+            except Exception as error:
+                self.feedback_error=str(error)
+                return
             if closing_axis is not None:
                 try:
                     stamp, pose = self.check_pose_feed()
@@ -360,7 +462,7 @@ class OneCycle:
                     if min(gaps)<-.001 or (min(gaps)<=0. and max(gaps)>.0002):
                         raise RuntimeError('Unexpected finger-cylinder penetration during closure.')
                     collision(p.state_at(scene.robot_state,self.arm_latest[1],dict(zip(p.GRIPPER,values.actual.positions,strict=True))))
-                    progress.setdefault('closure_trace',[]).append({'sim_stamp':stamp,'gap_mm':1000*gap,
+                    self.event({'event':'closure_geometry','sim_stamp':stamp,'gap_mm':1000*gap,
                         'finger_gaps_mm':[1000*g for g in gaps],
                         'actual_rad':list(values.actual.positions),'errors_rad':list(values.error.positions),
                         'commanded_rad':list(values.desired.positions),
@@ -416,6 +518,13 @@ class OneCycle:
                 cancel = handle.cancel_goal_async()
                 rclpy.spin_until_future_complete(self.node, cancel, timeout_sec=4.)
                 progress['cancel_confirmed'] = cancel.done() and bool(cancel.result().goals_canceling)
+                if not progress['cancel_confirmed']:
+                    self.record['tracking_trips'].append(str(error))
+                    raise RuntimeError(f'{stage} cancellation not acknowledged; hold still') from error
+                rclpy.spin_until_future_complete(self.node,result,timeout_sec=4.)
+                if not result.done():
+                    raise RuntimeError(f'{stage} cancellation did not reach a terminal result; hold still') from error
+                self.wait_cancel_stationary()
             try:
                 final = self.joints(self.node.scene())[0 if arm_motion else 1]
                 target = np.asarray(path.points[-1].positions)
@@ -430,6 +539,7 @@ class OneCycle:
         finally:
             self.executing=False
             self.phase='settling '+stage
+            self.event({'event':'controller_end','stage':stage})
             self.arm_hold = None
             client.destroy()
             self.save()
@@ -493,12 +603,14 @@ class OneCycle:
 
     def prepare(self):
         self.phase='planning pickup and release'
+        started=time.monotonic()
         x, y, _ = xyz(self.models[CYLINDER_ID])
         pickup = self.preview.pickup(x,y, self.fixtures)
         aim = (0,0,*self.destination.xyz[:2])
         planned, _ = self.preview.evaluate(aim, pickup, self.fixtures, self.destination.yaw)
         require(planned['full_preview'], f'Actual first pickup to red bin failed private validation. {planned["reason"]}')
         self.record['planned_release'] = planned
+        self.record.setdefault('planning_wall_s',{})['pickup_and_release']=time.monotonic()-started
         return pickup
 
     def grip_path(self, scene, aperture):
@@ -632,6 +744,7 @@ class OneCycle:
             rclpy.spin_once(self.node,timeout_sec=.05)
         self.check_pose_feed(seated=True)
         _, _, _, pick, balance = self.prepare()
+        self.grasp_axis=balance['axis']
         current = self.node.scene()
         self.save()
         current = self.execute('0.025 rad pre-close',self.grip_path(current,1.-.025/1.14),current,seated=True)
@@ -666,8 +779,10 @@ class OneCycle:
         start, _ = self.joints(current)
         aim = (0,0,*self.destination.xyz[:2])
         self.phase='planning carry'
+        carry_started=time.monotonic()
         record, route = self.preview.evaluate(aim,(ik,start,with_payload.robot_state,None,None),
                                               self.fixtures,self.destination.yaw)
+        self.record.setdefault('planning_wall_s',{})['measured_carry']=time.monotonic()-carry_started
         require(record['full_preview'], f'Measured carry failed validation. {record["reason"]}')
         self.record['measured_carry_preview'] = record
         carry, _ = route

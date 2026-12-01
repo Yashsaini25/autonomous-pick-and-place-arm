@@ -1,0 +1,8 @@
+{"event": "gripper_callback_gap", "age_s": 5.008031172999836, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 10, "total_tasks": 821, "load_1m": 5.59}, "wall_monotonic_s": 2708.418298417}
+{"event": "arm_callback_gap", "age_s": 5.020729971000037, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 3, "total_tasks": 821, "load_1m": 5.59}, "wall_monotonic_s": 2708.428843663}
+{"event": "arm_callback_gap", "age_s": 5.0141153620002115, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 5, "total_tasks": 823, "load_1m": 6.87}, "wall_monotonic_s": 2969.680200125}
+{"event": "gripper_callback_gap", "age_s": 5.014686480999899, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 7, "total_tasks": 823, "load_1m": 6.87}, "wall_monotonic_s": 2969.687673936}
+{"event": "arm_callback_gap", "age_s": 5.003345682000145, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 9, "total_tasks": 821, "load_1m": 5.12}, "wall_monotonic_s": 3298.753894715}
+{"event": "gripper_callback_gap", "age_s": 5.003700453999954, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 5, "total_tasks": 821, "load_1m": 5.12}, "wall_monotonic_s": 3298.754357953}
+{"event": "arm_callback_gap", "age_s": 5.0547741759996825, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 3, "total_tasks": 818, "load_1m": 2.32}, "wall_monotonic_s": 3976.656088314}
+{"event": "gripper_callback_gap", "age_s": 5.064389707999908, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 5, "total_tasks": 818, "load_1m": 2.32}, "wall_monotonic_s": 3976.67727692}

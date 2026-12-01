@@ -20,6 +20,8 @@ assert b.classify(RuntimeError('Unexpected collision')) is None
 assert b.classify(RuntimeError('Stationary arm feedback remained stale for 10 s.'))=='ABORTED'
 assert b.classify(RuntimeError('Arm exceeded 0.02 rad')) is None
 assert b.classify(RuntimeError('gripper stall')) is None
+assert b.sustained_growth([219.,241.,254.,266.])
+assert not b.sustained_growth([219.,241.,244.,246.])
 
 with tempfile.TemporaryDirectory() as tmp:
     b.CSV=Path(tmp)/'trials.csv';b.SUMMARY=Path(tmp)/'summary.json';b.PROGRESS=Path(tmp)/'progress.json'
@@ -28,6 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
         b.record(row);summary=json.loads(b.SUMMARY.read_text())
         assert summary['completed']==i and len(list(csv.DictReader(b.CSV.open())))==i
     assert summary['physical_determinate']==2 and summary['physical_success_rate']==.5
+    try:b.record(row)
+    except RuntimeError as exc:assert 'already recorded' in str(exc)
+    else:raise AssertionError('Duplicate trial was accepted')
     b.atomic(b.PROGRESS,{'next_sample':4,'in_progress':None,'automatic_recoveries':2})
     assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==2
     b.reserve_recovery()
@@ -38,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==3
 
 events=[];now=time.monotonic()
-snap={'arm_stamp':now,'joint_stamp':now,'joint_velocity':[0.]*5,
+snap={'arm_stamp':now,'joint_stamp':now,'gripper_stamp':now,'joint_velocity':[0.]*5,
       'command_velocity':[0.]*5,'measured_velocity':[0.]*5}
 class FakeCycle:
     feedback=S(snapshot=lambda:snap)

@@ -1,43 +1,24 @@
 # Project handoff
 
-Last updated 2026-12-02. This is a checkpoint, not live state; recheck
-`scripts/status.sh`, memory and Git before acting. Detailed evidence is in
+Last updated 2026-12-02. This is a checkpoint, not a live readback. See
 `PROJECT_STATUS.md` and `experiments/cylinder_sorting/2026-12-01_batch16/`.
 
-## Goal and current state
+The Batch 16 qualifying cycle succeeded. Evaluation is stopped after five
+attempts: four SUCCESS and one ABORTED. Trial 5 physically settled in the
+blue bin and returned home, but its cylinder-removal reply was unconfirmed;
+Gazebo subsequently showed no cylinder while MoveIt still had one. The arm
+was open and 0.000355 rad from saved start, controllers active and fixtures
+matched at the latest check. Do not move or reset until independently
+rechecking the scene and reviewing recovery. `progress.json` is stopped with
+sample 6 next; never rerun or discard the recorded sample 5.
 
-Complete and evaluate simulated sorting of seeded colored cylinders. No
-qualifying sorting cycle or evaluation trial has completed. Batch 16 and
-simulator restart are authorized for Gazebo only; ask before pushing new work.
+Runner RSS grew at every trial boundary: 219.0, 241.3, 254.3, 266.4 and
+279.6 MiB. The batch must remain paused while this growth is investigated;
+the original automatic growth threshold missed it. The threshold was revised
+but has not been live validated. System memory stayed above the 1 GiB stop.
 
-The second controlled headless cylinder startup succeeded; all three bins,
-table and red sample 1 matched Gazebo and MoveIt, with no cube objects or
-attachments and active controllers. A checked return finished at 0.000920 rad
-saved-start error with 0.009062 rad peak arm tracking. Recheck before motion.
-
-A previous-boot global OOM killed a Python process; two Python processes
-accounted for about 4.1 GiB resident and swap was exhausted. Their commands
-and growth causes remain unknown. The Batch 16 wrapper needs completion and
-review. Keep the 1 GiB memory stop,
-1.5 GiB warning, all existing mandatory safety stops, and do not run concurrent
-large planning jobs. Startup memory was 2850 MiB available before and 2468 MiB
-at the second status check.
-
-## Next steps
-
-- Finish validating the phase-based wrapper: actual-pose collision and
-  orientation checks, recovery accounting, failure and interruption paths,
-  synchronized records, and trial-level memory measurements. The preliminary
-  mock checks pass but do not establish readiness for live trials. Audit the
-  planning-time memory watchdog and investigate growth before the evaluation.
-- Preserve the 0.06 rad moving-gripper, 0.01 rad held-gripper and 0.02 rad arm
-  limits. Do not treat 23 mm jaw gap as proof of physical contact. The Batch 15
-  record lacks a synchronized closure trace; do not claim a full replay.
-- After all requested checks pass, independently verify the scene and execute
-  the approved sample-1 qualifying cycle. Only if it succeeds, run the seeded
-  20-trial evaluation with at most three batch-wide recoveries, preserving
-  failed and aborted trials. Save records incrementally and stop on mandatory
-  conditions. Do not physically attach the cylinder in Gazebo.
-- Keep experiment evidence and milestones current. Commit relevant work locally
-  and request approval before pushing the new commit. Preserve unrelated
-  untracked files, backups and transcripts.
+The user authorized Gazebo simulation only and requested a pause for concerning
+memory growth. Preserve all tracking, collision, freshness and memory stops;
+no physical attachment in Gazebo. `779a991` was pushed. Commit current
+relevant work locally and ask before pushing it. One clean end-to-end startup
+has been demonstrated; another is not a prerequisite.

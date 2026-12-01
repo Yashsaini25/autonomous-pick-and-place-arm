@@ -26,6 +26,7 @@ def case(name,error,status,expected,unexpected_collision=False):
     wrapper=w.OneCycle.__new__(w.OneCycle);scene=S(robot_state=None)
     wrapper.node=S(scene=lambda:scene);wrapper.phase='test';wrapper.executing=False
     wrapper.record={'stages':[],'tracking_trips':[]};wrapper.save=lambda:None
+    wrapper.event=lambda event:None
     wrapper.arm_hold=None;wrapper.feedback_error=None;wrapper.arm_latest=(w.time.monotonic(),np.zeros(5))
     wrapper.held_xy_guard=None;wrapper.held_gripper_target=None
     pose=S(position=S(x=0.,y=0.,z=.05),orientation=S(x=0.,y=0.,z=0.,w=1.))

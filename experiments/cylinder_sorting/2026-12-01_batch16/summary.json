@@ -1,0 +1,28 @@
+{
+  "completed": 5,
+  "successful": 4,
+  "FAILED": 0,
+  "ABORTED": 1,
+  "sorting_wilson_95": [
+    0.37553462976252533,
+    0.9637758913675698
+  ],
+  "physical_determinate": 4,
+  "physical_success_rate": 1.0,
+  "by_color": {
+    "red": {
+      "attempted": 3,
+      "successful": 3
+    },
+    "green": {
+      "attempted": 1,
+      "successful": 1
+    },
+    "blue": {
+      "attempted": 1,
+      "successful": 0
+    }
+  },
+  "release_error_mean_mm": 0.009034591968687715,
+  "release_error_max_mm": 0.022010420353908666
+}

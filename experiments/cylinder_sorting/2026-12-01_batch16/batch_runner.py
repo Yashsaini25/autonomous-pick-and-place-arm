@@ -7,17 +7,26 @@ import rclpy
 from gz.transport import Node as GazeboNode
 import one_cycle as w
 from freshness import finite_slow
+from memory_watch import MemoryWatch
 
 HERE=Path(__file__).resolve().parent
 CSV=HERE/'trials.csv';PROGRESS=HERE/'progress.json';SUMMARY=HERE/'summary.json'
 FIELDS=['trial','color','pick_x_m','pick_y_m','outcome','failure','first_lift_mm','total_lift_mm',
         'release_error_mm','final_bin_relative_xyz_m','saved_start_error_rad','hold_duration_s',
         'joint1_release_rad','joint1_limit_margin_deg','wall_time_s','memory_before_mib',
-        'memory_after_mib','stage_details','set_pose_events','recovery']
+        'memory_after_mib','runner_rss_before_mib','runner_rss_after_mib',
+        'planning_wall_s','process_rss_after_mib','stage_details','set_pose_events','recovery']
 
 def available_mib():
     return next(int(line.split()[1])/1024 for line in Path('/proc/meminfo').read_text().splitlines()
                 if line.startswith('MemAvailable:'))
+
+def runner_rss_mib():
+    return next(int(line.split()[1])/1024 for line in Path('/proc/self/status').read_text().splitlines()
+                if line.startswith('VmRSS:'))
+
+def sustained_growth(values):
+    return len(values)>=4 and all(b-a>=10. for a,b in zip(values[-4:],values[-3:]))
 
 def wilson(success,total):
     if total==0:return None
@@ -61,8 +70,13 @@ def summary(rows):
 
 def record(row):
     exists=CSV.exists()
+    if exists:
+        with CSV.open(newline='') as f:
+            previous=list(csv.DictReader(f))
+        w.require(all(int(item['trial']) != int(row['trial']) for item in previous),
+                  'Trial already recorded; reconcile progress before resuming')
     with CSV.open('a',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=FIELDS)
+        writer=csv.DictWriter(f,fieldnames=FIELDS,lineterminator='\n')
         if not exists:writer.writeheader()
         writer.writerow(row);f.flush();os.fsync(f.fileno())
     with CSV.open(newline='') as f: rows=list(csv.DictReader(f))
@@ -72,8 +86,8 @@ def recover(cycle):
     """Revalidate stationary state, open, staged return, and next-sample reset."""
     cycle.phase='automatic recovery preflight'
     snap=cycle.feedback.snapshot();now=time.monotonic()
-    w.require(now-snap.get('arm_stamp',0)<=1. and now-snap.get('joint_stamp',0)<=1.,
-              'Cannot recover safely without fresh arm feedback')
+    w.require(all(now-snap.get(k,0)<=1. for k in ('arm_stamp','joint_stamp','gripper_stamp')),
+              'Cannot recover safely without fresh arm and gripper feedback')
     w.require(all(finite_slow(snap.get(k)) for k in ('joint_velocity','command_velocity','measured_velocity')),
               'Cannot recover before the arm is stationary')
     controls=w.controller_states(cycle.node)
@@ -102,11 +116,24 @@ def run_one(index,qualifying=False):
     out=HERE/('qualifying_cycle.json' if qualifying else f'trial_{index+1:02}.json')
     if out.exists():raise RuntimeError(f'Refusing to rerun existing {out.name}')
     memory_before=available_mib()
+    rss_before=runner_rss_mib()
     w.available_memory()
-    node=w.PlanNode();cycle=None;started=time.monotonic();error=None;recovery=None
+    phase={'name':'preflight'}
+    watch=MemoryWatch(HERE/'memory_samples.jsonl',lambda: phase['name'])
+    watch.start()
+    try:
+        node=w.PlanNode();node.memory_watch=watch
+        watch.check()
+    except BaseException:
+        watch.close()
+        raise
+    cycle=None;started=time.monotonic();error=None;recovery=None
     try:
         cycle=w.OneCycle(node,GazeboNode(),out,w.load(),index,reset_to_same_sample=qualifying)
-        cycle.record.update(sample_index=index+1,qualifying=qualifying,memory_before_mib=memory_before)
+        watch.phase=lambda:cycle.phase
+        cycle.record.update(sample_index=index+1,qualifying=qualifying,memory_before_mib=memory_before,
+                            runner_rss_before_mib=rss_before,
+                            actual_pick_xyz_m=w.xyz(cycle.models[w.CYLINDER_ID]))
         cycle.run()
         if cycle.record.get('complete'):outcome='SUCCESS'
         elif cycle.record.get('failed_first_lift') and cycle.record.get('recovery_complete'):outcome='FAILED'
@@ -125,15 +152,21 @@ def run_one(index,qualifying=False):
             raise RuntimeError(f'{error}; automatic recovery stopped: {recovery_error}') from recovery_error
     finally:
         if cycle is not None:
-            cycle.record.update(wall_time_s=time.monotonic()-started,memory_after_mib=available_mib())
+            with watch.lock:
+                processes=(watch.last or {}).get('relevant_processes',[])
+                rss_after={str(item['pid']):{'rss_mib':item['rss_kib']/1024,
+                                          'command':item['command']} for item in processes}
+            cycle.record.update(wall_time_s=time.monotonic()-started,memory_after_mib=available_mib(),
+                                runner_rss_after_mib=runner_rss_mib(),process_rss_after=rss_after)
             cycle.save();cycle.close()
-        node.destroy_node()
+        node.destroy_node();watch.close()
     rec=cycle.record;sample=cycle.pick;drop=rec.get('drop',{})
     release=next((s for s in rec['stages'] if s['stage']=='free-space carry' and s.get('success')),None)
     angle=release['endpoint_target_rad'][0] if release else None
     relative=([v-base for v,base in zip(drop['final_xyz_m'],cycle.destination.xyz,strict=True)]
               if 'final_xyz_m' in drop else None)
-    row={'trial':index+1,'color':sample.color,'pick_x_m':sample.xyz[0],'pick_y_m':sample.xyz[1],
+    observed_pick=rec['actual_pick_xyz_m']
+    row={'trial':index+1,'color':sample.color,'pick_x_m':observed_pick[0],'pick_y_m':observed_pick[1],
          'outcome':outcome,'failure':error or ('first lift' if rec.get('failed_first_lift') else ''),
          'first_lift_mm':rec.get('first_lift_mm'),'total_lift_mm':rec.get('total_lift_mm'),
          'release_error_mm':rec.get('release_error_mm'),'final_bin_relative_xyz_m':json.dumps(relative),
@@ -141,6 +174,10 @@ def run_one(index,qualifying=False):
          'joint1_release_rad':angle,'joint1_limit_margin_deg':math.degrees(1.5708-abs(angle)) if angle is not None else None,
          'wall_time_s':rec['wall_time_s'],'stage_details':json.dumps(rec['stages']),
          'memory_before_mib':rec.get('memory_before_mib'),'memory_after_mib':rec.get('memory_after_mib'),
+         'runner_rss_before_mib':rec.get('runner_rss_before_mib'),
+         'runner_rss_after_mib':rec.get('runner_rss_after_mib'),
+         'planning_wall_s':json.dumps(rec.get('planning_wall_s',{})),
+         'process_rss_after_mib':json.dumps(rec.get('process_rss_after',{})),
          'set_pose_events':json.dumps(rec.get('set_pose_events',[])),'recovery':recovery or ''}
     return row
 
@@ -157,6 +194,12 @@ def main(qualify):
             w.require(not state.get('in_progress'),'Interrupted trial requires state reconciliation before resuming')
             w.require(not state.get('stopped'),'Stopped batch requires review and approval before resuming')
         else:state={'next_sample':1,'automatic_recoveries':0,'in_progress':None}
+        if CSV.exists():
+            with CSV.open(newline='') as f:recorded=[int(row['trial']) for row in csv.DictReader(f)]
+            w.require(recorded == list(range(1,state['next_sample'])),
+                      'Trial CSV and progress disagree; reconcile before resuming')
+        else:
+            w.require(state['next_sample']==1,'Trial CSV missing for saved progress')
         for sample in range(state['next_sample'],21):
             state['in_progress']=sample;atomic(PROGRESS,state)
             try:row=run_one(sample-1)
@@ -174,14 +217,36 @@ def main(qualify):
                      'saved_start_error_rad':rec.get('saved_start_error_rad'),
                      'hold_duration_s':rec.get('hold_duration_s'),'wall_time_s':rec.get('wall_time_s'),
                      'memory_before_mib':rec.get('memory_before_mib'),'memory_after_mib':rec.get('memory_after_mib'),
+                     'runner_rss_before_mib':rec.get('runner_rss_before_mib'),
+                     'runner_rss_after_mib':rec.get('runner_rss_after_mib'),
+                     'planning_wall_s':json.dumps(rec.get('planning_wall_s',{})),
+                     'process_rss_after_mib':json.dumps(rec.get('process_rss_after',{})),
                      'stage_details':json.dumps(rec.get('stages',[])),
                      'set_pose_events':json.dumps(rec.get('set_pose_events',[])),'recovery':'not completed'}
-                record(row);state.update(in_progress=None,next_sample=sample+1,stopped=str(error));atomic(PROGRESS,state)
+                record(row)
+                state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else state
+                state.update(in_progress=None,next_sample=sample+1,stopped=str(error));atomic(PROGRESS,state)
                 raise
             record(row)
             state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else state
             state.update(next_sample=sample+1,in_progress=None);atomic(PROGRESS,state)
             print('Trial completed:',json.dumps({k:row[k] for k in ('trial','color','outcome','failure','wall_time_s')}),flush=True)
+            with CSV.open(newline='') as stream: history=list(csv.DictReader(stream))
+            rss=[float(item['runner_rss_after_mib']) for item in history if item.get('runner_rss_after_mib')]
+            growth=None
+            if sustained_growth(rss):
+                growth='Runner RSS grew by at least 10 MiB in each of three consecutive trials'
+            if len(history)>=4:
+                snapshots=[json.loads(item.get('process_rss_after_mib') or '{}') for item in history[-4:]]
+                for pid in set.intersection(*(set(s) for s in snapshots)):
+                    values=[s[pid]['rss_mib'] for s in snapshots]
+                    if sustained_growth(values):
+                        growth=f'PID {pid} ({snapshots[-1][pid]["command"]}) RSS grew from {values[0]:.1f} to {values[-1]:.1f} MiB across three trials'
+                        break
+            if growth:
+                state['stopped']=growth
+                atomic(PROGRESS,state)
+                raise RuntimeError(state['stopped']+'; holding before the next trial')
     finally:rclpy.shutdown()
 if __name__=='__main__':
     ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True)
