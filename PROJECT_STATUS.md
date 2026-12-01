@@ -11,6 +11,20 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Batch 16 preliminary audit, 2026-12-01
+
+The operator reported a VM crash and Gazebo restart, explaining the cube
+scene. The latest read-only Gazebo and MoveIt snapshot agreed on cube and
+support positions, with no sorting objects or attachments, active
+controllers, an open gripper, and arm error 0.000900 rad from saved start.
+No Batch 16 motion or scene reset was commanded. Batch 16 is approved for
+simulation after the requested wrapper validation. That validation remains
+incomplete: the available Batch 15 record lacks a synchronized closure
+trace, and the pre-existing Batch 16 wrapper has stabilization, recovery
+accounting and trial-recording checks still to complete. See
+`experiments/cylinder_sorting/2026-12-01_batch16/AUDIT.md`. User approval
+is required before pushing the Batch 16 commit.
+
 ## Read-only state check, 2026-12-01 18:24–18:25 UTC
 
 Two `scripts/status.sh` checks reported Gazebo and MoveIt reachable, all

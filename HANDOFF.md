@@ -12,6 +12,13 @@ has not started.
 
 ## Current stop and next step
 
+- Batch 16 is approved for simulation, including scene recovery and a
+  qualifying cycle after wrapper checks pass. A VM restart restored the
+  cube scene; no Batch 16 motion or reset has run. The untracked Batch 16
+  wrapper has validation gaps and is not ready for motion. See
+  `experiments/cylinder_sorting/2026-12-01_batch16/AUDIT.md` for live
+  snapshot, evidence limits and exact outstanding checks. Recheck live
+  state before acting. Ask before pushing the Batch 16 commit.
 - Read-only checks at 2026-12-01 18:24–18:25 UTC found the original cube
   scene, all controllers active, the gripper open, and the arm 0.000900 rad
   from saved start. This differs from the Batch 15 stop; the cause of the
