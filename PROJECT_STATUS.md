@@ -11,6 +11,18 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Read-only state check, 2026-12-01 18:24–18:25 UTC
+
+Two `scripts/status.sh` checks reported Gazebo and MoveIt reachable, all
+three controllers active, arm saved-start error 0.000900 rad, and gripper
+joints near zero (open). Gazebo reported the original cube and its two
+supports at their configured cube-scene positions. This differs from the
+Batch 15 stop state below; the cause is unknown, and the old Batch 16
+`state.json` is not a live reading. No motion or scene reset was commanded.
+The Batch 15 closure-guard stop still requires a reviewed recovery and
+approval before motion or reset; the qualifying cycle and 20-trial batch
+remain unstarted.
+
 ## Latest state: Batch 15 qualifying closure stopped, 2026-12-01
 
 The user-approved correction uses 0.06 rad for pre-contact/free gripper

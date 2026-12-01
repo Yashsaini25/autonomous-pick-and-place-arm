@@ -12,6 +12,12 @@ has not started.
 
 ## Current stop and next step
 
+- Read-only checks at 2026-12-01 18:24–18:25 UTC found the original cube
+  scene, all controllers active, the gripper open, and the arm 0.000900 rad
+  from saved start. This differs from the Batch 15 stop; the cause of the
+  scene change is unknown. Recheck live state before acting. The closure
+  guard stop still needs a reviewed recovery and approval before motion or
+  scene reset; do not start the qualifying cycle or 20-trial batch.
 - Batch 15's fresh qualifying cycle stopped during closure: the gripper
   reached 22.681 mm at the 23 mm switch, then tracking error reached
   0.014545 rad, exceeding the requested 0.01 rad post-switch guard.
