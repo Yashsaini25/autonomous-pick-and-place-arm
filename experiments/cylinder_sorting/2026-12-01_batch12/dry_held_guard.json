@@ -1,0 +1,12 @@
+[
+  {
+    "dx_mm": 0.49,
+    "dz_mm": 5.0,
+    "failure": null
+  },
+  {
+    "dx_mm": 0.51,
+    "dz_mm": 0.0,
+    "failure": "Held cylinder moved more than 0.5 mm in XY from closure end."
+  }
+]

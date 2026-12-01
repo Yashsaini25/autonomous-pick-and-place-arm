@@ -11,6 +11,34 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 12 carry precheck stop, 2026-12-01
+
+Commit `685b47e` was pushed. The user changed the 0.1 mm rule to apply to
+fixed fixtures and permitted up to 0.5 mm XY drift of the held cylinder
+from its closure-end pose before the first lift. The held closure gate
+passed: jaw gap 19.905609 mm stable over 0.702 s, maximum final gripper
+joint error 0.002245 rad, and XY drift 0.479915 mm. Immediately before
+the lift, fresh readback measured 0.480785 mm XY drift, within 0.5 mm.
+Fixed fixtures remained within their 0.1 mm checks.
+
+The resumed cycle lifted the cylinder 4.996653 mm in its first lift and
+24.982757 mm total. Peak arm tracking errors were 0.001236 and 0.002361 rad.
+A private carry preview passed, but before sending the carry goal the live
+attachment monitor saw arm feedback older than 1 s and stopped. No carry
+goal was sent. Blocking private planning may have delayed callback servicing,
+but the record does not establish the cause of the stale feedback. All three
+controllers were active in the later status read.
+
+The robot remains still at carry height, with the gripper closed and arm
+1.112974 rad from saved start. Gazebo later read the cylinder at
+(−0.016967570, 0.138842681, 0.074983838) m. The shared MoveIt scene still
+has the cylinder at its pick pose (−0.017195747, 0.139312161, 0.049999426)
+m and no attached object; the carry attachment was private to the preview.
+Do not send motion before a checked recovery or reconciliation. The cycle
+did not reach release, return or reset, so no 20-trial batch, defaults, or
+post-batch real-arm layout ran. Minimum sampled available memory was
+2,287 MiB during the resumed attempt. See the Batch 12 experiment folder.
+
 ## Latest state: Batch 11 held-object movement stop, 2026-12-01
 
 Commit `e311f4f` was pushed. The user replaced the contact closure's
@@ -1001,7 +1029,8 @@ drop or motion testing.
 
 ## Next step
 
-Keep the arm and gripper still at the stopped descent/closure state. Batch
-11's pre-motion gate measured cylinder displacement beyond 0.1 mm from the
-supplied held pose. Review the drift before recovery or continuation. Obtain
-approval before pushing the Batch 11 records.
+Keep the arm and gripper still with the cylinder at carry height. Batch 12
+stopped before the carry goal on stale arm feedback; Gazebo and the shared
+MoveIt cylinder representation do not match. Review feedback freshness and
+reconcile or plan a checked recovery before any motion. Obtain approval
+before pushing the Batch 12 records.
