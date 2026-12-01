@@ -11,6 +11,33 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 9 pregrasp evidence, 2026-12-01
+
+Commit `e7330ef` was pushed. A read-only 10 s, 10 Hz arm trace recorded
+101 samples. The arm was stationary to numerical precision. The current
+controller reference was constant and matched measured joints to about
+2e-11 rad, but the Batch 8 wrapper did not save the actual executed
+pregrasp endpoint. The current controller reference could be a hold
+reference, so it cannot establish the original endpoint error or when
+that error first fell below 0.002 rad.
+
+A new private pickup reconstruction, not proven identical to the executed
+goal, gave a maximum joint difference of 0.000708223 rad and grasp_contact
+position difference of 0.100741 mm. The five measured-minus-reconstructed
+errors were −0.000149324, −0.000261651, −0.000300904, −0.000492889,
+and +0.000708223 rad at both ends of the trace. This is evidence the arm is
+now still near a reconstructed target; it does not distinguish a settling
+delay from a steady offset relative to the missing executed target. The new
+preview's minimum combined transit/descent clearance was effectively zero
+(7.45e-8 mm); it is not the original descent's recorded clearance.
+
+A temporary Batch 9 cycle wrapper was updated to save target and per-joint
+endpoint errors, poll free-space settling at 0.1 s until 0.002 rad holds for
+0.5 s, and stop after 5 s with the samples and FK error. It compiled, but
+was not run. The original target uncertainty prevents establishing the
+user's explicit 10 s endpoint condition. The robot remains still at
+pregrasp; no recovery or cycle was run. See the Batch 9 experiment folder.
+
 ## Latest state: Batch 8 cycle stop, 2026-12-01
 
 Commit `ff9af52` was pushed. The user accepted the previously observed
@@ -909,7 +936,7 @@ drop or motion testing.
 
 ## Next step
 
-Keep the arm and gripper still after the Batch 8 pregrasp endpoint check
-stopped the cycle. Review the endpoint feedback and plan an authorized
-recovery from the current pregrasp state before resuming. Obtain approval
-before pushing the Batch 8 records.
+Keep the arm and gripper still at pregrasp. The original executed endpoint
+was not recorded, so the Batch 9 10-second test cannot establish its actual
+error against the 0.002 rad condition. Review that uncertainty and a checked
+recovery before further motion. Obtain approval before pushing Batch 9 work.
