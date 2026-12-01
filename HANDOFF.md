@@ -1,6 +1,6 @@
 # Project handoff
 
-Last updated: 2026-12-01, after Batch 14 recovery stopped. Read this first when
+Last updated: 2026-12-01, after Batch 15 stopped. Read this first when
 resuming. `PROJECT_STATUS.md` has detailed history and evidence. This is a
 checkpoint, not a live readback: verify current state before acting.
 
@@ -12,14 +12,30 @@ has not started.
 
 ## Current stop and next step
 
+- Batch 15's fresh qualifying cycle stopped during closure: the gripper
+  reached 22.681 mm at the 23 mm switch, then tracking error reached
+  0.014545 rad, exceeding the requested 0.01 rad post-switch guard.
+  Cancellation was confirmed; no lift or sorting trials ran. Last readback:
+  arm at descent (0.972570 rad from saved start), gripper partly closed,
+  cylinder at sample-1 pick pose, fixtures in place, controllers active.
+  Hold still and review recovery; do not loosen the contact guard.
+- Batch 15 approved and completed recovery from the Batch 14 stop: the
+  gripper opened with 0.031 rad peak tracking, and the arm returned to
+  saved start within 0.000302 rad. The escaped cylinder was moving before
+  deletion. A red sample-1 cylinder was spawned and independently verified
+  at (-0.017195747, 0.139312161, 0.049999170) m in Gazebo and MoveIt.
+  These are observations, not guarantees about a later VM session.
+- The corrected wrapper and tests are under `2026-12-01_batch15`. The
+  automatic recovery and resumable 20-trial runner have not been live
+  validated. Do not start the 20-trial batch; the qualifying cycle did
+  not pass.
 - Batch 14 recovery was approved and began. Fixtures and closed-empty
   gripper were checked; opening and an OMPL return passed dry validation.
   The actual opening was cancelled at 0.020439 rad gripper tracking error,
   exceeding the wrapper's 0.02 rad guard; cancellation was confirmed.
   The gripper is partially open, arm still at carry height, cylinder far
-  away, and controllers were active at the last readback. No return or
-  reset was performed. Hold still pending review of that guard trip; it
-  was not one of the user's specified automatic recovery events.
+  away, and controllers were active at that readback. Batch 15 subsequently
+  corrected the guard and completed the recovery and cylinder reset above.
 
 - Batch 12 lifted the cylinder 4.997 mm, then 24.983 mm total, and stopped
   before carry on stale arm feedback. Batch 13 sent no motion commands.
@@ -30,8 +46,7 @@ has not started.
   the entire scene; do not assume these observations are still current.
 - Batch 14 superseded the earlier outside-bin stop with a user-approved
   recovery plan and a limited automatic-recovery rule. The subsequent
-  opening-guard trip above is the current reason for holding still. Do
-  not retry motion or reset the scene until it is resolved.
+  opening-guard trip was resolved in Batch 15.
 - The Batch 13 temporary wrapper in
   `experiments/cylinder_sorting/2026-12-01_batch13/` is unfinished and
   unvalidated for motion; some files are untracked. Do not run it for

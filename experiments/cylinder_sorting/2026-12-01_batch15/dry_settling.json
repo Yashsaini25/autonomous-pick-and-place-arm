@@ -1,0 +1,54 @@
+[
+  {
+    "case": "delayed_settle",
+    "failure": null,
+    "settling_time_s": 0.9999999999999999,
+    "sample_count": 10,
+    "endpoint_errors_rad": [
+      0.0004999999999999727,
+      -5.551115123125783e-17,
+      5.551115123125783e-17,
+      -2.7755575615628914e-17,
+      -2.7755575615628914e-17
+    ],
+    "tool_error_mm": 0.4999999999999727
+  },
+  {
+    "case": "settling_timeout",
+    "failure": "settling_timeout finished outside its 0.002 rad endpoint tolerance.",
+    "settling_time_s": 5.0,
+    "sample_count": 51,
+    "endpoint_errors_rad": [
+      0.002999999999999975,
+      -5.551115123125783e-17,
+      5.551115123125783e-17,
+      -2.7755575615628914e-17,
+      -2.7755575615628914e-17
+    ],
+    "tool_error_mm": 2.999999999999975
+  },
+  {
+    "case": "validation_rejection",
+    "failure": "synthetic validation failure",
+    "endpoint_errors_rad": [
+      -0.10000000000000003,
+      -0.20000000000000007,
+      -0.29999999999999993,
+      -0.10000000000000003,
+      -0.10000000000000003
+    ],
+    "tool_error_mm": 374.16573867739413
+  },
+  {
+    "case": "opening settle",
+    "failure": null,
+    "settling_time_s": 0.9999999999999999,
+    "samples": 10
+  },
+  {
+    "case": "opening timeout",
+    "failure": "mock opening finished outside its 0.002 rad endpoint tolerance.",
+    "settling_time_s": 5.0,
+    "samples": 51
+  }
+]

@@ -11,7 +11,40 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
-## Latest state: Batch 14 recovery interrupted, 2026-12-01
+## Latest state: Batch 15 qualifying closure stopped, 2026-12-01
+
+The user-approved correction uses 0.06 rad for pre-contact/free gripper
+tracking, 0.01 rad after the 23 mm closure switch, and the specified
+0.10 rad/0.002 rad stall test. Arm tracking remains at 0.02 rad. Recovery
+opened the gripper (peak 0.03099 rad) and returned the arm to saved start
+within 0.000302 rad. The escaped cylinder was moving at approximately
+0.083 m/s before deletion. A fresh red sample 1 was spawned and confirmed
+at (-0.017195747, 0.139312161, 0.049999170) m in both Gazebo and MoveIt.
+
+The fresh qualifying cycle completed pre-close, transit and descent; the
+descent peak arm tracking error was 0.003054 rad. Closure reached the
+23 mm switch at a measured 22.681 mm and was cancelled when gripper
+tracking error reached 0.014545 rad, above the user-specified post-switch
+0.01 rad limit. Cancellation was confirmed. No lift or batch trial was
+performed. The 23 mm switch is above the nominal 20 mm object diameter,
+so the stricter limit became active before nominal cylinder contact;
+the recorded lag may explain the trip but does not prove its cause.
+
+Last status: arm at descent, 0.972570 rad from saved start; gripper
+partially closed; cylinder at its sample-1 pick pose; fixed objects at
+their configured poses; all three controllers active. Minimum sampled
+available memory during the qualifying attempt was 2255.3 MiB. Do not
+assume these observations remain current after a restart. The contact
+guard trip is not one of the listed automatic recovery cases; hold still
+and seek a reviewed recovery without loosening the guard.
+
+The feedback thread, stale-sample logging, 10-second stationary wait,
+gripper guards, opening-settle check, and basic incremental summary logic
+have mock coverage. The full automatic-recovery and 20-trial runner have
+not been live validated. In particular, an unverified recovery must not
+be treated as completed. See `experiments/cylinder_sorting/2026-12-01_batch15/`.
+
+## Previous state: Batch 14 recovery interrupted, 2026-12-01
 
 The user approved recovery, reset, wrapper work, and a fresh cycle. The
 closed gripper matched the prior empty-closure joint target within

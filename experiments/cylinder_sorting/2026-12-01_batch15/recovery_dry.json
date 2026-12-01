@@ -1,0 +1,19 @@
+{
+  "mode": "dry",
+  "stages": [],
+  "tracking_trips": [],
+  "commands_sent": false,
+  "complete": true,
+  "gripper_delta_from_closed_rad": [
+    0.1069942844298366,
+    -0.10699428454719973,
+    0.1046943335835181,
+    -0.10678763752784703,
+    -0.10688993030152494,
+    0.10612403029312134
+  ],
+  "opening_validated": true,
+  "return_validated": true,
+  "return_waypoints": 78,
+  "validation_samples": 505
+}
