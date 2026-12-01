@@ -1027,10 +1027,36 @@ The read-only gripper joint readings were −0.0000837, approximately 0,
 The scene discrepancy and arm error need investigation before live
 drop or motion testing.
 
-## Next step
+## Batch 13: stopped after cylinder escaped the grasp
 
-Keep the arm and gripper still with the cylinder at carry height. Batch 12
-stopped before the carry goal on stale arm feedback; Gazebo and the shared
-MoveIt cylinder representation do not match. Review feedback freshness and
-reconcile or plan a checked recovery before any motion. Obtain approval
-before pushing the Batch 12 records.
+Commit `34e31f1` was pushed to `origin/main`. No Batch 13 arm, gripper,
+or cylinder motion command was sent. During read-only preparation, an
+initial observation found the cylinder at approximately (-0.016829,
+0.138666, 0.074945) m, still near the held pose; its 10-second motion was
+0.0073 mm and its 3D displacement from the previous stop readback was
+0.2282 mm. A later 10-second observation found it traveling on the
+ground: (-85.913332, 69.798226, 0.010000) m at the start and
+(-86.583456, 70.341006, 0.010000) m at the end. Independent
+`status.sh` readback confirmed it outside the bins. The time and cause
+of the escape are unknown; no carry was commanded in Batch 13. The
+controller states remained active, the arm's saved-start error was
+1.112974 rad, and the gripper remained closed. The table and bins
+reported their expected positions. The cylinder-outside-bin stop
+condition applies: hold still and do not run the cycle or batch.
+
+The preceding stale feedback arose after private planning and before
+the carry goal. The prior wrapper serviced ROS callbacks on the same
+thread as planning, making delayed callback servicing a plausible
+cause. The old record lacks sample ages and CPU run-queue history, so
+load cannot be ruled out. Static inspection shows `Preview` removes
+`sorting_cylinder` from its private world, and the attachment helper
+also removes that world object before attaching it. No live carry
+preview was rerun after the escape.
+
+Work on a dedicated feedback executor, stationary wait and mock tests
+was started in `2026-12-01_batch13`, but the wrapper integration is not
+finished or validated for motion. The settling-pose MoveIt sync and
+20-trial runner remain unfinished. The current shared MoveIt cylinder
+pose must not be assumed to match Gazebo. Request a new recovery plan
+and approval before moving or resetting anything. Ask before pushing
+these Batch 13 notes.
