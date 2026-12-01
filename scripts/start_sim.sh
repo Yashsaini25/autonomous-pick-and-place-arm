@@ -3,23 +3,22 @@ set -euo pipefail
 # shellcheck source=./sim_common.sh
 source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
 
-scene=cube
-headless=0
+scene=cylinder
+headless=1
 skip_scene=0
-force=0
 dry=0
 while (( $# )); do
     case $1 in
         --headless) headless=1 ;;
+        --gui) headless=0 ;;
         --no-scene) skip_scene=1 ;;
-        --force) force=1 ;;
         --dry-run) dry=1 ;;
         --scene)
             (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
             scene=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless] [--no-scene] [--scene cube|cylinder] [--force] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -30,7 +29,7 @@ log_begin start-sim
 
 if (( dry )); then
     printf '%s\n' "Would source $ROS_SETUP and $ROOT/install/local_setup.bash." \
-        'Would refuse duplicate Gazebo, MoveIt or controller processes unless --force is present.' \
+        'Would refuse duplicate Gazebo, MoveIt or controller processes.' \
         'Would start the server with: gz sim -s -r empty.sdf'
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
     printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers." \
@@ -45,14 +44,12 @@ cd -- "$ROOT"
 exec 9>"$LOG_ROOT/sim.lock"
 flock -n 9 || fail "Another startup or shutdown is running. Wait for it to finish."
 existing=$(running_sim)
-if [[ -n $existing ]] && (( ! force )); then
+if [[ -n $existing ]]; then
     printf '%s\n' "$existing"
     fail "Simulation or controller processes already exist. Run scripts/status.sh, then stop the old session before starting another."
 fi
-if (( ! force )); then
-    if timeout 8s ros2 node list --no-daemon 2>/dev/null | grep -E '^/(move_group|controller_manager)$'; then
-        fail "The ROS graph already has a controller manager or MoveIt. Run scripts/status.sh and use the existing session."
-    fi
+if timeout 8s ros2 node list --no-daemon 2>/dev/null | grep -E '^/(move_group|controller_manager)$'; then
+    fail "The ROS graph already has a controller manager or MoveIt. Run scripts/status.sh and use the existing session."
 fi
 if (( ! skip_scene )) && [[ $scene == cylinder ]]; then
     python3 "$SCRIPTS/restore_cylinder_scene.py" --check-config ||
@@ -60,6 +57,9 @@ if (( ! skip_scene )) && [[ $scene == cylinder ]]; then
 fi
 
 available=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+if (( available < 1048576 )); then
+    fail "Available memory is below 1 GiB; startup is stopped."
+fi
 if (( available < 1572864 )); then
     printf '%s\n' 'Warning: Available memory is below 1.5 GiB. Close unused VM applications if startup stalls.'
 fi

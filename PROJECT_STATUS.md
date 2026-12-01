@@ -11,6 +11,29 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Batch 16 startup and memory work, 2026-12-02
+
+Previous-boot kernel logs show a global OOM at 23:47:05 on December 1;
+swap was exhausted and two Python processes had about 2.4 and 1.7 GiB
+resident. The killed commands and cause of allocation growth are unknown.
+The current VM has 5386 MiB RAM and 4095 MiB swap. The active simulator
+is headless; the desktop and coding agent remain running. No duplicate
+simulator was found. The Batch 15 qualifying memory log declined from
+2414.5 to 2255.3 MiB available; it does not establish long-term growth.
+
+The first controlled startup stopped before scene changes because an
+independent ROS graph cache did not yet show MoveIt despite a successful
+scene-service response. The service check was corrected; a separate scene
+restore then verified all objects, and the checked return finished within
+0.000997 rad of saved start with 0.009064 rad peak tracking. After a clean
+shutdown, the second plain startup completed headlessly with table, three
+bins and red sample 1 in matching Gazebo and MoveIt poses. No cube objects
+or attachments remained; all controllers were active. Available memory
+was 2850 MiB before the second startup and 2468 MiB at status afterward.
+A second checked return finished within 0.000920 rad with 0.009062 rad peak
+tracking. The qualifying sorting cycle and evaluation have not run.
+Wrapper validation and investigation of planning memory remain outstanding.
+
 ## Batch 16 preliminary audit, 2026-12-01
 
 The operator reported a VM crash and Gazebo restart, explaining the cube

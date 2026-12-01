@@ -31,6 +31,22 @@ source install/setup.bash
 
 ## Run
 
+For the cylinder sorting simulation, start the headless Gazebo server,
+controllers, MoveIt and the seeded sorting scene with:
+
+```bash
+./scripts/start_sim.sh
+./scripts/status.sh
+./scripts/stop_sim.sh
+```
+
+Use `./scripts/start_sim.sh --scene cube` for the archived cube scene or
+`./scripts/start_sim.sh --gui` to open a Gazebo window. Startup restores the
+scene but does not run a sorting cycle or move the arm to saved start. Check
+status and use the separately checked `./scripts/go_home.sh --execute` only
+when that simulated motion is authorized. Startup refuses duplicate simulator
+processes. It warns below 1.5 GiB available memory and stops below 1 GiB.
+
 Visualization:
 
 ```bash

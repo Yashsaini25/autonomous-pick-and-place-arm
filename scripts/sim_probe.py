@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -14,12 +15,16 @@ CONTROLLERS = ('arm_controller', 'joint_state_broadcaster', 'gripper_controller'
 
 
 def gazebo_models(transport):
+    return {model.name for model in gazebo_scene(transport).model}
+
+
+def gazebo_scene(transport):
     from gz.msgs.empty_pb2 import Empty
     from gz.msgs.scene_pb2 import Scene
     ok, result = transport.request('/world/empty/scene/info', Empty(), Empty, Scene, 4000)
     if not ok:
         raise RuntimeError('Gazebo world empty did not answer. Check the Gazebo server log.')
-    return {model.name for model in result.model}
+    return result
 
 
 def controller_states(node):
@@ -30,10 +35,9 @@ def controller_states(node):
 
 
 def moveit_scene(node):
-    scene = node.scene()
-    if 'move_group' not in node.get_node_names():
-        raise RuntimeError('MoveIt node /move_group is missing. Check the MoveIt log.')
-    return scene
+    # A successful planning-scene service response proves MoveIt is reachable.
+    # The separate graph cache can lag even after that service responds.
+    return node.scene()
 
 
 def main():
@@ -64,6 +68,7 @@ def main():
             return
         from gz.transport import Node
         questions = []
+        scene = None
         try:
             states = controller_states(node)
             print('Controllers', json.dumps(states, sort_keys=True))
@@ -74,22 +79,58 @@ def main():
             joints = dict(zip(scene.robot_state.joint_state.name, scene.robot_state.joint_state.position))
             error = max(abs(joints[n]-q) for n, q in zip(ARM, INITIAL, strict=True))
             print(f'MoveIt is reachable. Maximum saved-start arm error {error:.6f} rad.')
+            print('Arm joints', json.dumps({n: joints[n] for n in ARM}))
             print('Gripper joints', json.dumps({n: joints[n] for n in GRIPPER}))
+            print('Attached objects', json.dumps([a.object.id for a in scene.robot_state.attached_collision_objects]))
         except (RuntimeError, TimeoutError, KeyError) as exc:
             questions.append(f'MoveIt or its joint feedback is unavailable: {exc}')
         try:
             gz = Node()
-            names = gazebo_models(gz) - {'ground_plane', 'robotic_arm', 'sun'}
+            models = {m.name: m for m in gazebo_scene(gz).model}
+            names = set(models) - {'ground_plane', 'robotic_arm', 'sun'}
+            scene_name = ('cylinder' if 'sorting_cylinder' in names else
+                          'cube' if 'pick_cube_01' in names else 'unknown or empty')
+            print('Active scene:', scene_name)
+            if 'sorting_cylinder' in models:
+                visuals = [v for link in models['sorting_cylinder'].link for v in link.visual]
+                if visuals:
+                    color = visuals[0].material.diffuse
+                    rgb = (color.r, color.g, color.b)
+                    palette = {'red': (.85,.10,.10), 'green': (.10,.80,.10), 'blue': (.10,.30,.90)}
+                    match = min(palette, key=lambda c: sum((a-b)**2 for a,b in zip(rgb,palette[c])))
+                    error_rgb = max(abs(a-b) for a,b in zip(rgb,palette[match]))
+                    print('Cylinder colour:', match if error_rgb < .02 else 'unknown', 'RGB', rgb)
+                else:
+                    print('Cylinder colour: unavailable from Gazebo')
+            poses = read_poses(gz, names) if names else {}
             if names:
-                poses = read_poses(gz, names)
                 for name, p in sorted(poses.items()):
                     print(f'{name} XYZ {p.position.x:.6f} {p.position.y:.6f} {p.position.z:.6f} m, '
                           f'quaternion {p.orientation.x:.6f} {p.orientation.y:.6f} '
                           f'{p.orientation.z:.6f} {p.orientation.w:.6f}')
             else:
                 print('Gazebo is reachable. There are no user-spawned objects.')
+            world = {obj.id: obj for obj in scene.world.collision_objects} if scene else {}
+            for name in sorted(names | (set(world) - {'ground_plane'})):
+                if name not in poses or name not in world:
+                    print(f'Gazebo/MoveIt {name}: missing from one scene')
+                    questions.append(f'{name} missing from one scene')
+                    continue
+                a, b = poses[name], world[name].pose
+                d = math.dist((a.position.x,a.position.y,a.position.z),
+                              (b.position.x,b.position.y,b.position.z))
+                dot = abs(sum(getattr(a.orientation,k)*getattr(b.orientation,k) for k in 'xyzw'))
+                angle = 2*math.acos(min(1.,dot))
+                print(f'Gazebo/MoveIt {name}: position difference {d*1000:.4f} mm, angle {angle:.6f} rad')
+                if d > .0001 or angle > .002:
+                    questions.append(f'{name} differs between Gazebo and MoveIt')
         except (RuntimeError, TimeoutError) as exc:
             questions.append(f'Gazebo object readback unavailable: {exc}')
+        memory = next(int(line.split()[1]) for line in Path('/proc/meminfo').read_text().splitlines()
+                      if line.startswith('MemAvailable:'))
+        print(f'Available memory: {memory/1024:.1f} MiB')
+        if memory < 1572864:
+            print('Warning: available memory is below 1.5 GiB.')
         if questions:
             raise RuntimeError(' '.join(questions) + ' Check the matching process log, then run status.sh again.')
     finally:

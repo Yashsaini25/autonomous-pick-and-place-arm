@@ -11,5 +11,10 @@ fi
 source_workspace
 printf '%s\n' 'Matching Gazebo, controller, and MoveIt processes'
 running_sim
+if running_sim | grep -Eq 'gz-sim-gui|gz sim -g'; then
+    printf '%s\n' 'Display mode: GUI detected'
+else
+    printf '%s\n' 'Display mode: headless (no Gazebo GUI detected)'
+fi
 timeout 45s python3 "$SCRIPTS/sim_probe.py" status ||
     fail "Status was incomplete. Verify the session is running and check the server, robot-stack, and MoveIt logs."

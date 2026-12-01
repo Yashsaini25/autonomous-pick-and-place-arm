@@ -1,5 +1,25 @@
 # Batch 16 preliminary audit
 
+## Continuation on 2026-12-02
+
+This is still an incomplete wrapper, not authorization to run it. The
+stabilization path now checks measured cylinder pose, upright orientation
+and collision with intended finger contact permitted; unit-style mocks
+exercise acceptance, orientation rejection and contact permissions. A failed
+first lift now enters the common recovery path, which reserves a persistent
+batch-wide recovery count before attempting recovery, including qualification.
+Mocks verify that a fourth reservation is refused. Trial records now include
+available memory at entry and exit when a cycle object is constructed.
+The mocks do not establish end-to-end collision safety, complete trial
+recording, interruption recovery, or memory enforcement during blocking
+planning. Complete and validate those before any sorting motion.
+
+The earlier kernel global-OOM log recorded two simultaneous Python processes
+at approximately 2.4 and 1.7 GiB resident, with swap exhausted. Their command
+lines were not captured in that log. One historical Batch 15 run's available
+memory dropped from 2414.5 to 2255.3 MiB over five 30-second intervals;
+this single interrupted run does not identify sustained growth across trials.
+
 The VM and Gazebo were restarted by the operator. No Batch 16 simulator
 motion or scene changes have been commanded in this audit. A read-only
 snapshot found the cube scene in Gazebo and MoveIt, matching XYZ positions,

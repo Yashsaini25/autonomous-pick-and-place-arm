@@ -25,6 +25,7 @@ TOLERANCE = .0001
 JOINT_DRIFT_TOLERANCE = .0001
 LIMIT_GRIPPER_DRIFT_TOLERANCE = .001
 LIMIT_GRIPPER_JOINTS = {'gripper_joint_1', 'gripper_joint_3', 'gripper_guide_right_joint'}
+_last_memory_warning = 0.0
 
 
 class LoggedStream:
@@ -52,10 +53,14 @@ class Object:
 
 
 def available_memory():
+    global _last_memory_warning
     memory = next(int(line.split()[1]) for line in Path('/proc/meminfo').read_text().splitlines()
                   if line.startswith('MemAvailable:'))
     if memory < 1048576:
         raise RuntimeError('Available memory is below 1 GiB. Free memory and review the scene before retrying.')
+    if memory < 1572864 and time.monotonic() - _last_memory_warning >= 30.:
+        print('Warning: available memory is below 1.5 GiB.', file=sys.stderr, flush=True)
+        _last_memory_warning = time.monotonic()
 
 
 def objects(config, x=None, y=None, color=None):
