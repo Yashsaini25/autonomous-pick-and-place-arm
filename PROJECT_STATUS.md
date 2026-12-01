@@ -11,6 +11,36 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 11 held-object movement stop, 2026-12-01
+
+Commit `e311f4f` was pushed. The user replaced the contact closure's
+0.002 rad endpoint test with controller success, a 19.5–20.6 mm jaw gap
+stable within 0.05 mm for 0.5 s, cylinder XY movement under 0.5 mm from
+pregrasp, and ≤0.01 rad per gripper joint error. A complete temporary-wrapper
+check table was printed and saved. The contact-only endpoint check was
+corrected; free-space and opening tolerances were not loosened. The wrapper
+also gained a conservative 4 mm live FK attachment deviation stop during
+carry, because the inherited wrapper only checked the cylinder at the end
+of carry. Mocked closure boundaries, carry guard and free-space settling
+tests passed without commands.
+
+The read-only held-state gate measured the arm at the recorded descent
+endpoint, all controllers active, and gripper joints near the prior held
+readback. The cylinder was initially (−0.017246433, 0.139212613,
+0.050013855) m, 0.097946 mm from the supplied held pose. During private
+preparation, a subsequent independent readback exceeded the 0.1 mm
+held-pose movement limit, so the gate stopped before closure verification
+or any commanded motion. A fresh readback was (−0.017239944, 0.139203221,
+0.050013862) m, 0.108945 mm from the supplied pose. The arm remains at
+descent, 0.972570 rad from saved start; the gripper remains closed and all
+controllers are active. No lift, carry, return, reset or batch ran. Keep
+the robot still and review the measured cylinder drift before recovery.
+After the user requested continuation, a further read-only 10 s trace
+recorded 101 samples: the cylinder moved 0.001643 mm from first to last
+sample and ended at (−0.017222031, 0.139177294, 0.050013876) m, 0.139655 mm
+from the supplied held pose. No command was sent. The 0.1 mm stop remains
+in force; this trace does not establish why the cylinder drifted.
+
 ## Latest state: Batch 10 closure endpoint stop, 2026-12-01
 
 The user accepted the reconstructed pregrasp as the reference for Batch 9
@@ -971,7 +1001,7 @@ drop or motion testing.
 
 ## Next step
 
-Keep the arm and gripper still at the stopped descent/closure state. The
-cycle stopped on the 0.002 rad gripper endpoint check before the first lift.
-Review and authorize a checked recovery before any further motion. Obtain
-approval before pushing the Batch 10 records.
+Keep the arm and gripper still at the stopped descent/closure state. Batch
+11's pre-motion gate measured cylinder displacement beyond 0.1 mm from the
+supplied held pose. Review the drift before recovery or continuation. Obtain
+approval before pushing the Batch 11 records.

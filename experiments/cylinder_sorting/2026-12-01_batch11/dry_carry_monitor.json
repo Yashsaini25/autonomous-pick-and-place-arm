@@ -1,0 +1,12 @@
+[
+  {
+    "displacement_mm": 3.9,
+    "failure": null,
+    "recorded_max_mm": 3.9
+  },
+  {
+    "displacement_mm": 4.1000000000000005,
+    "failure": "Cylinder departed the monitored attachment by more than 4 mm during carry.",
+    "recorded_max_mm": 4.1000000000000005
+  }
+]

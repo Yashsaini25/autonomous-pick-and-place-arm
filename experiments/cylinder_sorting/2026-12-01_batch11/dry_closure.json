@@ -1,0 +1,58 @@
+[
+  {
+    "case": "contact_error_over_0.002_allowed",
+    "failure": null,
+    "samples": 6,
+    "errors_rad": [
+      0.0,
+      0.0021,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gap_mm": 20.0
+  },
+  {
+    "case": "joint_error_over_0.01",
+    "failure": "Closure joint error exceeded 0.01 rad.",
+    "samples": 1,
+    "errors_rad": [
+      0.0,
+      0.0101,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gap_mm": 20.0
+  },
+  {
+    "case": "cylinder_xy_at_limit",
+    "failure": "Cylinder moved 0.5 mm or more in XY during closure.",
+    "samples": 1,
+    "errors_rad": [
+      0.0,
+      0.0021,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gap_mm": 20.0
+  },
+  {
+    "case": "gap_outside_range",
+    "failure": "Closure jaw gap did not settle in the required range within 5 s.",
+    "samples": 51,
+    "errors_rad": [
+      0.0,
+      0.0021,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gap_mm": 21.0
+  }
+]
