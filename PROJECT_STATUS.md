@@ -11,6 +11,41 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 10 closure endpoint stop, 2026-12-01
+
+The user accepted the reconstructed pregrasp as the reference for Batch 9
+and authorized recovery. Commit `2d3878a` was pushed. Before motion, private
+trajectory replays passed for pre-close, transit, descent, closure, both
+lifts, carry, release, 40 mm retreat and OMPL return; the reset schema and
+next-pose saved-start collision check passed without a service request.
+Mocked settling tests found a timeout overshoot and missing endpoint data on
+pre-execution validation failure. The temporary wrapper was corrected and
+the delayed-settle, 5.000 s timeout, and validation-failure record tests
+passed. The separately dry-planned recovery opening, vertical retreat and
+return also passed without motion.
+
+The approved recovery opened the gripper, rose 40 mm, and returned to saved
+start. Peak tracking errors were 0.001060, 0.008072 and 0.011270 rad; the
+saved-start error was 0.000274 rad. The single cycle then completed
+pre-close, pregrasp, and descent. Pregrasp settled for 0.5 s within 0.002 rad
+after 0.611 s; its final maximum endpoint error was 0.000008928 rad and FK
+position error 0.001775 mm. Peak errors were 0.001059, 0.012437 and
+0.003048 rad respectively. Closure's 23 mm switch occurred at 22.764 mm;
+peak error was 0.034430 rad under the permitted pre-switch monitor and the
+controller reported success. Its immediate endpoint check measured gripper
+joint 2 at −0.002096509 rad relative to the target, outside 0.002 rad. The
+wrapper stopped before the first lift. The complete six-joint endpoint error
+vector and phase trace are in `cycle.json`.
+
+Read-only status after the stop showed all three controllers active, the arm
+at descent 0.972570 rad from saved start, and the gripper closed around the
+cylinder (joint positions approximately −0.838, +0.836, −0.820, +0.836,
++0.837, −0.831 rad). Gazebo cylinder position was (−0.017278, 0.139305,
+0.050006) m; it had not been lifted. Keep everything still. No carry,
+release, reset, 20-trial batch, default change, or post-batch layout study
+was run. Minimum available memory was 2,297.6 MiB in recovery and 2,300.3
+MiB in the cycle. See the Batch 10 experiment folder.
+
 ## Latest state: Batch 9 pregrasp evidence, 2026-12-01
 
 Commit `e7330ef` was pushed. A read-only 10 s, 10 Hz arm trace recorded
@@ -936,7 +971,7 @@ drop or motion testing.
 
 ## Next step
 
-Keep the arm and gripper still at pregrasp. The original executed endpoint
-was not recorded, so the Batch 9 10-second test cannot establish its actual
-error against the 0.002 rad condition. Review that uncertainty and a checked
-recovery before further motion. Obtain approval before pushing Batch 9 work.
+Keep the arm and gripper still at the stopped descent/closure state. The
+cycle stopped on the 0.002 rad gripper endpoint check before the first lift.
+Review and authorize a checked recovery before any further motion. Obtain
+approval before pushing the Batch 10 records.

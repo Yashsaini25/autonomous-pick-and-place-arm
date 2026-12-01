@@ -1,0 +1,67 @@
+{
+  "phases": {
+    "preclose": {
+      "waypoints": 81,
+      "samples": 401,
+      "duration_s": 4.0
+    },
+    "transit": {
+      "waypoints": 70,
+      "samples": 482,
+      "duration_s": 7.512017321
+    },
+    "descent": {
+      "waypoints": 361,
+      "samples": 1801,
+      "duration_s": 18.0
+    },
+    "closure": {
+      "waypoints": 81,
+      "samples": 401,
+      "duration_s": 4.0
+    },
+    "first_lift": {
+      "waypoints": 161,
+      "samples": 801,
+      "duration_s": 8.0
+    },
+    "second_lift": {
+      "waypoints": 361,
+      "samples": 1801,
+      "duration_s": 18.0
+    },
+    "carry": {
+      "waypoints": 250,
+      "samples": 1495,
+      "duration_s": 20.007845614
+    },
+    "release": {
+      "waypoints": 81,
+      "samples": 401,
+      "duration_s": 4.0
+    },
+    "retreat": {
+      "waypoints": 221,
+      "samples": 1101,
+      "duration_s": 11.0
+    },
+    "return": {
+      "waypoints": 110,
+      "samples": 762,
+      "duration_s": 11.925728772
+    },
+    "reset": {
+      "schema": "valid",
+      "saved_start_collision_check": "pass",
+      "target_xyz_m": [
+        0.09168664023789039,
+        0.12238224257528976,
+        0.05
+      ],
+      "color": "green",
+      "service_request_sent": false
+    }
+  },
+  "commands_sent": false,
+  "outcome": "PASS"
+}

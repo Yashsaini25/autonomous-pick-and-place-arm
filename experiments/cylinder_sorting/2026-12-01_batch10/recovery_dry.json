@@ -1,0 +1,18 @@
+{
+  "mode": "dry-run",
+  "stages": [],
+  "commands_sent": false,
+  "dry_validation": "PASS",
+  "start_rad": [
+    -0.12174329352202973,
+    0.6117527160156782,
+    0.9262655182982051,
+    0.12015334138856301,
+    0.9367645358800774
+  ],
+  "reference_error_rad": 0.0007082230999987393,
+  "retreat_rise_mm": 39.9999999633273,
+  "opening_waypoints": 81,
+  "retreat_waypoints": 221,
+  "return_waypoints": 83
+}
