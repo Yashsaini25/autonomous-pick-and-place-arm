@@ -11,7 +11,38 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
-## Latest state: Batch 13 stopped, 2026-12-01
+## Latest state: Batch 14 recovery interrupted, 2026-12-01
+
+The user approved recovery, reset, wrapper work, and a fresh cycle. The
+closed gripper matched the prior empty-closure joint target within
+3.1e-11 rad; the reconstructed gap at the recorded pick orientation was
+19.706 mm. Gazebo and MoveIt fixture poses matched the configured poses.
+The current state was collision-free in a private scene with the stale
+cylinder omitted. The opening and an OMPL return passed dry validation.
+
+During the actual opening, the wrapper cancelled the goal after a gripper
+tracking error of 0.020439 rad exceeded its 0.02 rad guard. Cancellation
+was confirmed. No arm return or cylinder reset was commanded. A later
+status read showed the arm still 1.112974 rad from saved start, the
+gripper partially open, all controllers active, and the cylinder far away
+at (-176.319886, 143.024819, 0.010000) m. No arm tracking error or
+controller error was reported. This was a gripper guard trip, not one of
+the user-listed automatic recovery cases; hold still pending review. Do
+not silently relax the wrapper guard. See
+`experiments/cylinder_sorting/2026-12-01_batch14/` for the preflight and
+recovery records. No fresh cycle or sorting trials were started.
+
+The 10-second escaped-cylinder trace gave maximum speed 0.090121 m/s
+using Gazebo simulation timestamps (wall-time sampling gives a noisy
+0.140442 m/s peak). The stale-feedback stop record was written at about
+15:30:12 local; at 15:42:36 the cylinder was still near the held pose,
+and by 16:40:49 it was on the ground, giving an approximate hold of at
+least 12 minutes and an escape by roughly 71 minutes after the stop.
+Long-duration creep under gravity/contact is plausible but unproven.
+Recorded 0.10, 0.14 and 0.48 mm readings indicate increasing sampled
+drift, but do not prove monotonic motion between samples.
+
+## Previous state: Batch 13 stopped, 2026-12-01
 
 The cylinder escaped its grasp and was last observed moving on the ground
 outside the bins. No Batch 13 motion was commanded. The requested stop

@@ -1,0 +1,11 @@
+{
+  "mode": "dry",
+  "stages": [],
+  "tracking_trips": [],
+  "commands_sent": false,
+  "complete": true,
+  "opening_validated": true,
+  "return_validated": true,
+  "return_waypoints": 78,
+  "validation_samples": 505
+}

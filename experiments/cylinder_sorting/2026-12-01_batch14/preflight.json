@@ -1,0 +1,71 @@
+{
+  "fixture_readback": [
+    {
+      "name": "sorting_pick_table",
+      "xyz_m": [
+        0.011752136401972382,
+        0.13432753374372988,
+        0.02
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "name": "sorting_bin_red",
+      "xyz_m": [
+        -0.1362554300139567,
+        0.04959292078222199,
+        0.0
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "name": "sorting_bin_green",
+      "xyz_m": [
+        0.13522961568046957,
+        0.036234666314352904,
+        0.0
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "name": "sorting_bin_blue",
+      "xyz_m": [
+        -0.1414213562373095,
+        0.14142135623730953,
+        0.0
+      ],
+      "error_mm": 0.0
+    }
+  ],
+  "arm_rad": [
+    -0.20975022980046126,
+    0.31802693859235087,
+    1.0524709540627508,
+    0.17261106581667948,
+    0.6116360871935262
+  ],
+  "gripper_rad": [
+    -0.8380882358763627,
+    0.838088235831829,
+    -0.8200726779107926,
+    0.8364695659473084,
+    0.8372708274528697,
+    -0.8312715187650581
+  ],
+  "jaw_gap_mm_reconstructed_pick_axis_at_carry": 17.95996317570659,
+  "jaw_gap_mm_at_recorded_pick_arm": 19.706321285541243,
+  "closed_reference_gap_mm_same_axis": 17.95996317463594,
+  "closed_joint_max_error_rad": 3.0065616662966477e-11,
+  "cylinder_xyz_m": [
+    -167.97558115158625,
+    136.26618299164798,
+    0.009999986699894459
+  ],
+  "controller_states": {
+    "gripper_controller": "active",
+    "arm_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "private_current_state_collision_free": true,
+  "private_world_cylinder_absent": true
+}
