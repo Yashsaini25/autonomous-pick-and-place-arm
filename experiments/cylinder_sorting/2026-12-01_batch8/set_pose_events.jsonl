@@ -1,0 +1,1 @@
+{"name": "sorting_cylinder", "target_xyz_m": [-0.017195747345193413, 0.1393121614472833, 0.05], "confirmed": false, "reply_latency_s": 5.005455294998683, "readback_xyz_m": [-0.017195747345193413, 0.1393121614472833, 0.04999916977766277], "poll_delay_s": 0.5003012710003532, "readback_error_mm": 0.0008302223372322337, "matched": true}

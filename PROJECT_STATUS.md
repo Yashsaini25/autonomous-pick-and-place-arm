@@ -11,6 +11,38 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 8 cycle stop, 2026-12-01
+
+Commit `ff9af52` was pushed. The user accepted the previously observed
+green +X 10 mm drop as contained. The blue center drop settled for at least
+2 s within 0.05 mm at (−0.141421356, 0.141421356, 0.035999149) m, on the
+floor and centered inside the bin. Its set_pose reply was unconfirmed
+after 5.096 s. No wall approach appeared in sampled poses; vertical bounce
+could not be resolved. Other green and blue off-center cases were skipped
+as requested. The cylinder was returned to its seeded pick pose: Gazebo
+(−0.017195747, 0.139312161, 0.049999170) m and MoveIt
+(−0.017195747, 0.139312161, 0.049999426) m. That reset reply was unconfirmed
+after 5.005 s but the first 0.5 s poll matched within 0.000831 mm.
+
+The approved checked home return revalidated its exact 1.245 s path, with
+0.010000 rad maximum waypoint step and peak tracking error 0.009066 rad;
+it finished within 0.000983 rad of saved start. Joint 1 planned and live
+feedback were guarded against the 1° limit. The single cycle then completed
+0.025 rad pre-close (peak 0.001062 rad) and free-space pregrasp (peak
+0.012423 rad). The controller reported success, but the immediate scene
+feedback was outside the wrapper's 0.002 rad endpoint tolerance, so it
+stopped before descent. The exact endpoint difference was not recorded.
+No pickup, lift, carry, release, or reset occurred. The 20-trial batch,
+default changes, and post-batch real-arm layout analysis were not run.
+
+The latest read-only status shows all controllers active, arm 0.986769 rad
+from saved start, gripper at the 0.025 rad pre-close, and the cylinder at
+its seeded pick pose. Bin/table poses remained at their configured positions.
+MoveIt reported the stopped current state valid with no contacts.
+Keep the robot still; review the endpoint feedback and make a separately
+authorized recovery before any further motion. Minimum sampled available
+memory was 2,311.1 MiB during the cycle. See the Batch 8 experiment folder.
+
 ## Latest state: Batch 7 stop, 2026-12-01
 
 Commit `8a74ab4` was pushed. The cylinder reset to the seeded pick pose
@@ -877,8 +909,7 @@ drop or motion testing.
 
 ## Next step
 
-Keep the scene still after the Batch 7 unconfirmed drop request failed the
-20-second release-pose polling rule. Gazebo reports the cylinder settled
-in the green bin while MoveIt retains the pick pose. Review how to verify
-a falling object's transient release pose and reconcile the scenes before
-any further drops or motion. Obtain approval before pushing Batch 7 records.
+Keep the arm and gripper still after the Batch 8 pregrasp endpoint check
+stopped the cycle. Review the endpoint feedback and plan an authorized
+recovery from the current pregrasp state before resuming. Obtain approval
+before pushing the Batch 8 records.

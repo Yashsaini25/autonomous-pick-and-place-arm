@@ -1,0 +1,32 @@
+{
+  "target_xyz_m": [
+    -0.1414213562373095,
+    0.14142135623730953,
+    0.061000000000000006
+  ],
+  "ambiguities": [
+    "set_pose reply unconfirmed; judged by settled pose"
+  ],
+  "reply_latency_s": 5.095820683000056,
+  "reply_confirmed": false,
+  "final_xyz_m": [
+    -0.1414213562373095,
+    0.14142135623730953,
+    0.03599914896613878
+  ],
+  "final_quaternion_xyzw": [
+    8.711542024902567e-19,
+    1.227506217700888e-17,
+    -7.150206311683467e-19,
+    1.0
+  ],
+  "offset_xy_mm": [
+    0.0,
+    0.0
+  ],
+  "inner_clearance_mm": 20.000000000000004,
+  "floor_error_mm": -0.0008510338612190138,
+  "contained": true,
+  "bounce": "no wall approach in sampled poses; vertical bounce not resolved",
+  "samples": 204
+}
