@@ -11,6 +11,32 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 7 stop, 2026-12-01
+
+Commit `8a74ab4` was pushed. The cylinder reset to the seeded pick pose
+returned an unconfirmed reply after 5.011 s. The first 0.5 s poll matched
+within 0.000831 mm; Gazebo and MoveIt measured (−0.017195747, 0.139312161,
+0.049999170) m and (−0.017195747, 0.139312161, 0.049999426) m respectively.
+All controllers were active.
+
+The first remaining drop, green +X 10 mm, returned unconfirmed after 5.006 s.
+Independent readback was polled every 0.5 s for 20 s but did not match the
+requested release pose (0.145229616, 0.036234666, 0.061000000) m within
+0.1 mm. The cylinder had fallen and settled at z = 0.035999149 m, about
+25.001 mm below the requested release height. The explicit polling rule
+therefore stopped the test. Read-only status subsequently showed Gazebo's
+cylinder in the green bin and MoveIt's at the seeded pick pose; controllers
+remain active, the arm is 0.099930 rad from saved start, and the gripper is
+open. Keep the scene still. No home, cycle, 20-trial batch, default change,
+or post-batch real-arm layout analysis followed. No new drop case is counted.
+
+The earlier Batch 5 and 6 unconfirmed drop requests eventually placed the
+cylinder at the green offset, but neither retained evidence that the 0.061 m
+release pose would have matched during the new 20 s polling window. Since the
+object can settle before a timed-out reply, neither earlier stop can be
+shown to have been avoided by the new rule. The Batch 7 reset did demonstrate
+that polling can verify an unconfirmed reply when the target is stable.
+
 ## Latest state: Batch 6 stop, 2026-12-01
 
 Commit `dd9a603` was pushed. The cylinder was reconciled to its seeded pick
@@ -851,8 +877,8 @@ drop or motion testing.
 
 ## Next step
 
-Keep the scene still after the Batch 6 unconfirmed set_pose request and
-failed immediate readback. Gazebo subsequently reported the cylinder in
-the green bin while MoveIt retained its original pick pose. Review the
-delayed request, then reconcile both scenes before any further drops or
-motion. Obtain approval before pushing the Batch 6 records.
+Keep the scene still after the Batch 7 unconfirmed drop request failed the
+20-second release-pose polling rule. Gazebo reports the cylinder settled
+in the green bin while MoveIt retains the pick pose. Review how to verify
+a falling object's transient release pose and reconcile the scenes before
+any further drops or motion. Obtain approval before pushing Batch 7 records.
