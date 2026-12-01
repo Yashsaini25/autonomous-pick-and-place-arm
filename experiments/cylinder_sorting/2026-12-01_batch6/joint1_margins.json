@@ -1,0 +1,2527 @@
+{
+  "limits_rad": [
+    -1.5708,
+    1.5708
+  ],
+  "sites": [
+    {
+      "color": "red",
+      "pick": {
+        "angle_deg": -11.73968124436966,
+        "margin_deg": 78.26052921478005
+      },
+      "lift_to_carry": {
+        "start": {
+          "angle_deg": -11.78824569248015,
+          "margin_deg": 78.21196476666957
+        },
+        "end": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "minimum_margin": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        }
+      },
+      "carry_to_release": {
+        "start": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "end": {
+          "angle_deg": -85.36505439584325,
+          "margin_deg": 4.635156063306471
+        },
+        "minimum_margin": {
+          "angle_deg": -85.36505439584325,
+          "margin_deg": 4.635156063306471
+        }
+      },
+      "release": {
+        "angle_deg": -85.36505439584325,
+        "margin_deg": 4.635156063306471
+      }
+    },
+    {
+      "color": "green",
+      "pick": {
+        "angle_deg": -11.73968124436966,
+        "margin_deg": 78.26052921478005
+      },
+      "lift_to_carry": {
+        "start": {
+          "angle_deg": -11.78824569248015,
+          "margin_deg": 78.21196476666957
+        },
+        "end": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "minimum_margin": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        }
+      },
+      "carry_to_release": {
+        "start": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "end": {
+          "angle_deg": 66.34902004532027,
+          "margin_deg": 23.65119041382944
+        },
+        "minimum_margin": {
+          "angle_deg": 66.34902004532027,
+          "margin_deg": 23.65119041382944
+        }
+      },
+      "release": {
+        "angle_deg": 66.34902004532027,
+        "margin_deg": 23.65119041382944
+      }
+    },
+    {
+      "color": "blue",
+      "pick": {
+        "angle_deg": -11.73968124436966,
+        "margin_deg": 78.26052921478005
+      },
+      "lift_to_carry": {
+        "start": {
+          "angle_deg": -11.78824569248015,
+          "margin_deg": 78.21196476666957
+        },
+        "end": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "minimum_margin": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        }
+      },
+      "carry_to_release": {
+        "start": {
+          "angle_deg": -12.017808434256194,
+          "margin_deg": 77.98240202489352
+        },
+        "end": {
+          "angle_deg": -76.23400899867693,
+          "margin_deg": 13.76620146047278
+        },
+        "minimum_margin": {
+          "angle_deg": -76.23400899867693,
+          "margin_deg": 13.76620146047278
+        }
+      },
+      "release": {
+        "angle_deg": -76.23400899867693,
+        "margin_deg": 13.76620146047278
+      }
+    }
+  ],
+  "pick_region": [
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 50,
+      "pick": {
+        "angle_deg": 35.46583931831942,
+        "margin_deg": 54.53437114083029
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 40.346559604302044,
+          "margin_deg": 49.65365085484767
+        },
+        "end": {
+          "angle_deg": 35.46583931831942,
+          "margin_deg": 54.53437114083029
+        },
+        "minimum_margin": {
+          "angle_deg": 40.346559604302044,
+          "margin_deg": 49.65365085484767
+        }
+      },
+      "carry": {
+        "angle_deg": 35.1879700375695,
+        "margin_deg": 54.81224042158021
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 35.41711035778609,
+          "margin_deg": 54.58310010136362
+        },
+        "end": {
+          "angle_deg": 35.1879700375695,
+          "margin_deg": 54.81224042158021
+        },
+        "minimum_margin": {
+          "angle_deg": 35.41711035778609,
+          "margin_deg": 54.58310010136362
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 55,
+      "pick": {
+        "angle_deg": 30.465817481143592,
+        "margin_deg": 59.53439297800611
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 35.34655174287192,
+          "margin_deg": 54.653658716277796
+        },
+        "end": {
+          "angle_deg": 30.465817481143592,
+          "margin_deg": 59.53439297800611
+        },
+        "minimum_margin": {
+          "angle_deg": 35.34655174287192,
+          "margin_deg": 54.653658716277796
+        }
+      },
+      "carry": {
+        "angle_deg": 30.187964706310588,
+        "margin_deg": 59.81224575283912
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 30.417091761451733,
+          "margin_deg": 59.58311869769797
+        },
+        "end": {
+          "angle_deg": 30.187964706310588,
+          "margin_deg": 59.81224575283912
+        },
+        "minimum_margin": {
+          "angle_deg": 30.417091761451733,
+          "margin_deg": 59.58311869769797
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 60,
+      "pick": {
+        "angle_deg": 25.46579362337365,
+        "margin_deg": 64.53441683577607
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 30.346543167737853,
+          "margin_deg": 59.65366729141186
+        },
+        "end": {
+          "angle_deg": 25.46579362337365,
+          "margin_deg": 64.53441683577607
+        },
+        "minimum_margin": {
+          "angle_deg": 30.346543167737853,
+          "margin_deg": 59.65366729141186
+        }
+      },
+      "carry": {
+        "angle_deg": 25.187956235205984,
+        "margin_deg": 64.81225422394373
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 25.41707093247638,
+          "margin_deg": 64.58313952667332
+        },
+        "end": {
+          "angle_deg": 25.187956235205984,
+          "margin_deg": 64.81225422394373
+        },
+        "minimum_margin": {
+          "angle_deg": 25.41707093247638,
+          "margin_deg": 64.58313952667332
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 65,
+      "pick": {
+        "angle_deg": 20.46576782592829,
+        "margin_deg": 69.53444263322142
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 25.346533958637842,
+          "margin_deg": 64.65367650051188
+        },
+        "end": {
+          "angle_deg": 20.46576782592829,
+          "margin_deg": 69.53444263322142
+        },
+        "minimum_margin": {
+          "angle_deg": 25.346533958637842,
+          "margin_deg": 64.65367650051188
+        }
+      },
+      "carry": {
+        "angle_deg": 20.187944577512653,
+        "margin_deg": 69.81226588163706
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 20.417047926888827,
+          "margin_deg": 69.58316253226089
+        },
+        "end": {
+          "angle_deg": 20.187944577512653,
+          "margin_deg": 69.81226588163706
+        },
+        "minimum_margin": {
+          "angle_deg": 20.417047926888827,
+          "margin_deg": 69.58316253226089
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 70,
+      "pick": {
+        "angle_deg": 15.465740311252473,
+        "margin_deg": 74.53447014789724
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 20.346524181901486,
+          "margin_deg": 69.65368627724823
+        },
+        "end": {
+          "angle_deg": 15.465740311252473,
+          "margin_deg": 74.53447014789724
+        },
+        "minimum_margin": {
+          "angle_deg": 20.346524181901486,
+          "margin_deg": 69.65368627724823
+        }
+      },
+      "carry": {
+        "angle_deg": 15.187929850796369,
+        "margin_deg": 74.81228060835335
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 15.41702294636217,
+          "margin_deg": 74.58318751278755
+        },
+        "end": {
+          "angle_deg": 15.187929850796369,
+          "margin_deg": 74.81228060835335
+        },
+        "minimum_margin": {
+          "angle_deg": 15.41702294636217,
+          "margin_deg": 74.58318751278755
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 75,
+      "pick": {
+        "angle_deg": 10.465711288056761,
+        "margin_deg": 79.53449917109295
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 15.34651391202795,
+          "margin_deg": 74.65369654712175
+        },
+        "end": {
+          "angle_deg": 10.465711288056761,
+          "margin_deg": 79.53449917109295
+        },
+        "minimum_margin": {
+          "angle_deg": 15.34651391202795,
+          "margin_deg": 74.65369654712175
+        }
+      },
+      "carry": {
+        "angle_deg": 10.187912166365951,
+        "margin_deg": 79.81229829278377
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 10.416996180307011,
+          "margin_deg": 79.5832142788427
+        },
+        "end": {
+          "angle_deg": 10.187912166365951,
+          "margin_deg": 79.81229829278377
+        },
+        "minimum_margin": {
+          "angle_deg": 10.416996180307011,
+          "margin_deg": 79.5832142788427
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 80,
+      "pick": {
+        "angle_deg": 5.46568093756833,
+        "margin_deg": 84.53452952158138
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 10.346503232867816,
+          "margin_deg": 79.6537072262819
+        },
+        "end": {
+          "angle_deg": 5.46568093756833,
+          "margin_deg": 84.53452952158138
+        },
+        "minimum_margin": {
+          "angle_deg": 10.346503232867816,
+          "margin_deg": 79.6537072262819
+        }
+      },
+      "carry": {
+        "angle_deg": 5.187891614990167,
+        "margin_deg": 84.81231884415953
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 5.416967792047265,
+          "margin_deg": 84.58324266710244
+        },
+        "end": {
+          "angle_deg": 5.187891614990167,
+          "margin_deg": 84.81231884415953
+        },
+        "minimum_margin": {
+          "angle_deg": 5.416967792047265,
+          "margin_deg": 84.58324266710244
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 85,
+      "pick": {
+        "angle_deg": 0.46564963288052597,
+        "margin_deg": 89.53456082626919
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 5.3464922052452355,
+          "margin_deg": 84.65371825390447
+        },
+        "end": {
+          "angle_deg": 0.46564963288052597,
+          "margin_deg": 89.53456082626919
+        },
+        "minimum_margin": {
+          "angle_deg": 5.3464922052452355,
+          "margin_deg": 84.65371825390447
+        }
+      },
+      "carry": {
+        "angle_deg": 0.18786851008271135,
+        "margin_deg": 89.812341949067
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 0.41693814233677773,
+          "margin_deg": 89.58327231681294
+        },
+        "end": {
+          "angle_deg": 0.18786851008271135,
+          "margin_deg": 89.812341949067
+        },
+        "minimum_margin": {
+          "angle_deg": 0.41693814233677773,
+          "margin_deg": 89.58327231681294
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 90,
+      "pick": {
+        "angle_deg": -4.5343825438329235,
+        "margin_deg": 85.46582791531678
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 0.34648093551053005,
+          "margin_deg": 89.65372952363917
+        },
+        "end": {
+          "angle_deg": -4.5343825438329235,
+          "margin_deg": 85.46582791531678
+        },
+        "minimum_margin": {
+          "angle_deg": -4.5343825438329235,
+          "margin_deg": 85.46582791531678
+        }
+      },
+      "carry": {
+        "angle_deg": -4.812157144958199,
+        "margin_deg": 85.1880533141915
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -4.583092702096485,
+          "margin_deg": 85.41711775705322
+        },
+        "end": {
+          "angle_deg": -4.812157144958199,
+          "margin_deg": 85.1880533141915
+        },
+        "minimum_margin": {
+          "angle_deg": -4.812157144958199,
+          "margin_deg": 85.1880533141915
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 95,
+      "pick": {
+        "angle_deg": -9.53441527510983,
+        "margin_deg": 80.46579518403988
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -4.653530501025937,
+          "margin_deg": 85.34667995812377
+        },
+        "end": {
+          "angle_deg": -9.53441527510983,
+          "margin_deg": 80.46579518403988
+        },
+        "minimum_margin": {
+          "angle_deg": -9.53441527510983,
+          "margin_deg": 80.46579518403988
+        }
+      },
+      "carry": {
+        "angle_deg": -9.812185074696984,
+        "margin_deg": 80.18802538445273
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -9.583124432604992,
+          "margin_deg": 80.41708602654472
+        },
+        "end": {
+          "angle_deg": -9.812185074696984,
+          "margin_deg": 80.18802538445273
+        },
+        "minimum_margin": {
+          "angle_deg": -9.812185074696984,
+          "margin_deg": 80.18802538445273
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 100,
+      "pick": {
+        "angle_deg": -14.534448337985243,
+        "margin_deg": 75.46576212116447
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -9.6535420135914,
+          "margin_deg": 80.34666844555832
+        },
+        "end": {
+          "angle_deg": -14.534448337985243,
+          "margin_deg": 75.46576212116447
+        },
+        "minimum_margin": {
+          "angle_deg": -14.534448337985243,
+          "margin_deg": 75.46576212116447
+        }
+      },
+      "carry": {
+        "angle_deg": -14.812215095454674,
+        "margin_deg": 75.18799536369504
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -14.58315683431767,
+          "margin_deg": 75.41705362483205
+        },
+        "end": {
+          "angle_deg": -14.812215095454674,
+          "margin_deg": 75.18799536369504
+        },
+        "minimum_margin": {
+          "angle_deg": -14.812215095454674,
+          "margin_deg": 75.18799536369504
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 105,
+      "pick": {
+        "angle_deg": -19.53448146223527,
+        "margin_deg": 70.46572899691444
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -14.653553517268982,
+          "margin_deg": 75.34665694188072
+        },
+        "end": {
+          "angle_deg": -19.53448146223527,
+          "margin_deg": 70.46572899691444
+        },
+        "minimum_margin": {
+          "angle_deg": -19.53448146223527,
+          "margin_deg": 70.46572899691444
+        }
+      },
+      "carry": {
+        "angle_deg": -19.81224695821173,
+        "margin_deg": 70.18796350093798
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -19.583189641703065,
+          "margin_deg": 70.41702081744664
+        },
+        "end": {
+          "angle_deg": -19.81224695821173,
+          "margin_deg": 70.18796350093798
+        },
+        "minimum_margin": {
+          "angle_deg": -19.81224695821173,
+          "margin_deg": 70.18796350093798
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 110,
+      "pick": {
+        "angle_deg": -24.53451441060953,
+        "margin_deg": 65.46569604854018
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -19.65356492240123,
+          "margin_deg": 70.34664553674848
+        },
+        "end": {
+          "angle_deg": -24.53451441060953,
+          "margin_deg": 65.46569604854018
+        },
+        "minimum_margin": {
+          "angle_deg": -24.53451441060953,
+          "margin_deg": 65.46569604854018
+        }
+      },
+      "carry": {
+        "angle_deg": -24.812280436876,
+        "margin_deg": 65.1879300222737
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -24.58322262019319,
+          "margin_deg": 65.41698783895652
+        },
+        "end": {
+          "angle_deg": -24.812280436876,
+          "margin_deg": 65.1879300222737
+        },
+        "minimum_margin": {
+          "angle_deg": -24.812280436876,
+          "margin_deg": 65.1879300222737
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 115,
+      "pick": {
+        "angle_deg": -29.534546917016172,
+        "margin_deg": 60.46566354213354
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -24.6535761444208,
+          "margin_deg": 65.34663431472892
+        },
+        "end": {
+          "angle_deg": -29.534546917016172,
+          "margin_deg": 60.46566354213354
+        },
+        "minimum_margin": {
+          "angle_deg": -29.534546917016172,
+          "margin_deg": 60.46566354213354
+        }
+      },
+      "carry": {
+        "angle_deg": -29.812315259711674,
+        "margin_deg": 60.18789519943804
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -29.583255503186656,
+          "margin_deg": 60.416954955963064
+        },
+        "end": {
+          "angle_deg": -29.812315259711674,
+          "margin_deg": 60.18789519943804
+        },
+        "minimum_margin": {
+          "angle_deg": -29.812315259711674,
+          "margin_deg": 60.18789519943804
+        }
+      }
+    },
+    {
+      "radius_mm": 140,
+      "azimuth_deg": 120,
+      "pick": {
+        "angle_deg": -34.534578754143425,
+        "margin_deg": 55.46563170500629
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -29.65358709506032,
+          "margin_deg": 60.34662336408938
+        },
+        "end": {
+          "angle_deg": -34.534578754143425,
+          "margin_deg": 55.46563170500629
+        },
+        "minimum_margin": {
+          "angle_deg": -34.534578754143425,
+          "margin_deg": 55.46563170500629
+        }
+      },
+      "carry": {
+        "angle_deg": -34.81235118388255,
+        "margin_deg": 55.187859275267165
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -34.58328806087193,
+          "margin_deg": 55.416922398277784
+        },
+        "end": {
+          "angle_deg": -34.81235118388255,
+          "margin_deg": 55.187859275267165
+        },
+        "minimum_margin": {
+          "angle_deg": -34.81235118388255,
+          "margin_deg": 55.187859275267165
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 50,
+      "pick": {
+        "angle_deg": 33.255154519101666,
+        "margin_deg": 56.74505594004805
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 36.826164309745515,
+          "margin_deg": 53.1740461494042
+        },
+        "end": {
+          "angle_deg": 33.255154519101666,
+          "margin_deg": 56.74505594004805
+        },
+        "minimum_margin": {
+          "angle_deg": 36.88820986443227,
+          "margin_deg": 53.11200059471744
+        }
+      },
+      "carry": {
+        "angle_deg": 32.983434951606256,
+        "margin_deg": 57.01677550754346
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 33.20980651989817,
+          "margin_deg": 56.79040393925154
+        },
+        "end": {
+          "angle_deg": 32.983434951606256,
+          "margin_deg": 57.01677550754346
+        },
+        "minimum_margin": {
+          "angle_deg": 33.20980651989817,
+          "margin_deg": 56.79040393925154
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 55,
+      "pick": {
+        "angle_deg": 28.25513182075292,
+        "margin_deg": 61.74507863839679
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 31.826154976402478,
+          "margin_deg": 58.174055482747235
+        },
+        "end": {
+          "angle_deg": 28.25513182075292,
+          "margin_deg": 61.74507863839679
+        },
+        "minimum_margin": {
+          "angle_deg": 31.888198914027505,
+          "margin_deg": 58.1120115451222
+        }
+      },
+      "carry": {
+        "angle_deg": 27.983427687884895,
+        "margin_deg": 62.01678277126482
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 28.209786868298245,
+          "margin_deg": 61.79042359085147
+        },
+        "end": {
+          "angle_deg": 27.983427687884895,
+          "margin_deg": 62.01678277126482
+        },
+        "minimum_margin": {
+          "angle_deg": 28.209786868298245,
+          "margin_deg": 61.79042359085147
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 60,
+      "pick": {
+        "angle_deg": 23.25510735288171,
+        "margin_deg": 66.745103106268
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 26.826145340622503,
+          "margin_deg": 63.1740651185272
+        },
+        "end": {
+          "angle_deg": 23.25510735288171,
+          "margin_deg": 66.745103106268
+        },
+        "minimum_margin": {
+          "angle_deg": 26.8881874703303,
+          "margin_deg": 63.11202298881941
+        }
+      },
+      "carry": {
+        "angle_deg": 22.98341753652311,
+        "margin_deg": 67.0167929226266
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 23.20976523449722,
+          "margin_deg": 66.7904452246525
+        },
+        "end": {
+          "angle_deg": 22.98341753652311,
+          "margin_deg": 67.0167929226266
+        },
+        "minimum_margin": {
+          "angle_deg": 23.20976523449722,
+          "margin_deg": 66.7904452246525
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 65,
+      "pick": {
+        "angle_deg": 18.255081300936858,
+        "margin_deg": 71.74512915821285
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 21.826135475798896,
+          "margin_deg": 68.17407498335082
+        },
+        "end": {
+          "angle_deg": 18.255081300936858,
+          "margin_deg": 71.74512915821285
+        },
+        "minimum_margin": {
+          "angle_deg": 21.88817562043474,
+          "margin_deg": 68.11203483871496
+        }
+      },
+      "carry": {
+        "angle_deg": 17.983404573925274,
+        "margin_deg": 72.01680588522443
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 18.20974178236003,
+          "margin_deg": 71.79046867678967
+        },
+        "end": {
+          "angle_deg": 17.983404573925274,
+          "margin_deg": 72.01680588522443
+        },
+        "minimum_margin": {
+          "angle_deg": 18.20974178236003,
+          "margin_deg": 71.79046867678967
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 70,
+      "pick": {
+        "angle_deg": 13.255053864667605,
+        "margin_deg": 76.74515659448211
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 16.82612545688861,
+          "margin_deg": 73.1740850022611
+        },
+        "end": {
+          "angle_deg": 13.255053864667605,
+          "margin_deg": 76.74515659448211
+        },
+        "minimum_margin": {
+          "angle_deg": 16.888163454520303,
+          "margin_deg": 73.1120470046294
+        }
+      },
+      "carry": {
+        "angle_deg": 12.983388900376955,
+        "margin_deg": 77.01682155877275
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 13.209716691875768,
+          "margin_deg": 76.79049376727394
+        },
+        "end": {
+          "angle_deg": 12.983388900376955,
+          "margin_deg": 77.01682155877275
+        },
+        "minimum_margin": {
+          "angle_deg": 13.209716691875768,
+          "margin_deg": 76.79049376727394
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 75,
+      "pick": {
+        "angle_deg": 8.25502525145869,
+        "margin_deg": 81.74518520769102
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 11.826115360242468,
+          "margin_deg": 78.17409509890724
+        },
+        "end": {
+          "angle_deg": 8.25502525145869,
+          "margin_deg": 81.74518520769102
+        },
+        "minimum_margin": {
+          "angle_deg": 11.888151065169463,
+          "margin_deg": 78.11205939398025
+        }
+      },
+      "carry": {
+        "angle_deg": 7.983370633584584,
+        "margin_deg": 82.01683982556513
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 8.20969015254986,
+          "margin_deg": 81.79052030659986
+        },
+        "end": {
+          "angle_deg": 7.983370633584584,
+          "margin_deg": 82.01683982556513
+        },
+        "minimum_margin": {
+          "angle_deg": 8.20969015254986,
+          "margin_deg": 81.79052030659986
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 80,
+      "pick": {
+        "angle_deg": 3.254995679329446,
+        "margin_deg": 86.74521477982026
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 6.826105262667834,
+          "margin_deg": 83.17410519648188
+        },
+        "end": {
+          "angle_deg": 3.254995679329446,
+          "margin_deg": 86.74521477982026
+        },
+        "minimum_margin": {
+          "angle_deg": 6.8881385466598335,
+          "margin_deg": 83.11207191248988
+        }
+      },
+      "carry": {
+        "angle_deg": 2.983349912848343,
+        "margin_deg": 87.01686054630137
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 3.20966236662205,
+          "margin_deg": 86.79054809252767
+        },
+        "end": {
+          "angle_deg": 2.983349912848343,
+          "margin_deg": 87.01686054630137
+        },
+        "minimum_margin": {
+          "angle_deg": 3.20966236662205,
+          "margin_deg": 86.79054809252767
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 85,
+      "pick": {
+        "angle_deg": -1.745034625846412,
+        "margin_deg": 88.2551758333033
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 1.826095240931618,
+          "margin_deg": 88.17411521821809
+        },
+        "end": {
+          "angle_deg": -1.745034625846412,
+          "margin_deg": 88.2551758333033
+        },
+        "minimum_margin": {
+          "angle_deg": 1.888125994247622,
+          "margin_deg": 88.11208446490208
+        }
+      },
+      "carry": {
+        "angle_deg": -2.0166731032385705,
+        "margin_deg": 87.98353735591114
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -1.7903664536137271,
+          "margin_deg": 88.20984400553598
+        },
+        "end": {
+          "angle_deg": -2.0166731032385705,
+          "margin_deg": 87.98353735591114
+        },
+        "minimum_margin": {
+          "angle_deg": -2.0166731032385705,
+          "margin_deg": 87.98353735591114
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 90,
+      "pick": {
+        "angle_deg": -6.745065434414801,
+        "margin_deg": 83.2551450247349
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -3.1739146286394515,
+          "margin_deg": 86.82629583051026
+        },
+        "end": {
+          "angle_deg": -6.745065434414801,
+          "margin_deg": 83.2551450247349
+        },
+        "minimum_margin": {
+          "angle_deg": -6.745065434414801,
+          "margin_deg": 83.2551450247349
+        }
+      },
+      "carry": {
+        "angle_deg": -7.016698240605059,
+        "margin_deg": 82.98351221854465
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -6.7903960898229485,
+          "margin_deg": 83.20981436932676
+        },
+        "end": {
+          "angle_deg": -7.016698240605059,
+          "margin_deg": 82.98351221854465
+        },
+        "minimum_margin": {
+          "angle_deg": -7.016698240605059,
+          "margin_deg": 82.98351221854465
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 95,
+      "pick": {
+        "angle_deg": -11.745096511385341,
+        "margin_deg": 78.25511394776437
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -8.173924270997054,
+          "margin_deg": 81.82628618815265
+        },
+        "end": {
+          "angle_deg": -11.745096511385341,
+          "margin_deg": 78.25511394776437
+        },
+        "minimum_margin": {
+          "angle_deg": -11.745096511385341,
+          "margin_deg": 78.25511394776437
+        }
+      },
+      "carry": {
+        "angle_deg": -12.016725307368498,
+        "margin_deg": 77.98348515178121
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -11.790426315928405,
+          "margin_deg": 78.2097841432213
+        },
+        "end": {
+          "angle_deg": -12.016725307368498,
+          "margin_deg": 77.98348515178121
+        },
+        "minimum_margin": {
+          "angle_deg": -12.016725307368498,
+          "margin_deg": 77.98348515178121
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 100,
+      "pick": {
+        "angle_deg": -16.745127620549642,
+        "margin_deg": 73.25508283860007
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -13.173933612759665,
+          "margin_deg": 76.82627684639006
+        },
+        "end": {
+          "angle_deg": -16.745127620549642,
+          "margin_deg": 73.25508283860007
+        },
+        "minimum_margin": {
+          "angle_deg": -16.745127620549642,
+          "margin_deg": 73.25508283860007
+        }
+      },
+      "carry": {
+        "angle_deg": -17.016754097874585,
+        "margin_deg": 72.98345636127513
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -16.790456902202784,
+          "margin_deg": 73.20975355694692
+        },
+        "end": {
+          "angle_deg": -17.016754097874585,
+          "margin_deg": 72.98345636127513
+        },
+        "minimum_margin": {
+          "angle_deg": -17.016754097874585,
+          "margin_deg": 72.98345636127513
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 105,
+      "pick": {
+        "angle_deg": -21.74515852492462,
+        "margin_deg": 68.2550519342251
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -18.173942582875984,
+          "margin_deg": 71.82626787627372
+        },
+        "end": {
+          "angle_deg": -21.74515852492462,
+          "margin_deg": 68.2550519342251
+        },
+        "minimum_margin": {
+          "angle_deg": -21.74515852492462,
+          "margin_deg": 68.2550519342251
+        }
+      },
+      "carry": {
+        "angle_deg": -22.01678439276304,
+        "margin_deg": 67.98342606638667
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -21.790487615638284,
+          "margin_deg": 68.20972284351143
+        },
+        "end": {
+          "angle_deg": -22.01678439276304,
+          "margin_deg": 67.98342606638667
+        },
+        "minimum_margin": {
+          "angle_deg": -22.01678439276304,
+          "margin_deg": 67.98342606638667
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 110,
+      "pick": {
+        "angle_deg": -26.74518898961358,
+        "margin_deg": 63.25502146953613
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -23.173951113082417,
+          "margin_deg": 66.82625934606729
+        },
+        "end": {
+          "angle_deg": -26.74518898961358,
+          "margin_deg": 63.25502146953613
+        },
+        "minimum_margin": {
+          "angle_deg": -26.74518898961358,
+          "margin_deg": 63.25502146953613
+        }
+      },
+      "carry": {
+        "angle_deg": -27.01681596180788,
+        "margin_deg": 62.983394497341834
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -26.790518222796553,
+          "margin_deg": 63.20969223635316
+        },
+        "end": {
+          "angle_deg": -27.01681596180788,
+          "margin_deg": 62.983394497341834
+        },
+        "minimum_margin": {
+          "angle_deg": -27.01681596180788,
+          "margin_deg": 62.983394497341834
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 115,
+      "pick": {
+        "angle_deg": -31.74521878240743,
+        "margin_deg": 58.25499167674227
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -28.173959138514206,
+          "margin_deg": 61.8262513206355
+        },
+        "end": {
+          "angle_deg": -31.74521878240743,
+          "margin_deg": 58.25499167674227
+        },
+        "minimum_margin": {
+          "angle_deg": -31.74521878240743,
+          "margin_deg": 58.25499167674227
+        }
+      },
+      "carry": {
+        "angle_deg": -32.016848564355946,
+        "margin_deg": 57.98336189479376
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -31.790548490377308,
+          "margin_deg": 58.2096619687724
+        },
+        "end": {
+          "angle_deg": -32.016848564355946,
+          "margin_deg": 57.98336189479376
+        },
+        "minimum_margin": {
+          "angle_deg": -32.016848564355946,
+          "margin_deg": 57.98336189479376
+        }
+      }
+    },
+    {
+      "radius_mm": 145,
+      "azimuth_deg": 120,
+      "pick": {
+        "angle_deg": -36.7452476772815,
+        "margin_deg": 53.25496278186821
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -33.17396659806357,
+          "margin_deg": 56.82624386108614
+        },
+        "end": {
+          "angle_deg": -36.7452476772815,
+          "margin_deg": 53.25496278186821
+        },
+        "minimum_margin": {
+          "angle_deg": -36.7452476772815,
+          "margin_deg": 53.25496278186821
+        }
+      },
+      "carry": {
+        "angle_deg": -37.01688195307357,
+        "margin_deg": 52.983328506076134
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -36.79057818875483,
+          "margin_deg": 53.209632270394884
+        },
+        "end": {
+          "angle_deg": -37.01688195307357,
+          "margin_deg": 52.983328506076134
+        },
+        "minimum_margin": {
+          "angle_deg": -37.01688195307357,
+          "margin_deg": 52.983328506076134
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 50,
+      "pick": {
+        "angle_deg": 31.179312072638968,
+        "margin_deg": 58.82089838651074
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 33.37163302920007,
+          "margin_deg": 56.628577429949644
+        },
+        "end": {
+          "angle_deg": 31.179312072638968,
+          "margin_deg": 58.82089838651074
+        },
+        "minimum_margin": {
+          "angle_deg": 33.66148412529531,
+          "margin_deg": 56.3387263338544
+        }
+      },
+      "carry": {
+        "angle_deg": 30.933337847936805,
+        "margin_deg": 59.06687261121291
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 31.139837645613817,
+          "margin_deg": 58.86037281353589
+        },
+        "end": {
+          "angle_deg": 30.933337847936805,
+          "margin_deg": 59.06687261121291
+        },
+        "minimum_margin": {
+          "angle_deg": 31.139837645613817,
+          "margin_deg": 58.86037281353589
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 55,
+      "pick": {
+        "angle_deg": 26.17928835255604,
+        "margin_deg": 63.82092210659368
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 28.371622476281953,
+          "margin_deg": 61.628587982867764
+        },
+        "end": {
+          "angle_deg": 26.17928835255604,
+          "margin_deg": 63.82092210659368
+        },
+        "minimum_margin": {
+          "angle_deg": 28.66147009333431,
+          "margin_deg": 61.3387403658154
+        }
+      },
+      "carry": {
+        "angle_deg": 25.93332857523493,
+        "margin_deg": 64.06688188391479
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 26.139816789630004,
+          "margin_deg": 63.86039366951971
+        },
+        "end": {
+          "angle_deg": 25.93332857523493,
+          "margin_deg": 64.06688188391479
+        },
+        "minimum_margin": {
+          "angle_deg": 26.139816789630004,
+          "margin_deg": 63.86039366951971
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 60,
+      "pick": {
+        "angle_deg": 21.179263238605493,
+        "margin_deg": 68.82094722054421
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 23.3716121670256,
+          "margin_deg": 66.62859829212411
+        },
+        "end": {
+          "angle_deg": 21.179263238605493,
+          "margin_deg": 68.82094722054421
+        },
+        "minimum_margin": {
+          "angle_deg": 23.661455825225634,
+          "margin_deg": 66.33875463392408
+        }
+      },
+      "carry": {
+        "angle_deg": 20.933316805795023,
+        "margin_deg": 69.0668936533547
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 21.139794328957045,
+          "margin_deg": 68.86041613019266
+        },
+        "end": {
+          "angle_deg": 20.933316805795023,
+          "margin_deg": 69.0668936533547
+        },
+        "minimum_margin": {
+          "angle_deg": 21.139794328957045,
+          "margin_deg": 68.86041613019266
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 65,
+      "pick": {
+        "angle_deg": 16.17923687424137,
+        "margin_deg": 73.82097358490834
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 18.371602187048833,
+          "margin_deg": 71.62860827210088
+        },
+        "end": {
+          "angle_deg": 16.17923687424137,
+          "margin_deg": 73.82097358490834
+        },
+        "minimum_margin": {
+          "angle_deg": 18.661441424608622,
+          "margin_deg": 71.33876903454109
+        }
+      },
+      "carry": {
+        "angle_deg": 15.933302576875557,
+        "margin_deg": 74.06690788227417
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 16.13977038608656,
+          "margin_deg": 73.86044007306315
+        },
+        "end": {
+          "angle_deg": 15.933302576875557,
+          "margin_deg": 74.06690788227417
+        },
+        "minimum_margin": {
+          "angle_deg": 16.13977038608656,
+          "margin_deg": 73.86044007306315
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 70,
+      "pick": {
+        "angle_deg": 11.179209539434558,
+        "margin_deg": 78.82100091971515
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 13.371592600408619,
+          "margin_deg": 76.6286178587411
+        },
+        "end": {
+          "angle_deg": 11.179209539434558,
+          "margin_deg": 78.82100091971515
+        },
+        "minimum_margin": {
+          "angle_deg": 13.661427009318917,
+          "margin_deg": 76.33878344983079
+        }
+      },
+      "carry": {
+        "angle_deg": 10.933286083790502,
+        "margin_deg": 79.0669243753592
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 11.139745223838357,
+          "margin_deg": 78.86046523531135
+        },
+        "end": {
+          "angle_deg": 10.933286083790502,
+          "margin_deg": 79.0669243753592
+        },
+        "minimum_margin": {
+          "angle_deg": 11.139745223838357,
+          "margin_deg": 78.86046523531135
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 75,
+      "pick": {
+        "angle_deg": 6.17918136235083,
+        "margin_deg": 83.82102909679888
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 8.371583492024952,
+          "margin_deg": 81.62862696712476
+        },
+        "end": {
+          "angle_deg": 6.17918136235083,
+          "margin_deg": 83.82102909679888
+        },
+        "minimum_margin": {
+          "angle_deg": 8.661412680757481,
+          "margin_deg": 81.33879777839223
+        }
+      },
+      "carry": {
+        "angle_deg": 5.933267364431583,
+        "margin_deg": 84.06694309471813
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 6.139718952555593,
+          "margin_deg": 83.86049150659412
+        },
+        "end": {
+          "angle_deg": 5.933267364431583,
+          "margin_deg": 84.06694309471813
+        },
+        "minimum_margin": {
+          "angle_deg": 6.139718952555593,
+          "margin_deg": 83.86049150659412
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 80,
+      "pick": {
+        "angle_deg": 1.179152543453889,
+        "margin_deg": 88.82105791569582
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 3.37157493348242,
+          "margin_deg": 86.62863552566729
+        },
+        "end": {
+          "angle_deg": 1.179152543453889,
+          "margin_deg": 88.82105791569582
+        },
+        "minimum_margin": {
+          "angle_deg": 3.6613985466379333,
+          "margin_deg": 86.33881191251177
+        }
+      },
+      "carry": {
+        "angle_deg": 0.933246545913499,
+        "margin_deg": 89.06696391323621
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 1.1396917579703039,
+          "margin_deg": 88.8605187011794
+        },
+        "end": {
+          "angle_deg": 0.933246545913499,
+          "margin_deg": 89.06696391323621
+        },
+        "minimum_margin": {
+          "angle_deg": 1.1396917579703039,
+          "margin_deg": 88.8605187011794
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 85,
+      "pick": {
+        "angle_deg": -3.820876534774474,
+        "margin_deg": 86.17933392437523
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -1.628433035183265,
+          "margin_deg": 88.37177742396644
+        },
+        "end": {
+          "angle_deg": -3.820876534774474,
+          "margin_deg": 86.17933392437523
+        },
+        "minimum_margin": {
+          "angle_deg": -3.820876534774474,
+          "margin_deg": 86.17933392437523
+        }
+      },
+      "carry": {
+        "angle_deg": -4.06677603429575,
+        "margin_deg": 85.93343442485397
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -3.8603359871632676,
+          "margin_deg": 86.13987447198645
+        },
+        "end": {
+          "angle_deg": -4.06677603429575,
+          "margin_deg": 85.93343442485397
+        },
+        "minimum_margin": {
+          "angle_deg": -4.06677603429575,
+          "margin_deg": 85.93343442485397
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 90,
+      "pick": {
+        "angle_deg": -8.820905843359421,
+        "margin_deg": 81.17930461579029
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -6.628440323865763,
+          "margin_deg": 83.37177013528394
+        },
+        "end": {
+          "angle_deg": -8.820905843359421,
+          "margin_deg": 81.17930461579029
+        },
+        "minimum_margin": {
+          "angle_deg": -8.820905843359421,
+          "margin_deg": 81.17930461579029
+        }
+      },
+      "carry": {
+        "angle_deg": -9.066800415388183,
+        "margin_deg": 80.93341004376153
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -8.860364267121275,
+          "margin_deg": 81.13984619202844
+        },
+        "end": {
+          "angle_deg": -9.066800415388183,
+          "margin_deg": 80.93341004376153
+        },
+        "minimum_margin": {
+          "angle_deg": -9.066800415388183,
+          "margin_deg": 80.93341004376153
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 95,
+      "pick": {
+        "angle_deg": -13.820935058336504,
+        "margin_deg": 76.17927540081321
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -11.628446892526663,
+          "margin_deg": 78.37176356662306
+        },
+        "end": {
+          "angle_deg": -13.820935058336504,
+          "margin_deg": 76.17927540081321
+        },
+        "minimum_margin": {
+          "angle_deg": -13.820935058336504,
+          "margin_deg": 76.17927540081321
+        }
+      },
+      "carry": {
+        "angle_deg": -14.06682630108835,
+        "margin_deg": 75.93338415806136
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -13.86039276413928,
+          "margin_deg": 76.13981769501044
+        },
+        "end": {
+          "angle_deg": -14.06682630108835,
+          "margin_deg": 75.93338415806136
+        },
+        "minimum_margin": {
+          "angle_deg": -14.06682630108835,
+          "margin_deg": 75.93338415806136
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 100,
+      "pick": {
+        "angle_deg": -18.820964012288524,
+        "margin_deg": 71.17924644686119
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -16.628452682890252,
+          "margin_deg": 73.37175777625946
+        },
+        "end": {
+          "angle_deg": -18.820964012288524,
+          "margin_deg": 71.17924644686119
+        },
+        "minimum_margin": {
+          "angle_deg": -18.820964012288524,
+          "margin_deg": 71.17924644686119
+        }
+      },
+      "carry": {
+        "angle_deg": -19.066853554654823,
+        "margin_deg": 70.93335690449489
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -18.860421317149818,
+          "margin_deg": 71.1397891419999
+        },
+        "end": {
+          "angle_deg": -19.066853554654823,
+          "margin_deg": 70.93335690449489
+        },
+        "minimum_margin": {
+          "angle_deg": -19.066853554654823,
+          "margin_deg": 70.93335690449489
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 105,
+      "pick": {
+        "angle_deg": -23.82099242417999,
+        "margin_deg": 66.17921803496972
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -21.628457660115128,
+          "margin_deg": 68.37175279903458
+        },
+        "end": {
+          "angle_deg": -23.82099242417999,
+          "margin_deg": 66.17921803496972
+        },
+        "minimum_margin": {
+          "angle_deg": -23.82099242417999,
+          "margin_deg": 66.17921803496972
+        }
+      },
+      "carry": {
+        "angle_deg": -24.066881902095304,
+        "margin_deg": 65.93332855705441
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -23.86044964718972,
+          "margin_deg": 66.13976081195999
+        },
+        "end": {
+          "angle_deg": -24.066881902095304,
+          "margin_deg": 65.93332855705441
+        },
+        "minimum_margin": {
+          "angle_deg": -24.066881902095304,
+          "margin_deg": 65.93332855705441
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 110,
+      "pick": {
+        "angle_deg": -28.821020216257242,
+        "margin_deg": 61.17919024289246
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -26.628461765214638,
+          "margin_deg": 63.37174869393507
+        },
+        "end": {
+          "angle_deg": -28.821020216257242,
+          "margin_deg": 61.17919024289246
+        },
+        "minimum_margin": {
+          "angle_deg": -28.821020216257242,
+          "margin_deg": 61.17919024289246
+        }
+      },
+      "carry": {
+        "angle_deg": -29.066911279615955,
+        "margin_deg": 60.933299179533755
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -28.860477679363434,
+          "margin_deg": 61.139732779786286
+        },
+        "end": {
+          "angle_deg": -29.066911279615955,
+          "margin_deg": 60.933299179533755
+        },
+        "minimum_margin": {
+          "angle_deg": -29.066911279615955,
+          "margin_deg": 60.933299179533755
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 115,
+      "pick": {
+        "angle_deg": -33.82104689212628,
+        "margin_deg": 56.17916356702342
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -31.628465010622655,
+          "margin_deg": 58.37174544852705
+        },
+        "end": {
+          "angle_deg": -33.82104689212628,
+          "margin_deg": 56.17916356702342
+        },
+        "minimum_margin": {
+          "angle_deg": -33.82104689212628,
+          "margin_deg": 56.17916356702342
+        }
+      },
+      "carry": {
+        "angle_deg": -34.066941151031095,
+        "margin_deg": 55.93326930811861
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -33.8605049108481,
+          "margin_deg": 56.139705548301606
+        },
+        "end": {
+          "angle_deg": -34.066941151031095,
+          "margin_deg": 55.93326930811861
+        },
+        "minimum_margin": {
+          "angle_deg": -34.066941151031095,
+          "margin_deg": 55.93326930811861
+        }
+      }
+    },
+    {
+      "radius_mm": 150,
+      "azimuth_deg": 120,
+      "pick": {
+        "angle_deg": -38.8210725048992,
+        "margin_deg": 51.179137954250514
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -36.62846733237652,
+          "margin_deg": 53.37174312677318
+        },
+        "end": {
+          "angle_deg": -38.8210725048992,
+          "margin_deg": 51.179137954250514
+        },
+        "minimum_margin": {
+          "angle_deg": -38.8210725048992,
+          "margin_deg": 51.179137954250514
+        }
+      },
+      "carry": {
+        "angle_deg": -39.06697157005969,
+        "margin_deg": 50.93323888909002
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -38.860531394663795,
+          "margin_deg": 51.13967906448591
+        },
+        "end": {
+          "angle_deg": -39.06697157005969,
+          "margin_deg": 50.93323888909002
+        },
+        "minimum_margin": {
+          "angle_deg": -39.06697157005969,
+          "margin_deg": 50.93323888909002
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 50,
+      "pick": {
+        "angle_deg": 27.58916035660645,
+        "margin_deg": 62.411050102543264
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 30.355824940454774,
+          "margin_deg": 59.64438551869494
+        },
+        "end": {
+          "angle_deg": 27.58916035660645,
+          "margin_deg": 62.411050102543264
+        },
+        "minimum_margin": {
+          "angle_deg": 30.49311730863963,
+          "margin_deg": 59.50709315051007
+        }
+      },
+      "carry": {
+        "angle_deg": 27.146402938687004,
+        "margin_deg": 62.85380752046271
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 27.519398683434233,
+          "margin_deg": 62.48081177571547
+        },
+        "end": {
+          "angle_deg": 27.146402938687004,
+          "margin_deg": 62.85380752046271
+        },
+        "minimum_margin": {
+          "angle_deg": 27.519398683434233,
+          "margin_deg": 62.48081177571547
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 55,
+      "pick": {
+        "angle_deg": 22.589139723801395,
+        "margin_deg": 67.41107073534832
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 25.355814038284368,
+          "margin_deg": 64.64439642086535
+        },
+        "end": {
+          "angle_deg": 22.589139723801395,
+          "margin_deg": 67.41107073534832
+        },
+        "minimum_margin": {
+          "angle_deg": 25.493104642753654,
+          "margin_deg": 64.50710581639606
+        }
+      },
+      "carry": {
+        "angle_deg": 22.14639641927574,
+        "margin_deg": 67.85381403987397
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 22.51938085800695,
+          "margin_deg": 67.48082960114276
+        },
+        "end": {
+          "angle_deg": 22.14639641927574,
+          "margin_deg": 67.85381403987397
+        },
+        "minimum_margin": {
+          "angle_deg": 22.51938085800695,
+          "margin_deg": 67.48082960114276
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 60,
+      "pick": {
+        "angle_deg": 17.589117445803737,
+        "margin_deg": 72.41109301334598
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 20.355803179372593,
+          "margin_deg": 69.64440727977711
+        },
+        "end": {
+          "angle_deg": 17.589117445803737,
+          "margin_deg": 72.41109301334598
+        },
+        "minimum_margin": {
+          "angle_deg": 20.49309166464565,
+          "margin_deg": 69.50711879450407
+        }
+      },
+      "carry": {
+        "angle_deg": 17.146386994839034,
+        "margin_deg": 72.85382346431068
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 17.51936114828824,
+          "margin_deg": 72.48084931086147
+        },
+        "end": {
+          "angle_deg": 17.146386994839034,
+          "margin_deg": 72.85382346431068
+        },
+        "minimum_margin": {
+          "angle_deg": 17.51936114828824,
+          "margin_deg": 72.48084931086147
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 65,
+      "pick": {
+        "angle_deg": 12.589093915436582,
+        "margin_deg": 77.41111654371313
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 15.355792469053142,
+          "margin_deg": 74.64441799009657
+        },
+        "end": {
+          "angle_deg": 12.589093915436582,
+          "margin_deg": 77.41111654371313
+        },
+        "minimum_margin": {
+          "angle_deg": 15.493078527035768,
+          "margin_deg": 74.50713193211394
+        }
+      },
+      "carry": {
+        "angle_deg": 12.14637498404603,
+        "margin_deg": 77.85383547510368
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 12.519339931408075,
+          "margin_deg": 77.48087052774163
+        },
+        "end": {
+          "angle_deg": 12.14637498404603,
+          "margin_deg": 77.85383547510368
+        },
+        "minimum_margin": {
+          "angle_deg": 12.519339931408075,
+          "margin_deg": 77.48087052774163
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 70,
+      "pick": {
+        "angle_deg": 7.589069120718384,
+        "margin_deg": 82.41114133843134
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 10.355781969470542,
+          "margin_deg": 79.64442848967917
+        },
+        "end": {
+          "angle_deg": 7.589069120718384,
+          "margin_deg": 82.41114133843134
+        },
+        "minimum_margin": {
+          "angle_deg": 10.493065283776644,
+          "margin_deg": 79.50714517537307
+        }
+      },
+      "carry": {
+        "angle_deg": 7.146360266977773,
+        "margin_deg": 82.85385019217195
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 7.51931717447862,
+          "margin_deg": 82.4808932846711
+        },
+        "end": {
+          "angle_deg": 7.146360266977773,
+          "margin_deg": 82.85385019217195
+        },
+        "minimum_margin": {
+          "angle_deg": 7.51931717447862,
+          "margin_deg": 82.4808932846711
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 75,
+      "pick": {
+        "angle_deg": 2.589043301010976,
+        "margin_deg": 87.41116715813874
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 5.355771765635967,
+          "margin_deg": 84.64443869351375
+        },
+        "end": {
+          "angle_deg": 2.589043301010976,
+          "margin_deg": 87.41116715813874
+        },
+        "minimum_margin": {
+          "angle_deg": 5.493052047863778,
+          "margin_deg": 84.50715841128593
+        }
+      },
+      "carry": {
+        "angle_deg": 2.1463430116692064,
+        "margin_deg": 87.8538674474805
+      },
+      "lift": {
+        "start": {
+          "angle_deg": 2.5192931022271754,
+          "margin_deg": 87.48091735692253
+        },
+        "end": {
+          "angle_deg": 2.1463430116692064,
+          "margin_deg": 87.8538674474805
+        },
+        "minimum_margin": {
+          "angle_deg": 2.5192931022271754,
+          "margin_deg": 87.48091735692253
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 80,
+      "pick": {
+        "angle_deg": -2.4109834025489056,
+        "margin_deg": 87.5892270566008
+      },
+      "descent": {
+        "start": {
+          "angle_deg": 0.35576192968034526,
+          "margin_deg": 89.64444852946937
+        },
+        "end": {
+          "angle_deg": -2.4109834025489056,
+          "margin_deg": 87.5892270566008
+        },
+        "minimum_margin": {
+          "angle_deg": -2.4109834025489056,
+          "margin_deg": 87.5892270566008
+        }
+      },
+      "carry": {
+        "angle_deg": -2.8536767118054263,
+        "margin_deg": 87.1465337473443
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -2.4807321584663344,
+          "margin_deg": 87.51947830068337
+        },
+        "end": {
+          "angle_deg": -2.8536767118054263,
+          "margin_deg": 87.1465337473443
+        },
+        "minimum_margin": {
+          "angle_deg": -2.8536767118054263,
+          "margin_deg": 87.1465337473443
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 85,
+      "pick": {
+        "angle_deg": -7.411010568393007,
+        "margin_deg": 82.5891998907567
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -4.644247441657588,
+          "margin_deg": 85.35596301749212
+        },
+        "end": {
+          "angle_deg": -7.411010568393007,
+          "margin_deg": 82.5891998907567
+        },
+        "minimum_margin": {
+          "angle_deg": -7.411010568393007,
+          "margin_deg": 82.5891998907567
+        }
+      },
+      "carry": {
+        "angle_deg": -7.853698511831975,
+        "margin_deg": 82.14651194731775
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -7.480758193242878,
+          "margin_deg": 82.51945226590684
+        },
+        "end": {
+          "angle_deg": -7.853698511831975,
+          "margin_deg": 82.14651194731775
+        },
+        "minimum_margin": {
+          "angle_deg": -7.853698511831975,
+          "margin_deg": 82.14651194731775
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 90,
+      "pick": {
+        "angle_deg": -12.411038276178536,
+        "margin_deg": 77.58917218297117
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -9.644256305875347,
+          "margin_deg": 80.35595415327435
+        },
+        "end": {
+          "angle_deg": -12.411038276178536,
+          "margin_deg": 77.58917218297117
+        },
+        "minimum_margin": {
+          "angle_deg": -12.411038276178536,
+          "margin_deg": 77.58917218297117
+        }
+      },
+      "carry": {
+        "angle_deg": -12.85372253929578,
+        "margin_deg": 77.14648791985393
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -12.480785095315179,
+          "margin_deg": 77.51942536383453
+        },
+        "end": {
+          "angle_deg": -12.85372253929578,
+          "margin_deg": 77.14648791985393
+        },
+        "minimum_margin": {
+          "angle_deg": -12.85372253929578,
+          "margin_deg": 77.14648791985393
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 95,
+      "pick": {
+        "angle_deg": -17.411066071716952,
+        "margin_deg": 72.58914438743275
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -14.644264571004342,
+          "margin_deg": 75.35594588814537
+        },
+        "end": {
+          "angle_deg": -17.411066071716952,
+          "margin_deg": 72.58914438743275
+        },
+        "minimum_margin": {
+          "angle_deg": -17.411066071716952,
+          "margin_deg": 72.58914438743275
+        }
+      },
+      "carry": {
+        "angle_deg": -17.853748342207712,
+        "margin_deg": 72.14646211694199
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -17.480812412424708,
+          "margin_deg": 72.519398046725
+        },
+        "end": {
+          "angle_deg": -17.853748342207712,
+          "margin_deg": 72.14646211694199
+        },
+        "minimum_margin": {
+          "angle_deg": -17.853748342207712,
+          "margin_deg": 72.14646211694199
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 100,
+      "pick": {
+        "angle_deg": -22.411093964950823,
+        "margin_deg": 67.58911649419889
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -19.644272196538715,
+          "margin_deg": 70.35593826261099
+        },
+        "end": {
+          "angle_deg": -22.411093964950823,
+          "margin_deg": 67.58911649419889
+        },
+        "minimum_margin": {
+          "angle_deg": -22.411093964950823,
+          "margin_deg": 67.58911649419889
+        }
+      },
+      "carry": {
+        "angle_deg": -22.853775969167447,
+        "margin_deg": 67.14643448998227
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -22.480840161979252,
+          "margin_deg": 67.51937029717045
+        },
+        "end": {
+          "angle_deg": -22.853775969167447,
+          "margin_deg": 67.14643448998227
+        },
+        "minimum_margin": {
+          "angle_deg": -22.853775969167447,
+          "margin_deg": 67.14643448998227
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 105,
+      "pick": {
+        "angle_deg": -27.41112152021907,
+        "margin_deg": 62.58908893893064
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -24.644279101913167,
+          "margin_deg": 65.35593135723654
+        },
+        "end": {
+          "angle_deg": -27.41112152021907,
+          "margin_deg": 62.58908893893064
+        },
+        "minimum_margin": {
+          "angle_deg": -27.41112152021907,
+          "margin_deg": 62.58908893893064
+        }
+      },
+      "carry": {
+        "angle_deg": -27.853804962846638,
+        "margin_deg": 62.146405496303075
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -27.480867905553872,
+          "margin_deg": 62.51934255359585
+        },
+        "end": {
+          "angle_deg": -27.853804962846638,
+          "margin_deg": 62.146405496303075
+        },
+        "minimum_margin": {
+          "angle_deg": -27.853804962846638,
+          "margin_deg": 62.146405496303075
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 110,
+      "pick": {
+        "angle_deg": -32.411148688188405,
+        "margin_deg": 57.589061770961294
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -29.644285250783746,
+          "margin_deg": 60.35592520836597
+        },
+        "end": {
+          "angle_deg": -32.411148688188405,
+          "margin_deg": 57.589061770961294
+        },
+        "minimum_margin": {
+          "angle_deg": -32.411148688188405,
+          "margin_deg": 57.589061770961294
+        }
+      },
+      "carry": {
+        "angle_deg": -32.853835279975776,
+        "margin_deg": 57.14637517917393
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -32.48089559515108,
+          "margin_deg": 57.51931486399863
+        },
+        "end": {
+          "angle_deg": -32.853835279975776,
+          "margin_deg": 57.14637517917393
+        },
+        "minimum_margin": {
+          "angle_deg": -32.853835279975776,
+          "margin_deg": 57.14637517917393
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 115,
+      "pick": {
+        "angle_deg": -37.41117523536374,
+        "margin_deg": 52.58903522378597
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -34.644290593734226,
+          "margin_deg": 55.35591986541549
+        },
+        "end": {
+          "angle_deg": -37.41117523536374,
+          "margin_deg": 52.58903522378597
+        },
+        "minimum_margin": {
+          "angle_deg": -37.41117523536374,
+          "margin_deg": 52.58903522378597
+        }
+      },
+      "carry": {
+        "angle_deg": -37.85386666025134,
+        "margin_deg": 52.14634379889837
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -37.48092299284317,
+          "margin_deg": 52.519287466306544
+        },
+        "end": {
+          "angle_deg": -37.85386666025134,
+          "margin_deg": 52.14634379889837
+        },
+        "minimum_margin": {
+          "angle_deg": -37.85386666025134,
+          "margin_deg": 52.14634379889837
+        }
+      }
+    },
+    {
+      "radius_mm": 155,
+      "azimuth_deg": 120,
+      "pick": {
+        "angle_deg": -42.41120090497699,
+        "margin_deg": 47.589009554172726
+      },
+      "descent": {
+        "start": {
+          "angle_deg": -39.644295084512734,
+          "margin_deg": 50.35591537463698
+        },
+        "end": {
+          "angle_deg": -42.41120090497699,
+          "margin_deg": 47.589009554172726
+        },
+        "minimum_margin": {
+          "angle_deg": -42.41120090497699,
+          "margin_deg": 47.589009554172726
+        }
+      },
+      "carry": {
+        "angle_deg": -42.853898804321,
+        "margin_deg": 47.146311654828715
+      },
+      "lift": {
+        "start": {
+          "angle_deg": -42.48094983444418,
+          "margin_deg": 47.519260624705524
+        },
+        "end": {
+          "angle_deg": -42.853898804321,
+          "margin_deg": 47.146311654828715
+        },
+        "minimum_margin": {
+          "angle_deg": -42.853898804321,
+          "margin_deg": 47.146311654828715
+        }
+      }
+    }
+  ]
+}

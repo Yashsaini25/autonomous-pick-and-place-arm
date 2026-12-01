@@ -11,6 +11,34 @@ cylinders from sampled positions and places them at color-matched
 destinations. The archived cube studies remain the reference for the
 collision and contact methods. The cube alignment-guide proposal is on hold.
 
+## Latest state: Batch 6 stop, 2026-12-01
+
+Commit `dd9a603` was pushed. The cylinder was reconciled to its seeded pick
+pose: Gazebo measured (−0.017195747, 0.139312161, 0.049999170) m and
+MoveIt (−0.017195747, 0.139312161, 0.049999426) m. That set_pose reply
+was confirmed and all three controllers were active.
+
+Joint 1 URDF limits are ±1.5708 rad (±90.00021°). In combined private
+previews from the seeded pickup, red, green, and blue release joint 1
+angles were −85.36505°, +66.34902°, and −76.23401°, with nearest-limit
+margins 4.63516°, 23.65119°, and 13.76620°. Seeded pick and carry angles
+were −11.73968° and −12.01781°, margins 78.26053° and 77.98240°.
+All 60 sampled pickup positions passed; the minimum recorded descent
+margin was 47.58901° and carry/lift margin was 47.14631°, both at 155 mm,
+120°. Sampled results cannot bound every point of the continuous region.
+
+The first remaining drop case, green +10 mm, returned an unconfirmed
+set_pose reply. Independent readback still showed the cylinder at the pick
+pose, 192.686 mm from the requested release pose, so the explicit 0.1 mm
+rule stopped the test. A later status read found the cylinder in the green
+bin at (0.145230, 0.036235, 0.035999) m: the request took effect after the
+first readback. MoveIt still contains the pick-pose cylinder. The recorded
+request did not produce a drop trajectory, so it is not a passed test.
+The arm remains 0.099930 rad from saved start, the gripper is open, and
+controllers are active. Hold still; do not run home, cycle, or batch before
+reconciling the scenes and reviewing the delayed request behavior. No new
+drop was completed; the earlier six passed records remain available.
+
 ## Latest state: Batch 5 continuation, 2026-12-01
 
 The corrected per-joint restore guard was committed and pushed as `1f2f40c`.
@@ -823,7 +851,8 @@ drop or motion testing.
 
 ## Next step
 
-Keep the scene still after the unconfirmed set_pose request. Gazebo reports
-the cylinder in the green bin and MoveIt retains its original pick pose.
-Reconcile and verify both scenes before considering any further drops or
-motion. The Batch 5 continuation changes require approval before pushing.
+Keep the scene still after the Batch 6 unconfirmed set_pose request and
+failed immediate readback. Gazebo subsequently reported the cylinder in
+the green bin while MoveIt retained its original pick pose. Review the
+delayed request, then reconcile both scenes before any further drops or
+motion. Obtain approval before pushing the Batch 6 records.

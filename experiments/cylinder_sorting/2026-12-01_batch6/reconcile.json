@@ -1,0 +1,23 @@
+{
+  "target_xyz_m": [
+    -0.017195747345193413,
+    0.1393121614472833,
+    0.05
+  ],
+  "gazebo_xyz_m": [
+    -0.017195747345193413,
+    0.1393121614472833,
+    0.04999916977766277
+  ],
+  "moveit_xyz_m": [
+    -0.017195747345193413,
+    0.1393121614472833,
+    0.049999426380890076
+  ],
+  "reply_confirmed": true,
+  "controller_states": {
+    "gripper_controller": "active",
+    "arm_controller": "active",
+    "joint_state_broadcaster": "active"
+  }
+}
