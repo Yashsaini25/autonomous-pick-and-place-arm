@@ -1,0 +1,5 @@
+{
+  "valid": false,
+  "reason": "Transit failed validation: MoveIt found no transit path",
+  "wall_s": 1.591646999000659
+}

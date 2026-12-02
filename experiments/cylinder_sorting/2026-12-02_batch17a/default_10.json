@@ -1,0 +1,11 @@
+{
+  "sample": 10,
+  "xyz": [
+    0.09071682303819997,
+    0.11446377954762973,
+    0.05
+  ],
+  "valid": false,
+  "reason": "Pickup preview failed: 40 mm descent: private collision check failed",
+  "wall_s": 20.218502394000097
+}

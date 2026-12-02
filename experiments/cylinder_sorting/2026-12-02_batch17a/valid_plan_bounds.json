@@ -1,0 +1,226 @@
+[
+  {
+    "variant": "B",
+    "sample": 8,
+    "candidate": 5,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 8,
+    "candidate": 6,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 12,
+    "candidate": 7,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 13,
+    "candidate": 7,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 14,
+    "candidate": 7,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 16,
+    "candidate": 5,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 16,
+    "candidate": 6,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 17,
+    "candidate": 5,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 17,
+    "candidate": 6,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 18,
+    "candidate": 5,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 18,
+    "candidate": 6,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "B",
+    "sample": 19,
+    "candidate": 7,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 8,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 12,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 13,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 14,
+    "candidate": 10,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 16,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 17,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 18,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "C",
+    "sample": 19,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 8,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 8,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 12,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 13,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 14,
+    "candidate": 10,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 16,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 16,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 17,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 17,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 18,
+    "candidate": 8,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 18,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  },
+  {
+    "variant": "D",
+    "sample": 19,
+    "candidate": 9,
+    "arm_paths": 4,
+    "outside_original_waypoints": []
+  }
+]

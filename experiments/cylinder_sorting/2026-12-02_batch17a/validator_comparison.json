@@ -1,0 +1,30 @@
+[
+  {
+    "file": "control_valid.cdr",
+    "python_valid": true,
+    "cpp": "collision 0 distance 7.45058e-11 contacts 0",
+    "cpp_exit": 0,
+    "missing_mesh": false
+  },
+  {
+    "file": "control_invalid.cdr",
+    "python_valid": false,
+    "cpp": "collision 1 distance 7.45058e-11 contacts 100",
+    "cpp_exit": 0,
+    "missing_mesh": false
+  },
+  {
+    "file": "state_10_00_bins.cdr",
+    "python_valid": false,
+    "cpp": "collision 1 distance 0 contacts 10",
+    "cpp_exit": 0,
+    "missing_mesh": false
+  },
+  {
+    "file": "state_10_00_no_bins.cdr",
+    "python_valid": false,
+    "cpp": "collision 1 distance 0 contacts 10",
+    "cpp_exit": 0,
+    "missing_mesh": false
+  }
+]
