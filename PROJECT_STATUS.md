@@ -1,3 +1,7 @@
+## 2026-12-02 — Batch 16 closed; Batch 17A started
+
+Batch 16 is officially closed at 19 attempts; sample 20 UNATTEMPTED. The historical memory-growth stop remains. A preliminary evaluation and code-path comparison is in `experiments/cylinder_sorting/2026-12-02_batch17a/REPORT.md`. Exact collision diagnostics, private reproductions and alternative planning experiments remain outstanding; do not represent their causes as established. No motion was commanded.
+
 ## 2026-12-02 — Batch 16: samples 16–19, memory-growth hold
 
 Commit `1995b3f` was already on `origin/main` and the approved push returned up-to-date. The explicit manual recovery removed sample 15's exact instance and prepared the original seeded sample 16 while preserving six automatic recoveries. The approved cumulative limit was changed to 11 in both runner and boundary gate; focused logic and reset tests passed. Sample 16 completed the entire protocol. Samples 17, 18 and 19 each exhausted three private pickup-planning attempts and were ABORTED before motion. Their automatic recoveries prepared successive samples; the cumulative counter is now nine. No previous trial was repeated.
