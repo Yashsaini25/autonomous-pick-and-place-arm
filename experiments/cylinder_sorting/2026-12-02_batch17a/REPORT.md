@@ -47,3 +47,20 @@ The installed MoveIt C++ PlanningScene checkCollision and getCollidingPairs can 
 Recommended next steps: serialize each private PlanningScene and candidate trajectory with interpolation indices, then replay in a bounded C++ PlanningScene checker against known valid and invalid controls. Compare identical sampled coordinates with and without configured fixtures using unchanged collision permissions. Run bounded IK seed and jaw-axis sweeps, reporting full validated approaches. Investigate scene-info using repeated timed reads and an independently validated entity absence protocol. Profile Python allocations alongside RSS, native allocations, node/client counts and model lifetime at clean process boundaries; RSS growth alone does not establish a leak.
 
 Release error mean and maximum in the saved summary: 0.009485642130076478 and 0.022010420353908666 mm. Hold durations and individual cycle times remain in trials.csv; unavailable measurements are empty.
+
+## Batch 17A C++ diagnostic and reconstructed recorded states
+
+The C++ executable in `contact_tool` builds against installed MoveIt and reads serialized private PlanningScene messages. Saved-start control returned collision 0, distance 0.00944739 m; a private 2 m obstacle produced collision contacts with robot links and depths. This validates basic reporting, not historical-scene equivalence. The source URDF references five missing meshes under /home/yash/robot_ws; the model therefore cannot be treated as proven equivalent to the historical private model. Scene snapshots were captured by read-only GetPlanningScene and modified only in local serialized copies. The historical exact private scenes, closure ACM modifications, approach trajectories and interpolation metadata were not retained. No physical or shared scene changes occurred.
+
+| Sample | Recorded candidate states | Changed validity with bins | Most frequent reported reconstructed pairs |
+|---:|---:|---:|---|
+| 10 | 8 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+| 12 | 7 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+| 14 | 27 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+| 17 | 18 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+| 18 | 18 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+| 19 | 24 | 0 | base_link / link_5, link_1 / link_5, base_link / link_4 |
+
+These are individual recorded rejection states, not identical complete candidate trajectories. Zero changed validity does not establish that bins have no effect on a full trajectory or on candidate generation. The record includes the state vectors in `private_scenes_and_states.tar.gz` and per-contact depths in `state_comparisons.jsonl`. Controls 8, 13 and 16 were captured at saved start but full pickup trajectories were not generated; sample 8 versus 10 same-trajectory comparison and alternative IK/orientation tests remain outstanding. Historical joint state logs may contain closure states whose private ACM differs from the captured shared ACM. Do not treat the reconstructed pairs as historical collision causes.
+
+Memory was checked before each independent checker pair; per-state before/after values are recorded in state_comparisons.jsonl. This bounded run does not establish whether memory grows under repeated planning.

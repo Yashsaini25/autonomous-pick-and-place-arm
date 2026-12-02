@@ -1296,3 +1296,7 @@ finished or validated for motion. The settling-pose MoveIt sync and
 pose must not be assumed to match Gazebo. Request a new recovery plan
 and approval before moving or resetting anything. Ask before pushing
 these Batch 13 notes.
+
+## Batch 17A diagnostic progress
+
+Private C++ contact checker builds and reports contact pairs/depth for a synthetic invalid obstacle; saved-start control reported no collision. Recorded rejected states were reconstructed in captured scenes with and without bins; none changed boolean collision validity in this limited check. Historical scenes/ACM/trajectories were not retained; local URDF references missing meshes, so results are provisional. Full trajectory comparisons, successful controls and alternative IK/orientations remain outstanding. See Batch 17A REPORT.md and state_comparisons.jsonl. No motion or live scene modification was performed.
