@@ -1,0 +1,22 @@
+{
+  "sample": 17,
+  "mode": "improved",
+  "xy": [
+    0.043122731865784046,
+    0.14521195640395487
+  ],
+  "color": "blue",
+  "forced_first_carry_rejection": true,
+  "memory_before_mib": 2558.34375,
+  "rss_before_mib": 162.1171875,
+  "success": false,
+  "reason": "No valid pickup and carry in 5 distinct candidates: initial carry: injected planning-only test rejection after actual carry validation | candidate_02 pickup: 40 mm descent: private collision check failed | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed",
+  "selection": {
+    "mode": "improved",
+    "examined": 5
+  },
+  "forced_original_carry_valid": true,
+  "wall_s": 62.92186763499922,
+  "memory_after_mib": 2529.921875,
+  "rss_after_mib": 183.97265625
+}

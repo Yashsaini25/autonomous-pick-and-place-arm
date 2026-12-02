@@ -1,0 +1,51 @@
+{
+  "sample": 16,
+  "mode": "improved",
+  "xy": [
+    0.012480933334352618,
+    0.1532682945403804
+  ],
+  "color": "red",
+  "memory_before_mib": 2542.65234375,
+  "rss_before_mib": 163.1171875,
+  "success": true,
+  "selection": {
+    "mode": "improved",
+    "examined": 1,
+    "fallback": false,
+    "wall_s": 70.18869723099851
+  },
+  "ik": [
+    -0.12723445981526527,
+    0.688616113326257,
+    0.8501010547701604,
+    0.3740561252085951,
+    0.664005750695191
+  ],
+  "axis": [
+    0.9376187953019901,
+    0.34766506108098477,
+    0.0
+  ],
+  "yaw_rad": 0.3550796642968794,
+  "carry": true,
+  "phases": {
+    "approach": true,
+    "descent": true,
+    "closure": true,
+    "first_lift": true,
+    "extra_lift": true,
+    "carry": true
+  },
+  "joint_limit_margin_rad": [
+    1.4435655401847347,
+    0.09678388667374294,
+    0.45889894522983954,
+    0.4113438747914049,
+    0.906794249304809
+  ],
+  "clearance_mm": 7.450571239792697e-08,
+  "wall_s": 72.8008509350002,
+  "memory_after_mib": 2524.86328125,
+  "rss_after_mib": 182.72265625
+}

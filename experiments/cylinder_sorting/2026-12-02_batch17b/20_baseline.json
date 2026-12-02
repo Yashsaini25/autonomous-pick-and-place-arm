@@ -1,0 +1,16 @@
+{
+  "sample": 20,
+  "mode": "baseline",
+  "xy": [
+    -0.06177985068931233,
+    0.1369679185582771
+  ],
+  "color": "green",
+  "memory_before_mib": 2529.828125,
+  "rss_before_mib": 161.27734375,
+  "success": false,
+  "reason": "Candidate planning wall budget exhausted",
+  "wall_s": 191.5759866920016,
+  "memory_after_mib": 2511.3828125,
+  "rss_after_mib": 180.30859375
+}

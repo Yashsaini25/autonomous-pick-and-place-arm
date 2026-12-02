@@ -1,0 +1,16 @@
+{
+  "sample": 20,
+  "mode": "improved",
+  "xy": [
+    -0.06177985068931233,
+    0.1369679185582771
+  ],
+  "color": "green",
+  "memory_before_mib": 2528.95703125,
+  "rss_before_mib": 159.90234375,
+  "success": false,
+  "reason": "No valid pickup and carry in 7 distinct candidates: initial pickup: Pickup preview failed: extra 20 mm lift: private collision check failed | 40 mm descent: private collision check failed | Numerically duplicate candidate | closure: private collision check failed",
+  "wall_s": 73.40351455400014,
+  "memory_after_mib": 2507.5625,
+  "rss_after_mib": 184.421875
+}

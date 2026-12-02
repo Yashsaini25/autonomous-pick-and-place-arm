@@ -1,0 +1,12 @@
+{
+  "sample": 10,
+  "mode": "improved",
+  "xy": [
+    0.09071682303819997,
+    0.11446377954762973
+  ],
+  "color": "green",
+  "success": false,
+  "reason": "No valid pickup and carry in 8 distinct candidates: initial pickup: Pickup preview failed: 40 mm descent: private collision check failed",
+  "wall_s": 21.274971783001092
+}

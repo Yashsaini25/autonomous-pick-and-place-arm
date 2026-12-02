@@ -1,0 +1,16 @@
+{
+  "sample": 10,
+  "mode": "baseline",
+  "xy": [
+    0.09071682303819997,
+    0.11446377954762973
+  ],
+  "color": "green",
+  "memory_before_mib": 2539.28125,
+  "rss_before_mib": 160.5546875,
+  "success": false,
+  "reason": "Baseline planning failed: initial pickup: Pickup preview failed: 40 mm descent: private collision check failed | initial pickup: Pickup preview failed: 40 mm descent: private collision check failed | initial pickup: Pickup preview failed: 40 mm descent: private collision check failed",
+  "wall_s": 74.09987232500134,
+  "memory_after_mib": 2522.140625,
+  "rss_after_mib": 181.421875
+}

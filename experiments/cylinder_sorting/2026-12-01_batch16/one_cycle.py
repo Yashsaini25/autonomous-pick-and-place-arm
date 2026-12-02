@@ -43,6 +43,7 @@ from identities import IdentityLedger
 from instance_reset import InstanceReset
 from instance_backend import Backend as InstanceBackend
 import planning_diagnostics
+import candidate_planner
 
 c, p = drop.c, drop.P
 INSTANCE_RESET_READY = True
@@ -631,21 +632,14 @@ class OneCycle:
         self.phase='planning pickup and release'
         started=time.monotonic()
         x, y, _ = xyz(self.models[self.cylinder_id])
-        planning_diagnostics.install(c, self.output.with_suffix('.planning.jsonl'))
-        reasons=[]
-        for attempt in range(1,4):
-            try:
-                pickup = self.preview.pickup(x,y, self.fixtures)
-                break
-            except c.Rejected as error:
-                reasons.append(str(error))
-                self.record['pickup_planning_rejections']=reasons
-                self.save()
-        else:
-            raise c.Rejected('Pickup planning exhausted three attempts: '+ ' | '.join(reasons))
-        aim = (0,0,*self.destination.xyz[:2])
-        planned, _ = self.preview.evaluate(aim, pickup, self.fixtures, self.destination.yaw)
-        require(planned['full_preview'], f'Actual first pickup to red bin failed private validation. {planned["reason"]}')
+        planning_diagnostics.install(c, self.output.with_suffix('.planning.jsonl'), drop)
+        mode=os.environ.get('SORTING_PICKUP_PLANNER','improved')
+        watch=getattr(self.node,'memory_watch',None)
+        pickup,planned,selection=candidate_planner.choose(
+            self.preview,x,y,self.fixtures,self.destination,c,p,mode=mode,
+            evidence_dir=self.output.with_suffix('.candidates'),
+            check=watch.check if watch else available_memory)
+        self.record['candidate_selection']=selection
         self.record['planned_release'] = planned
         self.record.setdefault('planning_wall_s',{})['pickup_and_release']=time.monotonic()-started
         return pickup

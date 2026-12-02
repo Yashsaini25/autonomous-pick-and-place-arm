@@ -53,6 +53,7 @@ def atomic(path,value):
 
 def classify(error):
     text=str(error).lower()
+    if isinstance(error,w.candidate_planner.PlanningExhausted):return 'ABORTED'
     if isinstance(error,w.PreMotionPathRejected):return 'ABORTED'
     if text.startswith('pickup planning exhausted three attempts:'):return 'ABORTED'
     if any(s in text for s in ('stall','collision','controller error','joint 1','joint_1',

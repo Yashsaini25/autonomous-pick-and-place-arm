@@ -1,0 +1,22 @@
+{
+  "sample": 10,
+  "mode": "improved",
+  "xy": [
+    0.09071682303819997,
+    0.11446377954762973
+  ],
+  "color": "green",
+  "forced_first_carry_rejection": false,
+  "memory_before_mib": 2562.52734375,
+  "rss_before_mib": 162.3203125,
+  "success": false,
+  "reason": "No valid pickup and carry in 7 distinct candidates: initial pickup: Pickup preview failed: 40 mm descent: private collision check failed | Numerically duplicate candidate",
+  "selection": {
+    "mode": "improved",
+    "examined": 7
+  },
+  "forced_original_carry_valid": null,
+  "wall_s": 31.517732577998686,
+  "memory_after_mib": 2536.39453125,
+  "rss_after_mib": 182.03125
+}
