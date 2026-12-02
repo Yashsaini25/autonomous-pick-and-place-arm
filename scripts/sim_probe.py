@@ -88,11 +88,15 @@ def main():
             gz = Node()
             models = {m.name: m for m in gazebo_scene(gz).model}
             names = set(models) - {'ground_plane', 'robotic_arm', 'sun'}
-            scene_name = ('cylinder' if 'sorting_cylinder' in names else
+            cylinders = sorted(n for n in names if n == 'sorting_cylinder' or n.startswith('sorting_cylinder_'))
+            scene_name = ('cylinder' if cylinders or 'sorting_pick_table' in names else
                           'cube' if 'pick_cube_01' in names else 'unknown or empty')
             print('Active scene:', scene_name)
-            if 'sorting_cylinder' in models:
-                visuals = [v for link in models['sorting_cylinder'].link for v in link.visual]
+            if len(cylinders)>1:
+                questions.append('Multiple sorting cylinder instances are present')
+            for cylinder_name in cylinders:
+                print('Cylinder instance:', cylinder_name)
+                visuals = [v for link in models[cylinder_name].link for v in link.visual]
                 if visuals:
                     color = visuals[0].material.diffuse
                     rgb = (color.r, color.g, color.b)

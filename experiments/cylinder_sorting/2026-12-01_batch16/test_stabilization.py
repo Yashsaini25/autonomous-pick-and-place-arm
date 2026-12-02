@@ -11,6 +11,7 @@ class Clock:
 def run(name,case):
     clock=Clock();base=S(position=S(x=0.,y=0.,z=.05));scene=S(robot_state=None)
     cycle=w.OneCycle.__new__(w.OneCycle);cycle.node=S(scene=lambda:scene)
+    cycle.cylinder_id=w.CYLINDER_ID
     cycle.models={w.CYLINDER_ID:base};cycle.arm_hold=None;cycle.held_gripper_target=None
     cycle.record={};cycle.save=lambda:None
     cycle.preview=S(geometry=S(gaps=lambda *args:(-.00005,-.00005)))
@@ -45,6 +46,7 @@ import math
 pose=S(position=S(x=.1,y=.2,z=.05),orientation=S(x=0.,y=0.,z=0.,w=1.))
 scene=S(world=S(collision_objects=[S(id=w.CYLINDER_ID,pose=None)]),robot_state=S())
 cycle=w.OneCycle.__new__(w.OneCycle);cycle.preview=S(model=None)
+cycle.cylinder_id=w.CYLINDER_ID
 allowed=[];seen=[]
 checker=S(local=S(allowed_collision_matrix=S(set_entry=lambda a,b,c:allowed.append((a,b,c)))))
 class Checker:

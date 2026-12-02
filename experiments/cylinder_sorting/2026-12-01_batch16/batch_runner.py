@@ -124,7 +124,7 @@ def recover(cycle):
     scene=cycle.sync(cycle.cylinder_pose());arm,grip=cycle.joints(scene)
     opening=w.drop.ContactCheck(w.p.local_scene(scene,cycle.preview.model))
     for finger in ('finger_1','finger_2'):
-        opening.local.allowed_collision_matrix.set_entry(finger,w.CYLINDER_ID,True)
+        opening.local.allowed_collision_matrix.set_entry(finger,cycle.cylinder_id,True)
     if max(abs(grip))>.002:
         scene=cycle.execute('automatic recovery opening',cycle.grip_path(scene,1.),scene,collision=opening)
     cycle.staged_return(cycle.sync(cycle.cylinder_pose()))
@@ -162,7 +162,7 @@ def run_one(index,qualifying=False):
         cycle.record.update(sample_index=index+1,qualifying=qualifying,memory_before_mib=memory_before,
                             boundary_before=boundary_before,
                             runner_rss_before_mib=rss_before,
-                            actual_pick_xyz_m=w.xyz(cycle.models[w.CYLINDER_ID]))
+                            actual_pick_xyz_m=w.xyz(cycle.models[cycle.cylinder_id]))
         cycle.run()
         if cycle.record.get('complete'):outcome='SUCCESS'
         elif cycle.record.get('failed_first_lift') and cycle.record.get('recovery_complete'):outcome='FAILED'
@@ -215,9 +215,11 @@ def main(qualify):
     rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs'])
     try:
         if qualify:
+            w.require(w.INSTANCE_RESET_READY,'Unique-instance reset is not validated; no cycle may start')
             row=run_one(0,True);atomic(HERE/'qualifying_summary.json',row)
             print(json.dumps(row,indent=2),flush=True);return
         qualifying=json.loads((HERE/'qualifying_summary.json').read_text())
+        w.require(w.INSTANCE_RESET_READY,'Unique-instance reset is not validated; no trial may start')
         w.require(qualifying['outcome']=='SUCCESS','Qualifying cycle did not succeed')
         if PROGRESS.exists():
             state=json.loads(PROGRESS.read_text())

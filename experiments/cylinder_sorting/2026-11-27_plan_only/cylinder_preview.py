@@ -366,9 +366,9 @@ def task_pick(node, scene, model, geometry, target, grasp):
     opening_check = Check(opened)
     closed = P.local_scene(scene, model)
     for finger in ('finger_1', 'finger_2'):
-        closed.allowed_collision_matrix.set_entry(finger, CYLINDER, True)
+        closed.allowed_collision_matrix.set_entry(finger, target.id, True)
     closure_check = Check(closed)
-    local_held = P.local_scene(scene_with(scene, omit=(CYLINDER,)), model)
+    local_held = P.local_scene(scene_with(scene, omit=(target.id,)), model)
     lift_check = Check(local_held)
 
     def arm_state(q, aperture):
@@ -445,7 +445,7 @@ def task_pick(node, scene, model, geometry, target, grasp):
                 tool_world = P.pose_transform(local_held.current_state.get_pose(held.TOOL_LINK))
                 gap = bottom_gap(tool_world @ relation)
                 gap_min = min(gap_min, gap)
-                local_held.allowed_collision_matrix.set_entry(CYLINDER, TABLE, initial and gap < .00015)
+                local_held.allowed_collision_matrix.set_entry(target.id, TABLE, initial and gap < .00015)
                 if (gap < (-.00015 if initial else .0025) or
                         np.linalg.norm(tool_world[:2, 3] - start[:2]) > .0002 or
                         tool_world[2, 3] < last_height - .000005):

@@ -13,6 +13,24 @@ collision and contact methods. The cube alignment-guide proposal is on hold.
 
 ## Batch 16 qualifying success and evaluation, 2026-12-02
 
+Continuation: `ce1e9ac` was pushed. Gazebo Sim 10's UserCommands
+implementation resolves a remove message through `entityFromMsg`, which
+uses the supplied entity ID or the exact scoped name and entity type. The
+old request was name-addressed, so a distinct model name is isolated from
+that request. Source: https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim10/src/systems/user_commands/UserCommands.cc
+and https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim10/src/Util.cc.
+The installed simulator is Sim 10; this is upstream branch inspection, not
+a test of a delayed request against the installed binary.
+
+A durable unique-name allocator with permanently retired identities was
+added and mock-tested. Instance identity is now passed into the temporary
+cycle's pose subscription, collision references and pickup preview; status
+recognizes unique names. This work is incomplete: production spawn and reset,
+identity-ledger integration, runner recycling and their live verification
+remain outstanding. A fail-closed gate prevents qualification or evaluation
+from starting, and `respawn_next` is intentionally disabled until the reset
+is implemented. Sample 6 has not been spawned; progress remains unchanged.
+
 Continuation: `accb005` was pushed. A fresh check found the arm open and
 within 0.000355 rad of saved start, all controllers active, and fixtures
 unchanged. Gazebo independently reported no cylinder; MoveIt still had its

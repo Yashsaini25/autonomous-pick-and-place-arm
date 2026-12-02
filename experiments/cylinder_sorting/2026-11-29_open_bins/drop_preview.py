@@ -98,8 +98,9 @@ class ContactCheck(c.Check):
 
 
 class Preview:
-    def __init__(self, node):
+    def __init__(self, node, cylinder_id=c.CYLINDER):
         self.node = node
+        self.cylinder_id = cylinder_id
         self.live = self.verify_live()
         self.seed, self.jaw = P.load_pick_inputs()
         self.initial = P.state_at(self.live.robot_state, c.reset.INITIAL, self.jaw(1.))
@@ -109,7 +110,7 @@ class Preview:
         self.table = c.shape(c.TABLE, xyz, c.SolidPrimitive.BOX, size, yaw)
         self.table_outline = bins.rectangle(xyz, size, yaw)
         names = {obj.id for obj in self.live.world.collision_objects}
-        self.replaced = {c.TABLE, c.CYLINDER, *(name for name in names if name.startswith('sorting_bin_'))}
+        self.replaced = {c.TABLE, self.cylinder_id, *(name for name in names if name.startswith('sorting_bin_'))}
         if c.TABLE not in names:
             self.replaced.add(c.DEST)
         self.world = c.scene_with(self.live, self.table, omit=self.replaced)
@@ -129,6 +130,7 @@ class Preview:
 
     def pickup(self, x, y, extra_objects=()):
         target = c.cylinder(x, y)
+        target.id = self.cylinder_id
         center = np.array((x, y, .050))
         natural = math.atan2(y, x) - math.radians(65.)
         angle = math.radians(41.96)

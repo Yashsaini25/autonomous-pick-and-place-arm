@@ -2,6 +2,7 @@
 
 import argparse
 from copy import deepcopy
+from dataclasses import replace
 from collections import deque
 import json
 import math
@@ -40,13 +41,23 @@ from freshness import FeedbackMonitor, run_queue, finite_slow
 from gripper_guards import check as check_gripper_tracking
 
 c, p = drop.c, drop.P
+INSTANCE_RESET_READY = False
 
 class PoseTrace(BasePoseTrace):
     """Bound pose history while retaining enough recent data for drop settling."""
-    def __init__(self,*args,**kwargs):
+    def __init__(self,*args,cylinder_id=CYLINDER_ID,**kwargs):
+        self.cylinder_id=cylinder_id
         super().__init__(*args,**kwargs)
         with self.lock:
             self.samples=deque(self.samples,maxlen=5000)
+
+    def observe(self,msg):
+        stamp=msg.header.stamp.sec+1e-9*msg.header.stamp.nanosec
+        with self.lock:
+            for pose in msg.pose:
+                if pose.name==self.cylinder_id:
+                    self.samples.append((stamp,pose));self.latest_wall=time.monotonic()
+                if pose.name in self.fixtures:self.fixture_poses[pose.name]=pose
 
 
 def require(condition, message):
@@ -127,22 +138,24 @@ def time_free_space(path):
 
 
 class OneCycle:
-    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False):
+    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID):
         self.node, self.gz, self.output = node, gz, output
+        self.cylinder_id = cylinder_id
         self.sampler = SortingSampler(config['baskets'])
         for _ in range(sample_index): self.sampler.draw()
         first = self.sampler.draw()
         self.next_pick = first if reset_to_same_sample else self.sampler.draw()
         self.specs = objects(config,first.x,first.y,first.color)
+        self.specs[-1] = replace(self.specs[-1],name=cylinder_id)
         self.pick = self.specs[-1]
         self.destination = next(spec for spec in self.specs
                                 if spec.floor_z_m is not None and spec.color == self.pick.color)
         require(first.basket is not None and self.next_pick.basket is not None,
                 'The first two sample colors need verified bins.')
-        self.preview = drop.Preview(node)
+        self.preview = drop.Preview(node,cylinder_id=cylinder_id)
         scene = node.scene()
         self.fixture_ids = {spec.name for spec in self.specs if not spec.cylinder}
-        names = self.fixture_ids | {CYLINDER_ID}
+        names = self.fixture_ids | {self.cylinder_id}
         self.fixtures = [obj for obj in scene.world.collision_objects if obj.id in self.fixture_ids
                          and obj.id != c.TABLE]
         self.models = read_poses(gz, names)
@@ -157,7 +170,7 @@ class OneCycle:
             verify_pose(obj.name, self.models[obj.name], obj.xyz, obj.yaw)
             verify_pose(obj.name, world_objects[obj.name].pose, obj.xyz, obj.yaw)
         self.fixed = {name: self.models[name] for name in self.fixture_ids}
-        self.trace = PoseTrace(gz, self.fixture_ids)
+        self.trace = PoseTrace(gz, self.fixture_ids, cylinder_id=cylinder_id)
         self.record = dict(stages=[], tracking_trips=[], complete=False, speed_scaling=[.30,.60])
         self.arm_hold = None
         self.feedback_error = None
@@ -244,7 +257,7 @@ class OneCycle:
             angle = 2*math.acos(min(1., abs(np.dot(quaternion(seen), quaternion(original)))))
             require(math.dist(xyz(seen), xyz(original)) <= .0001 and angle <= .002, f'{name} moved.')
         if seated:
-            require(math.dist(xyz(latest[1]), xyz(self.models[CYLINDER_ID])) <= .0001,
+            require(math.dist(xyz(latest[1]), xyz(self.models[self.cylinder_id])) <= .0001,
                     'The cylinder moved before closure.')
         if getattr(self,'held_xy_guard',None) is not None:
             drift=math.dist(xyz(latest[1])[:2],self.held_xy_guard[:2])
@@ -290,17 +303,17 @@ class OneCycle:
         tilt = math.acos(max(-1., min(1., 1.-2.*(q[0]*q[0]+q[1]*q[1]))))
         require(tilt <= .002, 'Cylinder orientation left validated upright geometry during stabilization.')
         measured = deepcopy(scene)
-        cylinder = next(o for o in measured.world.collision_objects if o.id == CYLINDER_ID)
+        cylinder = next(o for o in measured.world.collision_objects if o.id == self.cylinder_id)
         cylinder.pose = measured_pose(pose)
         check = drop.ContactCheck(p.local_scene(measured, self.preview.model))
         for finger in ('finger_1','finger_2'):
-            check.local.allowed_collision_matrix.set_entry(finger,CYLINDER_ID,True)
+            check.local.allowed_collision_matrix.set_entry(finger,self.cylinder_id,True)
         check(p.state_at(measured.robot_state,arm,dict(zip(p.GRIPPER,grip,strict=True))))
 
     def closure_endpoint(self, target, grasp_axis, progress, timeout=2.):
         """Check a closed-on-cylinder grasp using gap, XY, and joint errors."""
         started=time.monotonic(); sim_start=None; recent=[]
-        baseline=self.models[CYLINDER_ID]
+        baseline=self.models[self.cylinder_id]
         original_arm,initial_grip=self.joints(self.node.scene())
         self.arm_hold=original_arm
         progress.setdefault('closure_samples',[])
@@ -450,7 +463,7 @@ class OneCycle:
                     if not self.arm_latest or time.monotonic()-self.arm_latest[0] > 1.:
                         raise RuntimeError('Lost arm feedback while monitoring the gripper switch.')
                     gap = self.gap(self.arm_latest[1], values.actual.positions, closing_axis)
-                    if math.dist(xyz(pose)[:2],xyz(self.models[CYLINDER_ID])[:2])>.0005:
+                    if math.dist(xyz(pose)[:2],xyz(self.models[self.cylinder_id])[:2])>.0005:
                         raise RuntimeError('Cylinder moved 0.5 mm or more in XY during closure.')
                     moved = math.dist(xyz(pose), xyz(start_pose)) >= .000001
                     if moved and 'first_cylinder_movement' not in progress:
@@ -488,7 +501,7 @@ class OneCycle:
                 self.record['immediate_pre_lift_readback']={
                     'xyz_m':xyz(latest_pose),
                     'xy_drift_from_closure_end_mm':1000*math.dist(xyz(latest_pose)[:2],self.held_xy_guard[:2])}
-                self.models[CYLINDER_ID]=deepcopy(latest_pose)
+                self.models[self.cylinder_id]=deepcopy(latest_pose)
                 self.held_xy_guard=None
                 self.save()
             self.phase='executing '+stage
@@ -604,7 +617,7 @@ class OneCycle:
     def prepare(self):
         self.phase='planning pickup and release'
         started=time.monotonic()
-        x, y, _ = xyz(self.models[CYLINDER_ID])
+        x, y, _ = xyz(self.models[self.cylinder_id])
         pickup = self.preview.pickup(x,y, self.fixtures)
         aim = (0,0,*self.destination.xyz[:2])
         planned, _ = self.preview.evaluate(aim, pickup, self.fixtures, self.destination.yaw)
@@ -619,11 +632,11 @@ class OneCycle:
         return p.timed_path([current, [goal[name] for name in p.GRIPPER]], p.GRIPPER, 4.)
 
     def attached_scene(self, scene, observed):
-        cylinder = next(obj for obj in scene.world.collision_objects if obj.id == CYLINDER_ID)
+        cylinder = next(obj for obj in scene.world.collision_objects if obj.id == self.cylinder_id)
         cylinder.pose = measured_pose(observed)
         tool = c.held.read_tool_pose(self.node.call, scene.robot_state)
         attachment, relation = p.attach_to_grasp(cylinder, tool)
-        scene.world.collision_objects = [obj for obj in scene.world.collision_objects if obj.id != CYLINDER_ID]
+        scene.world.collision_objects = [obj for obj in scene.world.collision_objects if obj.id != self.cylinder_id]
         scene.robot_state.attached_collision_objects = [attachment]
         return scene, drop.CylinderIK(self.preview.kin, relation)
 
@@ -648,7 +661,7 @@ class OneCycle:
             local.set_current_state(state)
             transform = p.pose_transform(local.current_state.get_pose(c.held.TOOL_LINK)) @ relation
             bottom = c.bottom_gap(transform)
-            local.allowed_collision_matrix.set_entry(CYLINDER_ID, c.TABLE, initial and bottom < .00015)
+            local.allowed_collision_matrix.set_entry(self.cylinder_id, c.TABLE, initial and bottom < .00015)
             require(bottom >= (-.00015 if initial else .0025), 'The measured cylinder violates table clearance.')
             q = np.array([p.joint_values(state)[n] for n in p.ARM])
             require(np.linalg.norm(kin.fk(q)[0][:2]-origin[:2]) <= .0002, 'The lift departed the vertical path.')
@@ -659,11 +672,11 @@ class OneCycle:
     def cylinder_pose(self):
         # Keep the continuous safety monitor subscribed while performing
         # an independent one-shot read on a separate transport node.
-        return read_poses(GazeboNode(),{CYLINDER_ID})[CYLINDER_ID]
+        return read_poses(GazeboNode(),{self.cylinder_id})[self.cylinder_id]
 
     def sync(self, position):
         scene = self.node.scene()
-        obj = next(o for o in scene.world.collision_objects if o.id == CYLINDER_ID)
+        obj = next(o for o in scene.world.collision_objects if o.id == self.cylinder_id)
         obj.pose = measured_pose(position)
         request = ApplyPlanningScene.Request()
         request.scene.is_diff = request.scene.robot_state.is_diff = True
@@ -671,7 +684,7 @@ class OneCycle:
         require(self.node.call(ApplyPlanningScene, '/apply_planning_scene', request).success,
                 'MoveIt rejected the measured cylinder pose.')
         after = self.node.scene()
-        recovered = next(o for o in after.world.collision_objects if o.id == CYLINDER_ID)
+        recovered = next(o for o in after.world.collision_objects if o.id == self.cylinder_id)
         require(math.dist(xyz(recovered.pose),xyz(position)) <= .0001 and
                 abs(np.dot(quaternion(recovered.pose), quaternion(position))) > .999999,
                 'MoveIt cylinder readback differs from Gazebo.')
@@ -697,7 +710,7 @@ class OneCycle:
             local(state)
         risen = deepcopy(scene)
         risen.robot_state = p.state_at(scene.robot_state,knots[-1])
-        cylinder = next(o for o in scene.world.collision_objects if o.id == CYLINDER_ID)
+        cylinder = next(o for o in scene.world.collision_objects if o.id == self.cylinder_id)
         to_home, _ = p.plan_transit(self.node, risen, cylinder, np.asarray(c.reset.INITIAL),
                                     lambda q: local(p.state_at(risen.robot_state,q)))
         current = self.execute('40 mm staged retreat',p.timed_path(knots,p.ARM,11.),scene,
@@ -710,32 +723,7 @@ class OneCycle:
         require(final_error <= .002, 'The returned arm is outside the saved-start tolerance.')
 
     def respawn_next(self):
-        next_spec = objects(load(), self.next_pick.x, self.next_pick.y,self.next_pick.color)[-1]
-        scene = self.node.scene()
-        cylinder = next(o for o in scene.world.collision_objects if o.id == CYLINDER_ID)
-        cylinder.pose = c.pose(*next_spec.xyz)
-        require(p.clear(p.local_scene(scene,self.preview.model),scene.robot_state),
-                'The next cylinder pose would collide with the arm.')
-        self.check_pose_feed()
-        commands = [('remove',Entity(name=CYLINDER_ID,type=Entity.MODEL),Entity),
-                    ('create',EntityFactory(name=CYLINDER_ID,sdf=sdf(next_spec),allow_renaming=False),EntityFactory)]
-        for service,request,kind in commands:
-            available_memory()
-            ok, reply = self.gz.request(f'{WORLD}/{service}',request,kind,Boolean,5000)
-            require(ok and reply.data,f'Gazebo failed to confirm cylinder {service}.')
-            if service == 'remove':
-                limit = time.monotonic()+5.
-                while CYLINDER_ID in gazebo_models(self.gz):
-                    available_memory()
-                    require(time.monotonic() < limit, 'Gazebo kept the old cylinder.')
-                    time.sleep(.05)
-        read_poses(GazeboNode(),{CYLINDER_ID},settle_seconds=1.)
-        event = checked_set_pose(self.gz, CYLINDER_ID, next_spec.xyz, always_poll=True)
-        self.record.setdefault('set_pose_events', []).append(event)
-        observed = self.cylinder_pose()
-        verify_pose(CYLINDER_ID,observed,next_spec.xyz,next_spec.yaw)
-        self.sync(observed)
-        self.record['next_sample'] = dict(color=next_spec.color, measured_xyz_m=xyz(observed))
+        raise RuntimeError('Unique-instance reset is not yet integrated; hold and reconcile before another trial')
 
     def run(self):
         # Feed verification before the expensive private pickup planning.
@@ -752,7 +740,7 @@ class OneCycle:
         current = self.execute('40 mm pickup descent',pick['descent'],current,seated=True,arm_cap=True)
         closing = drop.ContactCheck(p.local_scene(current,self.preview.model))
         for finger in ('finger_1','finger_2'):
-            closing.local.allowed_collision_matrix.set_entry(finger,CYLINDER_ID,True)
+            closing.local.allowed_collision_matrix.set_entry(finger,self.cylinder_id,True)
         current = self.execute('closure',pick['closure'],current,collision=closing,closing_axis=balance['axis'])
         self.held_xy_guard=xyz(self.cylinder_pose())
         self.record['closure_end_cylinder_xyz_m']=self.held_xy_guard
@@ -763,7 +751,7 @@ class OneCycle:
         seated = self.cylinder_pose()
         current = self.lift(current,seated,.005,8.,True)
         seen = self.cylinder_pose()
-        rise = seen.position.z-self.models[CYLINDER_ID].position.z
+        rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['first_lift_mm'] = 1000*rise
         if rise < .004:
             self.record['failed_first_lift'] = True
@@ -772,7 +760,7 @@ class OneCycle:
         require(rise <= .006, 'Measured first lift exceeded 6 mm; keep the scene still.')
         current = self.lift(current,seen,.020,18.,False)
         seen = self.cylinder_pose()
-        rise = seen.position.z-self.models[CYLINDER_ID].position.z
+        rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['total_lift_mm'] = 1000*rise
         require(.023 <= rise <= .027, 'Measured cylinder failed to rise to carry height.')
         with_payload, ik = self.attached_scene(deepcopy(current),seen)

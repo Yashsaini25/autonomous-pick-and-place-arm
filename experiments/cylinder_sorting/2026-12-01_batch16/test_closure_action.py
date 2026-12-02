@@ -24,6 +24,7 @@ class Client:
 def case(name,error,status,expected,unexpected_collision=False):
     Client.error=error;Client.status=status
     wrapper=w.OneCycle.__new__(w.OneCycle);scene=S(robot_state=None)
+    wrapper.cylinder_id=w.CYLINDER_ID
     wrapper.node=S(scene=lambda:scene);wrapper.phase='test';wrapper.executing=False
     wrapper.record={'stages':[],'tracking_trips':[]};wrapper.save=lambda:None
     wrapper.event=lambda event:None

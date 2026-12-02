@@ -46,6 +46,7 @@ events=[];now=time.monotonic()
 snap={'arm_stamp':now,'joint_stamp':now,'gripper_stamp':now,'joint_velocity':[0.]*5,
       'command_velocity':[0.]*5,'measured_velocity':[0.]*5}
 class FakeCycle:
+    cylinder_id=b.w.CYLINDER_ID
     feedback=S(snapshot=lambda:snap)
     node=S();preview=S(model=None);feedback_error=None;held_gripper_target=None
     phase='';next_pick=S()
