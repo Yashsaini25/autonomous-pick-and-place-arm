@@ -1,6 +1,9 @@
 {
-  "next_sample": 6,
-  "automatic_recoveries": 0,
+  "next_sample": 11,
+  "automatic_recoveries": 3,
   "in_progress": null,
-  "stopped": "Gazebo failed to confirm cylinder remove."
+  "stopped": "Pickup preview failed: 40 mm descent: private collision check failed",
+  "current_identity": "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77",
+  "runner_sessions": 6,
+  "recovery_in_progress": false
 }

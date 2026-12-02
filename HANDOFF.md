@@ -1,24 +1,7 @@
-# Project handoff
+# Handoff
 
-Last updated 2026-12-02. Check live state before acting. Detailed evidence is
-in `PROJECT_STATUS.md` and `experiments/cylinder_sorting/2026-12-01_batch16/`.
+Batch 16 is stopped after sample 10 was ABORTED during pickup planning, before motion: the 40 mm descent failed a private collision check. The collision pair is not recorded. Samples 1–10 are preserved; sample 11 is next unattempted. Trial 5 remains ABORTED with verified physical SUCCESS. Overall 5/10 complete protocol and 8/8 determinate physical successes; two physical outcomes unknown. All 3 authorized automatic recoveries were used after trials 6, 7 and 9. Do not repeat sample 10 or start further recovery/motion without a reviewed plan and authorization beyond the exhausted limit.
 
-Qualifying succeeded. Evaluation is stopped after five attempts: four SUCCESS
-and one ABORTED. Trial 5 physically sorted its blue cylinder but reset failed;
-its ABORTED outcome is preserved. Sample 6 is next and no recoveries were used.
-Gazebo and MoveIt last agreed the cylinder was absent; fixtures matched, the
-gripper was open, controllers were active and arm error was 0.000355 rad.
+At last independent readback the arm was at saved start within 0.000366 rad, gripper open, controllers active, no attachments, fixtures synchronized, and 2455 MiB available. The sample 10 green cylinder remains seated as `sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77`; Gazebo and MoveIt agree. Check live state again before acting.
 
-Gazebo Sim 10 upstream source resolves the old name-only removal by exact
-scoped name and type, so a fresh unique name isolates a new model. This is
-source inspection, not a live delayed-request test. A durable instance ledger,
-explicit pose/collision identity propagation and status support have been
-started. The production unique-instance spawn/reset, full identity flow,
-recovery, restart safety and five-trial runner recycling remain unvalidated.
-The runner is deliberately gated and its reset disabled until these are done;
-do not start sample 6 or alter the scene yet.
-
-Runner RSS grew 219–280 MiB over five trials; the cause is not established.
-Maintain the memory watchdog, three-recovery limit and all existing motion
-and collision stops. Never repeat or discard samples 1–5. Simulation only.
-`ce1e9ac` was pushed; ask before pushing the next commit.
+Unique-name production reset and controlled exact-name isolation were validated; sample 8 completed the full cycle and reset. Reset readback timeouts caused trial 7 and 9 aborts; bounded polling and separate transport nodes were added, but their cause remains unconfirmed. Focused tests passed. See latest PROJECT_STATUS.md section and Batch 16 trial, recovery and progress files for details. No grasp parameters or physics were changed.

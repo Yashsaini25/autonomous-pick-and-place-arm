@@ -1,0 +1,78 @@
+{
+  "stages": [],
+  "tracking_trips": [],
+  "complete": false,
+  "speed_scaling": [
+    0.3,
+    0.6
+  ],
+  "sample_index": 6,
+  "cylinder_identity": "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+  "qualifying": false,
+  "memory_before_mib": 2492.69921875,
+  "boundary_before": {
+    "rss_mib": 113.16015625,
+    "threads": 1,
+    "fds": 12,
+    "tracked_objects": 108266,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 0,
+      "PlanNode": 0,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "runner_rss_before_mib": 113.2109375,
+  "actual_pick_xyz_m": [
+    -0.05622284135441421,
+    0.1297218646398659,
+    0.049999426380890076
+  ],
+  "stop_reason": "Lost Gazebo cylinder feedback.",
+  "wall_time_s": 6.434073845999592,
+  "memory_after_mib": 2443.34765625,
+  "runner_rss_after_mib": 183.8046875,
+  "process_rss_after": {
+    "6819": {
+      "rss_mib": 194.75390625,
+      "command": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main -s -r empty.sdf"
+    },
+    "23229": {
+      "rss_mib": 183.796875,
+      "command": "/usr/bin/python3 -u /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-01_batch16/batch_runner.py --batch --max-trials 3"
+    },
+    "7070": {
+      "rss_mib": 174.546875,
+      "command": "/opt/ros/lyrical/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_l3ci_0q2 --params-file /tmp/launch_params_z9ldnc9m"
+    },
+    "6866": {
+      "rss_mib": 87.07421875,
+      "command": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock --ros-args"
+    },
+    "7057": {
+      "rss_mib": 67.02734375,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false"
+    },
+    "6865": {
+      "rss_mib": 63.36328125,
+      "command": "/opt/ros/lyrical/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_cd_xgrek"
+    },
+    "6852": {
+      "rss_mib": 60.0,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch /home/yash/autonomous_pick_place_ws/scripts/split_gazebo_robot.launch.py"
+    },
+    "1198": {
+      "rss_mib": 32.26171875,
+      "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+    },
+    "958": {
+      "rss_mib": 28.09765625,
+      "command": "/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"
+    },
+    "23133": {
+      "rss_mib": 13.25,
+      "command": "python3 -u experiments/cylinder_sorting/2026-12-01_batch16/run_sessions.py"
+    }
+  }
+}

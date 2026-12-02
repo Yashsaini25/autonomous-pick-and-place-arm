@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "instances": {
+    "sorting_cylinder": {
+      "state": "retired",
+      "unresolved_remove": true
+    },
+    "sorting_cylinder_20261129_006_bda82106e8b54f72aff6b5749b127af6": {
+      "sample": 6,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    }
+  }
+}

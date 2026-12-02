@@ -1,0 +1,987 @@
+{
+  "stages": [
+    {
+      "stage": "0.025 rad pre-close",
+      "peak_rad": 0.0010609432105786881,
+      "feedback_samples": 84,
+      "endpoint_target_rad": [
+        -0.02499999999999995,
+        0.02499999999999995,
+        -0.02449365383964189,
+        0.024835907594203767,
+        0.024825066579737605,
+        -0.024784918221939685
+      ],
+      "endpoint_joint_names": [
+        "gripper_joint_1",
+        "gripper_joint_2",
+        "gripper_joint_3",
+        "gripper_joint_4",
+        "gripper_guide_left_joint",
+        "gripper_guide_right_joint"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.11395468800037634,
+          "errors_rad": [
+            4.657563236438317e-06,
+            -4.690580697304381e-06,
+            4.580908565702396e-06,
+            -4.659792045218214e-06,
+            -4.65772733070427e-06,
+            4.637427875587435e-06
+          ],
+          "max_error_rad": 4.690580697304381e-06
+        },
+        {
+          "elapsed_s": 0.22211316600078135,
+          "errors_rad": [
+            1.6239588786180759e-06,
+            -1.6355375274980377e-06,
+            1.5972204863157202e-06,
+            -1.624801250502128e-06,
+            -1.6240613250340097e-06,
+            1.6169513515594536e-06
+          ],
+          "max_error_rad": 1.6355375274980377e-06
+        },
+        {
+          "elapsed_s": 0.32944326900178567,
+          "errors_rad": [
+            5.662064427799929e-07,
+            -5.703098402524975e-07,
+            5.568727805896345e-07,
+            -5.665653941035187e-07,
+            -5.662873934671186e-07,
+            5.637763076868363e-07
+          ],
+          "max_error_rad": 5.703098402524975e-07
+        },
+        {
+          "elapsed_s": 0.43881360000159475,
+          "errors_rad": [
+            1.4388428647496565e-07,
+            -1.4500308740533763e-07,
+            1.4149970127899647e-07,
+            -1.4405022558811043e-07,
+            -1.4395665448585504e-07,
+            1.432817376204043e-07
+          ],
+          "max_error_rad": 1.4500308740533763e-07
+        },
+        {
+          "elapsed_s": 0.5490282240007218,
+          "errors_rad": [
+            5.571267785997591e-08,
+            -5.620836049380351e-08,
+            5.477890761135251e-08,
+            -5.583832026270774e-08,
+            -5.578325395355632e-08,
+            5.549168888285827e-08
+          ],
+          "max_error_rad": 5.620836049380351e-08
+        },
+        {
+          "elapsed_s": 0.6563816190009675,
+          "errors_rad": [
+            1.939280356438866e-08,
+            -1.9631809712594706e-08,
+            1.905665670751122e-08,
+            -1.9501846797165268e-08,
+            -1.9462641508843914e-08,
+            1.932898767778579e-08
+          ],
+          "max_error_rad": 1.9631809712594706e-08
+        }
+      ],
+      "endpoint_errors_rad": [
+        1.939280356438866e-08,
+        -1.9631809712594706e-08,
+        1.905665670751122e-08,
+        -1.9501846797165268e-08,
+        -1.9462641508843914e-08,
+        1.932898767778579e-08
+      ],
+      "endpoint_tool_error_mm": null,
+      "settling_time_s": 0.6563816190009675,
+      "success": true
+    },
+    {
+      "stage": "free-space pregrasp",
+      "peak_rad": 0.012421359597640402,
+      "feedback_samples": 165,
+      "endpoint_target_rad": [
+        -0.16204962852512775,
+        0.7039030906284168,
+        0.8346708886468681,
+        0.23063046660974654,
+        1.0087682824117294
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.10032241499902739,
+          "errors_rad": [
+            0.0002836041575789705,
+            -0.0006972892796520691,
+            -0.0009690656772636252,
+            -0.0002496287432680322,
+            -0.0010910475667060826
+          ],
+          "max_error_rad": 0.0010910475667060826,
+          "tool_position_error_mm": 0.18072865463914803
+        },
+        {
+          "elapsed_s": 0.205275938998966,
+          "errors_rad": [
+            9.8886655269248e-05,
+            -0.00024312973107365465,
+            -0.00033789230932301795,
+            -8.704016134006287e-05,
+            -0.00038042477607280745
+          ],
+          "max_error_rad": 0.00038042477607280745,
+          "tool_position_error_mm": 0.06298238731563212
+        },
+        {
+          "elapsed_s": 0.3132616999992024,
+          "errors_rad": [
+            3.103168023507741e-05,
+            -7.629667819553099e-05,
+            -0.00010603418766286232,
+            -2.73141254112097e-05,
+            -0.00011938133880606827
+          ],
+          "max_error_rad": 0.00011938133880606827,
+          "tool_position_error_mm": 0.019760644655910695
+        },
+        {
+          "elapsed_s": 0.4205737180000142,
+          "errors_rad": [
+            1.082007785774275e-05,
+            -2.6602999486091683e-05,
+            -3.697183578055263e-05,
+            -9.523847093517723e-06,
+            -4.162571137600324e-05
+          ],
+          "max_error_rad": 4.162571137600324e-05,
+          "tool_position_error_mm": 0.006889706627645992
+        },
+        {
+          "elapsed_s": 0.5246369469987258,
+          "errors_rad": [
+            3.7727278689447807e-06,
+            -9.275885111570403e-06,
+            -1.2891282657245817e-05,
+            -3.3207605942275897e-06,
+            -1.4514000490795098e-05
+          ],
+          "max_error_rad": 1.4514000490795098e-05,
+          "tool_position_error_mm": 0.0024022435224669287
+        },
+        {
+          "elapsed_s": 0.628427619998547,
+          "errors_rad": [
+            1.3154688681404902e-06,
+            -3.234293900589158e-06,
+            -4.494912958508124e-06,
+            -1.1578780675092215e-06,
+            -5.0607314276973625e-06
+          ],
+          "max_error_rad": 5.0607314276973625e-06,
+          "tool_position_error_mm": 0.0008376051066377713
+        }
+      ],
+      "endpoint_errors_rad": [
+        1.3154688681404902e-06,
+        -3.234293900589158e-06,
+        -4.494912958508124e-06,
+        -1.1578780675092215e-06,
+        -5.0607314276973625e-06
+      ],
+      "endpoint_tool_error_mm": 0.0008376051066377713,
+      "settling_time_s": 0.628427619998547,
+      "success": true
+    },
+    {
+      "stage": "40 mm pickup descent",
+      "peak_rad": 0.0030261872934289613,
+      "feedback_samples": 381,
+      "endpoint_target_rad": [
+        -0.203632896814702,
+        0.7177205874144618,
+        0.820994965701371,
+        0.27160260724660057,
+        0.6883225403224279
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.015175601998635102,
+          "errors_rad": [
+            6.610534389328571e-07,
+            -2.4030145395759206e-07,
+            2.402848512383926e-07,
+            -6.610291796715906e-07,
+            1.8090027331663094e-06
+          ],
+          "max_error_rad": 1.8090027331663094e-06,
+          "tool_position_error_mm": 0.0002371451203535258
+        }
+      ],
+      "endpoint_errors_rad": [
+        6.610534389328571e-07,
+        -2.4030145395759206e-07,
+        2.402848512383926e-07,
+        -6.610291796715906e-07,
+        1.8090027331663094e-06
+      ],
+      "endpoint_tool_error_mm": 0.0002371451203535258,
+      "settling_time_s": 0.015175601998635102,
+      "success": true
+    },
+    {
+      "stage": "closure",
+      "peak_rad": 0.03437720765832336,
+      "feedback_samples": 83,
+      "endpoint_target_rad": [
+        -0.8382013034820555,
+        0.8382013034820555,
+        -0.8201823494645555,
+        0.8365830566977699,
+        0.8373848447347321,
+        -0.831383481164147
+      ],
+      "endpoint_joint_names": [
+        "gripper_joint_1",
+        "gripper_joint_2",
+        "gripper_joint_3",
+        "gripper_joint_4",
+        "gripper_guide_left_joint",
+        "gripper_guide_right_joint"
+      ],
+      "endpoint_samples": [],
+      "contact_evidence": "modeled geometry only; physical contact not measured",
+      "switch": {
+        "gap_mm": 22.961312592319317,
+        "sim_stamp": 7286.873,
+        "reason": "23 mm jaw gap"
+      },
+      "first_cylinder_movement": {
+        "gap_mm": 19.90158154531352,
+        "sim_stamp": 7287.491
+      },
+      "controller_success": true,
+      "closure_samples": [
+        {
+          "elapsed_s": 0.11967497799923876,
+          "joint_errors_rad": [
+            0.0004134740734872411,
+            -0.0021888936311258433,
+            0.0001834687943378377,
+            -0.00018717626106290464,
+            -0.00018738061524559146,
+            0.0001860059243219414
+          ],
+          "gap_mm": 19.907928659420094,
+          "cylinder_xy_displacement_mm": 0.07974446748225049
+        },
+        {
+          "elapsed_s": 0.3252928919991973,
+          "joint_errors_rad": [
+            0.00029102202629360807,
+            -0.0021349189707184912,
+            5.180101522617164e-05,
+            -5.285131953491895e-05,
+            -5.2921820121731855e-05,
+            5.253356474432813e-05
+          ],
+          "gap_mm": 19.908310899419725,
+          "cylinder_xy_displacement_mm": 0.0835590965173501
+        },
+        {
+          "elapsed_s": 0.45221044499885465,
+          "joint_errors_rad": [
+            0.00025175910309749305,
+            -0.0021134978265587856,
+            6.2782287844065365e-06,
+            -6.409819451658194e-06,
+            -6.434057539861371e-06,
+            6.386852242523666e-06
+          ],
+          "gap_mm": 19.908464945919842,
+          "cylinder_xy_displacement_mm": 0.08462372109740593
+        },
+        {
+          "elapsed_s": 0.5709590429996751,
+          "joint_errors_rad": [
+            0.00024821429775867543,
+            -0.0021114011829189705,
+            1.9548726541973593e-06,
+            -1.999220384796274e-06,
+            -2.0190751846005384e-06,
+            2.004259704757594e-06
+          ],
+          "gap_mm": 19.90849003281153,
+          "cylinder_xy_displacement_mm": 0.0846693176664541
+        },
+        {
+          "elapsed_s": 0.6942504959988582,
+          "joint_errors_rad": [
+            0.00024630634495015347,
+            -0.002111532171582331,
+            5.361119072011533e-07,
+            -5.518264813986207e-07,
+            -5.702462085865889e-07,
+            5.660598310086584e-07
+          ],
+          "gap_mm": 19.908506301518525,
+          "cylinder_xy_displacement_mm": 0.0847000559791953
+        }
+      ],
+      "endpoint_errors_rad": [
+        0.00024630634495015347,
+        -0.002111532171582331,
+        5.361119072011533e-07,
+        -5.518264813986207e-07,
+        -5.702462085865889e-07,
+        5.660598310086584e-07
+      ],
+      "closure_gap_mm": 19.908506301518525,
+      "closure_settling_time_s": 0.6942504959988582,
+      "closure_xy_displacement_mm": 0.0847000559791953,
+      "success": true
+    },
+    {
+      "stage": "initial 5 mm lift",
+      "peak_rad": 0.0011558877311118598,
+      "feedback_samples": 170,
+      "endpoint_target_rad": [
+        -0.2043357757060777,
+        0.6633485760876601,
+        0.8531221862626689,
+        0.2692545385902857,
+        0.6863793551920278
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.012863067999205668,
+          "errors_rad": [
+            5.887525114656178e-08,
+            4.367860628073927e-06,
+            -2.5036283525237124e-06,
+            1.9859484701179042e-07,
+            1.6346331987993068e-07
+          ],
+          "max_error_rad": 4.367860628073927e-06,
+          "tool_position_error_mm": 0.0003966703849572832
+        }
+      ],
+      "endpoint_errors_rad": [
+        5.887525114656178e-08,
+        4.367860628073927e-06,
+        -2.5036283525237124e-06,
+        1.9859484701179042e-07,
+        1.6346331987993068e-07
+      ],
+      "endpoint_tool_error_mm": 0.0003966703849572832,
+      "settling_time_s": 0.012863067999205668,
+      "success": true
+    },
+    {
+      "stage": "extra 20 mm lift",
+      "peak_rad": 0.0021977150476758522,
+      "feedback_samples": 390,
+      "endpoint_target_rad": [
+        -0.20799337446747948,
+        0.4316106164757812,
+        0.968471837296798,
+        0.2562292551798783,
+        0.6767102436667404
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.019048465001105797,
+          "errors_rad": [
+            2.5709116613370497e-08,
+            1.44124152134939e-06,
+            -6.177643081528572e-07,
+            9.63646450413691e-08,
+            6.455798429172432e-08
+          ],
+          "max_error_rad": 1.44124152134939e-06,
+          "tool_position_error_mm": 0.0001184665770041609
+        }
+      ],
+      "endpoint_errors_rad": [
+        2.5709116613370497e-08,
+        1.44124152134939e-06,
+        -6.177643081528572e-07,
+        9.63646450413691e-08,
+        6.455798429172432e-08
+      ],
+      "endpoint_tool_error_mm": 0.0001184665770041609,
+      "settling_time_s": 0.019048465001105797,
+      "success": true
+    },
+    {
+      "stage": "free-space carry",
+      "peak_rad": 0.013302246817461616,
+      "feedback_samples": 341,
+      "endpoint_target_rad": [
+        -1.3902442127174666,
+        0.4144797386228627,
+        0.7250283091663959,
+        0.7124514773348284,
+        0.41087009296243415
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.10148939499958942,
+          "errors_rad": [
+            3.319779132038292e-06,
+            -2.8282257341638584e-07,
+            1.5135792357234834e-06,
+            -2.0597422005774746e-06,
+            1.6414983899926128e-06
+          ],
+          "max_error_rad": 3.319779132038292e-06,
+          "tool_position_error_mm": 0.00039906665045452586
+        },
+        {
+          "elapsed_s": 0.20680903299944475,
+          "errors_rad": [
+            1.157535410190036e-06,
+            -9.860642719017321e-08,
+            5.277566488270935e-07,
+            -7.182077077505511e-07,
+            5.723412080937962e-07
+          ],
+          "max_error_rad": 1.157535410190036e-06,
+          "tool_position_error_mm": 0.0001391463939239588
+        },
+        {
+          "elapsed_s": 0.3161076719989069,
+          "errors_rad": [
+            4.036076410862677e-07,
+            -3.4374229296307846e-08,
+            1.840215673176715e-07,
+            -2.504435536732075e-07,
+            1.995491492046142e-07
+          ],
+          "max_error_rad": 4.036076410862677e-07,
+          "tool_position_error_mm": 4.8517712435266214e-05
+        },
+        {
+          "elapsed_s": 0.42118792299879715,
+          "errors_rad": [
+            1.4072928200548063e-07,
+            -1.1977846769983813e-08,
+            6.416855646840247e-08,
+            -8.734427803247513e-08,
+            6.956459552842631e-08
+          ],
+          "max_error_rad": 1.4072928200548063e-07,
+          "tool_position_error_mm": 1.6917434862704363e-05
+        },
+        {
+          "elapsed_s": 0.5280227240000386,
+          "errors_rad": [
+            4.4162340895326224e-08,
+            -3.7506561745281886e-09,
+            2.0141199152945433e-08,
+            -2.7430640980874443e-08,
+            2.1815473094655147e-08
+          ],
+          "max_error_rad": 4.4162340895326224e-08,
+          "tool_position_error_mm": 5.309245922081116e-06
+        },
+        {
+          "elapsed_s": 0.6333284859993,
+          "errors_rad": [
+            1.5398456287840645e-08,
+            -1.3000664433882037e-09,
+            7.02700386767674e-09,
+            -9.584483096070073e-09,
+            7.592695139280181e-09
+          ],
+          "max_error_rad": 1.5398456287840645e-08,
+          "tool_position_error_mm": 1.8515847836525562e-06
+        }
+      ],
+      "endpoint_errors_rad": [
+        1.5398456287840645e-08,
+        -1.3000664433882037e-09,
+        7.02700386767674e-09,
+        -9.584483096070073e-09,
+        7.592695139280181e-09
+      ],
+      "endpoint_tool_error_mm": 1.8515847836525562e-06,
+      "settling_time_s": 0.6333284859993,
+      "success": true
+    },
+    {
+      "stage": "open for drop",
+      "peak_rad": 0.03534547331348015,
+      "feedback_samples": 84,
+      "endpoint_target_rad": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        -2.220446049250313e-16,
+        -1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "endpoint_joint_names": [
+        "gripper_joint_1",
+        "gripper_joint_2",
+        "gripper_joint_3",
+        "gripper_joint_4",
+        "gripper_guide_left_joint",
+        "gripper_guide_right_joint"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.1051107100010995,
+          "errors_rad": [
+            -0.00021526372475368704,
+            0.00021465917158899786,
+            -0.0002106361742336558,
+            0.0002148481010872523,
+            0.0002150540223728285,
+            -0.0002135127878657713
+          ],
+          "max_error_rad": 0.00021526372475368704
+        },
+        {
+          "elapsed_s": 0.21374819000084244,
+          "errors_rad": [
+            -6.0796849350903545e-05,
+            6.0626079370672895e-05,
+            -5.948989302826532e-05,
+            6.0679436896260245e-05,
+            6.073760474587875e-05,
+            -6.0302323958740164e-05
+          ],
+          "max_error_rad": 6.0796849350903545e-05
+        },
+        {
+          "elapsed_s": 0.4023658460009756,
+          "errors_rad": [
+            -7.39149630839821e-06,
+            7.3707024589584184e-06,
+            -7.232601698651527e-06,
+            7.377187355443272e-06,
+            7.384270915392244e-06,
+            -7.331362386468946e-06
+          ],
+          "max_error_rad": 7.39149630839821e-06
+        },
+        {
+          "elapsed_s": 0.5102644120015611,
+          "errors_rad": [
+            -2.319544508926866e-06,
+            2.3129940203358867e-06,
+            -2.2696822965818043e-06,
+            2.3150273837644428e-06,
+            2.317259420432822e-06,
+            -2.300665109381866e-06
+          ],
+          "max_error_rad": 2.319544508926866e-06
+        },
+        {
+          "elapsed_s": 0.6201857089999976,
+          "errors_rad": [
+            -7.279122906144402e-07,
+            7.258315196142554e-07,
+            -7.122655999284935e-07,
+            7.264679448772555e-07,
+            7.271775211889133e-07,
+            -7.219789963643105e-07
+          ],
+          "max_error_rad": 7.279122906144402e-07
+        }
+      ],
+      "endpoint_errors_rad": [
+        -7.279122906144402e-07,
+        7.258315196142554e-07,
+        -7.122655999284935e-07,
+        7.264679448772555e-07,
+        7.271775211889133e-07,
+        -7.219789963643105e-07
+      ],
+      "endpoint_tool_error_mm": null,
+      "settling_time_s": 0.6201857089999976,
+      "success": true
+    },
+    {
+      "stage": "40 mm staged retreat",
+      "peak_rad": 0.005967883129542717,
+      "feedback_samples": 229,
+      "endpoint_target_rad": [
+        -1.4201688210199985,
+        0.032051261235386486,
+        0.8156350598845313,
+        0.6034711776144819,
+        0.26225864186212855
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.00467141300032381,
+          "errors_rad": [
+            1.2578270245366951e-06,
+            1.2480176024655398e-05,
+            -1.161893252610291e-06,
+            5.310565156180225e-06,
+            5.367341289197469e-06
+          ],
+          "max_error_rad": 1.2480176024655398e-05,
+          "tool_position_error_mm": 0.0013848533491509268
+        }
+      ],
+      "endpoint_errors_rad": [
+        1.2578270245366951e-06,
+        1.2480176024655398e-05,
+        -1.161893252610291e-06,
+        5.310565156180225e-06,
+        5.367341289197469e-06
+      ],
+      "endpoint_tool_error_mm": 0.0013848533491509268,
+      "settling_time_s": 0.00467141300032381,
+      "success": true
+    },
+    {
+      "stage": "OMPL return",
+      "peak_rad": 0.012419505493477812,
+      "feedback_samples": 241,
+      "endpoint_target_rad": [
+        0.09972014456716609,
+        0.0599004301274451,
+        -0.06044101370554215,
+        -0.00035307169461274145,
+        0.0012109150020312668
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.10052638500019384,
+          "errors_rad": [
+            -0.0009329753168229177,
+            -1.709504460607053e-05,
+            0.0005377744057982678,
+            0.0003706541083466395,
+            0.00016024268750250903
+          ],
+          "max_error_rad": 0.0009329753168229177,
+          "tool_position_error_mm": 0.2937825197619767
+        },
+        {
+          "elapsed_s": 0.20687820199964335,
+          "errors_rad": [
+            -0.0003253083781171173,
+            -5.960665970777823e-06,
+            0.00018751035511145597,
+            0.00012923908281251806,
+            5.587317331006954e-05
+          ],
+          "max_error_rad": 0.0003253083781171173,
+          "tool_position_error_mm": 0.10243817220348435
+        },
+        {
+          "elapsed_s": 0.31893223699989903,
+          "errors_rad": [
+            -0.0001020852160481256,
+            -1.8705122204962232e-06,
+            5.884275124587446e-05,
+            4.0556579356979894e-05,
+            1.7533596989850698e-05
+          ],
+          "max_error_rad": 0.0001020852160481256,
+          "tool_position_error_mm": 0.03214647820282634
+        },
+        {
+          "elapsed_s": 0.42602151000028243,
+          "errors_rad": [
+            -3.559491388784031e-05,
+            -6.52199764493433e-07,
+            2.0517212892354197e-05,
+            1.4141191285676601e-05,
+            6.1135902584658845e-06
+          ],
+          "max_error_rad": 3.559491388784031e-05,
+          "tool_position_error_mm": 0.011208816195135798
+        },
+        {
+          "elapsed_s": 0.5331994959997246,
+          "errors_rad": [
+            -1.2411179049140464e-05,
+            -2.2740047752461967e-07,
+            7.15392396373471e-06,
+            4.93071497718791e-06,
+            2.131680126777431e-06
+          ],
+          "max_error_rad": 1.2411179049140464e-05,
+          "tool_position_error_mm": 0.003908278222590601
+        },
+        {
+          "elapsed_s": 0.6397068220012443,
+          "errors_rad": [
+            -3.894759494763034e-06,
+            -7.135275788966444e-08,
+            2.244992079625252e-06,
+            1.5472963406314676e-06,
+            6.689469849619108e-07
+          ],
+          "max_error_rad": 3.894759494763034e-06,
+          "tool_position_error_mm": 0.0012264616396354623
+        }
+      ],
+      "endpoint_errors_rad": [
+        -3.894759494763034e-06,
+        -7.135275788966444e-08,
+        2.244992079625252e-06,
+        1.5472963406314676e-06,
+        6.689469849619108e-07
+      ],
+      "endpoint_tool_error_mm": 0.0012264616396354623,
+      "settling_time_s": 0.6397068220012443,
+      "success": true
+    }
+  ],
+  "tracking_trips": [],
+  "complete": false,
+  "speed_scaling": [
+    0.3,
+    0.6
+  ],
+  "sample_index": 7,
+  "cylinder_identity": "sorting_cylinder_20261129_007_7a5f101c56e84344bb76e7b6427904ab",
+  "qualifying": false,
+  "memory_before_mib": 2483.125,
+  "boundary_before": {
+    "rss_mib": 112.54296875,
+    "threads": 1,
+    "fds": 12,
+    "tracked_objects": 108266,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 0,
+      "PlanNode": 0,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "runner_rss_before_mib": 112.59765625,
+  "actual_pick_xyz_m": [
+    -0.008058283049462754,
+    0.14917629051990394,
+    0.049999426380890076
+  ],
+  "planned_release": {
+    "radius_mm": 0,
+    "azimuth_deg": 0,
+    "x_m": -0.1414213562373095,
+    "y_m": 0.14142135623730953,
+    "ik_result": true,
+    "cap_only": false,
+    "full_preview": true,
+    "bin_yaw_deg": 0.0,
+    "bin_table_gap_mm": 17.01694475626643,
+    "carry_center_z_mm": 75.00071183099637,
+    "saved_start_arm_clearance_lower_bound_mm": 90.46874999999999,
+    "ik_residual_mm": 3.590765041672227e-09,
+    "release_tilt_deg": 20.00000000002415,
+    "joint_2_deg": 23.775612098387814,
+    "target_x_m": -0.1414213562373095,
+    "target_y_m": 0.14142135623730953,
+    "cylinder_bottom_above_rim_mm": 22.183584192556456,
+    "drop_mm": 36.18358419255646,
+    "release_offset_mm": 2.391619914549272e-09,
+    "endpoint_clearance_mm": 7.450577404523297e-08,
+    "reason": "",
+    "failure_stage": "",
+    "release_exceeds_pickup_cap": false,
+    "minimum_carry_clearance_mm": 7.450576050610435e-08,
+    "minimum_carry_cylinder_bottom_mm": 62.18358419255646,
+    "minimum_opening_clearance_mm": 7.450575875414897e-08,
+    "carry_duration_s": 11.132355388
+  },
+  "planning_wall_s": {
+    "pickup_and_release": 123.54203123499974,
+    "measured_carry": 12.214502770000763
+  },
+  "closure_end_cylinder_xyz_m": [
+    -0.008142976620567906,
+    0.14917733861166305,
+    0.05000053187652304
+  ],
+  "held_xy_drift_from_closure_end_mm": 0.0059648107002566895,
+  "immediate_pre_lift_readback": {
+    "xyz_m": [
+      -0.008147101553579441,
+      0.14917303002786553,
+      0.05000449839223073
+    ],
+    "xy_drift_from_closure_end_mm": 0.0059648107002566895
+  },
+  "first_lift_mm": 5.000045014951125,
+  "total_lift_mm": 24.986834508955365,
+  "measured_carry_preview": {
+    "radius_mm": 0,
+    "azimuth_deg": 0,
+    "x_m": -0.1414213562373095,
+    "y_m": 0.14142135623730953,
+    "ik_result": true,
+    "cap_only": false,
+    "full_preview": true,
+    "bin_yaw_deg": 0.0,
+    "bin_table_gap_mm": 17.01694475626643,
+    "carry_center_z_mm": 74.99133290118613,
+    "saved_start_arm_clearance_lower_bound_mm": 90.46874999999999,
+    "ik_residual_mm": 3.591303097630055e-09,
+    "release_tilt_deg": 20.000000000025306,
+    "joint_2_deg": 23.747939716775534,
+    "target_x_m": -0.1414213562373095,
+    "target_y_m": 0.14142135623730953,
+    "cylinder_bottom_above_rim_mm": 22.174205262743946,
+    "drop_mm": 36.17420526274395,
+    "release_offset_mm": 2.394818152179665e-09,
+    "endpoint_clearance_mm": 7.450577990703721e-08,
+    "reason": "",
+    "failure_stage": "",
+    "release_exceeds_pickup_cap": false,
+    "minimum_carry_clearance_mm": 7.450575651349818e-08,
+    "minimum_carry_cylinder_bottom_mm": 62.174205262743946,
+    "minimum_opening_clearance_mm": 7.45057745835944e-08,
+    "carry_duration_s": 11.123996984
+  },
+  "maximum_carry_attachment_error_mm": 0.23989445868476117,
+  "release_error_mm": 0.007651183619795213,
+  "release_xyz_m": [
+    -0.14141374709209856,
+    0.14142055528790878,
+    0.07498626907954031
+  ],
+  "release_drop_mm": 36.16930085435002,
+  "release_above_rim_mm": 22.169300854350016,
+  "hold_duration_s": 88.97623505999945,
+  "drop": {
+    "bin": "sorting_bin_blue",
+    "offset_mm": [
+      0.0,
+      0.0
+    ],
+    "final_xyz_m": [
+      -0.14479863995834394,
+      0.14726158742347378,
+      0.035999999875169275
+    ],
+    "final_quaternion_xyzw": [
+      3.0381305293354537e-06,
+      3.0093609852157035e-06,
+      0.3719623650841858,
+      0.928247811170429
+    ],
+    "settled": true,
+    "contained": true,
+    "nearest_sampled_wall_gap_mm": 13.592926511515302,
+    "wall_bounce": "no wall approach in pose samples",
+    "sample_count": 505,
+    "simulated_duration_s": 8.243999999999687,
+    "maximum_sample_interval_s": 0.018000000000029104
+  },
+  "return_rise_mm": 39.99899045741531,
+  "saved_start_error_rad": 0.0003876351299873186,
+  "stop_reason": "Gazebo world empty did not answer. Check the Gazebo server log.",
+  "wall_time_s": 333.7297611519989,
+  "memory_after_mib": 2400.25390625,
+  "runner_rss_after_mib": 218.87890625,
+  "process_rss_after": {
+    "23859": {
+      "rss_mib": 217.26953125,
+      "command": "/usr/bin/python3 -u /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-01_batch16/batch_runner.py --batch --max-trials 2"
+    },
+    "6819": {
+      "rss_mib": 194.88671875,
+      "command": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main -s -r empty.sdf"
+    },
+    "7070": {
+      "rss_mib": 174.73046875,
+      "command": "/opt/ros/lyrical/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_l3ci_0q2 --params-file /tmp/launch_params_z9ldnc9m"
+    },
+    "6866": {
+      "rss_mib": 87.07421875,
+      "command": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock --ros-args"
+    },
+    "7057": {
+      "rss_mib": 67.02734375,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false"
+    },
+    "6865": {
+      "rss_mib": 63.36328125,
+      "command": "/opt/ros/lyrical/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_cd_xgrek"
+    },
+    "6852": {
+      "rss_mib": 60.0,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch /home/yash/autonomous_pick_place_ws/scripts/split_gazebo_robot.launch.py"
+    },
+    "1198": {
+      "rss_mib": 32.24609375,
+      "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+    },
+    "958": {
+      "rss_mib": 28.09765625,
+      "command": "/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"
+    },
+    "23756": {
+      "rss_mib": 13.05078125,
+      "command": "python3 -u experiments/cylinder_sorting/2026-12-01_batch16/run_sessions.py"
+    }
+  }
+}

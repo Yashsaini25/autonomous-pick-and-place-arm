@@ -1,0 +1,8 @@
+{"operation": "recovery_reserved", "count": 3, "old_identity": "sorting_cylinder_20261129_009_0abfdb97470942b6ba547b616e6f0d89", "wall_unix_s": 1796189580.0046377}
+{"elapsed_s": 0.004099177000171039, "matched": true, "readback": ["ground_plane", "robotic_arm", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_pick_table"], "wall_unix_s": 1796189580.011029}
+{"operation": "spawn", "identity": "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77", "confirmed": true, "wall_unix_s": 1796189580.0294266}
+{"elapsed_s": 0.0037636589986504987, "matched": true, "readback": ["ground_plane", "robotic_arm", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77", "sorting_pick_table"], "wall_unix_s": 1796189580.0393608}
+{"operation": "moveit_add", "identity": "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77", "confirmed": true, "wall_unix_s": 1796189581.106433}
+{"elapsed_s": 0.003687321999677806, "matched": true, "readback": true, "wall_unix_s": 1796189581.1130939}
+{"elapsed_s": 0.004670999000154552, "matched": true, "readback": ["ground_plane", "robotic_arm", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77", "sorting_pick_table"], "wall_unix_s": 1796189581.119544}
+{"operation": "recovery_complete", "identity": "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77", "sample": 10, "wall_unix_s": 1796189581.127123}

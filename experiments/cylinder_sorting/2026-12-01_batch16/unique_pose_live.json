@@ -1,0 +1,13 @@
+{
+  "identity": "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+  "samples": 175,
+  "age_s": 0.006020393000653712,
+  "first_sim_s": 7024.204,
+  "last_sim_s": 7027.099,
+  "fixtures": [
+    "sorting_bin_blue",
+    "sorting_bin_green",
+    "sorting_bin_red",
+    "sorting_pick_table"
+  ]
+}

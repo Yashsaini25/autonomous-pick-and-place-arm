@@ -6,3 +6,12 @@
 {"event": "gripper_callback_gap", "age_s": 5.003700453999954, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 5, "total_tasks": 821, "load_1m": 5.12}, "wall_monotonic_s": 3298.754357953}
 {"event": "arm_callback_gap", "age_s": 5.0547741759996825, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 3, "total_tasks": 818, "load_1m": 2.32}, "wall_monotonic_s": 3976.656088314}
 {"event": "gripper_callback_gap", "age_s": 5.064389707999908, "phase": "settling OMPL return", "cpu_run_queue": {"runnable": 5, "total_tasks": 818, "load_1m": 2.32}, "wall_monotonic_s": 3976.67727692}
+{"event": "stale_object_sample", "age_s": null, "phase": "initializing", "moving": false, "cpu_run_queue": {"runnable": 3, "total_tasks": 833, "load_1m": 5.24}, "wall_monotonic_s": 8326.36973024}
+{"event": "arm_callback_gap", "age_s": 4.017078490000131, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 6, "total_tasks": 826, "load_1m": 5.65}, "wall_monotonic_s": 8816.858681847}
+{"event": "gripper_callback_gap", "age_s": 4.028256371999305, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 11, "total_tasks": 826, "load_1m": 5.65}, "wall_monotonic_s": 8816.861988355}
+{"event": "arm_callback_gap", "age_s": 4.00974761299949, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 15, "total_tasks": 824, "load_1m": 4.27}, "wall_monotonic_s": 9186.770303834}
+{"event": "gripper_callback_gap", "age_s": 4.014135055000224, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 5, "total_tasks": 824, "load_1m": 4.27}, "wall_monotonic_s": 9186.770950785}
+{"event": "arm_callback_gap", "age_s": 4.0047893800001475, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 6, "total_tasks": 822, "load_1m": 6.21}, "wall_monotonic_s": 9502.252871762}
+{"event": "gripper_callback_gap", "age_s": 4.005815362999783, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 12, "total_tasks": 822, "load_1m": 6.21}, "wall_monotonic_s": 9502.253884266}
+{"event": "arm_callback_gap", "age_s": 4.02269436700044, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 6, "total_tasks": 821, "load_1m": 6.21}, "wall_monotonic_s": 9506.812897816}
+{"event": "gripper_callback_gap", "age_s": 4.044673639999019, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 2, "total_tasks": 821, "load_1m": 6.21}, "wall_monotonic_s": 9506.833908312}

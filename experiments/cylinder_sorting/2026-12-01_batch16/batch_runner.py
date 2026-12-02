@@ -157,9 +157,14 @@ def run_one(index,qualifying=False):
         raise
     cycle=None;started=time.monotonic();error=None;recovery=None
     try:
-        cycle=w.OneCycle(node,GazeboNode(),out,w.load(),index,reset_to_same_sample=qualifying)
+        state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else {}
+        identity=state.get('current_identity')
+        w.require(identity and identity.startswith('sorting_cylinder_20261129_'),
+                  'No persisted unique cylinder identity for this sample')
+        cycle=w.OneCycle(node,GazeboNode(),out,w.load(),index,reset_to_same_sample=qualifying,
+                         cylinder_id=identity)
         watch.phase=lambda:cycle.phase
-        cycle.record.update(sample_index=index+1,qualifying=qualifying,memory_before_mib=memory_before,
+        cycle.record.update(sample_index=index+1,cylinder_identity=identity,qualifying=qualifying,memory_before_mib=memory_before,
                             boundary_before=boundary_before,
                             runner_rss_before_mib=rss_before,
                             actual_pick_xyz_m=w.xyz(cycle.models[cycle.cylinder_id]))
@@ -211,7 +216,8 @@ def run_one(index,qualifying=False):
          'set_pose_events':json.dumps(rec.get('set_pose_events',[])),'recovery':recovery or ''}
     return row
 
-def main(qualify):
+def main(qualify,max_trials=5):
+    w.require(1<=max_trials<=5,'Runner session must contain at most five trials')
     rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs'])
     try:
         if qualify:
@@ -232,7 +238,10 @@ def main(qualify):
                       'Trial CSV and progress disagree; reconcile before resuming')
         else:
             w.require(state['next_sample']==1,'Trial CSV missing for saved progress')
-        for sample in range(state['next_sample'],21):
+        session_start=state['next_sample']
+        state['runner_sessions']=state.get('runner_sessions',1)+1
+        atomic(PROGRESS,state)
+        for sample in range(session_start,min(21,session_start+max_trials)):
             state['in_progress']=sample;atomic(PROGRESS,state)
             try:row=run_one(sample-1)
             except BaseException as error:
@@ -264,9 +273,14 @@ def main(qualify):
             with (HERE/'boundary_diagnostics.jsonl').open('a') as stream:
                 stream.write(json.dumps(diagnostic,allow_nan=False)+'\n');stream.flush();os.fsync(stream.fileno())
             state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else state
-            state.update(next_sample=sample+1,in_progress=None);atomic(PROGRESS,state)
+            trial=json.loads((HERE/f'trial_{sample:02}.json').read_text())
+            next_sample=trial.get('next_sample')
+            state.update(next_sample=sample+1,in_progress=None,
+                         current_identity=next_sample.get('identity') if next_sample else None)
+            atomic(PROGRESS,state)
             print('Trial completed:',json.dumps({k:row[k] for k in ('trial','color','outcome','failure','wall_time_s')}),flush=True)
-            with CSV.open(newline='') as stream: history=list(csv.DictReader(stream))
+            with CSV.open(newline='') as stream:
+                history=[item for item in csv.DictReader(stream) if int(item['trial'])>=session_start]
             rss=[float(item['runner_rss_after_mib']) for item in history if item.get('runner_rss_after_mib')]
             growth=None
             if sustained_growth(rss):
@@ -286,4 +300,10 @@ def main(qualify):
 if __name__=='__main__':
     ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--qualify',action='store_true');g.add_argument('--batch',action='store_true')
-    main(ap.parse_args().qualify)
+    g.add_argument('--boundary-only',action='store_true')
+    ap.add_argument('--max-trials',type=int,default=5)
+    args=ap.parse_args()
+    if args.boundary_only:
+        import boundary_probe
+        boundary_probe.main()
+    else:main(args.qualify,args.max_trials)

@@ -19,7 +19,7 @@ def case(sequence,reply,success):
  return events
 case([7,None],True,True)
 case([7,7,7,None],True,True)
-case([7,RuntimeError('read failed'),None],False,True)
+case([7,r.ReadbackUnavailable('read failed'),None],False,True)
 case([7,7,7,7,7],False,False)
 assert r.remove_once(lambda:None,lambda _:False,None)['already_absent']
 state={'moveit':True,'calls':0}
@@ -33,4 +33,7 @@ else:raise AssertionError('Failed readback treated as empty')
 try:r.spawn_once(lambda:None,lambda:True,7)
 except RuntimeError as error:assert 'pending' in str(error)
 else:raise AssertionError('Spawn accepted with unresolved removal')
+try:r.wait_for(lambda:(_ for _ in ()).throw(RuntimeError('memory is below 1 GiB')),lambda _:True)
+except RuntimeError as error:assert 'memory' in str(error)
+else:raise AssertionError('Mandatory stop was swallowed by readback retry')
 print('confirmed, delayed, unconfirmed, failed readback and idempotent removal: PASS')

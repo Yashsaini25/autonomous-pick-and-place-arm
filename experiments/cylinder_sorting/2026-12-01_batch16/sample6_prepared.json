@@ -1,0 +1,51 @@
+{
+  "identity": "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+  "color": "green",
+  "xyz_m": [
+    -0.05622284135441421,
+    0.1297218646398659,
+    0.05
+  ],
+  "events": [
+    {
+      "operation": "spawn",
+      "identity": "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+      "confirmed": true
+    },
+    {
+      "elapsed_s": 0.0028783850011677714,
+      "matched": false,
+      "readback": [
+        "ground_plane",
+        "robotic_arm",
+        "sorting_bin_blue",
+        "sorting_bin_green",
+        "sorting_bin_red",
+        "sorting_pick_table"
+      ]
+    },
+    {
+      "elapsed_s": 0.5098603220012592,
+      "matched": true,
+      "readback": [
+        "ground_plane",
+        "robotic_arm",
+        "sorting_bin_blue",
+        "sorting_bin_green",
+        "sorting_bin_red",
+        "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+        "sorting_pick_table"
+      ]
+    },
+    {
+      "operation": "moveit_add",
+      "identity": "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395",
+      "confirmed": true
+    },
+    {
+      "elapsed_s": 0.0073133030000462895,
+      "matched": true,
+      "readback": true
+    }
+  ]
+}

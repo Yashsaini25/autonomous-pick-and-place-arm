@@ -39,9 +39,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from set_pose_checked import apply as checked_set_pose
 from freshness import FeedbackMonitor, run_queue, finite_slow
 from gripper_guards import check as check_gripper_tracking
+from identities import IdentityLedger
+from instance_reset import InstanceReset
+from instance_backend import Backend as InstanceBackend
 
 c, p = drop.c, drop.P
-INSTANCE_RESET_READY = False
+INSTANCE_RESET_READY = True
 
 class PoseTrace(BasePoseTrace):
     """Bound pose history while retaining enough recent data for drop settling."""
@@ -52,7 +55,7 @@ class PoseTrace(BasePoseTrace):
             self.samples=deque(self.samples,maxlen=5000)
 
     def observe(self,msg):
-        stamp=msg.header.stamp.sec+1e-9*msg.header.stamp.nanosec
+        stamp=msg.header.stamp.sec+1e-9*msg.header.stamp.nsec
         with self.lock:
             for pose in msg.pose:
                 if pose.name==self.cylinder_id:
@@ -141,6 +144,8 @@ class OneCycle:
     def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID):
         self.node, self.gz, self.output = node, gz, output
         self.cylinder_id = cylinder_id
+        self.sample_index = sample_index
+        self.reset_to_same_sample = reset_to_same_sample
         self.sampler = SortingSampler(config['baskets'])
         for _ in range(sample_index): self.sampler.draw()
         first = self.sampler.draw()
@@ -723,7 +728,36 @@ class OneCycle:
         require(final_error <= .002, 'The returned arm is outside the saved-start tolerance.')
 
     def respawn_next(self):
-        raise RuntimeError('Unique-instance reset is not yet integrated; hold and reconcile before another trial')
+        self.phase='scene reset preflight'
+        self.check_pose_feed()
+        scene=self.node.scene();arm,grip=self.joints(scene)
+        require(max(abs(arm-c.reset.INITIAL))<=.002 and max(abs(grip))<=.002,
+                'Scene reset requires saved start and open gripper')
+        require(not scene.robot_state.attached_collision_objects,'Scene reset found an attachment')
+        snap=self.feedback.snapshot();now=time.monotonic()
+        require(all(now-snap.get(k,0.)<=1. for k in ('arm_stamp','joint_stamp','gripper_stamp')),
+                'Scene reset requires fresh feedback')
+        require(all(finite_slow(snap.get(k)) for k in ('joint_velocity','command_velocity','measured_velocity')),
+                'Scene reset requires stationary arm feedback')
+        next_number=self.sample_index+1 if self.reset_to_same_sample else self.sample_index+2
+        if next_number<=20:
+            spec=objects(load(),self.next_pick.x,self.next_pick.y,self.next_pick.color)[-1]
+            proposed=deepcopy(scene)
+            cylinder=next(o for o in proposed.world.collision_objects if o.id==self.cylinder_id)
+            cylinder.pose=c.pose(*spec.xyz)
+            require(p.clear(p.local_scene(proposed,self.preview.model),proposed.robot_state),
+                    'The next cylinder pose would collide with the arm')
+        ledger=IdentityLedger(self.output.with_name('identities.json'))
+        reset=InstanceReset(InstanceBackend(self.node,self.gz),ledger,self.event)
+        reset.remove(self.cylinder_id)
+        if next_number<=20:
+            identity=reset.spawn(spec,next_number)
+            self.record['next_sample']={'index':next_number,'identity':identity,
+                                        'color':spec.color,'xyz_m':list(spec.xyz)}
+        else:
+            self.record['next_sample']=None
+        self.record['reset_complete']=True
+        self.save()
 
     def run(self):
         # Feed verification before the expensive private pickup planning.

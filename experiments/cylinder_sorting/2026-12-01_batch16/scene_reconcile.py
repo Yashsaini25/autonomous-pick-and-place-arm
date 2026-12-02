@@ -1,6 +1,9 @@
 """Bounded reconciliation primitives; readback errors never imply absence."""
 import time
 
+class ReadbackUnavailable(RuntimeError):
+    """The independent scene query failed; this is not entity absence."""
+
 
 def wait_for(read, predicate, *, timeout=20., interval=.5, clock=time.monotonic,
              sleep=time.sleep, record=lambda event:None):
@@ -11,7 +14,7 @@ def wait_for(read, predicate, *, timeout=20., interval=.5, clock=time.monotonic,
             matched=predicate(value)
             record({'elapsed_s':clock()-start,'matched':bool(matched),'readback':value})
             if matched:return value
-        except Exception as exc:
+        except (ReadbackUnavailable,TimeoutError) as exc:
             record({'elapsed_s':clock()-start,'error':str(exc)})
         if clock()>=deadline:
             raise RuntimeError('Independent scene readback did not confirm the requested state within 20 s')
