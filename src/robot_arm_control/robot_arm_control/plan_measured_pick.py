@@ -200,7 +200,7 @@ def plan_initial_lift(snapshot, model, kin, tool, measured, upper_limits):
     return trajectory, count, attached
 
 
-def plan_transit(node, snapshot, cube, target, inspect):
+def plan_transit(node, snapshot, cube, target, inspect, max_attempts=3):
     goal = MoveGroup.Goal()
     goal.planning_options.plan_only = True
     diff = goal.planning_options.planning_scene_diff
@@ -220,7 +220,7 @@ def plan_transit(node, snapshot, cube, target, inspect):
         for name, position in zip(ARM, target, strict=True)
     ])]
     reason = 'MoveIt found no transit path'
-    for _ in range(3):
+    for _ in range(max_attempts):
         result = node.action(MoveGroup, '/move_action', goal).result
         if result.executed_trajectory.joint_trajectory.points:
             raise RuntimeError('Planning-only request unexpectedly reported execution')

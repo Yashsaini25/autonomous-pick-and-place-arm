@@ -53,6 +53,8 @@ def atomic(path,value):
 
 def classify(error):
     text=str(error).lower()
+    if isinstance(error,w.PreMotionPathRejected):return 'ABORTED'
+    if text.startswith('pickup planning exhausted three attempts:'):return 'ABORTED'
     if any(s in text for s in ('stall','collision','controller error','joint 1','joint_1',
                                'arm moved more','exceeded 0.02 rad','memory below','memory is below')):
         return None
@@ -127,15 +129,24 @@ def recover(cycle):
         opening.local.allowed_collision_matrix.set_entry(finger,cycle.cylinder_id,True)
     if max(abs(grip))>.002:
         scene=cycle.execute('automatic recovery opening',cycle.grip_path(scene,1.),scene,collision=opening)
-    cycle.staged_return(cycle.sync(cycle.cylinder_pose()))
+    scene=cycle.sync(cycle.cylinder_pose());arm,_=cycle.joints(scene)
+    if max(abs(arm-w.c.reset.INITIAL))>.002:
+        cycle.staged_return(scene)
     cycle.respawn_next();return 'recovered and next sample verified'
+
+def enforce_recovery_limit_at_boundary(state):
+    if state.get('automatic_recoveries',0)>=6:
+        state['stopped']='Six automatic recoveries used; holding before next sample'
+        atomic(PROGRESS,state)
+        raise RuntimeError(state['stopped'])
+
 
 def reserve_recovery():
     """Persist the batch-wide count before attempting recovery, including qualification."""
     state = (json.loads(PROGRESS.read_text()) if PROGRESS.exists() else
              {'next_sample':1,'automatic_recoveries':0,'in_progress':None})
-    w.require(state.get('automatic_recoveries',0) < 3,
-              'Three automatic recoveries already used; holding still')
+    w.require(state.get('automatic_recoveries',0) < 6,
+              'Six automatic recoveries already used; holding still')
     state['automatic_recoveries'] = state.get('automatic_recoveries',0) + 1
     atomic(PROGRESS,state)
 
@@ -174,7 +185,7 @@ def run_one(index,qualifying=False):
         else:raise RuntimeError('Cycle ended without a verified result')
         if outcome=='FAILED':recovery='failed first lift; built-in recovery completed' if cycle.record.get('recovery_complete') else None
     except BaseException as exc:
-        error=str(exc);outcome=classify(exc)
+        error=str(exc) or type(exc).__name__;outcome=classify(exc)
         if cycle is not None:
             cycle.record['stop_reason']=error;cycle.save()
         if cycle is None or outcome is None:raise
@@ -266,7 +277,7 @@ def main(qualify,max_trials=5):
                      'set_pose_events':json.dumps(rec.get('set_pose_events',[])),'recovery':'not completed'}
                 record(row)
                 state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else state
-                state.update(in_progress=None,next_sample=sample+1,stopped=str(error));atomic(PROGRESS,state)
+                state.update(in_progress=None,next_sample=sample+1,stopped=str(error) or type(error).__name__);atomic(PROGRESS,state)
                 raise
             record(row)
             diagnostic={'trial':sample,'after_cleanup':boundary_diagnostics()}
@@ -279,6 +290,7 @@ def main(qualify,max_trials=5):
                          current_identity=next_sample.get('identity') if next_sample else None)
             atomic(PROGRESS,state)
             print('Trial completed:',json.dumps({k:row[k] for k in ('trial','color','outcome','failure','wall_time_s')}),flush=True)
+            enforce_recovery_limit_at_boundary(state)
             with CSV.open(newline='') as stream:
                 history=[item for item in csv.DictReader(stream) if int(item['trial'])>=session_start]
             rss=[float(item['runner_rss_after_mib']) for item in history if item.get('runner_rss_after_mib')]

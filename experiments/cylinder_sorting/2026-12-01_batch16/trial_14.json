@@ -1,0 +1,94 @@
+{
+  "stages": [],
+  "tracking_trips": [],
+  "complete": false,
+  "speed_scaling": [
+    0.3,
+    0.6
+  ],
+  "sample_index": 14,
+  "cylinder_identity": "sorting_cylinder_20261129_014_e616c8284abc4ba487e66338de1c0d7b",
+  "qualifying": false,
+  "memory_before_mib": 2435.4296875,
+  "boundary_before": {
+    "rss_mib": 221.64453125,
+    "threads": 1,
+    "fds": 37,
+    "tracked_objects": 121924,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 0,
+      "PlanNode": 1,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "runner_rss_before_mib": 219.64453125,
+  "actual_pick_xyz_m": [
+    0.03804177348752879,
+    0.13541381625172516,
+    0.049999426380890076
+  ],
+  "pickup_planning_rejections": [
+    "Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed",
+    "Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed",
+    "Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed"
+  ],
+  "stop_reason": "Pickup planning exhausted three attempts: Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed | Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed | Pickup preview failed: 40 mm descent: private collision check failed | closure: private collision check failed",
+  "next_sample": {
+    "index": 15,
+    "identity": "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339",
+    "color": "red",
+    "xyz_m": [
+      -0.004738682701652892,
+      0.1433596230181202,
+      0.05
+    ]
+  },
+  "reset_complete": true,
+  "wall_time_s": 156.488003819999,
+  "memory_after_mib": 2428.03515625,
+  "runner_rss_after_mib": 230.97265625,
+  "process_rss_after": {
+    "28329": {
+      "rss_mib": 230.97265625,
+      "command": "/usr/bin/python3 -u /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-01_batch16/batch_runner.py --batch --max-trials 5"
+    },
+    "6819": {
+      "rss_mib": 195.359375,
+      "command": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main -s -r empty.sdf"
+    },
+    "7070": {
+      "rss_mib": 174.84765625,
+      "command": "/opt/ros/lyrical/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_l3ci_0q2 --params-file /tmp/launch_params_z9ldnc9m"
+    },
+    "6866": {
+      "rss_mib": 87.0859375,
+      "command": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock --ros-args"
+    },
+    "7057": {
+      "rss_mib": 67.02734375,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false"
+    },
+    "6865": {
+      "rss_mib": 63.375,
+      "command": "/opt/ros/lyrical/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_cd_xgrek"
+    },
+    "6852": {
+      "rss_mib": 60.0,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch /home/yash/autonomous_pick_place_ws/scripts/split_gazebo_robot.launch.py"
+    },
+    "1198": {
+      "rss_mib": 29.31640625,
+      "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+    },
+    "958": {
+      "rss_mib": 27.20703125,
+      "command": "/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"
+    },
+    "28232": {
+      "rss_mib": 12.8671875,
+      "command": "python3 -u experiments/cylinder_sorting/2026-12-01_batch16/run_sessions.py"
+    }
+  }
+}

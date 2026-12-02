@@ -1,1 +1,3 @@
 {"trial": 8, "after_cleanup": {"rss_mib": 218.9609375, "threads": 1, "fds": 37, "tracked_objects": 121713, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 13, "after_cleanup": {"rss_mib": 220.57421875, "threads": 1, "fds": 37, "tracked_objects": 121746, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 14, "after_cleanup": {"rss_mib": 231.79296875, "threads": 1, "fds": 37, "tracked_objects": 121867, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}

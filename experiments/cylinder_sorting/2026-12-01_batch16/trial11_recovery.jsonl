@@ -1,0 +1,3 @@
+{"operation": "gazebo_names", "elapsed_s": "0.10764496699994197", "matched": "True", "readback": "{'ground_plane', 'sorting_pick_table', 'sorting_bin_red', 'sorting_bin_green', 'sorting_cylinder_20261129_012_e2eee32dbdf24352a07c37480b23ad74', 'robotic_arm', 'sorting_bin_blue'}", "wall_unix_s": 1796190677.9670186}
+{"event": "reserved", "count": 4, "identity": "sorting_cylinder_20261129_012_e2eee32dbdf24352a07c37480b23ad74", "wall_unix_s": 1796190679.1261497}
+{"event": "complete", "identity": "sorting_cylinder_20261129_012_e2eee32dbdf24352a07c37480b23ad74", "sample": 12, "count": 4, "wall_unix_s": 1796190679.1635253}

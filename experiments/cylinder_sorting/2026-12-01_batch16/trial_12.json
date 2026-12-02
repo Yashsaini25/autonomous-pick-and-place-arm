@@ -1,0 +1,234 @@
+{
+  "stages": [
+    {
+      "stage": "0.025 rad pre-close",
+      "peak_rad": 0.0010582642070356904,
+      "feedback_samples": 88,
+      "endpoint_target_rad": [
+        -0.024999999999999956,
+        0.02499999999999995,
+        -0.024493653839641895,
+        0.024835907594203763,
+        0.024825066579737595,
+        -0.02478491822193967
+      ],
+      "endpoint_joint_names": [
+        "gripper_joint_1",
+        "gripper_joint_2",
+        "gripper_joint_3",
+        "gripper_joint_4",
+        "gripper_guide_left_joint",
+        "gripper_guide_right_joint"
+      ],
+      "endpoint_samples": [
+        {
+          "elapsed_s": 0.11059030499927758,
+          "errors_rad": [
+            5.068511847720891e-06,
+            -5.092069629286655e-06,
+            4.952118763432156e-06,
+            -5.05864571819295e-06,
+            -5.056406904749289e-06,
+            5.045622838237979e-06
+          ],
+          "max_error_rad": 5.092069629286655e-06
+        },
+        {
+          "elapsed_s": 0.22151225400011754,
+          "errors_rad": [
+            1.9636142979118087e-06,
+            -1.97280330725344e-06,
+            1.9185112989233977e-06,
+            -1.9598533125483875e-06,
+            -1.958967138112472e-06,
+            1.9547590832669215e-06
+          ],
+          "max_error_rad": 1.97280330725344e-06
+        },
+        {
+          "elapsed_s": 0.33263717199952225,
+          "errors_rad": [
+            5.545463146426621e-07,
+            -5.572144723062222e-07,
+            5.417962596308834e-07,
+            -5.535559725738937e-07,
+            -5.532836534830055e-07,
+            5.520599311685526e-07
+          ],
+          "max_error_rad": 5.572144723062222e-07
+        },
+        {
+          "elapsed_s": 0.5257140659996367,
+          "errors_rad": [
+            8.319135943665734e-08,
+            -8.36781917541718e-08,
+            8.126386277090836e-08,
+            -8.312784023634112e-08,
+            -8.306086489787146e-08,
+            8.283544776499507e-08
+          ],
+          "max_error_rad": 8.36781917541718e-08
+        },
+        {
+          "elapsed_s": 0.6358604289998766,
+          "errors_rad": [
+            3.219899580644836e-08,
+            -3.244984685471519e-08,
+            3.1442310637064264e-08,
+            -3.2235742627312325e-08,
+            -3.2190981841956345e-08,
+            3.207356382220472e-08
+          ],
+          "max_error_rad": 3.244984685471519e-08
+        }
+      ],
+      "endpoint_errors_rad": [
+        3.219899580644836e-08,
+        -3.244984685471519e-08,
+        3.1442310637064264e-08,
+        -3.2235742627312325e-08,
+        -3.2190981841956345e-08,
+        3.207356382220472e-08
+      ],
+      "endpoint_tool_error_mm": null,
+      "settling_time_s": 0.6358604289998766,
+      "success": true
+    },
+    {
+      "stage": "free-space pregrasp",
+      "peak_rad": 0.0,
+      "feedback_samples": 0,
+      "endpoint_target_rad": [
+        0.2273300098736796,
+        0.7109396577696868,
+        0.827693566004155,
+        0.23729212714924663,
+        1.0141537306662356
+      ],
+      "endpoint_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "endpoint_samples": [],
+      "endpoint_errors_rad": [
+        -0.12777659261339253,
+        -0.6512372820434538,
+        -0.8879429129818194,
+        -0.2373234066102672,
+        -1.0131694406517393
+      ],
+      "endpoint_tool_error_mm": 210.48623502924747,
+      "validation_failure": "collision"
+    }
+  ],
+  "tracking_trips": [],
+  "complete": false,
+  "speed_scaling": [
+    0.3,
+    0.6
+  ],
+  "sample_index": 12,
+  "cylinder_identity": "sorting_cylinder_20261129_012_e2eee32dbdf24352a07c37480b23ad74",
+  "qualifying": false,
+  "memory_before_mib": 2522.43359375,
+  "boundary_before": {
+    "rss_mib": 112.5,
+    "threads": 1,
+    "fds": 12,
+    "tracked_objects": 108278,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 0,
+      "PlanNode": 0,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "runner_rss_before_mib": 112.546875,
+  "actual_pick_xyz_m": [
+    0.050334884803303795,
+    0.14126088653923333,
+    0.049999426380890076
+  ],
+  "planned_release": {
+    "radius_mm": 0,
+    "azimuth_deg": 0,
+    "x_m": -0.1362554300139567,
+    "y_m": 0.04959292078222199,
+    "ik_result": true,
+    "cap_only": false,
+    "full_preview": true,
+    "bin_yaw_deg": 0.0,
+    "bin_table_gap_mm": 30.69052939813844,
+    "carry_center_z_mm": 75.00067754412896,
+    "saved_start_arm_clearance_lower_bound_mm": 42.890625,
+    "ik_residual_mm": 3.952478673792477e-09,
+    "release_tilt_deg": 30.000000000049695,
+    "joint_2_deg": 11.832903903603134,
+    "target_x_m": -0.1362554300139567,
+    "target_y_m": 0.04959292078222199,
+    "cylinder_bottom_above_rim_mm": 21.340423509927785,
+    "drop_mm": 35.34042350992779,
+    "release_offset_mm": 1.5251022182656504e-09,
+    "endpoint_clearance_mm": 7.450580921504545e-08,
+    "reason": "",
+    "failure_stage": "",
+    "release_exceeds_pickup_cap": false,
+    "minimum_carry_clearance_mm": 7.45057608186207e-08,
+    "minimum_carry_cylinder_bottom_mm": 61.34042350992779,
+    "minimum_opening_clearance_mm": 7.450576841584876e-08,
+    "carry_duration_s": 17.324307456
+  },
+  "planning_wall_s": {
+    "pickup_and_release": 167.70996348900007
+  },
+  "stop_reason": "collision",
+  "wall_time_s": 180.04874372700033,
+  "memory_after_mib": 2436.1953125,
+  "runner_rss_after_mib": 216.2421875,
+  "process_rss_after": {
+    "27181": {
+      "rss_mib": 216.2421875,
+      "command": "/usr/bin/python3 -u /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-01_batch16/batch_runner.py --batch --max-trials 5"
+    },
+    "6819": {
+      "rss_mib": 195.203125,
+      "command": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main -s -r empty.sdf"
+    },
+    "7070": {
+      "rss_mib": 174.84765625,
+      "command": "/opt/ros/lyrical/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_l3ci_0q2 --params-file /tmp/launch_params_z9ldnc9m"
+    },
+    "6866": {
+      "rss_mib": 87.0859375,
+      "command": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock --ros-args"
+    },
+    "7057": {
+      "rss_mib": 67.02734375,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false"
+    },
+    "6865": {
+      "rss_mib": 63.375,
+      "command": "/opt/ros/lyrical/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_cd_xgrek"
+    },
+    "6852": {
+      "rss_mib": 60.0,
+      "command": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch /home/yash/autonomous_pick_place_ws/scripts/split_gazebo_robot.launch.py"
+    },
+    "1198": {
+      "rss_mib": 29.31640625,
+      "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+    },
+    "958": {
+      "rss_mib": 27.20703125,
+      "command": "/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"
+    },
+    "27085": {
+      "rss_mib": 13.41015625,
+      "command": "python3 -u experiments/cylinder_sorting/2026-12-01_batch16/run_sessions.py"
+    }
+  }
+}

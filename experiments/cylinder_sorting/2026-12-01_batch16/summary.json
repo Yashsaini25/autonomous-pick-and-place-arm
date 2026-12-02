@@ -1,20 +1,20 @@
 {
-  "completed": 10,
-  "successful": 5,
+  "completed": 15,
+  "successful": 6,
   "FAILED": 0,
-  "ABORTED": 5,
+  "ABORTED": 9,
   "sorting_wilson_95": [
-    0.236593090512564,
-    0.7634069094874361
+    0.1982449614134158,
+    0.6425316987937539
   ],
-  "physical_determinate": 8,
-  "physical_successful": 8,
+  "physical_determinate": 10,
+  "physical_successful": 10,
   "physical_failed": 0,
-  "physical_unknown": 2,
+  "physical_unknown": 5,
   "physical_success_rate": 1.0,
   "physical_wilson_95": [
-    0.6755924351161198,
-    1.0
+    0.7224672001371107,
+    0.9999999999999999
   ],
   "physical_outcomes": [
     {
@@ -66,22 +66,47 @@
       "trial": 10,
       "outcome": "UNKNOWN",
       "reset_complete": false
+    },
+    {
+      "trial": 11,
+      "outcome": "SUCCESS",
+      "reset_complete": false
+    },
+    {
+      "trial": 12,
+      "outcome": "UNKNOWN",
+      "reset_complete": false
+    },
+    {
+      "trial": 13,
+      "outcome": "SUCCESS",
+      "reset_complete": true
+    },
+    {
+      "trial": 14,
+      "outcome": "UNKNOWN",
+      "reset_complete": false
+    },
+    {
+      "trial": 15,
+      "outcome": "UNKNOWN",
+      "reset_complete": false
     }
   ],
   "by_color": {
     "red": {
-      "attempted": 3,
+      "attempted": 5,
       "successful": 3
     },
     "green": {
-      "attempted": 3,
+      "attempted": 5,
       "successful": 1
     },
     "blue": {
-      "attempted": 4,
-      "successful": 1
+      "attempted": 5,
+      "successful": 2
     }
   },
-  "release_error_mean_mm": 0.008942769156331836,
+  "release_error_mean_mm": 0.00967224641335945,
   "release_error_max_mm": 0.022010420353908666
 }

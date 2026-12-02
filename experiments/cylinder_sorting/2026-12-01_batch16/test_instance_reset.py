@@ -35,3 +35,23 @@ with tempfile.TemporaryDirectory() as tmp:
  third=next(iter(b.gz));assert third not in (first,second) and third in b.mi
  assert ledger._load()['instances'][third]['unresolved_spawn']
  print('production reset: unconfirmed remove/spawn, stale MoveIt, duplicate removal and name isolation: PASS')
+
+# Transient pose verification failures are retried; the event sink receives
+# serializable data even when the verified pose is a non-JSON native object.
+import json
+from scene_reconcile import ReadbackUnavailable
+class NativePose: pass
+class FlakyBackend(Backend):
+ def __init__(self):super().__init__();self.reads=0
+ def verify_gazebo(self,spec):
+  self.reads+=1
+  if self.reads==1:raise ReadbackUnavailable('temporary scene read failure')
+  return NativePose()
+with tempfile.TemporaryDirectory() as tmp:
+ backend=FlakyBackend();events=[]
+ def record(event):json.dumps(event,allow_nan=False);events.append(event)
+ manager=InstanceReset(backend,IdentityLedger(Path(tmp)/'ledger.json'),record)
+ identity=manager.spawn(Spec(),12)
+ assert identity in backend.gz and identity in backend.mi and backend.reads==2
+ assert any('error' in e for e in events)
+print('transient pose readback and JSON-safe logging: PASS')

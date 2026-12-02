@@ -1,10 +1,24 @@
 """Production identity-aware reset, with injected scene transport for testing."""
 from dataclasses import replace
+import time
 from scene_reconcile import wait_for
 
 class InstanceReset:
     def __init__(self, backend, ledger, log=lambda event:None):
         self.backend=backend;self.ledger=ledger;self.log=log
+
+    def _call(self, operation, fn, *args):
+        start=time.time()
+        self.log({'operation':operation,'event':'request_started','wall_unix_s':start})
+        try:
+            value=fn(*args)
+        except BaseException as error:
+            self.log({'operation':operation,'event':'request_error','wall_unix_s':time.time(),
+                      'duration_s':time.time()-start,'error':str(error)})
+            raise
+        self.log({'operation':operation,'event':'request_finished','wall_unix_s':time.time(),
+                  'duration_s':time.time()-start,'confirmed':bool(value)})
+        return value
 
     def remove(self, name):
         state=self.ledger._load()['instances'].get(name)
@@ -13,13 +27,13 @@ class InstanceReset:
         if name in present:
             if state['state']=='retired':raise RuntimeError('Retired instance unexpectedly present')
             self.ledger.update(name,state='retired',unresolved_remove=True)
-            confirmed=self.backend.remove(name)
+            confirmed=self._call("gazebo_remove",self.backend.remove,name)
             self.log({'operation':'remove','identity':name,'confirmed':confirmed})
             wait_for(lambda:sorted(self.backend.gazebo_names()),lambda names:name not in names,record=self.log)
             self.ledger.update(name,unresolved_remove=not confirmed)
         elif state['state']!='retired':
             self.ledger.update(name,state='retired',unresolved_remove=True)
-        self.backend.remove_moveit(name)
+        self._call("moveit_remove",self.backend.remove_moveit,name)
         wait_for(lambda:sorted(self.backend.moveit_names()),lambda names:name not in names,record=self.log)
         wait_for(lambda:sorted(self.backend.gazebo_names()),lambda names:name not in names,record=self.log)
 
@@ -32,11 +46,17 @@ class InstanceReset:
         name=self.ledger.reserve(sample)
         spec=replace(spec,name=name)
         self.ledger.update(name,state='spawn_pending')
-        confirmed=self.backend.spawn(spec)
+        confirmed=self._call("gazebo_spawn",self.backend.spawn,spec)
         self.log({'operation':'spawn','identity':name,'confirmed':confirmed})
         wait_for(lambda:sorted(self.backend.gazebo_names()),lambda names:name in names,record=self.log)
-        observed=self.backend.verify_gazebo(spec)
-        moveit_confirmed=self.backend.add_moveit(spec,observed)
+        observations=[]
+        def read_observed():
+            value=self.backend.verify_gazebo(spec)
+            observations[:]=[value]
+            return value is not None
+        wait_for(read_observed,lambda value:value is True,record=self.log)
+        observed=observations[0]
+        moveit_confirmed=self._call("moveit_add",self.backend.add_moveit,spec,observed)
         self.log({'operation':'moveit_add','identity':name,'confirmed':moveit_confirmed})
         def verified():
             self.backend.verify_moveit(spec,observed)

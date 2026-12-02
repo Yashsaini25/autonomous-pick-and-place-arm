@@ -44,7 +44,10 @@ class Backend:
         self.check()
         observed=read_poses(self.reader,{spec.name},settle_seconds=1.)[spec.name]
         verify_pose(spec.name,observed,spec.xyz,spec.yaw)
-        matches=[m for m in gazebo_scene(self.reader).model if m.name==spec.name]
+        try:matches=[m for m in gazebo_scene(self.reader).model if m.name==spec.name]
+        except RuntimeError as error:
+            if 'did not answer' in str(error):raise ReadbackUnavailable(str(error)) from error
+            raise
         if len(matches)!=1:raise RuntimeError('Cylinder instance missing or duplicated')
         visuals=[v for link in matches[0].link for v in link.visual]
         palette={'red':(.85,.10,.10),'green':(.10,.80,.10),'blue':(.10,.30,.90)}

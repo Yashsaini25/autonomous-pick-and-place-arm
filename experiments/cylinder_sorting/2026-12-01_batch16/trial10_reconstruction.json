@@ -1,0 +1,13 @@
+{
+  "reconstruction": true,
+  "identity": "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77",
+  "measured_xyz": [
+    0.09071682303819997,
+    0.11446377954762973,
+    0.049999426380890076
+  ],
+  "wall_unix_s": 1796190172.3464065,
+  "valid": false,
+  "reason": "Pickup preview failed: 40 mm descent: private collision check failed",
+  "duration_s": 19.170000553131104
+}

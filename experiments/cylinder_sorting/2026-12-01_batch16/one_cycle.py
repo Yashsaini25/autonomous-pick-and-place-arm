@@ -42,9 +42,13 @@ from gripper_guards import check as check_gripper_tracking
 from identities import IdentityLedger
 from instance_reset import InstanceReset
 from instance_backend import Backend as InstanceBackend
+import planning_diagnostics
 
 c, p = drop.c, drop.P
 INSTANCE_RESET_READY = True
+
+class PreMotionPathRejected(RuntimeError):
+    """A candidate failed validation before any controller goal was sent."""
 
 class PoseTrace(BasePoseTrace):
     """Bound pose history while retaining enough recent data for drop settling."""
@@ -141,7 +145,7 @@ def time_free_space(path):
 
 
 class OneCycle:
-    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID):
+    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False):
         self.node, self.gz, self.output = node, gz, output
         self.cylinder_id = cylinder_id
         self.sample_index = sample_index
@@ -168,8 +172,10 @@ class OneCycle:
         self.controls = controller_states(node)
         require(all(self.controls.get(name) == 'active' for name in CONTROLLERS), 'A controller is inactive.')
         arm, grip = self.joints(scene)
-        require(max(abs(arm - c.reset.INITIAL)) <= .002 and max(abs(grip)) <= .002,
-                'The saved-start and open-gripper tolerances must pass.')
+        require(max(abs(arm - c.reset.INITIAL)) <= .002 and
+                (max(abs(grip)) <= .002 or
+                 (recovery_preclosed and max(abs(grip - np.array([self.preview.jaw(1.-.025/1.14)[n] for n in p.GRIPPER]))) <= .002)),
+                'The saved-start and open or verified pre-close gripper tolerances must pass.')
         world_objects = {obj.id:obj for obj in scene.world.collision_objects}
         for obj in self.specs:
             verify_pose(obj.name, self.models[obj.name], obj.xyz, obj.yaw)
@@ -409,6 +415,8 @@ class OneCycle:
                     self.preview.kin.fk(start)[0]-self.preview.kin.fk(target)[0]))
             progress['validation_failure']=str(error)
             self.save()
+            if stage == 'free-space pregrasp' and isinstance(error,c.Rejected):
+                raise PreMotionPathRejected(str(error)) from error
             raise
         arm_controller = 'arm_controller' if arm_motion else 'gripper_controller'
         client = ActionClient(self.node, FollowJointTrajectory, f'/{arm_controller}/follow_joint_trajectory')
@@ -623,7 +631,18 @@ class OneCycle:
         self.phase='planning pickup and release'
         started=time.monotonic()
         x, y, _ = xyz(self.models[self.cylinder_id])
-        pickup = self.preview.pickup(x,y, self.fixtures)
+        planning_diagnostics.install(c, self.output.with_suffix('.planning.jsonl'))
+        reasons=[]
+        for attempt in range(1,4):
+            try:
+                pickup = self.preview.pickup(x,y, self.fixtures)
+                break
+            except c.Rejected as error:
+                reasons.append(str(error))
+                self.record['pickup_planning_rejections']=reasons
+                self.save()
+        else:
+            raise c.Rejected('Pickup planning exhausted three attempts: '+ ' | '.join(reasons))
         aim = (0,0,*self.destination.xyz[:2])
         planned, _ = self.preview.evaluate(aim, pickup, self.fixtures, self.destination.yaw)
         require(planned['full_preview'], f'Actual first pickup to red bin failed private validation. {planned["reason"]}')
@@ -770,7 +789,25 @@ class OneCycle:
         current = self.node.scene()
         self.save()
         current = self.execute('0.025 rad pre-close',self.grip_path(current,1.-.025/1.14),current,seated=True)
-        current = self.execute('free-space pregrasp',pick['transit'],current,seated=True,free=True)
+        try:
+            current = self.execute('free-space pregrasp',pick['transit'],current,seated=True,free=True)
+        except PreMotionPathRejected as first:
+            self.record.setdefault('approach_rejections',[]).append(str(first));self.save()
+            current=self.sync(self.cylinder_pose())
+            target=np.asarray(pick['descent'].points[0].positions)
+            obj=next(o for o in current.world.collision_objects if o.id==self.cylinder_id)
+            checker=drop.ContactCheck(p.local_scene(current,self.preview.model))
+            try:
+                replacement,_=p.plan_transit(self.node,current,obj,target,
+                    lambda q:checker(p.state_at(current.robot_state,q)),max_attempts=2)
+                current=self.execute('free-space pregrasp',replacement,current,seated=True,free=True)
+            except (PreMotionPathRejected,c.Rejected) as error:
+                self.record.setdefault('approach_rejections',[]).append(str(error));self.save()
+                raise PreMotionPathRejected('Approach candidate replanning exhausted: '+str(error)) from error
+            except RuntimeError as error:
+                if not str(error).startswith('Transit failed validation:'):raise
+                self.record.setdefault('approach_rejections',[]).append(str(error));self.save()
+                raise PreMotionPathRejected('Approach candidate replanning exhausted: '+str(error)) from error
         current = self.execute('40 mm pickup descent',pick['descent'],current,seated=True,arm_cap=True)
         closing = drop.ContactCheck(p.local_scene(current,self.preview.model))
         for finger in ('finger_1','finger_2'):
