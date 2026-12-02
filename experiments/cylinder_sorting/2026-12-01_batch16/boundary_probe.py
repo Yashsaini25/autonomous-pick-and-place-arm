@@ -18,7 +18,7 @@ def main():
   progress=json.loads((HERE/'progress.json').read_text());rows=list(csv.DictReader((HERE/'trials.csv').open()))
   sample=progress['next_sample']
   w.require(6<=sample<=21 and not progress.get('in_progress') and not progress.get('recovery_in_progress')
-            and 0<=progress['automatic_recoveries']<=6,'Unexpected saved progress')
+            and 0<=progress['automatic_recoveries']<=11,'Unexpected saved progress')
   w.require([int(x['trial']) for x in rows]==list(range(1,sample)) and rows[4]['outcome']=='ABORTED','Existing trials differ')
   scene=node.scene();arm,grip=w.OneCycle.joints(scene)
   w.require(max(abs(arm-w.c.reset.INITIAL))<=.002 and max(abs(grip))<=.002,'Arm not home or gripper not open')

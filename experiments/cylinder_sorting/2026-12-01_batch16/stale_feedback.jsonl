@@ -33,3 +33,13 @@
 {"event": "gripper_callback_gap", "age_s": 4.00336593099928, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 11, "total_tasks": 816, "load_1m": 7.16}, "wall_monotonic_s": 12183.878976349}
 {"event": "arm_callback_gap", "age_s": 4.014088709000134, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 5, "total_tasks": 823, "load_1m": 8.03}, "wall_monotonic_s": 12341.609890268}
 {"event": "gripper_callback_gap", "age_s": 4.019235801999457, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 6, "total_tasks": 823, "load_1m": 8.03}, "wall_monotonic_s": 12341.614121181}
+{"event": "arm_callback_gap", "age_s": 4.00790900299944, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 8, "total_tasks": 821, "load_1m": 5.57}, "wall_monotonic_s": 13315.652317617}
+{"event": "gripper_callback_gap", "age_s": 4.015623010000127, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 8, "total_tasks": 821, "load_1m": 5.57}, "wall_monotonic_s": 13315.660333306}
+{"event": "arm_callback_gap", "age_s": 4.004579796999678, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 6, "total_tasks": 820, "load_1m": 5.12}, "wall_monotonic_s": 13320.870181222}
+{"event": "gripper_callback_gap", "age_s": 4.005000149998523, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 11, "total_tasks": 820, "load_1m": 5.12}, "wall_monotonic_s": 13320.870558616}
+{"event": "arm_callback_gap", "age_s": 4.005617753000479, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 4, "total_tasks": 821, "load_1m": 6.67}, "wall_monotonic_s": 13592.842718747}
+{"event": "gripper_callback_gap", "age_s": 4.0208887070002675, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 7, "total_tasks": 821, "load_1m": 6.67}, "wall_monotonic_s": 13592.862732945}
+{"event": "arm_callback_gap", "age_s": 4.012798122999811, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 9, "total_tasks": 824, "load_1m": 6.67}, "wall_monotonic_s": 13597.470279182}
+{"event": "gripper_callback_gap", "age_s": 4.017697958001008, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 8, "total_tasks": 824, "load_1m": 6.67}, "wall_monotonic_s": 13597.477373714}
+{"event": "arm_callback_gap", "age_s": 4.004075298998941, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 3, "total_tasks": 825, "load_1m": 5.79}, "wall_monotonic_s": 13603.54848022}
+{"event": "gripper_callback_gap", "age_s": 4.0075378520014056, "phase": "scene reset preflight", "cpu_run_queue": {"runnable": 5, "total_tasks": 825, "load_1m": 5.79}, "wall_monotonic_s": 13603.55156067}

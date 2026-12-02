@@ -37,15 +37,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==2
     b.reserve_recovery()
     assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==3
-    for _ in range(3):b.reserve_recovery()
+    for _ in range(8):b.reserve_recovery()
     try:b.reserve_recovery()
-    except RuntimeError as exc:assert 'Six automatic recoveries' in str(exc)
-    else:raise AssertionError('Seventh recovery must be refused')
-    assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==6
+    except RuntimeError as exc:assert 'Eleven automatic recoveries' in str(exc)
+    else:raise AssertionError('Twelfth recovery must be refused')
+    assert json.loads(b.PROGRESS.read_text())['automatic_recoveries']==11
     assert b.classify(RuntimeError('Pickup planning exhausted three attempts: private collision check failed'))=='ABORTED'
     assert b.classify(b.w.PreMotionPathRejected('collision'))=='ABORTED'
-    b.enforce_recovery_limit_at_boundary({'automatic_recoveries':5})
-    try:b.enforce_recovery_limit_at_boundary({'automatic_recoveries':6})
+    b.enforce_recovery_limit_at_boundary({'automatic_recoveries':10})
+    try:b.enforce_recovery_limit_at_boundary({'automatic_recoveries':11})
     except RuntimeError as exc:assert 'holding before next sample' in str(exc)
     else:raise AssertionError('Exhausted recovery budget must stop at boundary')
 

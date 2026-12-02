@@ -1,3 +1,7 @@
 {"trial": 8, "after_cleanup": {"rss_mib": 218.9609375, "threads": 1, "fds": 37, "tracked_objects": 121713, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
 {"trial": 13, "after_cleanup": {"rss_mib": 220.57421875, "threads": 1, "fds": 37, "tracked_objects": 121746, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
 {"trial": 14, "after_cleanup": {"rss_mib": 231.79296875, "threads": 1, "fds": 37, "tracked_objects": 121867, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 16, "after_cleanup": {"rss_mib": 223.19140625, "threads": 1, "fds": 37, "tracked_objects": 121743, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 17, "after_cleanup": {"rss_mib": 234.625, "threads": 1, "fds": 37, "tracked_objects": 121872, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 18, "after_cleanup": {"rss_mib": 246.4609375, "threads": 1, "fds": 37, "tracked_objects": 121732, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}
+{"trial": 19, "after_cleanup": {"rss_mib": 258.57421875, "threads": 1, "fds": 37, "tracked_objects": 121733, "important_objects": {"OneCycle": 0, "FeedbackMonitor": 0, "PlanNode": 1, "PoseTrace": 0}, "children": []}}

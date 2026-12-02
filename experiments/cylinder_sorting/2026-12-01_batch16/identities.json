@@ -61,6 +61,36 @@
     },
     "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339": {
       "sample": 15,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_016_8816d1d6fb1b4ede91df08ccd25d0b78": {
+      "sample": 16,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_017_658df3e16dee45f5a6ad26b32b5adbb1": {
+      "sample": 17,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_018_e8daffe50d7948c596172edade18a53c": {
+      "sample": 18,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_019_c74cf925992743f8a797d105122a1c48": {
+      "sample": 19,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_8c80ddf2edc8427c815666e6c1eae789": {
+      "sample": 20,
       "state": "active",
       "unresolved_remove": false,
       "unresolved_spawn": false

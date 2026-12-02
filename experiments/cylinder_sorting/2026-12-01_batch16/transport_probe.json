@@ -1,0 +1,58 @@
+[
+  {
+    "iteration": 0,
+    "identity": "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339",
+    "wall_unix_s": 1796193837.753199,
+    "info": {
+      "ok": true,
+      "seconds": 0.20698109099976136,
+      "identity_present": true
+    },
+    "graph": {
+      "ok": true,
+      "seconds": 0.004572677000396652,
+      "identity_present": true
+    },
+    "pose": {
+      "present": true,
+      "seconds": 1.042700326999693
+    }
+  },
+  {
+    "iteration": 1,
+    "identity": "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339",
+    "wall_unix_s": 1796193839.0076673,
+    "info": {
+      "ok": false,
+      "seconds": 4.000442013000793
+    },
+    "graph": {
+      "ok": true,
+      "seconds": 0.0008387899997615023,
+      "identity_present": true
+    },
+    "pose": {
+      "present": true,
+      "seconds": 1.0486022760014748
+    }
+  },
+  {
+    "iteration": 2,
+    "identity": "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339",
+    "wall_unix_s": 1796193844.0576756,
+    "info": {
+      "ok": true,
+      "seconds": 0.00497690500014869,
+      "identity_present": true
+    },
+    "graph": {
+      "ok": true,
+      "seconds": 0.0008918349994928576,
+      "identity_present": true
+    },
+    "pose": {
+      "present": true,
+      "seconds": 1.0370432639992941
+    }
+  }
+]

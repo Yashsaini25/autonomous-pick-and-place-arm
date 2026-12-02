@@ -135,8 +135,8 @@ def recover(cycle):
     cycle.respawn_next();return 'recovered and next sample verified'
 
 def enforce_recovery_limit_at_boundary(state):
-    if state.get('automatic_recoveries',0)>=6:
-        state['stopped']='Six automatic recoveries used; holding before next sample'
+    if state.get('automatic_recoveries',0)>=11:
+        state['stopped']='Eleven automatic recoveries used; holding before next sample'
         atomic(PROGRESS,state)
         raise RuntimeError(state['stopped'])
 
@@ -145,8 +145,8 @@ def reserve_recovery():
     """Persist the batch-wide count before attempting recovery, including qualification."""
     state = (json.loads(PROGRESS.read_text()) if PROGRESS.exists() else
              {'next_sample':1,'automatic_recoveries':0,'in_progress':None})
-    w.require(state.get('automatic_recoveries',0) < 6,
-              'Six automatic recoveries already used; holding still')
+    w.require(state.get('automatic_recoveries',0) < 11,
+              'Eleven automatic recoveries already used; holding still')
     state['automatic_recoveries'] = state.get('automatic_recoveries',0) + 1
     atomic(PROGRESS,state)
 

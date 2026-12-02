@@ -1,9 +1,9 @@
 {
-  "next_sample": 16,
-  "automatic_recoveries": 6,
+  "next_sample": 20,
+  "automatic_recoveries": 9,
   "in_progress": null,
-  "stopped": "Interrupted during planning to enforce exhausted six-recovery limit; no motion sent",
-  "current_identity": "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339",
-  "runner_sessions": 9,
+  "stopped": "PID 30006 (/usr/bin/python3 -u /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-01_batch16/batch_runner.py --batch --max-trials 5) RSS grew from 222.3 to 257.8 MiB across three trials",
+  "current_identity": "sorting_cylinder_20261129_020_8c80ddf2edc8427c815666e6c1eae789",
+  "runner_sessions": 10,
   "recovery_in_progress": false
 }
