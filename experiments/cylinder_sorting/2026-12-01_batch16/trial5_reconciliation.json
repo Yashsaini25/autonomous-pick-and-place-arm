@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "arm_saved_start_error_rad": 0.0003550111211828716,
+  "controllers": {
+    "gripper_controller": "active",
+    "arm_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "events": [
+    {
+      "event": "gazebo_readback",
+      "monotonic_s": 5233.348532233,
+      "ids": []
+    },
+    {
+      "event": "moveit_readback",
+      "monotonic_s": 5233.432733097,
+      "present": true
+    },
+    {
+      "event": "moveit_remove",
+      "success": true
+    },
+    {
+      "event": "gazebo_readback",
+      "monotonic_s": 5233.440071381,
+      "ids": []
+    },
+    {
+      "event": "moveit_readback",
+      "monotonic_s": 5233.44364075,
+      "present": false
+    }
+  ],
+  "outstanding_old_removal": "unknown: Trial 5 request was name-addressed and unconfirmed; no terminal acknowledgement was recorded",
+  "spawn_authorized_by_this_record": false
+}

@@ -13,6 +13,27 @@ collision and contact methods. The cube alignment-guide proposal is on hold.
 
 ## Batch 16 qualifying success and evaluation, 2026-12-02
 
+Continuation: `accb005` was pushed. A fresh check found the arm open and
+within 0.000355 rad of saved start, all controllers active, and fixtures
+unchanged. Gazebo independently reported no cylinder; MoveIt still had its
+stale collision object. A no-motion reconciliation removed that MoveIt object
+with a confirmed response and verified both scenes empty. Evidence is in
+`trial5_reconciliation.json`. Sample 6 has not been spawned. Trial 5 remains
+ABORTED, with a separately verified physical success; summary now reports
+five physical successes from five determinate outcomes, versus four complete
+protocol successes from five attempts.
+
+The old removal request was name-addressed and timed out. Its terminal state
+was not recorded, so an absence readback alone does not demonstrate that a
+late name-addressed removal cannot affect a newly spawned cylinder. The
+new reconciliation primitives are mock-tested but are not integrated into
+the production reset path, and the safe runner restart procedure has not
+been validated. Do not spawn sample 6 or resume until these points are
+resolved. Lightweight memory review found repeated model/scene construction
+and callback-reference cycles as possible contributors, not a demonstrated
+leak. Feedback cleanup now breaks those references and new boundary counters
+are implemented; their effect has not been tested across live trials.
+
 The evaluation stopped after five attempts: four SUCCESS and one ABORTED,
 with zero automatic recoveries. Trial 5 physically lifted, carried, and
 settled its blue cylinder in the correct bin and returned home, but the

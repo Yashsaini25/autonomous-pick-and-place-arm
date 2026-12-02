@@ -7,8 +7,42 @@
     0.37553462976252533,
     0.9637758913675698
   ],
-  "physical_determinate": 4,
+  "physical_determinate": 5,
+  "physical_successful": 5,
+  "physical_failed": 0,
+  "physical_unknown": 0,
   "physical_success_rate": 1.0,
+  "physical_wilson_95": [
+    0.5655175352168251,
+    1.0
+  ],
+  "physical_outcomes": [
+    {
+      "trial": 1,
+      "outcome": "SUCCESS",
+      "reset_complete": true
+    },
+    {
+      "trial": 2,
+      "outcome": "SUCCESS",
+      "reset_complete": true
+    },
+    {
+      "trial": 3,
+      "outcome": "SUCCESS",
+      "reset_complete": true
+    },
+    {
+      "trial": 4,
+      "outcome": "SUCCESS",
+      "reset_complete": true
+    },
+    {
+      "trial": 5,
+      "outcome": "SUCCESS",
+      "reset_complete": false
+    }
+  ],
   "by_color": {
     "red": {
       "attempted": 3,

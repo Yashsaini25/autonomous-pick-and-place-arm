@@ -1,5 +1,5 @@
 """Run one qualifying cycle or the resumable 20-sample batch."""
-import argparse,csv,json,math,os,time
+import argparse,csv,gc,json,math,os,threading,time
 from copy import deepcopy
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ import rclpy
 from gz.transport import Node as GazeboNode
 import one_cycle as w
 from freshness import finite_slow
-from memory_watch import MemoryWatch
+from memory_watch import MemoryWatch, processes
 
 HERE=Path(__file__).resolve().parent
 CSV=HERE/'trials.csv';PROGRESS=HERE/'progress.json';SUMMARY=HERE/'summary.json'
@@ -24,6 +24,17 @@ def available_mib():
 def runner_rss_mib():
     return next(int(line.split()[1])/1024 for line in Path('/proc/self/status').read_text().splitlines()
                 if line.startswith('VmRSS:'))
+
+def boundary_diagnostics():
+    """Small, comparable process counters; RSS includes native allocations."""
+    gc.collect()
+    objects=gc.get_objects()
+    counts={name:sum(type(obj).__name__==name for obj in objects)
+            for name in ('OneCycle','FeedbackMonitor','PlanNode','PoseTrace')}
+    return {'rss_mib':runner_rss_mib(),'threads':len(threading.enumerate()),
+            'fds':len(list(Path('/proc/self/fd').iterdir())),
+            'tracked_objects':len(objects),'important_objects':counts,
+            'children':[row for row in processes() if row['ppid']==os.getpid()]}
 
 def sustained_growth(values):
     return len(values)>=4 and all(b-a>=10. for a,b in zip(values[-4:],values[-3:]))
@@ -54,17 +65,33 @@ def classify(error):
                                 'cylinder not seated during grasp stabilization')):return 'FAILED'
     return None
 
-def summary(rows):
+def summary(rows, records_dir=None):
     counts={k:sum(r['outcome']==k for r in rows) for k in ('SUCCESS','FAILED','ABORTED')}
     by_color={color:{'attempted':sum(r['color']==color for r in rows),
                      'successful':sum(r['color']==color and r['outcome']=='SUCCESS' for r in rows)}
               for color in ('red','green','blue')}
     release=[float(r['release_error_mm']) for r in rows if r.get('release_error_mm') not in ('',None)]
-    determinate=counts['SUCCESS']+counts['FAILED']
+    physical=[]
+    for row in rows:
+        outcome=row['outcome']
+        path=(records_dir/f'trial_{int(row["trial"]):02}.json') if records_dir else None
+        details=json.loads(path.read_text()) if path and path.exists() else {}
+        if details.get('drop',{}).get('contained') is True or outcome=='SUCCESS':result='SUCCESS'
+        elif outcome=='FAILED':result='FAILED'
+        else:result='UNKNOWN'
+        physical.append({'trial':int(row['trial']),'outcome':result,
+                         'reset_complete':outcome=='SUCCESS'})
+    physical_success=sum(item['outcome']=='SUCCESS' for item in physical)
+    physical_failed=sum(item['outcome']=='FAILED' for item in physical)
+    determinate=physical_success+physical_failed
     return {'completed':len(rows),'successful':counts['SUCCESS'],'FAILED':counts['FAILED'],
             'ABORTED':counts['ABORTED'],'sorting_wilson_95':wilson(counts['SUCCESS'],len(rows)),
             'physical_determinate':determinate,
-            'physical_success_rate':counts['SUCCESS']/determinate if determinate else None,
+            'physical_successful':physical_success,'physical_failed':physical_failed,
+            'physical_unknown':len(rows)-determinate,
+            'physical_success_rate':physical_success/determinate if determinate else None,
+            'physical_wilson_95':wilson(physical_success,determinate),
+            'physical_outcomes':physical,
             'by_color':by_color,'release_error_mean_mm':sum(release)/len(release) if release else None,
             'release_error_max_mm':max(release) if release else None}
 
@@ -80,7 +107,7 @@ def record(row):
         if not exists:writer.writeheader()
         writer.writerow(row);f.flush();os.fsync(f.fileno())
     with CSV.open(newline='') as f: rows=list(csv.DictReader(f))
-    atomic(SUMMARY,summary(rows))
+    atomic(SUMMARY,summary(rows,CSV.parent))
 
 def recover(cycle):
     """Revalidate stationary state, open, staged return, and next-sample reset."""
@@ -116,6 +143,7 @@ def run_one(index,qualifying=False):
     out=HERE/('qualifying_cycle.json' if qualifying else f'trial_{index+1:02}.json')
     if out.exists():raise RuntimeError(f'Refusing to rerun existing {out.name}')
     memory_before=available_mib()
+    boundary_before=boundary_diagnostics()
     rss_before=runner_rss_mib()
     w.available_memory()
     phase={'name':'preflight'}
@@ -132,6 +160,7 @@ def run_one(index,qualifying=False):
         cycle=w.OneCycle(node,GazeboNode(),out,w.load(),index,reset_to_same_sample=qualifying)
         watch.phase=lambda:cycle.phase
         cycle.record.update(sample_index=index+1,qualifying=qualifying,memory_before_mib=memory_before,
+                            boundary_before=boundary_before,
                             runner_rss_before_mib=rss_before,
                             actual_pick_xyz_m=w.xyz(cycle.models[w.CYLINDER_ID]))
         cycle.run()
@@ -159,6 +188,7 @@ def run_one(index,qualifying=False):
             cycle.record.update(wall_time_s=time.monotonic()-started,memory_after_mib=available_mib(),
                                 runner_rss_after_mib=runner_rss_mib(),process_rss_after=rss_after)
             cycle.save();cycle.close()
+        watch.phase=lambda:'closed'
         node.destroy_node();watch.close()
     rec=cycle.record;sample=cycle.pick;drop=rec.get('drop',{})
     release=next((s for s in rec['stages'] if s['stage']=='free-space carry' and s.get('success')),None)
@@ -228,6 +258,9 @@ def main(qualify):
                 state.update(in_progress=None,next_sample=sample+1,stopped=str(error));atomic(PROGRESS,state)
                 raise
             record(row)
+            diagnostic={'trial':sample,'after_cleanup':boundary_diagnostics()}
+            with (HERE/'boundary_diagnostics.jsonl').open('a') as stream:
+                stream.write(json.dumps(diagnostic,allow_nan=False)+'\n');stream.flush();os.fsync(stream.fileno())
             state=json.loads(PROGRESS.read_text()) if PROGRESS.exists() else state
             state.update(next_sample=sample+1,in_progress=None);atomic(PROGRESS,state)
             print('Trial completed:',json.dumps({k:row[k] for k in ('trial','color','outcome','failure','wall_time_s')}),flush=True)

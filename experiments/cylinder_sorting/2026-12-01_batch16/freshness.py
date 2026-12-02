@@ -125,3 +125,5 @@ class FeedbackMonitor:
         self.executor.shutdown(timeout_sec=3.)
         self.thread.join(timeout=3.)
         self.executor.remove_node(self.node);self.node.destroy_node()
+        self.on_arm=None
+        self.phase=None
