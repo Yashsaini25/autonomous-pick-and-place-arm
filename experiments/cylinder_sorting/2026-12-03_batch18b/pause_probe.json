@@ -1,0 +1,23 @@
+{
+  "world": "empty",
+  "service": "/world/empty/control",
+  "reply": {
+    "response_received": true,
+    "accepted": true
+  },
+  "confirmation": {
+    "verified": true,
+    "first": [
+      39920.332893483,
+      true,
+      10.972,
+      10972
+    ],
+    "last": [
+      39920.538161174,
+      true,
+      10.972,
+      10972
+    ]
+  }
+}

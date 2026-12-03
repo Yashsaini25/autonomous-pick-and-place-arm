@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "event": "fault_latched",
+      "reason": "test-only unconfirmed pause",
+      "wall_monotonic_s": 40098.113677023
+    },
+    {
+      "event": "cancellation_result",
+      "result": {
+        "test_only": true
+      }
+    },
+    {
+      "event": "pause_result",
+      "reply": {
+        "test_injected_unconfirmed": true
+      },
+      "confirmation": {
+        "verified": false,
+        "test_injected": true
+      }
+    },
+    {
+      "event": "shutdown_fallback",
+      "result": {
+        "terminated": true,
+        "members": []
+      }
+    }
+  ],
+  "result": {
+    "verified": false,
+    "shutdown": {
+      "terminated": true,
+      "members": []
+    }
+  }
+}

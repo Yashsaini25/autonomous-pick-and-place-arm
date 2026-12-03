@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "event": "fault_latched",
+      "reason": "test-only unconfirmed pause",
+      "wall_monotonic_s": 40001.711149969
+    },
+    {
+      "event": "cancellation_result",
+      "result": {
+        "test_only": true
+      }
+    },
+    {
+      "event": "pause_result",
+      "reply": {
+        "test_injected_unconfirmed": true
+      },
+      "confirmation": {
+        "verified": false,
+        "test_injected": true
+      }
+    },
+    {
+      "event": "shutdown_fallback",
+      "result": {
+        "terminated": false,
+        "members": [
+          77162,
+          77166,
+          77167,
+          77205,
+          77208
+        ]
+      }
+    }
+  ],
+  "result": {
+    "verified": false,
+    "shutdown": {
+      "terminated": false,
+      "members": [
+        77162,
+        77166,
+        77167,
+        77205,
+        77208
+      ]
+    }
+  }
+}

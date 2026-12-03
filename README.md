@@ -100,3 +100,7 @@ wrench monitoring, checked cancellation and verified simulator pause or shutdown
 followed by staged validation. `--actuator-profile baseline` is the default;
 `scripts/start_sim.sh --robot-model realistic` retains the qualified mass-only model.
 See `experiments/cylinder_sorting/2026-12-03_batch18b/REPORT.md`.
+
+Batch 18B includes isolated pause and shutdown experiments, but its emergency
+helpers are not yet wired into the production runner. The provisional actuator
+startup gate remains closed; see the Batch 18B report for the remaining tests.
