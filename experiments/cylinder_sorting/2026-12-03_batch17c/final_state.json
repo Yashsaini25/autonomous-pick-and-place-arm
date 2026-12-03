@@ -1,0 +1,20 @@
+{
+  "source": "independent scripts/status.sh readback after test",
+  "cylinder_identity": "sorting_cylinder_20261129_020_fdf1e61427624ae0a46aad3c625be3c3",
+  "cylinder_xyz_m": [
+    -0.06178,
+    0.136968,
+    0.049999
+  ],
+  "colour": "green",
+  "fixtures_and_cylinder_gazebo_moveit_difference_mm": 0.0,
+  "saved_start_max_error_rad": 0.000343,
+  "controllers": {
+    "arm_controller": "active",
+    "gripper_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "attached_objects": [],
+  "gripper_open": true,
+  "available_memory_mib": 2658.2
+}

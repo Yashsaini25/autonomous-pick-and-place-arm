@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "instances": {
+    "sorting_cylinder": {
+      "state": "retired",
+      "unresolved_remove": true
+    },
+    "sorting_cylinder_20261129_006_61097aeff07b4392b27bf36b9fe0d395": {
+      "sample": 6,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_007_7a5f101c56e84344bb76e7b6427904ab": {
+      "sample": 7,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_008_35aa2c86a8bd4e6ea56b721d72b043af": {
+      "sample": 8,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_009_0abfdb97470942b6ba547b616e6f0d89": {
+      "sample": 9,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_010_8f56fe6ee29a43f2a825433a7f9bbf77": {
+      "sample": 10,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_011_7d420ed8ec81473ca32cd4e6d53395a6": {
+      "sample": 11,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_012_e2eee32dbdf24352a07c37480b23ad74": {
+      "sample": 12,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_013_774c97fbf09941e78227a913217454b1": {
+      "sample": 13,
+      "state": "retired",
+      "unresolved_remove": true,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_014_e616c8284abc4ba487e66338de1c0d7b": {
+      "sample": 14,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_015_07d4b572e81d4d07aa157a5d55d79339": {
+      "sample": 15,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_016_8816d1d6fb1b4ede91df08ccd25d0b78": {
+      "sample": 16,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_017_658df3e16dee45f5a6ad26b32b5adbb1": {
+      "sample": 17,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_018_e8daffe50d7948c596172edade18a53c": {
+      "sample": 18,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_019_c74cf925992743f8a797d105122a1c48": {
+      "sample": 19,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_8c80ddf2edc8427c815666e6c1eae789": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_345660c15aa2491aa70f80be3eff074c": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_ef1466aaff7c40869e716897701cb800": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_2542cd6d27514433acf3664275cf10a3": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_61778b8bbbe249a1a0eeab02d7a3bb5a": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_73bd21cdbdcf41f784f554b1986ea5c5": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_83cec5cf5e73460aa938b77e15301723": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_13c56365501d4a2eb284e049da25e853": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_bfe69f285ff44bb9a622dc6b7ea5c0ca": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_a0558de2236a4aa19a8eabdbcb915a06": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_ad9c8749748c4506833fe0a95054e68f": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_4a4d997b70bc487b98d276c0ea63deb1": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_c157120144d1427cbea57cc1bbbf61d9": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_0bbf10bbbe1f49a281b5271815e1d2de": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_0533844630054639a2a626e39885b4e1": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_8373e54204fa422eb2a2cc25b0f2c5b7": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_a3205ee55efa4ac3b34f385e3ba66500": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_9d1e868efc3b447c92a72ad968fd1cb1": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_eb404f972feb40fd995b370e485c2371": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_443f65e36c2f479183a46a5838afe568": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_163d9e2b7a9442d382e16c94a8b54427": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_f479d59a90d2443097f0b4f3df022ae7": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_22fd846836234711b559b7a68fae5c71": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_49ad73a75d7a420189b3c4ad387643e1": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_e327a97f77384142a8254ab4522592d9": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_93c72d249d994c3988e1266965729d48": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_dc4ca146e301434c880f67376f657832": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_fb4e1ddf909e4b37b5d5164c051dd21d": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_afe0986b1c6a4fcc938a233f2791d888": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_5538097209e24d5d9a2132708f2c0dda": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_fffd2e83ec0440ae8a813e0b58188d32": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_020_fdf1e61427624ae0a46aad3c625be3c3": {
+      "sample": 20,
+      "state": "active",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    }
+  }
+}

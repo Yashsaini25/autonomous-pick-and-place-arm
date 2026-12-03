@@ -1,0 +1,22 @@
+{
+  "sample": 27,
+  "mode": "improved",
+  "xy": [
+    -0.009817011906758447,
+    0.14512553104829756
+  ],
+  "color": "blue",
+  "forced_first_carry_rejection": true,
+  "memory_before_mib": 2673.78125,
+  "rss_before_mib": 160.16796875,
+  "success": false,
+  "reason": "No valid pickup and carry in 7 distinct candidates: initial carry: injected planning-only test rejection after actual carry validation",
+  "selection": {
+    "mode": "improved",
+    "examined": 7
+  },
+  "forced_original_carry_valid": true,
+  "wall_s": 50.09925772299903,
+  "memory_after_mib": 2650.6328125,
+  "rss_after_mib": 183.95703125
+}

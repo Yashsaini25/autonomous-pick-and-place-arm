@@ -1,0 +1,59 @@
+{
+  "sample": 21,
+  "mode": "improved",
+  "xy": [
+    -0.003835070710475814,
+    0.1509547018407312
+  ],
+  "color": "red",
+  "forced_first_carry_rejection": true,
+  "memory_before_mib": 2402.73046875,
+  "rss_before_mib": 159.59765625,
+  "success": true,
+  "selection": {
+    "mode": "improved",
+    "examined": 7,
+    "fallback": true,
+    "score": [
+      7.450570235353307e-08,
+      0.0006981317007976884,
+      -1.5428383164480415
+    ],
+    "wall_s": 121.00757552800133
+  },
+  "ik": [
+    -0.18740211233469364,
+    0.7323401541368207,
+    0.8056492342664193,
+    0.2844706624202744,
+    0.7006694774911788
+  ],
+  "axis": [
+    0.8749975741160213,
+    0.4841273027738446,
+    0.0
+  ],
+  "yaw_rad": 0.5053655211458663,
+  "carry": true,
+  "phases": {
+    "approach": true,
+    "descent": true,
+    "closure": true,
+    "first_lift": true,
+    "extra_lift": true,
+    "carry": true
+  },
+  "joint_limit_margin_rad": [
+    1.3833978876653064,
+    0.053059845863179245,
+    0.5033507657335806,
+    0.5009293375797256,
+    0.8701305225088212
+  ],
+  "joint2_pickup_cap_margin_rad": 0.0,
+  "clearance_mm": 7.450570235353307e-08,
+  "forced_original_carry_valid": true,
+  "wall_s": 121.59683696299908,
+  "memory_after_mib": 2641.734375,
+  "rss_after_mib": 186.375
+}

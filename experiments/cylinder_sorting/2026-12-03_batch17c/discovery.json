@@ -1,0 +1,26 @@
+{
+  "method": "gz service -l and gz service -is",
+  "provider": "tcp://192.168.64.5:38747",
+  "services": {
+    "/world/empty/scene/info": [
+      "gz.msgs.Empty",
+      "gz.msgs.Scene"
+    ],
+    "/world/empty/scene/graph": [
+      "gz.msgs.Empty",
+      "gz.msgs.StringMsg"
+    ],
+    "/world/empty/state": [
+      "gz.msgs.Empty",
+      "gz.msgs.SerializedStepMap"
+    ]
+  },
+  "other_advertised": [
+    "/world/empty/create",
+    "/world/empty/remove",
+    "/world/empty/create/blocking",
+    "/world/empty/remove/blocking",
+    "/world/empty/state_async"
+  ],
+  "scope": "discovery at inspection time only; absent-entity semantics not established"
+}
