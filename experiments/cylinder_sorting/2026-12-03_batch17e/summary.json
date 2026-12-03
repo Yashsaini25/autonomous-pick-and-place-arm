@@ -1,0 +1,244 @@
+{
+  "sequence": [
+    8,
+    14,
+    16,
+    13,
+    19
+  ],
+  "attempted": 5,
+  "complete": 4,
+  "physical_success": 5,
+  "automatic_recoveries": 1,
+  "results": [
+    {
+      "trial": 1,
+      "sample": 8,
+      "color": "blue",
+      "identity": "sorting_cylinder_20261129_008_f6949dc218024580a3416702eea37f3c",
+      "physical": "SUCCESS",
+      "outcome": "ABORTED",
+      "reason": "Spawn or MoveIt add was unconfirmed despite readback; hold until outstanding request is reconciled",
+      "recovery": null,
+      "reset_complete": false,
+      "hold_duration_s": 76.61651530900053,
+      "release_error_mm": 0.007765218538172331,
+      "planning_wall_s": {
+        "pickup_and_release": 55.77446913600215,
+        "measured_carry": 8.938491240998701
+      },
+      "wall_time_s": 277.42440030799844,
+      "before_cleanup": {
+        "rss_mib": 183.16015625,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 121087,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 1,
+          "PlanNode": 1,
+          "PoseTrace": 0
+        },
+        "children": []
+      },
+      "after_cleanup": {
+        "rss_mib": 225.171875,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 189312,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 2,
+          "PlanNode": 1,
+          "PoseTrace": 1
+        },
+        "children": []
+      },
+      "memory_after_mib": 2537.20703125
+    },
+    {
+      "trial": 2,
+      "sample": 14,
+      "color": "green",
+      "identity": "sorting_cylinder_20261129_014_b82de2920ac249fea9aedb9794af34ad",
+      "physical": "SUCCESS",
+      "outcome": "SUCCESS",
+      "reason": null,
+      "recovery": null,
+      "reset_complete": true,
+      "hold_duration_s": 108.85956159200214,
+      "release_error_mm": 0.01984256505921714,
+      "planning_wall_s": {
+        "pickup_and_release": 79.68243635700128,
+        "measured_carry": 29.193420637999225,
+        "scene_reset": 15.786415804999706
+      },
+      "wall_time_s": 310.60820855100246,
+      "before_cleanup": {
+        "rss_mib": 182.4765625,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 121103,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 1,
+          "PlanNode": 1,
+          "PoseTrace": 0
+        },
+        "children": []
+      },
+      "after_cleanup": {
+        "rss_mib": 223.18359375,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 179337,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 2,
+          "PlanNode": 1,
+          "PoseTrace": 1
+        },
+        "children": []
+      },
+      "memory_after_mib": 2515.9609375
+    },
+    {
+      "trial": 3,
+      "sample": 16,
+      "color": "red",
+      "identity": "sorting_cylinder_20261129_016_38a9102a7f53428796bef20609f65c65",
+      "physical": "SUCCESS",
+      "outcome": "SUCCESS",
+      "reason": null,
+      "recovery": null,
+      "reset_complete": true,
+      "hold_duration_s": 113.68635465399711,
+      "release_error_mm": 0.007966172230179454,
+      "planning_wall_s": {
+        "pickup_and_release": 71.01915402000304,
+        "measured_carry": 28.870798766001826,
+        "scene_reset": 16.797771094999916
+      },
+      "wall_time_s": 309.7308848870016,
+      "before_cleanup": {
+        "rss_mib": 179.765625,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 121180,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 1,
+          "PlanNode": 1,
+          "PoseTrace": 0
+        },
+        "children": []
+      },
+      "after_cleanup": {
+        "rss_mib": 222.3359375,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 178123,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 2,
+          "PlanNode": 1,
+          "PoseTrace": 1
+        },
+        "children": []
+      },
+      "memory_after_mib": 2512.09765625
+    },
+    {
+      "trial": 4,
+      "sample": 13,
+      "color": "blue",
+      "identity": "sorting_cylinder_20261129_013_85c5db6fd7da4fee9a2e04d6a21c1297",
+      "physical": "SUCCESS",
+      "outcome": "SUCCESS",
+      "reason": null,
+      "recovery": null,
+      "reset_complete": true,
+      "hold_duration_s": 81.37678425000195,
+      "release_error_mm": 0.007710907861240336,
+      "planning_wall_s": {
+        "pickup_and_release": 88.17765347399836,
+        "measured_carry": 9.95892099699995,
+        "scene_reset": 2.2103324370036717
+      },
+      "wall_time_s": 287.64313901399873,
+      "before_cleanup": {
+        "rss_mib": 181.7890625,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 121100,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 1,
+          "PlanNode": 1,
+          "PoseTrace": 0
+        },
+        "children": []
+      },
+      "after_cleanup": {
+        "rss_mib": 221.03125,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 182270,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 2,
+          "PlanNode": 1,
+          "PoseTrace": 1
+        },
+        "children": []
+      },
+      "memory_after_mib": 2519.0625
+    },
+    {
+      "trial": 5,
+      "sample": 19,
+      "color": "red",
+      "identity": "sorting_cylinder_20261129_019_27ec389ff35d400797825222f8075c59",
+      "physical": "SUCCESS",
+      "outcome": "SUCCESS",
+      "reason": null,
+      "recovery": null,
+      "reset_complete": true,
+      "hold_duration_s": 120.99787100100366,
+      "release_error_mm": 0.004788155718782273,
+      "planning_wall_s": {
+        "pickup_and_release": 70.55035384700022,
+        "measured_carry": 18.549343050995958,
+        "scene_reset": 5.155002298000909
+      },
+      "wall_time_s": 307.4475345280007,
+      "before_cleanup": {
+        "rss_mib": 182.3203125,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 121108,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 1,
+          "PlanNode": 1,
+          "PoseTrace": 0
+        },
+        "children": []
+      },
+      "after_cleanup": {
+        "rss_mib": 223.80078125,
+        "threads": 2,
+        "fds": 49,
+        "tracked_objects": 181589,
+        "important_objects": {
+          "OneCycle": 0,
+          "FeedbackMonitor": 2,
+          "PlanNode": 1,
+          "PoseTrace": 1
+        },
+        "children": []
+      },
+      "memory_after_mib": 2517.76171875
+    }
+  ]
+}

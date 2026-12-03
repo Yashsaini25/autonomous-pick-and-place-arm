@@ -104,7 +104,9 @@ class Preview:
         self.live = self.verify_live()
         self.seed, self.jaw = P.load_pick_inputs()
         self.initial = P.state_at(self.live.robot_state, c.reset.INITIAL, self.jaw(1.))
-        self.model, self.kin = c.held.load_models(node.call, self.initial)
+        if not hasattr(node, '_pickup_model_cache'):
+            node._pickup_model_cache = {}
+        self.model, self.kin = c.held.load_models(node.call, self.initial, model_cache=node._pickup_model_cache)
         self.geometry = c.Geometry(self.kin, self.initial, self.seed, self.jaw)
         xyz, size, yaw = layout.table_box(layout.load())
         self.table = c.shape(c.TABLE, xyz, c.SolidPrimitive.BOX, size, yaw)

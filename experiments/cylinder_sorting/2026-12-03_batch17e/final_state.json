@@ -1,0 +1,15 @@
+{
+  "readback": "independent scripts/status.sh after pilot",
+  "controllers": {
+    "arm_controller": "active",
+    "gripper_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "saved_start_max_error_rad": 0.000272,
+  "gripper_open": true,
+  "attached_objects": [],
+  "cylinder_objects": [],
+  "fixtures_consistent": true,
+  "gazebo_moveit_position_difference_mm": 0.0,
+  "available_memory_mib": 2631.2
+}

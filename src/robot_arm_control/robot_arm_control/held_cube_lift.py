@@ -1,6 +1,7 @@
 """Plan the extra lift against a local scene with the measured cube attached."""
 
 from copy import deepcopy
+import hashlib
 import math
 from pathlib import Path
 import threading
@@ -90,19 +91,29 @@ def read_tool_pose(call, state):
     return response.pose_stamped[0].pose
 
 
-def load_models(call, state):
-    """Load the local collision model after checking it against MoveIt."""
+def load_models(call, state, model_cache=None):
+    """Check the active model; reuse only its immutable collision model if supplied.
+
+    Kinematics is rebuilt from the fresh state on every call.  Rechecking the
+    descriptions before reuse prevents silently planning with a stale model.
+    """
     urdf = SRC / 'six_dof_robot_description/urdf/robot_fourbar_moveit.urdf'
     srdf = SRC / 'six_dof_robot_moveit_config/config/Robotic Arm Assembly.srdf'
     request = GetParameters.Request()
     request.names = ['robot_description', 'robot_description_semantic']
     params = call(GetParameters, '/move_group/get_parameters', request)
+    descriptions=[]
     for param, file in zip(params.values, (urdf, srdf), strict=True):
-        if ET.canonicalize(param.string_value, strip_text=True) != ET.canonicalize(
-                from_file=file, strip_text=True):
+        active=ET.canonicalize(param.string_value, strip_text=True)
+        if active != ET.canonicalize(from_file=file, strip_text=True):
             raise RuntimeError(f'Active MoveIt model differs from {file.name}')
-    return (RobotModel(str(urdf), str(srdf)),
-            Kinematics(ET.fromstring(params.values[0].string_value), state))
+        descriptions.append(active)
+    fingerprint=hashlib.sha256('\0'.join(descriptions).encode()).hexdigest()
+    robot_model=model_cache.get('model') if model_cache is not None and model_cache.get('fingerprint')==fingerprint else None
+    if robot_model is None:
+        robot_model=RobotModel(str(urdf), str(srdf))
+        if model_cache is not None:model_cache.update(model=robot_model,fingerprint=fingerprint)
+    return robot_model, Kinematics(ET.fromstring(params.values[0].string_value), state)
 
 
 def cube_clearance(cube_transform, support_pose):

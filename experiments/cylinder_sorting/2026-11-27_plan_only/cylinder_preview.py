@@ -467,7 +467,7 @@ def task_pick(node, scene, model, geometry, target, grasp):
                     minimum_initial_table_gap_mm=minimum['initial 5 mm lift'],
                     minimum_extra_table_gap_mm=minimum['extra 20 mm lift'])
     except (Rejected, RuntimeError, ValueError) as error:
-        if isinstance(error, InfrastructureError) or str(error).startswith(('Available memory', 'Action ', 'Unexpected executed')):
+        if isinstance(error, InfrastructureError) or str(error).startswith(('Available memory', 'Runner RSS', 'Memory monitoring', 'Action ', 'Unexpected executed')):
             raise
         raise Rejected(f'{stage}: {error}') from error
 

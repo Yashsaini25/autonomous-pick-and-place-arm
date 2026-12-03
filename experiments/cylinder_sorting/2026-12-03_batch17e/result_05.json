@@ -1,0 +1,46 @@
+{
+  "trial": 5,
+  "sample": 19,
+  "color": "red",
+  "identity": "sorting_cylinder_20261129_019_27ec389ff35d400797825222f8075c59",
+  "physical": "SUCCESS",
+  "outcome": "SUCCESS",
+  "reason": null,
+  "recovery": null,
+  "reset_complete": true,
+  "hold_duration_s": 120.99787100100366,
+  "release_error_mm": 0.004788155718782273,
+  "planning_wall_s": {
+    "pickup_and_release": 70.55035384700022,
+    "measured_carry": 18.549343050995958,
+    "scene_reset": 5.155002298000909
+  },
+  "wall_time_s": 307.4475345280007,
+  "before_cleanup": {
+    "rss_mib": 182.3203125,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 121108,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 1,
+      "PlanNode": 1,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "after_cleanup": {
+    "rss_mib": 223.80078125,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 181589,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 2,
+      "PlanNode": 1,
+      "PoseTrace": 1
+    },
+    "children": []
+  },
+  "memory_after_mib": 2517.76171875
+}

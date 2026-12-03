@@ -1,0 +1,45 @@
+{
+  "trial": 1,
+  "sample": 8,
+  "color": "blue",
+  "identity": "sorting_cylinder_20261129_008_f6949dc218024580a3416702eea37f3c",
+  "physical": "SUCCESS",
+  "outcome": "ABORTED",
+  "reason": "Spawn or MoveIt add was unconfirmed despite readback; hold until outstanding request is reconciled",
+  "recovery": null,
+  "reset_complete": false,
+  "hold_duration_s": 76.61651530900053,
+  "release_error_mm": 0.007765218538172331,
+  "planning_wall_s": {
+    "pickup_and_release": 55.77446913600215,
+    "measured_carry": 8.938491240998701
+  },
+  "wall_time_s": 277.42440030799844,
+  "before_cleanup": {
+    "rss_mib": 183.16015625,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 121087,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 1,
+      "PlanNode": 1,
+      "PoseTrace": 0
+    },
+    "children": []
+  },
+  "after_cleanup": {
+    "rss_mib": 225.171875,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 189312,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 2,
+      "PlanNode": 1,
+      "PoseTrace": 1
+    },
+    "children": []
+  },
+  "memory_after_mib": 2537.20703125
+}
