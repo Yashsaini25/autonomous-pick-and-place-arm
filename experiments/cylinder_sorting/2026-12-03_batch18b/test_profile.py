@@ -11,9 +11,12 @@ for name in ('robot_fourbar_moveit.urdf','robot_fourbar_moveit_gazebo.urdf'):
   a=original.find("joint[@name='%s']/limit"%joint); b=updated.find("joint[@name='%s']/limit"%joint)
   assert float(b.get('effort'))==value
   b.set('effort',a.get('effort'))
+  hw=updated.find("ros2_control/joint[@name='%s']"%joint)
+  if hw is not None:
+   effort_state=hw.find("state_interface[@name='effort']"); assert effort_state is not None; hw.remove(effort_state)
  assert ET.tostring(original)==ET.tostring(updated), name
  assert apply(source,'baseline')==source
-print('both model variants change only requested effort tags: PASS')
+print('effort limits and arm effort state interfaces only: PASS')
 from unittest.mock import patch
 from types import SimpleNamespace as S
 import tempfile

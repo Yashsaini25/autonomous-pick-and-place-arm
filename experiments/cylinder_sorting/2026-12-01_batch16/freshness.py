@@ -74,7 +74,12 @@ class FeedbackMonitor:
         with self.lock:
             old=self.data.get('arm_stamp')
             self.data.update(arm_stamp=now,command_velocity=list(msg.reference.velocities),
-                             measured_velocity=list(msg.feedback.velocities))
+                             measured_velocity=list(msg.feedback.velocities),
+                             arm_names=list(msg.joint_names),
+                             command_position=list(msg.reference.positions),
+                             measured_position=list(msg.feedback.positions),
+                             tracking_error=list(msg.error.positions),
+                             arm_sim_stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9)
         if old is not None and now-old>MAX_AGE:
             self.record({'event':'arm_callback_gap','age_s':now-old,'phase':self.phase(),
                          'cpu_run_queue':run_queue()})
@@ -95,7 +100,11 @@ class FeedbackMonitor:
         names=[f'joint_{i}' for i in range(1,6)]
         velocity=dict(zip(msg.name,msg.velocity))
         values=[velocity[n] for n in names] if all(n in velocity for n in names) else []
-        with self.lock:self.data.update(joint_stamp=time.monotonic(),joint_velocity=values)
+        effort=dict(zip(msg.name,msg.effort))
+        wrench=[effort[n] for n in names] if all(n in effort and math.isfinite(effort[n]) for n in names) else []
+        with self.lock:self.data.update(joint_stamp=time.monotonic(),joint_velocity=values,
+                                       joint_wrench=wrench,
+                                       joint_sim_stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9)
 
     def snapshot(self):
         with self.lock:return dict(self.data)

@@ -1,0 +1,89 @@
+[INFO] [launch]: All log files can be found below /tmp/ros_batch18b/2026-12-03-17-59-40-341894-yash-QEMU-Virtual-Machine-75850
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [75858]
+[INFO] [robot_state_publisher-2]: process started with pid [75859]
+[INFO] [parameter_bridge-3]: process started with pid [75860]
+[robot_state_publisher-2] [INFO] [1796300980.718686697] [robot_state_publisher]: Robot initialized
+[parameter_bridge-3] [INFO] [1796300980.784017001] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [create-4]: process started with pid [75972]
+[gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[gazebo-1] libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+[create-4] [INFO] [1796300984.259117835] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 75972]
+[gazebo-1] [INFO] [1796300984.404257485] [gz_ros_control]: [gz_ros2_control] Fixed joint ['fixed'] (Entity='14') is skipped.
+[gazebo-1] [INFO] [1796300984.406107580] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1796300984.427896335] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1796300984.428539660] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1796300984.438263081] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1796300984.438324084] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1796300984.584563166] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1796300984.584639128] [controller_manager]: Enforcing command limits is enabled...
+[gazebo-1] [INFO] [1796300984.586301256] [gz_ros_control]: Using JointLimiter for joint 'test_joint' in hardware 'GazeboSimSystem' : '  has position limits: true [-1.5, 1.5]
+[gazebo-1]   has velocity limits: true [0.5]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [2]
+[gazebo-1]   angle wraparound: false'
+[gazebo-1] [INFO] [1796300984.586327674] [gz_ros_control]: Creating JointSaturationLimiter for joint 'test_joint' in hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.589183822] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1796300984.590197583] [gz_ros_control]: Loading joint: test_joint
+[gazebo-1] [INFO] [1796300984.590212250] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1796300984.590219167] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1796300984.590224584] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1796300984.590227709] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1796300984.590230418] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1796300984.590232710] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1796300984.590392885] [gz_ros_control]: Initialize hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.595014624] [gz_ros_control]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.595184341] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-1] [INFO] [1796300984.595208968] [resource_manager]: 'configure' hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.595214926] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1796300984.595219302] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.595229260] [resource_manager]: 'activate' hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1796300984.595251137] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-1] [WARN] [1796300984.595390185] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1796300984.595401644] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [WARN] [1796300986.444323835] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[INFO] [spawner-5]: process started with pid [76060]
+[spawner-5] [INFO] [1796300989.129711310] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [INFO] [1796300989.389834671] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1796300989.389886757] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796300989.396244836] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: '--ros-args --param use_sim_time:=true'
+[spawner-5] [INFO] [1796300989.426631078] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1796300989.428741938] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796300989.429042120] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[gazebo-1] [INFO] [1796300989.459087261] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [INFO] [1796300989.461027320] [controller_manager]: Requested controller switch from non-realtime loop
+[gazebo-1] [INFO] [1796300989.462128044] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1796300989.477674392] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-5]: process has finished cleanly [pid 76060]
+[INFO] [spawner-6]: process started with pid [76086]
+[spawner-6] [INFO] [1796300991.241088649] [spawner_test_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [INFO] [1796300994.519846595] [spawner_test_controller]: Setting controller param "params_file" to "['/home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-03_batch18b/controllers.yaml']" for test_controller
+[gazebo-1] [INFO] [1796300994.525578351] [controller_manager]: Loading controller : 'test_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-1] [INFO] [1796300994.525691982] [controller_manager]: Loading controller 'test_controller'
+[gazebo-1] [INFO] [1796300994.549789981] [controller_manager]: Controller 'test_controller' node arguments: '--ros-args --params-file /home/yash/autonomous_pick_place_ws/experiments/cylinder_sorting/2026-12-03_batch18b/controllers.yaml --param use_sim_time:=true'
+[spawner-6] [INFO] [1796300994.579335138] [spawner_test_controller]: Loaded test_controller
+[gazebo-1] [INFO] [1796300994.582550013] [controller_manager]: Configuring controller: 'test_controller'
+[gazebo-1] [INFO] [1796300994.582755899] [test_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1796300994.583130043] [test_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1796300994.583236007] [test_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1796300994.617460323] [test_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-1] [INFO] [1796300994.627421506] [test_controller]: Setting initial scaling factor to 1.000000
+[gazebo-1] [INFO] [1796300994.627455341] [test_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-1] [INFO] [1796300994.718202129] [controller_manager]: Activating controllers: [ test_controller ]
+[gazebo-1] [INFO] [1796300994.736224313] [controller_manager]: Requested controller switch from non-realtime loop
+[gazebo-1] [INFO] [1796300994.736556247] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1796300994.745648510] [spawner_test_controller]: Configured and activated test_controller
+[INFO] [spawner-6]: process has finished cleanly [pid 76086]
+[parameter_bridge-3] [INFO] [1796301004.245124262] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1796301004.245546492] [rclcpp]: signal_handler(signum=2)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 75860]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 75859]
+[gazebo-1] [INFO] [1796301004.743881745] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1796301004.744220096] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1796301004.746202991] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1796301004.746227117] [controller_manager.pal_statistics]: publish_async_failures_ 3
+[INFO] [gazebo-1]: process has finished cleanly [pid 75858]

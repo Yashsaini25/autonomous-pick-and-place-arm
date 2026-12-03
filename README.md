@@ -95,7 +95,8 @@ See `docs/FILE_SELECTION.md` for what was copied and what was left behind.
 
 The experimental arm-effort profile is selectable for inspection with
 `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional --dry-run`.
-Actual startup with this profile is currently gated pending production saturation
-monitoring and staged validation. `--actuator-profile baseline` is the default;
+Actual startup with this profile is currently gated pending integration of independent
+wrench monitoring, checked cancellation and verified simulator pause or shutdown,
+followed by staged validation. `--actuator-profile baseline` is the default;
 `scripts/start_sim.sh --robot-model realistic` retains the qualified mass-only model.
 See `experiments/cylinder_sorting/2026-12-03_batch18b/REPORT.md`.

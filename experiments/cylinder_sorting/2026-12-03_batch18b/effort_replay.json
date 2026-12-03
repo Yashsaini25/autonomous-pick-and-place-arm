@@ -1,0 +1,20 @@
+{
+  "hanging_low": {
+    "stop_samples": {
+      "arm tracking error exceeds 0.02 rad": 550
+    },
+    "first_sim_seconds": {
+      "arm tracking error exceeds 0.02 rad": 12.045
+    },
+    "feedback_samples": 607
+  },
+  "hanging_high": {
+    "stop_samples": {
+      "arm tracking error exceeds 0.02 rad": 255
+    },
+    "first_sim_seconds": {
+      "arm tracking error exceeds 0.02 rad": 12.032
+    },
+    "feedback_samples": 605
+  }
+}

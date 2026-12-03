@@ -14,7 +14,7 @@ class Probe(Node):
   self.create_subscription(JointTrajectoryControllerState,'/test_controller/controller_state',self.reference,50)
   self.pub=self.create_publisher(JointTrajectory,'/test_controller/joint_trajectory',10)
  def reference(self,m):
-  self.ref={'position':list(m.reference.positions),'velocity':list(m.reference.velocities),'effort':list(m.reference.effort)}
+  self.ref={'position':list(m.reference.positions),'velocity':list(m.reference.velocities),'effort':list(m.reference.effort),'feedback_position':list(m.feedback.positions),'feedback_velocity':list(m.feedback.velocities),'error_position':list(m.error.positions),'sim_sec':m.header.stamp.sec+m.header.stamp.nanosec*1e-9}
  def state(self,m):
   if 'test_joint' not in m.name:return
   i=m.name.index('test_joint'); self.rows.append({'wall':time.time(),'sim_sec':m.header.stamp.sec+m.header.stamp.nanosec*1e-9,'position':m.position[i],'velocity':m.velocity[i] if len(m.velocity)>i else None,'reaction_effort_state':m.effort[i] if len(m.effort)>i else None,'reference':self.ref})

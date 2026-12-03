@@ -17,4 +17,7 @@ def apply(xml, mode=None):
         if joint is None:
             raise ValueError('Missing arm joint limit: ' + name)
         joint.set('effort', str(effort))
+        interface = root.find("ros2_control/joint[@name='%s']" % name)
+        if interface is not None and interface.find("state_interface[@name='effort']") is None:
+            ET.SubElement(interface, 'state_interface', {'name': 'effort'})
     return ET.tostring(root, encoding='unicode')
