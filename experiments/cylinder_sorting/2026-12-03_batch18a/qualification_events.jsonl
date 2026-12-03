@@ -1,0 +1,6 @@
+{"wall_unix_s": 1796298986.3074284, "event": "empty_goal_check", "controller": "gripper_controller", "return_code": 0}
+{"wall_unix_s": 1796298986.8719015, "event": "independent_readback", "elapsed_s": 0.16398006900271866, "matched": true, "readback": ["ground_plane", "robotic_arm", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_014_187d032ec9b9492aa90651fdc98f8dce", "sorting_pick_table"]}
+{"wall_unix_s": 1796298986.8870986, "event": "independent_readback", "elapsed_s": 0.00951911599986488, "matched": true, "readback": ["ground_plane", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_014_187d032ec9b9492aa90651fdc98f8dce", "sorting_pick_table"]}
+{"wall_unix_s": 1796298986.8899672, "event": "preflight", "identity": "sorting_cylinder_20261129_014_187d032ec9b9492aa90651fdc98f8dce", "goal_status": {"arm_controller": [4], "gripper_controller": []}, "saved_start_error_rad": 0.0003912574445819114, "system": {"available_kib": 2607528, "swap_used_kib": 281656}}
+{"wall_unix_s": 1796298988.319686, "event": "independent_readback", "elapsed_s": 1.4193928800013964, "matched": true, "readback": true}
+{"wall_unix_s": 1796298988.3454592, "event": "independent_readback", "elapsed_s": 0.016460451995953918, "matched": true, "readback": true}

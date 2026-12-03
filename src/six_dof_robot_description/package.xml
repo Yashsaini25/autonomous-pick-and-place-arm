@@ -15,6 +15,7 @@
   <exec_depend>rviz2</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_arm_control</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

@@ -8,8 +8,8 @@ pick-and-place pipeline is not yet implemented here.
 ## Packages
 
 - `six_dof_robot_description`: meshes, controller settings, RViz/Gazebo launch files.
-  `urdf/robot_2.urdf` is used by display and Gazebo; `urdf/robot_2_moveit.urdf`
-  is used by the MoveIt xacro. Both are required current variants.
+  The cylinder workflow uses `urdf/robot_fourbar_moveit_gazebo.urdf` for
+  Gazebo and `urdf/robot_fourbar_moveit.urdf` for MoveIt.
 - `six_dof_robot_moveit_config`: planning, SRDF, and ros2_control configuration.
 - `robot_arm_control`: interactive joint trajectory action client.
 
@@ -47,6 +47,18 @@ status and use the separately checked `./scripts/go_home.sh --execute` only
 when that simulated motion is authorized. Startup refuses duplicate simulator
 processes. It warns below 1.5 GiB available memory and stops below 1 GiB.
 
+The default robot mass model is the preserved baseline. To select the
+provisional, separately generated mass-and-inertia model in Gazebo and MoveIt:
+
+```bash
+./scripts/start_sim.sh --robot-model realistic
+```
+
+Use `--robot-model baseline` explicitly to select the baseline, or add
+`--no-scene` to defer scene restoration. The realistic estimates and their
+unverified mechanical assumptions are documented in the Batch 18A report;
+they are not verified physical actuator limits.
+
 Visualization:
 
 ```bash
@@ -77,7 +89,6 @@ ros2 run robot_arm_control arm_controller
 Track this README, `.gitignore`, `docs/`, and all three packages in `src/`,
 including STL meshes, URDFs, configuration, launch files, and package manifests.
 Generated `build/`, `install/`, `log/`, caches, and backup files are ignored.
-This copy has no inherited Git repository or submodules. Initialize a new
-repository from this workspace root when ready; nothing has been pushed.
+The repository excludes generated build artifacts and local experiment backups.
 
 See `docs/FILE_SELECTION.md` for what was copied and what was left behind.

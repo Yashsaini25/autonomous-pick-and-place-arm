@@ -3,6 +3,8 @@
 from copy import deepcopy
 import hashlib
 import math
+import os
+import tempfile
 from pathlib import Path
 import threading
 from xml.etree import ElementTree as ET
@@ -102,16 +104,33 @@ def load_models(call, state, model_cache=None):
     request = GetParameters.Request()
     request.names = ['robot_description', 'robot_description_semantic']
     params = call(GetParameters, '/move_group/get_parameters', request)
-    descriptions=[]
-    for param, file in zip(params.values, (urdf, srdf), strict=True):
+    from robot_arm_control.mass_profile import apply as apply_mass_profile
+    descriptions=[];robot_xml=urdf.read_text()
+    for index,(param, file) in enumerate(zip(params.values, (urdf, srdf), strict=True)):
         active=ET.canonicalize(param.string_value, strip_text=True)
-        if active != ET.canonicalize(from_file=file, strip_text=True):
+        if index==0:
+            baseline=ET.canonicalize(robot_xml,strip_text=True)
+            accepted=[baseline]
+            if active != baseline:accepted.append(ET.canonicalize(apply_mass_profile(robot_xml,'realistic'),strip_text=True))
+        else:accepted=[ET.canonicalize(from_file=file,strip_text=True)]
+        if active not in accepted:
             raise RuntimeError(f'Active MoveIt model differs from {file.name}')
         descriptions.append(active)
     fingerprint=hashlib.sha256('\0'.join(descriptions).encode()).hexdigest()
     robot_model=model_cache.get('model') if model_cache is not None and model_cache.get('fingerprint')==fingerprint else None
     if robot_model is None:
-        robot_model=RobotModel(str(urdf), str(srdf))
+        model_path=urdf
+        if descriptions[0] != ET.canonicalize(robot_xml,strip_text=True):
+            # MoveIt RobotModel requires a file; use a private, content-addressed
+            # generated variant rather than maintaining a second source URDF.
+            model_path=Path(tempfile.gettempdir())/f'robot_mass_{fingerprint}.urdf'
+            generated=apply_mass_profile(robot_xml,'realistic')
+            if model_path.exists():
+                if model_path.read_text()!=generated:raise RuntimeError('Generated robot model cache does not match its fingerprint')
+            else:
+                fd=os.open(model_path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+                with os.fdopen(fd,'w') as stream:stream.write(generated)
+        robot_model=RobotModel(str(model_path), str(srdf))
         if model_cache is not None:model_cache.update(model=robot_model,fingerprint=fingerprint)
     return robot_model, Kinematics(ET.fromstring(params.values[0].string_value), state)
 

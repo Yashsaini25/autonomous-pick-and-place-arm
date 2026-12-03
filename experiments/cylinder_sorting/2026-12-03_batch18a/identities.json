@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "instances": {
+    "sorting_cylinder": {
+      "state": "retired",
+      "unresolved_remove": true
+    },
+    "sorting_cylinder_20261129_020_fdf1e61427624ae0a46aad3c625be3c3": {
+      "sample": 20,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_008_f6949dc218024580a3416702eea37f3c": {
+      "sample": 8,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_014_7d30fff69a9e413aa0f0366a00b15b20": {
+      "sample": 14,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_014_b82de2920ac249fea9aedb9794af34ad": {
+      "sample": 14,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_016_38a9102a7f53428796bef20609f65c65": {
+      "sample": 16,
+      "state": "retired",
+      "unresolved_remove": true,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_013_85c5db6fd7da4fee9a2e04d6a21c1297": {
+      "sample": 13,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_019_27ec389ff35d400797825222f8075c59": {
+      "sample": 19,
+      "state": "retired",
+      "unresolved_remove": false,
+      "unresolved_spawn": false
+    },
+    "sorting_cylinder_20261129_014_187d032ec9b9492aa90651fdc98f8dce": {
+      "sample": 14,
+      "state": "retired",
+      "unresolved_remove": true,
+      "unresolved_spawn": false
+    }
+  }
+}

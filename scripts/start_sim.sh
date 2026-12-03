@@ -4,6 +4,7 @@ set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
 
 scene=cylinder
+robot_model=baseline
 headless=1
 skip_scene=0
 dry=0
@@ -17,20 +18,27 @@ while (( $# )); do
             (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
             scene=$2
             shift ;;
+        --robot-model)
+            (( $# >= 2 )) || fail "Give --robot-model baseline or realistic."
+            robot_model=$2
+            shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
     shift
 done
 [[ $scene == cube || $scene == cylinder ]] || fail "Unknown scene '$scene'. Choose cube or cylinder."
+[[ $robot_model == baseline || $robot_model == realistic ]] || fail "Unknown robot model '$robot_model'."
+export ROBOT_MASS_PROFILE="$robot_model"
 log_begin start-sim
 
 if (( dry )); then
     printf '%s\n' "Would source $ROS_SETUP and $ROOT/install/local_setup.bash." \
         'Would refuse duplicate Gazebo, MoveIt or controller processes.' \
         'Would start the server with: gz sim -s -r empty.sdf'
+    printf 'Would use robot mass profile: %s\n' "$robot_model"
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
     printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers." \
         'Would run: ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false'

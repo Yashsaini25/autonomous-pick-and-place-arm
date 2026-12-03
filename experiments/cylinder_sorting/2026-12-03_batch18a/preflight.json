@@ -1,0 +1,17 @@
+{
+  "event": "preflight",
+  "identity": null,
+  "goal_status": {
+    "arm_controller": [
+      4
+    ],
+    "gripper_controller": [
+      4
+    ]
+  },
+  "saved_start_error_rad": 0.000271873235329137,
+  "system": {
+    "available_kib": 2608092,
+    "swap_used_kib": 281696
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sample": 14,
+  "identity": "sorting_cylinder_20261129_014_187d032ec9b9492aa90651fdc98f8dce",
+  "outcome": "SUCCESS",
+  "physical": "SUCCESS",
+  "reason": null,
+  "duration_s": 350.2535080739981,
+  "release_error_mm": 0.022886832364215785,
+  "hold_duration_s": 115.80647798300197,
+  "planning_wall_s": {
+    "pickup_and_release": 88.71846351500426,
+    "measured_carry": 34.49278675799724,
+    "scene_reset": 18.766221402001975
+  },
+  "first_lift_mm": 4.999877131038277,
+  "total_lift_mm": 24.983746651677436,
+  "drop": {
+    "bin": "sorting_bin_green",
+    "offset_mm": [
+      0.0,
+      0.0
+    ],
+    "final_xyz_m": [
+      0.1372103571665887,
+      0.03661458766140363,
+      0.03599999991651471
+    ],
+    "final_quaternion_xyzw": [
+      3.5458050691000495e-07,
+      -4.3233978545072373e-08,
+      -0.48457620615260283,
+      0.8747490499741183
+    ],
+    "settled": true,
+    "contained": true,
+    "nearest_sampled_wall_gap_mm": 17.182399039815348,
+    "wall_bounce": "no wall approach in pose samples",
+    "sample_count": 524,
+    "simulated_duration_s": 8.312000000000012,
+    "maximum_sample_interval_s": 0.018000000000029104
+  },
+  "reset_complete": true,
+  "boundary": {
+    "rss_mib": 223.5703125,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 178058,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 1,
+      "PlanNode": 1,
+      "PoseTrace": 1
+    },
+    "children": []
+  }
+}

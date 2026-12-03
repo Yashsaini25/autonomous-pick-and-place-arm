@@ -1,0 +1,62 @@
+{
+  "description": "Provisional planning and simulation estimates, not measured assembled-arm properties",
+  "cad_density_kg_m3_assumed": 7300,
+  "pla_density_kg_m3_assumed": 1240,
+  "effective_solid_fraction_assumed": 0.45,
+  "measured_printed_mass_kg": {
+    "base_link": 0.08,
+    "link_1": 0.03
+  },
+  "nominal_gripper_servo_kg": 0.0134,
+  "joint_servos": {
+    "joint_1": {
+      "mass_kg": 0.055,
+      "box_m": [
+        0.04,
+        0.02,
+        0.04
+      ]
+    },
+    "joint_2": {
+      "mass_kg": 0.055,
+      "box_m": [
+        0.04,
+        0.02,
+        0.04
+      ]
+    },
+    "joint_3": {
+      "mass_kg": 0.055,
+      "box_m": [
+        0.04,
+        0.02,
+        0.04
+      ]
+    },
+    "joint_4": {
+      "mass_kg": 0.0134,
+      "box_m": [
+        0.023,
+        0.012,
+        0.025
+      ]
+    },
+    "joint_5": {
+      "mass_kg": 0.0134,
+      "box_m": [
+        0.023,
+        0.012,
+        0.025
+      ]
+    }
+  },
+  "ancillary_mass_kg": {
+    "base_link": 0.005,
+    "link_1": 0.004,
+    "link_2": 0.004,
+    "link_3": 0.004,
+    "link_4": 0.004,
+    "link_5": 0.004
+  },
+  "placement_assumption": "User confirmed joint 1\u20135 servo bodies on parent links base_link through link_4, and gripper servo on link_5. Servo centers are approximated at joint origins in parent frames and box orientations aligned with those frames; exact centers/orientations are unverified. The existing gripper_servo_fixed link represents the single gripper servo. Ancillary hardware is a nominal lump at printed-part COM."
+}

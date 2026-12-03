@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as tmp:
  def call(*args):return SimpleNamespace(values=[SimpleNamespace(string_value=u.read_text()),SimpleNamespace(string_value=s.read_text())])
  cache={};made=[]
  def model(*args):v=object();made.append(v);return v
- with patch.object(h,'SRC',root),patch.object(h,'RobotModel',side_effect=model),patch.object(h,'Kinematics',side_effect=lambda doc,state:(doc.get('name'),state)):
+ with patch.object(h,'SRC',root),patch.object(h,'RobotModel',side_effect=model),patch.object(h,'Kinematics',side_effect=lambda doc,state:(doc.get('name'),state)),patch('robot_arm_control.mass_profile.apply',side_effect=lambda xml,mode:xml):
   a,ka=h.load_models(call,'first',model_cache=cache);b,kb=h.load_models(call,'second',model_cache=cache)
   assert a is b and ka[1]=='first' and kb[1]=='second' and len(made)==1
   u.write_text('<robot name="two"/>');c,kc=h.load_models(call,'third',model_cache=cache)
