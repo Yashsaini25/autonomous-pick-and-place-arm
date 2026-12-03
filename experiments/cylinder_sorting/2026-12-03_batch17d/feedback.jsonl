@@ -1,0 +1,1 @@
+{"event": "arm_callback_gap", "age_s": 4.007487120998121, "phase": "boundary", "cpu_run_queue": {"runnable": 5, "total_tasks": 846, "load_1m": 7.47}, "wall_monotonic_s": 30383.129235349}

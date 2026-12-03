@@ -1,0 +1,8 @@
+{
+  "status": "PILOT_NOT_AUTHORIZED_BY_CONTINUATION_CONDITIONS",
+  "wall_unix_s": 1796274069.9286687,
+  "reason": "Sustained post-cleanup RSS growth in fresh rebuilt-model planning process; existing detector fired at 184.46, 197.45, 208.07, 220.56 MiB. A second fresh process reproduced a 14.74 MiB increase across two planning passes.",
+  "additional_evidence": "One read-only Gazebo scene-info timeout occurred; two later bounded independent readbacks succeeded.",
+  "historical_batch16_stop": "unchanged",
+  "motion_commanded": false
+}
