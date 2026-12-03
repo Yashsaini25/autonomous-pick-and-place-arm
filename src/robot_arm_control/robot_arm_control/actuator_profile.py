@@ -1,0 +1,20 @@
+"""Optional provisional arm effort tags; not a validated hardware torque model."""
+import os
+from xml.etree import ElementTree as ET
+
+LIMITS = {'joint_1': 1.0, 'joint_2': 1.0, 'joint_3': 1.0,
+          'joint_4': 0.17, 'joint_5': 0.17}
+
+def apply(xml, mode=None):
+    mode = mode or os.environ.get('ROBOT_ACTUATOR_PROFILE', 'baseline')
+    if mode == 'baseline':
+        return xml
+    if mode != 'provisional':
+        raise ValueError('Unknown actuator profile: ' + mode)
+    root = ET.fromstring(xml)
+    for name, effort in LIMITS.items():
+        joint = root.find("joint[@name='%s']/limit" % name)
+        if joint is None:
+            raise ValueError('Missing arm joint limit: ' + name)
+        joint.set('effort', str(effort))
+    return ET.tostring(root, encoding='unicode')

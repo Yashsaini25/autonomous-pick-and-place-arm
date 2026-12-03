@@ -1,0 +1,2 @@
+/opt/ros/lyrical/opt/gz_physics_vendor/lib/gz-physics-9/engine-plugins/libgz-physics-dartsim-plugin.so.9.5.2
+/opt/ros/lyrical/opt/gz_physics_vendor/lib/libgz-physics.so.9.5.2

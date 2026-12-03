@@ -5,6 +5,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
 
 scene=cylinder
 robot_model=baseline
+actuator_profile=baseline
 headless=1
 skip_scene=0
 dry=0
@@ -18,12 +19,16 @@ while (( $# )); do
             (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
             scene=$2
             shift ;;
+        --actuator-profile)
+            (( $# >= 2 )) || fail "Give --actuator-profile baseline or provisional."
+            actuator_profile=$2
+            shift ;;
         --robot-model)
             (( $# >= 2 )) || fail "Give --robot-model baseline or realistic."
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -31,20 +36,26 @@ while (( $# )); do
 done
 [[ $scene == cube || $scene == cylinder ]] || fail "Unknown scene '$scene'. Choose cube or cylinder."
 [[ $robot_model == baseline || $robot_model == realistic ]] || fail "Unknown robot model '$robot_model'."
-export ROBOT_MASS_PROFILE="$robot_model"
+[[ $actuator_profile == baseline || $actuator_profile == provisional ]] || fail "Unknown actuator profile."
+[[ $actuator_profile != provisional || $robot_model == realistic ]] || fail "Provisional actuators require --robot-model realistic."
+export ROBOT_MASS_PROFILE="$robot_model" ROBOT_ACTUATOR_PROFILE="$actuator_profile"
 log_begin start-sim
 
 if (( dry )); then
     printf '%s\n' "Would source $ROS_SETUP and $ROOT/install/local_setup.bash." \
         'Would refuse duplicate Gazebo, MoveIt or controller processes.' \
         'Would start the server with: gz sim -s -r empty.sdf'
-    printf 'Would use robot mass profile: %s\n' "$robot_model"
+    printf 'Would use robot mass profile: %s; actuator profile: %s\n' "$robot_model" "$actuator_profile"
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
     printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers." \
         'Would run: ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false'
     if (( skip_scene )); then printf '%s\n' 'Would leave the user scene empty.'
     else printf 'Would restore the %s scene after MoveIt responds.\n' "$scene"; fi
     exit 0
+fi
+
+if [[ $actuator_profile == provisional ]]; then
+    fail "Provisional actuator startup is not yet enabled: arm saturation monitoring and staged validation are incomplete."
 fi
 
 source_workspace
