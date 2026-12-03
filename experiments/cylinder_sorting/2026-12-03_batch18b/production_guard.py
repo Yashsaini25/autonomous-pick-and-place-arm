@@ -16,24 +16,39 @@ from gz.transport import Node as GzNode
 from emergency_stop import FaultLatch,PauseVerifier,discover_world
 from effort_monitor import EffortPolicy,NAMES
 from managed_shutdown import shutdown_manifest
+from command_interlock import CommandInterlock
+from runtime_profile import classify,verify_gazebo
+from rcl_interfaces.srv import GetParameters
 
 class ProductionGuard:
  def __init__(self,manifest,directory,*,log_period=.2):
   self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=True)
-  self.latch_path=self.directory/'emergency_latch.json';self.ready_path=self.directory/'guard_ready.json';self.events=self.directory/'guard_events.jsonl'
-  if self.latch_path.exists() or self.ready_path.exists():raise RuntimeError('Existing guard state requires manual review')
-  self.manifest=Path(manifest);self.lock=threading.Lock();self.data={};self.policy=EffortPolicy();self.log_period=log_period;self.last_log=0.;self.last_heartbeat=0.;self.last_memory=0.;self.stop=threading.Event();self.ready=False
-  self.node=Node('batch18b_production_guard');self.node.create_subscription(JointState,'/joint_states',self.joints,qos_profile_sensor_data);self.node.create_subscription(JointTrajectoryControllerState,'/arm_controller/controller_state',self.arm,qos_profile_sensor_data)
+  self.latch_path=self.directory/'emergency_latch.json';self.ready_path=self.directory/'guard_ready.json';self.events=self.directory/'guard_events.jsonl';self.pending_path=self.directory/'fault_pending';self.pending_event=threading.Event()
+  if self.latch_path.exists() or self.pending_path.exists() or self.ready_path.exists():raise RuntimeError('Existing guard state requires manual review')
+  self.manifest=Path(manifest);self.interlock=CommandInterlock(directory);self.lock=threading.Lock();self.data={};self.policy=EffortPolicy();self.log_period=log_period;self.last_log=0.;self.last_heartbeat=0.;self.last_memory=0.;self.stop=threading.Event();self.ready=False
+  self.node=Node('batch18b_production_guard')
+  client=self.node.create_client(GetParameters,'/move_group/get_parameters')
+  if not client.wait_for_service(timeout_sec=5.):raise RuntimeError('Active MoveIt description unavailable')
+  request=GetParameters.Request();request.names=['robot_description'];future=client.call_async(request);rclpy.spin_until_future_complete(self.node,future,timeout_sec=5.)
+  if not future.done() or future.result() is None:raise RuntimeError('Active MoveIt description query failed')
+  xml=future.result().values[0].string_value;self.profile=classify(xml);self.node.destroy_client(client)
+  self.gz=GzNode();verify_gazebo(xml,self.gz)
+  if self.profile not in ('realistic_mass_only','provisional_actuators'):raise RuntimeError('Guard only supports approved realistic profiles')
+  self.node.create_subscription(JointState,'/joint_states',self.joints,qos_profile_sensor_data);self.node.create_subscription(JointTrajectoryControllerState,'/arm_controller/controller_state',self.arm,qos_profile_sensor_data)
   self.executor=SingleThreadedExecutor();self.executor.add_node(self.node)
-  self.gz=GzNode();self.world=discover_world(self.gz);self.pause=PauseVerifier(self.gz,self.world)
+  self.world=discover_world(self.gz);self.pause=PauseVerifier(self.gz,self.world)
   self.fault=FaultLatch(self.pause,self.cancel,lambda:shutdown_manifest(self.manifest),self.record)
  def record(self,event):
   data={'wall_unix_s':time.time(),**event}
+  if event.get('event')=='fault_latched':
+   try:self.pending_path.touch(exist_ok=False)
+   finally:self.pending_event.set()
   with self.lock:
    with self.events.open('a') as f:f.write(json.dumps(data,allow_nan=False)+'\n');f.flush();os.fsync(f.fileno())
    if event.get('event')=='fault_latched':
     # Persistent latch is published before the stop threads start.
-    tmp=self.latch_path.with_suffix('.tmp');tmp.write_text(json.dumps(data)+'\n');os.replace(tmp,self.latch_path)
+    with self.interlock.locked(timeout=6.):
+     tmp=self.latch_path.with_suffix('.tmp');tmp.write_text(json.dumps(data)+'\n');os.replace(tmp,self.latch_path)
  def arm(self,msg):
   try:
    if set(msg.joint_names)!=set(NAMES):raise ValueError('Unexpected arm names')
@@ -44,14 +59,21 @@ class ProductionGuard:
    with self.lock:self.data.update(arm_stamp=time.monotonic(),command_position=ordered(msg.reference.positions),command_velocity=ordered(msg.reference.velocities),tracking_error=ordered(msg.error.positions),arm_sim_stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9)
   except Exception as exc:self.fault.trigger('invalid arm feedback: '+str(exc))
  def joints(self,msg):
+  if os.environ.get('BATCH18B_TEST_INJECTION')=='1' and (self.directory/'test_drop_joint_feedback').exists():return
   try:
    def ordered(v):
     d=dict(zip(msg.name,v,strict=True));out=[float(d[n]) for n in NAMES]
     if not all(map(math.isfinite,out)):raise ValueError('Nonfinite joint state')
     return out
-   with self.lock:self.data.update(joint_stamp=time.monotonic(),position=ordered(msg.position),velocity=ordered(msg.velocity),wrench=ordered(msg.effort),joint_sim_stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9)
+   wrench=ordered(msg.effort) if self.profile=='provisional_actuators' else [0.]*5
+   with self.lock:self.data.update(joint_stamp=time.monotonic(),position=ordered(msg.position),velocity=ordered(msg.velocity),wrench=wrench,wrench_available=(self.profile=='provisional_actuators'),joint_sim_stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9)
   except Exception as exc:self.fault.trigger('invalid projected-wrench feedback: '+str(exc))
  def cancel(self):
+  if os.environ.get('BATCH18B_TEST_INJECTION')=='1' and os.environ.get('BATCH18B_TEST_DELAY_CANCEL')=='1':time.sleep(5.)
+  self.pending_event.wait(timeout=1.)
+  with self.interlock.locked(timeout=6.):
+   return self._cancel_after_admission()
+ def _cancel_after_admission(self):
   # Separate ROS node and executor: cancellation cannot delay the pause thread.
   n=Node('batch18b_emergency_cancel');results={}
   try:
@@ -59,19 +81,26 @@ class ProductionGuard:
     client=n.create_client(CancelGoal,'/'+controller+'/follow_joint_trajectory/_action/cancel_goal')
     if not client.wait_for_service(timeout_sec=.5):results[controller]='unavailable';continue
     future=client.call_async(CancelGoal.Request());rclpy.spin_until_future_complete(n,future,timeout_sec=1.)
-    results[controller]=None if not future.done() or future.result() is None else int(future.result().return_code)
+    results[controller]=None if not future.done() or future.result() is None else {'return_code':int(future.result().return_code),'goals_canceling':len(future.result().goals_canceling)}
    return results
   finally:n.destroy_node()
  def poll(self):
+  if os.environ.get('BATCH18B_TEST_INJECTION')=='1' and (self.directory/'test_inject_fault').exists():
+   self.fault.trigger('test-only injected stale feedback during active trajectory')
   now=time.monotonic()
   with self.lock:data=dict(self.data)
   if not self.ready and not all(k in data for k in ('arm_stamp','joint_stamp')):return
   result=self.policy.evaluate(now,data)
   if not self.ready and result.get('stop') is None:
-   self.ready=True;self.ready_path.write_text(json.dumps({'pid':os.getpid(),'wall_monotonic_s':now,'world':self.world})+'\n')
+   self.ready=True;self.ready_path.write_text(json.dumps({'pid':os.getpid(),'wall_monotonic_s':now,'world':self.world,'profile':self.profile})+'\n')
   if now-self.last_log>=self.log_period and all(k in data for k in ('arm_stamp','joint_stamp')):
    self.record({'event':'arm_observation','sample':data,'policy':result});self.last_log=now
-  if result.get('stop'):self.fault.trigger(result['stop'])
+  if result.get('stop'):
+   details=result.get('suspected',[])
+   reason=result['stop']
+   if details:reason+=': '+', '.join(f"{x['joint']}={x['wrench']:.6f} N m for {x['duration_s']:.3f} s" for x in details)
+   self.fault.trigger(reason)
+   self.record({'event':'guard_fault_sample','sample':data,'policy':result})
   if self.ready and self.fault.reason is None and now-self.last_heartbeat>=.2:
    tmp=self.directory/'guard_heartbeat.tmp';tmp.write_text(json.dumps({'pid':os.getpid(),'wall_monotonic_s':now})+'\n');os.replace(tmp,self.directory/'guard_heartbeat.json');self.last_heartbeat=now
  def memory_loop(self):
@@ -90,7 +119,7 @@ class ProductionGuard:
    self.executor.spin_once(timeout_sec=.05);self.poll()
    if not self.ready and time.monotonic()>deadline:self.fault.trigger('initial arm and effort feedback unavailable')
    if self.fault.reason is not None:
-    self.fault.done.wait(20.);return False
+    self.fault.done.wait(20.);self.fault.cancel_done.wait(8.);return False
   return True
  def close(self):
   self.stop.set()

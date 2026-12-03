@@ -1,0 +1,66 @@
+{
+  "events": [
+    {
+      "stage": "injected fault during active goal",
+      "peak_tracking_error": 3.887138983144123e-07,
+      "feedback": 7
+    }
+  ],
+  "complete": true,
+  "preflight": {
+    "arm": [
+      4.4771652676591446e-15,
+      8.919711487302524e-12,
+      1.769704138071295e-11,
+      -2.5713536944000784e-11,
+      3.434013037341283e-12
+    ],
+    "gripper": [
+      -0.0001583848856323843,
+      -5.2881690703526445e-11,
+      -4.464332548823023e-05,
+      -5.6378005079322655e-11,
+      -1.7341063446372015e-11,
+      -4.0618309386373295e-05
+    ],
+    "ground_validated": true,
+    "profile": "realistic_mass_only"
+  },
+  "pause": {
+    "wall_unix_s": 1796310722.4449832,
+    "event": "pause_result",
+    "reply": {
+      "response_received": true,
+      "accepted": true
+    },
+    "confirmation": {
+      "verified": true,
+      "first": [
+        43162.486930568,
+        true,
+        55.109,
+        55109
+      ],
+      "last": [
+        43162.687691803,
+        true,
+        55.109,
+        55109
+      ]
+    }
+  },
+  "cancel": {
+    "wall_unix_s": 1796310722.3116062,
+    "event": "cancellation_result",
+    "result": {
+      "arm_controller": {
+        "return_code": 0,
+        "goals_canceling": 1
+      },
+      "gripper_controller": {
+        "return_code": 0,
+        "goals_canceling": 0
+      }
+    }
+  }
+}

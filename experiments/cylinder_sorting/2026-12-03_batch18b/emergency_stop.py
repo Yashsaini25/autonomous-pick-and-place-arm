@@ -48,7 +48,7 @@ class FaultLatch:
  def __init__(self,pause,cancel,shutdown,record,*,clock=time.monotonic):
   self.pause=pause;self.cancel=cancel;self.shutdown=shutdown;self.record=record;self.clock=clock
   self.record_error=None
-  self.lock=threading.Lock();self.reason=None;self.done=threading.Event();self.result=None
+  self.lock=threading.Lock();self.reason=None;self.done=threading.Event();self.cancel_done=threading.Event();self.result=None
  def trigger(self,reason):
   with self.lock:
    if self.reason is not None:return False
@@ -64,6 +64,7 @@ class FaultLatch:
  def _cancel(self):
   try:self._record({'event':'cancellation_result','result':self.cancel()})
   except Exception as error:self._record({'event':'cancellation_error','error':str(error)})
+  finally:self.cancel_done.set()
  def _stop(self):
   try:
    before=self.clock()

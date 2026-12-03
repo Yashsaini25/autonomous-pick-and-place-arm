@@ -1,0 +1,29 @@
+{
+  "guard_pid": 84118,
+  "watchdog_pid": 84109,
+  "pause": {
+    "wall_unix_s": 1796311271.8708854,
+    "event": "pause_result",
+    "reply": {
+      "response_received": true,
+      "accepted": true
+    },
+    "confirmation": {
+      "verified": true,
+      "first": [
+        43711.908344637,
+        true,
+        52.351,
+        52351
+      ],
+      "last": [
+        43712.10898029,
+        true,
+        52.351,
+        52351
+      ]
+    }
+  },
+  "latch": true,
+  "watchdog_exit": 2
+}

@@ -1,0 +1,30 @@
+{
+  "sample": 14,
+  "identity": "sorting_cylinder_20261129_014_a356a24bb1f74a6a84e95df8455b9df8",
+  "outcome": "ABORTED",
+  "physical": "UNKNOWN",
+  "reason": "Actuator safety fault is latched or pending",
+  "duration_s": 162.75512896299915,
+  "release_error_mm": null,
+  "hold_duration_s": null,
+  "planning_wall_s": {
+    "pickup_and_release": 89.17672656200011
+  },
+  "first_lift_mm": null,
+  "total_lift_mm": null,
+  "drop": null,
+  "reset_complete": false,
+  "boundary": {
+    "rss_mib": 222.52734375,
+    "threads": 2,
+    "fds": 49,
+    "tracked_objects": 222615,
+    "important_objects": {
+      "OneCycle": 0,
+      "FeedbackMonitor": 1,
+      "PlanNode": 1,
+      "PoseTrace": 1
+    },
+    "children": []
+  }
+}

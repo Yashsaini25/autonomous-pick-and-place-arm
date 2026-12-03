@@ -39,6 +39,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from set_pose_checked import apply as checked_set_pose
 from freshness import FeedbackMonitor, run_queue, finite_slow
 from gripper_guards import check as check_gripper_tracking
+sys.path.insert(0,str(ROOT/'experiments/cylinder_sorting/2026-12-03_batch18b'))
+from runtime_profile import read_profile
+from guard_client import attach_active
 from identities import IdentityLedger
 from instance_reset import InstanceReset
 from instance_backend import Backend as InstanceBackend
@@ -84,7 +87,9 @@ class PlanNode(c.PlanNode):
         diff.world.collision_objects=([deepcopy(o) for o in self.private_world if o.id not in additions]
                                       + list(diff.world.collision_objects))
         watch=getattr(self,'memory_watch',None)
+        guard=getattr(self,'actuator_guard',None)
         if watch:watch.check()
+        if guard:guard.check()
         client=ActionClient(self,action_type,name);handle=None;result=None
         try:
             require(client.wait_for_server(timeout_sec=5.),f'Action unavailable: {name}')
@@ -95,9 +100,11 @@ class PlanNode(c.PlanNode):
             result=handle.get_result_async();deadline=time.monotonic()+timeout
             while not result.done():
                 if watch:watch.check()
+                if guard:guard.check()
                 require(time.monotonic()<deadline,'Planning request timed out')
                 rclpy.spin_once(self,timeout_sec=.1)
             if watch:watch.check()
+            if guard:guard.check()
             response=result.result()
             require(response is not None,'Planning result unavailable')
             require(not response.result.executed_trajectory.joint_trajectory.points,
@@ -148,7 +155,10 @@ def time_free_space(path):
 class OneCycle:
     def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False):
         self.node, self.gz, self.output = node, gz, output
-        if os.environ.get('ROBOT_ACTUATOR_PROFILE') == 'provisional':
+        active_profile = read_profile(node)
+        if active_profile == 'provisional_actuators':
+            if getattr(node, 'actuator_guard', None) is None:
+                node.actuator_guard=attach_active(ROOT,active_profile)
             require(getattr(node, 'actuator_guard', None) is not None,
                     'Provisional actuator execution requires an independent safety guard.')
             node.actuator_guard_required = True
@@ -530,9 +540,11 @@ class OneCycle:
             self.phase='executing '+stage
             self.executing=True
             guard=getattr(self.node,'actuator_guard',None)
-            if guard is not None:guard.check()
-            sent = client.send_goal_async(goal, feedback_callback=receive)
-            rclpy.spin_until_future_complete(self.node, sent, timeout_sec=5.)
+            if guard is not None:
+                sent = guard.submit(self.node, client, goal, receive)
+            else:
+                sent = client.send_goal_async(goal, feedback_callback=receive)
+                rclpy.spin_until_future_complete(self.node, sent, timeout_sec=5.)
             require(sent.done() and sent.result() is not None, f'{stage} goal acknowledgement is unknown.')
             handle = sent.result()
             require(handle.accepted, f'{stage} goal was rejected.')

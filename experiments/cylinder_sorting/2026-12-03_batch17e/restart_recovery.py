@@ -45,6 +45,11 @@ def restore_and_return(identity,watch):
  watch.check()
  rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs']);n=w.PlanNode();n.memory_watch=watch;gz=GazeboNode();cycle=None
  try:
+  profile=w.read_profile(n)
+  if profile=='provisional_actuators':
+   from guard_client import attach_active
+   n.actuator_guard=attach_active(ROOT,profile);n.actuator_guard_required=True
+   n.actuator_guard.check()
   scene=n.scene();arm,grip=w.OneCycle.joints(scene)
   w.require(max(abs(grip))<=.002 and not scene.robot_state.attached_collision_objects,'Restart gripper or attachment unsafe')
   w.require(all(w.controller_states(n).get(x)=='active' for x in w.CONTROLLERS),'Inactive controller after restart')

@@ -93,18 +93,10 @@ The repository excludes generated build artifacts and local experiment backups.
 
 See `docs/FILE_SELECTION.md` for what was copied and what was left behind.
 
-The experimental arm-effort profile is selectable for inspection with
-`scripts/start_sim.sh --robot-model realistic --actuator-profile provisional --dry-run`.
-Actual startup with this profile is currently gated pending integration of independent
-wrench monitoring, checked cancellation and verified simulator pause or shutdown,
-followed by staged validation. `--actuator-profile baseline` is the default;
-`scripts/start_sim.sh --robot-model realistic` retains the qualified mass-only model.
-See `experiments/cylinder_sorting/2026-12-03_batch18b/REPORT.md`.
-
-Batch 18B includes isolated pause and shutdown experiments, but its emergency
-helpers are not yet wired into the production runner. The provisional actuator
-startup gate remains closed; see the Batch 18B report for the remaining tests.
-
-A candidate independent guard and managed-group emergency shutdown adapter are
-under development. Their combined startup and goal-interlock paths are not yet
-validated; do not use them to bypass the provisional actuator startup gate.
+The provisional arm-effort profile is selected with
+`scripts/start_sim.sh --robot-model realistic --actuator-profile provisional`.
+It starts a runtime-verified guard and watchdog. A prior actuator emergency is
+currently latched; calibrated restart is blocked until explicitly authorized
+and resolved. The Batch 18B report records the interrupted qualification.
+`--actuator-profile baseline` is the default. The qualified mass-only model uses
+`scripts/start_sim.sh --robot-model realistic`.

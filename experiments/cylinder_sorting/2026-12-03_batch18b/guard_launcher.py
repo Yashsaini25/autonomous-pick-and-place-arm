@@ -20,6 +20,7 @@ class GuardProcess:
    except RuntimeError:time.sleep(.05)
   raise RuntimeError('Independent guard did not become ready')
  def check(self):self.client.check()
+ def submit(self,*args):return self.client.submit(*args)
  def close_at_verified_boundary(self):
   if (self.directory/'emergency_latch.json').exists():raise RuntimeError('Faulted guard cannot be automatically cleared or stopped')
   self.check();self.process.terminate()

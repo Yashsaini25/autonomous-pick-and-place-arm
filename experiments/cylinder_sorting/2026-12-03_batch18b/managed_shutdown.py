@@ -1,5 +1,6 @@
 """Emergency shutdown of the registered production simulator groups only."""
 from concurrent.futures import ThreadPoolExecutor
+import os
 from pathlib import Path
 from emergency_stop import process_identity,shutdown_group,group_members
 
@@ -11,7 +12,7 @@ def read_manifest(path):
   parts=line.split('\t')
   if len(parts)!=3:raise RuntimeError('Malformed simulator process manifest')
   name,pid,tick=parts
-  if name not in REQUIRED and name!='gazebo-client':raise RuntimeError('Unexpected managed process: '+name)
+  if name not in REQUIRED and name not in ('gazebo-client','actuator-watchdog'):raise RuntimeError('Unexpected managed process: '+name)
   entries.append((name,int(pid),int(tick)))
  if not REQUIRED.issubset({x[0] for x in entries}) or len({x[0] for x in entries})!=len(entries) or len({x[1] for x in entries})!=len(entries):
   raise RuntimeError('Incomplete or duplicate simulator process manifest')
@@ -19,6 +20,8 @@ def read_manifest(path):
 
 def shutdown_manifest(path, *, shutdown=shutdown_group, identity=process_identity, members=group_members):
  entries=read_manifest(path)
+ # The watchdog invokes this fallback from its own group; it must not kill itself.
+ entries=[entry for entry in entries if not (entry[0]=='actuator-watchdog' and entry[1]==os.getpgrp())]
  # An unverifiable group must not prevent stopping other verified groups.
  # Never signal an identity-mismatched group.
  verified=[];results={}

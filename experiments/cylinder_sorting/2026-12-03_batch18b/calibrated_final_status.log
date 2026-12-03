@@ -1,0 +1,24 @@
+Log: /home/yash/autonomous_pick_place_ws/logs/status-20261203T153709Z-87098.log
+Matching Gazebo, controller, and MoveIt processes
+85997 gz-sim-main /opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main -s -r empty.sdf
+86250 move_group /opt/ros/lyrical/lib/moveit_ros_move_group/move_group --ros-args --params-file /tmp/launch_params_xfaios9m --params-file /tmp/launch_params_omi2kuin
+Display mode: headless (no Gazebo GUI detected)
+Controllers {"arm_controller": "active", "gripper_controller": "active", "joint_state_broadcaster": "active"}
+MoveIt is reachable. Maximum saved-start arm error 0.969935 rad.
+Arm joints {"joint_1": 0.18951731225047436, "joint_2": 0.6292871434008982, "joint_3": 0.9094317046582054, "joint_4": 0.2062892006199903, "joint_5": 0.615294784229527}
+Gripper joints {"gripper_joint_1": -0.8378891396430093, "gripper_joint_2": 0.8359642316909044, "gripper_joint_3": -0.8198782238346816, "gripper_joint_4": 0.8362711771532322, "gripper_guide_left_joint": 0.8370720355254284, "gripper_guide_right_joint": -0.8310741498051258}
+Attached objects []
+Active scene: cylinder
+Cylinder instance: sorting_cylinder_20261129_014_a356a24bb1f74a6a84e95df8455b9df8
+Cylinder colour: green RGB (0.10000000149011612, 0.800000011920929, 0.10000000149011612)
+sorting_bin_blue XYZ -0.141421 0.141421 0.000000 m, quaternion 0.000000 0.000000 0.000000 1.000000
+sorting_bin_green XYZ 0.135230 0.036235 0.000000 m, quaternion 0.000000 0.000000 0.000000 1.000000
+sorting_bin_red XYZ -0.136255 0.049593 0.000000 m, quaternion 0.000000 0.000000 0.000000 1.000000
+sorting_cylinder_20261129_014_a356a24bb1f74a6a84e95df8455b9df8 XYZ 0.037959 0.135441 0.050001 m, quaternion 0.000006 -0.000039 0.000092 1.000000
+sorting_pick_table XYZ 0.011752 0.134328 0.020000 m, quaternion 0.000000 0.000000 0.675590 0.737277
+Gazebo/MoveIt sorting_bin_blue: position difference 0.0000 mm, angle 0.000000 rad
+Gazebo/MoveIt sorting_bin_green: position difference 0.0000 mm, angle 0.000000 rad
+Gazebo/MoveIt sorting_bin_red: position difference 0.0000 mm, angle 0.000000 rad
+Gazebo/MoveIt sorting_cylinder_20261129_014_a356a24bb1f74a6a84e95df8455b9df8: position difference 0.0870 mm, angle 0.000200 rad
+Gazebo/MoveIt sorting_pick_table: position difference 0.0000 mm, angle 0.000000 rad
+Available memory: 2693.2 MiB

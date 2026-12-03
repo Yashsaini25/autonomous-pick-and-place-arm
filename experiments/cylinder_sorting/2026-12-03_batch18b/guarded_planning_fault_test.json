@@ -1,0 +1,31 @@
+{
+  "plan_start": 43455.891780422,
+  "injection_monotonic": 43455.915913254,
+  "planning_completed": true,
+  "plan_end": 43456.340419983,
+  "pause": {
+    "wall_unix_s": 1796311015.9889154,
+    "event": "pause_result",
+    "reply": {
+      "response_received": true,
+      "accepted": true
+    },
+    "confirmation": {
+      "verified": true,
+      "first": [
+        43455.950415627,
+        true,
+        206.946,
+        206946
+      ],
+      "last": [
+        43456.247168361,
+        true,
+        206.946,
+        206946
+      ]
+    }
+  },
+  "overlapped": true,
+  "complete": true
+}

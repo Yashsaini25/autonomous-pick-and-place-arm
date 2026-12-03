@@ -6,12 +6,14 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
 scene=cylinder
 robot_model=baseline
 actuator_profile=baseline
+guard_enabled=0
 headless=1
 skip_scene=0
 dry=0
 while (( $# )); do
     case $1 in
         --headless) headless=1 ;;
+        --guarded) guard_enabled=1 ;;
         --gui) headless=0 ;;
         --no-scene) skip_scene=1 ;;
         --dry-run) dry=1 ;;
@@ -28,7 +30,7 @@ while (( $# )); do
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -38,6 +40,8 @@ done
 [[ $robot_model == baseline || $robot_model == realistic ]] || fail "Unknown robot model '$robot_model'."
 [[ $actuator_profile == baseline || $actuator_profile == provisional ]] || fail "Unknown actuator profile."
 [[ $actuator_profile != provisional || $robot_model == realistic ]] || fail "Provisional actuators require --robot-model realistic."
+if [[ $actuator_profile == provisional ]]; then guard_enabled=1; fi
+[[ $guard_enabled == 0 || $robot_model == realistic ]] || fail "The guard requires --robot-model realistic."
 export ROBOT_MASS_PROFILE="$robot_model" ROBOT_ACTUATOR_PROFILE="$actuator_profile"
 log_begin start-sim
 
@@ -54,8 +58,9 @@ if (( dry )); then
     exit 0
 fi
 
-if [[ $actuator_profile == provisional ]]; then
-    fail "Provisional actuator startup is not yet enabled: arm saturation monitoring and staged validation are incomplete."
+if [[ $actuator_profile == provisional ]] && [[ -d $LOG_ROOT/actuator-guard ]] &&
+   find "$LOG_ROOT/actuator-guard" -name fault_pending -type f -print -quit | grep -q .; then
+    fail "A prior actuator emergency remains latched. Preserve it and obtain explicit authorization before any calibrated restart."
 fi
 
 source_workspace
@@ -119,6 +124,30 @@ spawn robot-stack ros2 launch "$SCRIPTS/split_gazebo_robot.launch.py"
 wait_for_probe controllers 150 'all three controllers' || fail "The three controllers did not become active. Read the robot-stack and server logs and stop this session before retrying."
 spawn moveit ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false
 wait_for_probe moveit 100 'MoveIt services' || fail "MoveIt did not become reachable. Read the MoveIt log and stop this session before retrying."
+
+if (( guard_enabled )); then
+    guard_dir="$LOG_ROOT/actuator-guard/$timestamp"
+    mkdir -p -- "$guard_dir"
+    printf '%s\n' "$guard_dir" > "${manifest%.tsv}.guard"
+    spawn actuator-watchdog python3 "$ROOT/experiments/cylinder_sorting/2026-12-03_batch18b/guard_watchdog.py" --manifest "$manifest" --directory "$guard_dir"
+    deadline=$((SECONDS+30))
+    while (( SECONDS < deadline )); do
+        if [[ -f $guard_dir/fault_pending || -f $guard_dir/emergency_latch.json || -f $guard_dir/watchdog_latch.json ]]; then
+            flock -u 9
+            "$SCRIPTS/stop_sim.sh" || true
+            fail "Actuator guard latched a startup fault; inspect $guard_dir."
+        fi
+        if [[ -f $guard_dir/guard_ready.json && -f $guard_dir/guard_heartbeat.json ]]; then
+            if python3 "$SCRIPTS/guard_probe.py" "$ROOT" "$robot_model" "$actuator_profile"; then break; fi
+        fi
+        sleep .2
+    done
+    if (( SECONDS >= deadline )); then
+        flock -u 9
+        "$SCRIPTS/stop_sim.sh" || true
+        fail "Actuator guard readiness was not established; inspect $guard_dir."
+    fi
+fi
 
 if (( ! skip_scene )); then
     if [[ $scene == cube ]]; then

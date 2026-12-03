@@ -10,7 +10,7 @@ class Fault:
 class TestProductionGuard(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();p=Path(self.tmp.name);self.g=ProductionGuard.__new__(ProductionGuard)
-  self.g.directory=p;self.g.ready_path=p/'ready';self.g.lock=threading.Lock();self.g.policy=EffortPolicy();self.g.ready=False;self.g.last_log=0;self.g.last_heartbeat=0;self.g.log_period=.2;self.g.fault=Fault();self.events=[];self.g.record=self.events.append;self.g.world='empty'
+  self.g.directory=p;self.g.ready_path=p/'ready';self.g.lock=threading.Lock();self.g.policy=EffortPolicy();self.g.ready=False;self.g.last_log=0;self.g.last_heartbeat=0;self.g.log_period=.2;self.g.fault=Fault();self.events=[];self.g.record=self.events.append;self.g.world='empty';self.g.profile='realistic_mass_only'
   now=time.monotonic();self.g.data=dict(joint_stamp=now,arm_stamp=now,position=[0.]*5,velocity=[0.]*5,wrench=[0.]*5,command_position=[0.]*5,command_velocity=[0.]*5,tracking_error=[0.]*5)
  def tearDown(self):self.tmp.cleanup()
  def test_normal_and_stale(self):
