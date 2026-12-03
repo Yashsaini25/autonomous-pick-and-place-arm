@@ -1,0 +1,3 @@
+{"wall_unix_s": 1796303788.7351809, "event": "fault_latched", "reason": "invalid projected-wrench feedback: Nonfinite joint state", "wall_monotonic_s": 42286.968318109}
+{"wall_unix_s": 1796303788.89565, "event": "cancellation_result", "result": {"arm_controller": 0, "gripper_controller": 0}}
+{"wall_unix_s": 1796303789.097077, "event": "pause_result", "reply": {"response_received": true, "accepted": true}, "confirmation": {"verified": true, "first": [42287.129352075, true, 40.523, 40523], "last": [42287.329984559, true, 40.523, 40523]}}

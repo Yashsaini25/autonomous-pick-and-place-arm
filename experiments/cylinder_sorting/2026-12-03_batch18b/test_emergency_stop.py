@@ -11,6 +11,9 @@ class TestLatch(unittest.TestCase):
   self.assertTrue(s.trigger('tracking'));self.assertTrue(p.called.wait(1));self.assertTrue(s.done.wait(1));self.assertFalse(s.trigger('second'));self.assertTrue(s.result['verified'])
   with self.assertRaises(RuntimeError):s.require_clear()
   gate.set()
+ def test_record_failure_does_not_prevent_pause(self):
+  def broken(event):raise OSError('disk full')
+  p=Pause(True);s=FaultLatch(p,lambda:None,lambda:None,broken);s.trigger('fault');self.assertTrue(s.done.wait(1));self.assertTrue(s.result['verified']);self.assertEqual(s.record_error,'disk full')
  def test_unconfirmed_pause_invokes_shutdown(self):
   events=[];s=FaultLatch(Pause(False),lambda:None,lambda:{'terminated':True},events.append)
   s.trigger('stale');self.assertTrue(s.done.wait(1));self.assertEqual(s.result['shutdown'],{'terminated':True})

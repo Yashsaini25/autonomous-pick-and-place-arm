@@ -1,0 +1,75 @@
+{
+  "events": [
+    {
+      "event": "fault_latched",
+      "reason": "test-only unconfirmed physics pause",
+      "wall_monotonic_s": 42414.97070142
+    },
+    {
+      "event": "cancellation_result",
+      "result": {
+        "injected": true
+      }
+    },
+    {
+      "event": "pause_result",
+      "reply": {
+        "injected": true
+      },
+      "confirmation": {
+        "verified": false,
+        "injected": true
+      }
+    },
+    {
+      "event": "shutdown_fallback",
+      "result": {
+        "terminated": true,
+        "groups": {
+          "gazebo-server": {
+            "terminated": true,
+            "members": []
+          },
+          "robot-stack": {
+            "terminated": true,
+            "members": []
+          },
+          "moveit": {
+            "terminated": true,
+            "members": []
+          }
+        },
+        "remaining": {
+          "gazebo-server": [],
+          "robot-stack": [],
+          "moveit": []
+        }
+      }
+    }
+  ],
+  "result": {
+    "verified": false,
+    "shutdown": {
+      "terminated": true,
+      "groups": {
+        "gazebo-server": {
+          "terminated": true,
+          "members": []
+        },
+        "robot-stack": {
+          "terminated": true,
+          "members": []
+        },
+        "moveit": {
+          "terminated": true,
+          "members": []
+        }
+      },
+      "remaining": {
+        "gazebo-server": [],
+        "robot-stack": [],
+        "moveit": []
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"wall_unix_s": 1796303788.7351809, "event": "fault_latched", "reason": "invalid projected-wrench feedback: Nonfinite joint state", "wall_monotonic_s": 42286.968318109}

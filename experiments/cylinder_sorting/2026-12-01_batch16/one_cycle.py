@@ -148,6 +148,11 @@ def time_free_space(path):
 class OneCycle:
     def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False):
         self.node, self.gz, self.output = node, gz, output
+        if os.environ.get('ROBOT_ACTUATOR_PROFILE') == 'provisional':
+            require(getattr(node, 'actuator_guard', None) is not None,
+                    'Provisional actuator execution requires an independent safety guard.')
+            node.actuator_guard_required = True
+            node.actuator_guard.check()
         self.cylinder_id = cylinder_id
         self.sample_index = sample_index
         self.reset_to_same_sample = reset_to_same_sample
@@ -239,6 +244,10 @@ class OneCycle:
             self.feedback_error = 'Joint 1 reached within 1 degree of its URDF limit.'
 
     def check_pose_feed(self, seated=False):
+        guard=getattr(self.node,'actuator_guard',None)
+        if getattr(self.node,'actuator_guard_required',False):
+            require(guard is not None, 'Required independent actuator guard is unavailable.')
+        if guard is not None:guard.check()
         if getattr(self.node,'memory_watch',None) is not None:
             self.node.memory_watch.check()
         available_memory()
@@ -520,6 +529,8 @@ class OneCycle:
                 self.save()
             self.phase='executing '+stage
             self.executing=True
+            guard=getattr(self.node,'actuator_guard',None)
+            if guard is not None:guard.check()
             sent = client.send_goal_async(goal, feedback_callback=receive)
             rclpy.spin_until_future_complete(self.node, sent, timeout_sec=5.)
             require(sent.done() and sent.result() is not None, f'{stage} goal acknowledgement is unknown.')

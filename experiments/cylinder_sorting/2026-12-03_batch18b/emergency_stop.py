@@ -47,18 +47,23 @@ class FaultLatch:
  """Latch once, start cancellation and physics stop independently of each other."""
  def __init__(self,pause,cancel,shutdown,record,*,clock=time.monotonic):
   self.pause=pause;self.cancel=cancel;self.shutdown=shutdown;self.record=record;self.clock=clock
+  self.record_error=None
   self.lock=threading.Lock();self.reason=None;self.done=threading.Event();self.result=None
  def trigger(self,reason):
   with self.lock:
    if self.reason is not None:return False
    self.reason=reason
-  self.record({'event':'fault_latched','reason':reason,'wall_monotonic_s':self.clock()})
+  # Start pause and cancellation before potentially blocking on disk I/O.
   threading.Thread(target=self._cancel,daemon=True,name='fault-cancel').start()
   threading.Thread(target=self._stop,daemon=True,name='fault-pause').start()
+  self._record({'event':'fault_latched','reason':reason,'wall_monotonic_s':self.clock()})
   return True
+ def _record(self,event):
+  try:self.record(event)
+  except Exception as error:self.record_error=str(error)
  def _cancel(self):
-  try:self.record({'event':'cancellation_result','result':self.cancel()})
-  except Exception as error:self.record({'event':'cancellation_error','error':str(error)})
+  try:self._record({'event':'cancellation_result','result':self.cancel()})
+  except Exception as error:self._record({'event':'cancellation_error','error':str(error)})
  def _stop(self):
   try:
    before=self.clock()
@@ -66,14 +71,14 @@ class FaultLatch:
    except Exception as error:reply={'error':str(error)}
    try: result=self.pause.confirm(before,timeout=3.)
    except Exception as error:result={'verified':False,'error':str(error)}
-   self.record({'event':'pause_result','reply':reply,'confirmation':result})
+   self._record({'event':'pause_result','reply':reply,'confirmation':result})
    if not result.get('verified'):
     result={'verified':False,'shutdown':self.shutdown()}
-    self.record({'event':'shutdown_fallback','result':result['shutdown']})
+    self._record({'event':'shutdown_fallback','result':result['shutdown']})
    self.result=result
   except Exception as error:
    self.result={'verified':False,'error':str(error)}
-   self.record({'event':'emergency_stop_error','error':str(error)})
+   self._record({'event':'emergency_stop_error','error':str(error)})
   finally:self.done.set()
  def require_clear(self):
   with self.lock:reason=self.reason

@@ -104,3 +104,7 @@ See `experiments/cylinder_sorting/2026-12-03_batch18b/REPORT.md`.
 Batch 18B includes isolated pause and shutdown experiments, but its emergency
 helpers are not yet wired into the production runner. The provisional actuator
 startup gate remains closed; see the Batch 18B report for the remaining tests.
+
+A candidate independent guard and managed-group emergency shutdown adapter are
+under development. Their combined startup and goal-interlock paths are not yet
+validated; do not use them to bypass the provisional actuator startup gate.
