@@ -1,0 +1,28 @@
+{
+  "reason": "User authorized fresh session after preserving previous aborted qualification; separate earlier mass-only latch arose on controlled shutdown",
+  "old_simulator_terminated": true,
+  "prior_guards": [
+    {
+      "session": "20261203T152405Z-84812",
+      "latch_file": "logs/actuator-guard/20261203T152405Z-84812/watchdog_latch.json",
+      "sha256": "0f6be07f225b33b286563c3f45fab3aaef0fcb4ab92cd88f2f57bc890f56c721",
+      "event": {
+        "wall_unix_s": 1796311545.0037713,
+        "event": "fault_latched",
+        "reason": "actuator feedback guard exited unexpectedly",
+        "wall_monotonic_s": 43985.261496018
+      }
+    },
+    {
+      "session": "20261203T152721Z-85950",
+      "latch_file": "logs/actuator-guard/20261203T152721Z-85950/emergency_latch.json",
+      "sha256": "3fa82b2ff947ef1878ed5fa64bd181610f804526f1115b7fc36c83d42eb600d4",
+      "event": {
+        "wall_unix_s": 1796312202.224758,
+        "event": "fault_latched",
+        "reason": "sustained near-limit projected wrench",
+        "wall_monotonic_s": 44642.477530729
+      }
+    }
+  ]
+}

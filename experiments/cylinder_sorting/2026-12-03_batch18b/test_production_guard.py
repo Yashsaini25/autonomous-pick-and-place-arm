@@ -18,6 +18,7 @@ class TestProductionGuard(unittest.TestCase):
   self.g.data['joint_stamp']-=2;self.g.poll();self.assertIn('stale',self.g.fault.reason)
  def test_tracking_and_suspected_overload(self):
   self.g.poll();self.g.data['tracking_error'][1]=.021;self.g.poll();self.assertIn('0.02',self.g.fault.reason)
+  event=next(x for x in self.events if x['event']=='guard_fault_sample');self.assertEqual(event['sample']['tracking_error'][1],.021);self.assertIn('0.02',event['policy']['stop'])
  def test_missing_feedback_cannot_authorize(self):
   self.g.data={};self.g.poll();self.assertFalse(self.g.ready);self.assertFalse((self.g.directory/'guard_heartbeat.json').exists())
 if __name__=='__main__':unittest.main()

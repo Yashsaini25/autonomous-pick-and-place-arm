@@ -101,6 +101,8 @@ class ProductionGuard:
    if details:reason+=': '+', '.join(f"{x['joint']}={x['wrench']:.6f} N m for {x['duration_s']:.3f} s" for x in details)
    self.fault.trigger(reason)
    self.record({'event':'guard_fault_sample','sample':data,'policy':result})
+  if result.get('new_observations'):
+   self.record({'event':'near_limit_reaction_observation','sample':data,'policy':result})
   if self.ready and self.fault.reason is None and now-self.last_heartbeat>=.2:
    tmp=self.directory/'guard_heartbeat.tmp';tmp.write_text(json.dumps({'pid':os.getpid(),'wall_monotonic_s':now})+'\n');os.replace(tmp,self.directory/'guard_heartbeat.json');self.last_heartbeat=now
  def memory_loop(self):

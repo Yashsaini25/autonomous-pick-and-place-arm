@@ -9,9 +9,9 @@ from moveit_msgs.msg import Constraints,JointConstraint
 import one_cycle as w
 from guard_launcher import GuardProcess
 from memory_watch import MemoryWatch
-out=HERE/'guarded_planning_fault_test.json';directory=HERE/'guarded_planning_fault_guard'
+suffix=os.environ.get('BATCH18B_CASE_SUFFIX','');out=HERE/('guarded_planning_fault_test'+suffix+'.json');directory=HERE/('guarded_planning_fault'+suffix+'_guard')
 if out.exists() or directory.exists():raise RuntimeError('Planning fault record exists')
-manifest=next((ROOT/'logs/sim-processes').glob('*.tsv'));watch=MemoryWatch(HERE/'guarded_planning_fault.memory.jsonl',lambda:'planning fault',rss_ceiling_mib=512);watch.start();rclpy.init();node=w.PlanNode();node.memory_watch=watch;node.private_world=[];guard=None;record={}
+manifest=next((ROOT/'logs/sim-processes').glob('*.tsv'));watch=MemoryWatch(HERE/('guarded_planning_fault'+suffix+'.memory.jsonl'),lambda:'planning fault',rss_ceiling_mib=512);watch.start();rclpy.init();node=w.PlanNode();node.memory_watch=watch;node.private_world=[];guard=None;record={}
 try:
  if w.read_profile(node)!='realistic_mass_only':raise RuntimeError('Wrong model')
  os.environ['BATCH18B_TEST_INJECTION']='1';guard=GuardProcess(manifest,directory);node.actuator_guard=guard

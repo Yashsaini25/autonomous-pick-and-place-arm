@@ -95,8 +95,9 @@ See `docs/FILE_SELECTION.md` for what was copied and what was left behind.
 
 The provisional arm-effort profile is selected with
 `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional`.
-It starts a runtime-verified guard and watchdog. A prior actuator emergency is
-currently latched; calibrated restart is blocked until explicitly authorized
-and resolved. The Batch 18B report records the interrupted qualification.
+It starts a runtime-verified guard and watchdog. A prior actuator emergency
+remains recorded; a fresh calibrated startup requires explicit authorization
+and exact `--prior-stopped-guard` session IDs. The Batch 18B report records
+the original stop and the successful fresh-session retry.
 `--actuator-profile baseline` is the default. The qualified mass-only model uses
 `scripts/start_sim.sh --robot-model realistic`.

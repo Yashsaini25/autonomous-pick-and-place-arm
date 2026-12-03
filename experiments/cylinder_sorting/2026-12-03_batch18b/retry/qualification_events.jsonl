@@ -1,0 +1,7 @@
+{"wall_unix_s": 1796318431.483157, "event": "empty_goal_check", "controller": "gripper_controller", "return_code": 0}
+{"wall_unix_s": 1796318431.8085232, "event": "independent_readback", "elapsed_s": 0.1184667800043826, "matched": true, "readback": ["ground_plane", "robotic_arm", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_014_90c03885485e4639802b050652f8638e", "sorting_pick_table"]}
+{"wall_unix_s": 1796318431.8204672, "event": "independent_readback", "elapsed_s": 0.009584675004589371, "matched": true, "readback": ["ground_plane", "sorting_bin_blue", "sorting_bin_green", "sorting_bin_red", "sorting_cylinder_20261129_014_90c03885485e4639802b050652f8638e", "sorting_pick_table"]}
+{"wall_unix_s": 1796318431.8231418, "event": "preflight", "identity": "sorting_cylinder_20261129_014_90c03885485e4639802b050652f8638e", "goal_status": {"arm_controller": [4], "gripper_controller": []}, "saved_start_error_rad": 0.00033216641512204964, "system": {"available_kib": 2602324, "swap_used_kib": 304980}}
+{"wall_unix_s": 1796318436.951682, "event": "independent_readback", "elapsed_s": 5.122740118000365, "error": "Gazebo world empty did not answer. Check the Gazebo server log."}
+{"wall_unix_s": 1796318438.5602627, "event": "independent_readback", "elapsed_s": 6.730398820996925, "matched": true, "readback": true}
+{"wall_unix_s": 1796318438.5712335, "event": "independent_readback", "elapsed_s": 0.006695968993881252, "matched": true, "readback": true}

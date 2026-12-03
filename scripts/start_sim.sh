@@ -7,6 +7,7 @@ scene=cylinder
 robot_model=baseline
 actuator_profile=baseline
 guard_enabled=0
+prior_guards=()
 headless=1
 skip_scene=0
 dry=0
@@ -14,6 +15,10 @@ while (( $# )); do
     case $1 in
         --headless) headless=1 ;;
         --guarded) guard_enabled=1 ;;
+        --prior-stopped-guard)
+            (( $# >= 2 )) || fail "Give a specific stopped guard session ID."
+            prior_guards+=("$2")
+            shift ;;
         --gui) headless=0 ;;
         --no-scene) skip_scene=1 ;;
         --dry-run) dry=1 ;;
@@ -30,7 +35,7 @@ while (( $# )); do
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--prior-stopped-guard ID] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -58,9 +63,20 @@ if (( dry )); then
     exit 0
 fi
 
-if [[ $actuator_profile == provisional ]] && [[ -d $LOG_ROOT/actuator-guard ]] &&
-   find "$LOG_ROOT/actuator-guard" -name fault_pending -type f -print -quit | grep -q .; then
-    fail "A prior actuator emergency remains latched. Preserve it and obtain explicit authorization before any calibrated restart."
+if [[ $actuator_profile == provisional ]] && [[ -d $LOG_ROOT/actuator-guard ]]; then
+    # This accepts only exact, explicitly named historical stopped sessions;
+    # their latch and pending files remain untouched.
+    while IFS= read -r pending; do
+        session=$(basename -- "$(dirname -- "$pending")")
+        matched=0
+        for allowed in "${prior_guards[@]}"; do
+            [[ $allowed =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || fail "Invalid stopped guard session ID."
+            [[ $allowed == "$session" ]] && matched=1
+        done
+        (( matched )) || fail "Prior actuator emergency $session remains latched; it was not explicitly identified."
+        folder=$(dirname -- "$pending")
+        [[ -f $folder/emergency_latch.json || -f $folder/watchdog_latch.json ]] || fail "Prior guard lacks a durable fault record."
+    done < <(find "$LOG_ROOT/actuator-guard" -name fault_pending -type f -print)
 fi
 
 source_workspace
@@ -128,6 +144,9 @@ wait_for_probe moveit 100 'MoveIt services' || fail "MoveIt did not become reach
 if (( guard_enabled )); then
     guard_dir="$LOG_ROOT/actuator-guard/$timestamp"
     mkdir -p -- "$guard_dir"
+    if (( ${#prior_guards[@]} )); then
+        printf '%s\n' "${prior_guards[@]}" > "$guard_dir/prior-stopped-guards.txt"
+    fi
     printf '%s\n' "$guard_dir" > "${manifest%.tsv}.guard"
     spawn actuator-watchdog python3 "$ROOT/experiments/cylinder_sorting/2026-12-03_batch18b/guard_watchdog.py" --manifest "$manifest" --directory "$guard_dir"
     deadline=$((SECONDS+30))

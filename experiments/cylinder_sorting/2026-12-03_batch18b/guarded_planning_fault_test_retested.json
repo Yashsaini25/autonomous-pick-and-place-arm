@@ -1,0 +1,31 @@
+{
+  "plan_start": 46515.314584215,
+  "injection_monotonic": 46515.334357479,
+  "planning_error": "Planning cancellation not acknowledged; hold still",
+  "plan_end": 46519.456424854,
+  "pause": {
+    "wall_unix_s": 1796318177.188535,
+    "event": "pause_result",
+    "reply": {
+      "response_received": false,
+      "accepted": null
+    },
+    "confirmation": {
+      "verified": true,
+      "first": [
+        46516.407633424,
+        true,
+        28.116,
+        28116
+      ],
+      "last": [
+        46516.622401701,
+        true,
+        28.116,
+        28116
+      ]
+    }
+  },
+  "overlapped": true,
+  "complete": true
+}

@@ -14,5 +14,13 @@ class PolicyTest(unittest.TestCase):
   p=EffortPolicy();s=sample(1.);s['wrench'][3]=.17
   self.assertIsNone(p.evaluate(1.,s)['stop']);self.assertIsNone(p.evaluate(1.1,s)['stop'])
   s['wrench'][3]=0.;p.evaluate(1.2,s);s['wrench'][3]=.17;p.evaluate(1.21,s)
-  result=p.evaluate(1.42,s);self.assertEqual(result['suspected'][0]['joint'],'joint_4')
+  result=p.evaluate(1.42,s);self.assertEqual(result['near_reaction'][0]['joint'],'joint_4');self.assertIsNone(result['stop']);self.assertEqual(result['suspected'],[]);self.assertEqual(len(result['new_observations']),1)
+  self.assertEqual(p.evaluate(1.43,s)['new_observations'],[])
+  s['tracking_error'][3]=.011;self.assertIn('elevated tracking',p.evaluate(1.44,s)['stop'])
+ def test_stalled_near_limit(self):
+  p=EffortPolicy();s=sample(1.);s['wrench'][3]=.17;s['command_velocity'][3]=.1
+  p.evaluate(1.,s);self.assertIsNone(p.evaluate(1.21,s)['stop']);self.assertIn('stalled',p.evaluate(1.72,s)['stop'])
+ def test_drift_near_limit(self):
+  p=EffortPolicy();s=sample(1.);s['wrench'][3]=.17;p.evaluate(1.,s);s['position'][3]=.011
+  self.assertIn('drift',p.evaluate(1.21,s)['stop'])
 if __name__=='__main__':unittest.main()
