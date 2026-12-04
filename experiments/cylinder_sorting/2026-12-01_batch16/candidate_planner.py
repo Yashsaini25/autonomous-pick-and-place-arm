@@ -10,7 +10,7 @@ class PlanningExhausted(RuntimeError):
     pass
 
 def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
-           max_candidates=10, wall_budget_s=180., evidence_dir=None, check=lambda:None):
+           max_candidates=10, wall_budget_s=180., evidence_dir=None, check=lambda:None, prepared=None):
     """Try the existing picker first; then search distinct full pickup/carry plans.
 
     Wall budget is checked between candidates; individual existing MoveGroup calls
@@ -22,19 +22,27 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
         check()
         if time.monotonic()-start >= wall_budget_s:
             raise PlanningExhausted('Candidate planning wall budget exhausted')
+    pickup_wall = 0.
+    carry_wall = 0.
     def carry(pickup):
+        nonlocal carry_wall
+        started = time.monotonic()
         guard();ik=pickup[0];original_solve=getattr(ik,'solve',None)
         if original_solve is not None:
             def checked_solve(*args,**kwargs):
                 guard();return original_solve(*args,**kwargs)
             ik.solve=checked_solve
         try:
-            planned,_=preview.evaluate((0,0,*destination.xyz[:2]),pickup,fixtures,destination.yaw)
-            guard();return planned
+            planned,route=preview.evaluate((0,0,*destination.xyz[:2]),pickup,fixtures,destination.yaw)
+            guard();return planned,route
         finally:
+            carry_wall += time.monotonic() - started
             if original_solve is not None:ik.solve=original_solve
     # Keep the fast picker, but bound and record each candidate it validates.
     original_task=c.task_pick;original_replay=P.replay;fast_count=[0];replay_count=[0]
+    task_options = {'preclose_scenes': []} if prepared is not None else {}
+    def run_task(node,scene,model,geometry,target,balance):
+        return original_task(node,scene,model,geometry,target,balance,**task_options)
     directory=Path(evidence_dir) if evidence_dir else None
     if directory:directory.mkdir(parents=True,exist_ok=True)
     def fast_task(node,scene,model,geometry,target,balance):
@@ -50,7 +58,7 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
             (directory/f'{prefix}.scene.cdr').write_bytes(serialize_message(scene))
             (directory/f'{prefix}.grasp.json').write_text(json.dumps({'arm':np.asarray(balance['arm']).tolist(),'axis':np.asarray(balance['axis']).tolist(),'angle':float(balance['angle'])})+'\n')
         try:
-            return original_task(node,scene,model,geometry,target,balance)
+            return run_task(node,scene,model,geometry,target,balance)
         except c.Rejected as error:
             if directory:
                 with (directory/'rejections.jsonl').open('a') as stream:
@@ -61,8 +69,11 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
         if directory:(directory/f'fast_{fast_count[0]:02}.trajectory_{replay_count[0]:02}.cdr').write_bytes(serialize_message(path))
         return original_replay(path,inspect,*args)
     original_candidates=preview.geometry.candidates;cached_candidates=[]
-    def cache_candidates(*args):
-        for candidate in original_candidates(*args):
+    remaining_candidates = None
+    def cache_candidates(*args, **kwargs):
+        nonlocal remaining_candidates
+        remaining_candidates = iter(original_candidates(*args, **kwargs))
+        for candidate in remaining_candidates:
             guard();cached_candidates.append(candidate);yield candidate
     preview.geometry.candidates=cache_candidates
     c.task_pick=fast_task;P.replay=fast_replay
@@ -70,17 +81,24 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
         initial=None
         for _ in range(3 if mode=='baseline' else 1):
             try:
-                initial=preview.pickup(x,y,fixtures)
+                started = time.monotonic()
+                options = {'lazy_candidates': True} if prepared is not None else {}
+                initial=preview.pickup(x,y,fixtures,**options)
                 break
             except c.Rejected as e:
                 reasons.append('initial pickup: '+str(e))
                 guard()
+            finally:
+                pickup_wall += time.monotonic() - started
         if initial is not None:
             initial_q=np.asarray(initial[4]['arm'])
             if not any(np.max(np.abs(initial_q-old))<.02 for old in seen):seen.append(initial_q.copy())
-            planned=carry(initial)
+            planned,route=carry(initial)
             if planned['full_preview']:
-                return initial,planned,{'mode':mode,'examined':fast_count[0],'fallback':False,'wall_s':time.monotonic()-start}
+                if prepared is not None:
+                    prepared['path'] = route[0]
+                return initial,planned,{'mode':mode,'examined':fast_count[0],'fallback':False,
+                    'wall_s':time.monotonic()-start,'pickup_wall_s':pickup_wall,'release_preview_wall_s':carry_wall}
             reasons.append('initial carry: '+planned.get('reason','unknown'))
             if directory:
                 with (directory/'rejections.jsonl').open('a') as stream:
@@ -115,7 +133,9 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
                 actual,_,_,_,closing,_=kin.fk(q,True)
                 search_meta.clear();search_meta.update(offset_deg=offset,seed_index=index,seed_rad=seed.tolist())
                 yield float(np.linalg.norm(actual-center)),bool(closing@axis>=math.cos(math.radians(1.))),angle,axis,q
-    candidates=chain(cached_candidates if cached_candidates else original_candidates(center,natural,cap),wide_candidates())
+    nominals = (chain(cached_candidates, remaining_candidates) if remaining_candidates is not None
+                else original_candidates(center,natural,cap))
+    candidates=chain(nominals,wide_candidates())
     best=None
     for nominal in candidates:
         try:guard()
@@ -140,13 +160,13 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
             return original(path,inspect,*args)
         P.replay=save_replay
         try:
-            result=c.task_pick(preview.node,scene,preview.model,preview.geometry,target,balance)
+            result=run_task(preview.node,scene,preview.model,preview.geometry,target,balance)
             attached=result['attached'];last=np.asarray(result['lifts'][-1].points[-1].positions)
             state=P.state_at(preview.initial,last,preview.jaw(balance['close']));state.attached_collision_objects=[attached]
             # CylinderIK is supplied by the same production module as Preview.
             from drop_preview import CylinderIK
             ik=CylinderIK(preview.kin,P.pose_transform(attached.object.pose))
-            pickup=(ik,last,state,result,balance);planned=carry(pickup)
+            pickup=(ik,last,state,result,balance);planned,route=carry(pickup)
             if planned['full_preview']:
                 clearance=result.get('minimum_transit_descent_clearance_mm')
                 clearance=float(clearance) if clearance is not None and math.isfinite(clearance) else 0.
@@ -158,7 +178,7 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
                 transit=result.get('transit');points=getattr(transit,'points',[])
                 travel=sum(float(np.linalg.norm(np.asarray(b.positions)-np.asarray(a.positions))) for a,b in zip(points,points[1:]))
                 score=(clearance,margin,-travel)
-                if best is None or score>best[0]:best=(score,pickup,planned)
+                if best is None or score>best[0]:best=(score,pickup,planned,route)
             else:
                 rejection=f'{prefix} carry: '+planned.get('reason','unknown');reasons.append(rejection)
         except PlanningExhausted:
@@ -172,5 +192,9 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
                 stream.write(json.dumps({'candidate':examined,'reason':rejection})+'\n');stream.flush();os.fsync(stream.fileno())
         if examined>=max_candidates:break
     if best is not None:
-        return best[1],best[2],{'mode':mode,'examined':examined,'fallback':True,'score':best[0],'wall_s':time.monotonic()-start}
+        if prepared is not None:
+            prepared['path'] = best[3][0]
+        wall = time.monotonic()-start
+        return best[1],best[2],{'mode':mode,'examined':examined,'fallback':True,'score':best[0],
+                                'wall_s':wall,'pickup_wall_s':wall-carry_wall,'release_preview_wall_s':carry_wall}
     raise PlanningExhausted(f'No valid pickup and carry in {examined} distinct candidates: '+' | '.join(reasons))

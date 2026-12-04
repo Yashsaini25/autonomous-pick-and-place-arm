@@ -5,6 +5,7 @@ from copy import deepcopy
 import json
 from itertools import chain
 import math
+import time
 import multiprocessing as mp
 from pathlib import Path
 import sys
@@ -130,7 +131,7 @@ class Preview:
                 raise c.InfrastructureError('The shared scene or robot joints changed during the private sweep')
         return live
 
-    def pickup(self, x, y, extra_objects=()):
+    def pickup(self, x, y, extra_objects=(), *, lazy_candidates=False):
         target = c.cylinder(x, y)
         target.id = self.cylinder_id
         center = np.array((x, y, .050))
@@ -139,7 +140,8 @@ class Preview:
         preferred = np.array([math.cos(natural), math.sin(natural), 0.])
         q = self.kin.solve(center, None, self.seed, 75, closing_axis=preferred)
         candidates = iter([(0., True, natural, preferred, q)])
-        others = list(self.geometry.candidates(center, natural, angle))
+        others = (self.geometry.candidates(center, natural, angle, near_first=True) if lazy_candidates
+                  else list(self.geometry.candidates(center, natural, angle)))
         scene = c.scene_with(self.live, self.table, target, *extra_objects, omit=self.replaced)
         scene.robot_state = self.initial
         added = (self.table, target, *extra_objects)
@@ -189,7 +191,10 @@ class Preview:
                         blend = min(1., travelled / length)
                         axis = (1.-blend)*start_axis + blend*target_axis
                         axis /= np.linalg.norm(axis)
+                        started = time.monotonic()
                         q = ik.solve(position, knots[-1], axis, iterations=30)
+                        if hasattr(self.node, 'timing'):
+                            self.node.timing('carry waypoint IK', started)
                         actual, actual_axis, *_ = ik.fk(q)
                         if (np.linalg.norm(actual-position) > .00015 or actual_axis @ axis < .99985
                                 or max(abs(q-knots[-1])) > .12):
@@ -214,6 +219,39 @@ class Preview:
                 continue
             return path, knots[-1], track.millimetres(), lowest
         raise c.Rejected(' | '.join(dict.fromkeys(problems)))
+
+    def check_prepared_carry(self, scene, ik, start, path, planned, destination):
+        """Recheck a planned route using fresh joints, the measured grasp and the live scene."""
+        if max(abs(start - path.points[0].positions)) > .002:
+            raise c.Rejected('Measured carry start differs from prepared trajectory')
+        track = ContactCheck(P.local_scene(scene, self.model))
+        initial_height = ik.fk(start)[0][2]
+        lowest = math.inf
+
+        def inspect(q):
+            nonlocal lowest
+            center, axis, *_ = ik.fk(q)
+            if abs(center[2] - initial_height) > .00025:
+                raise c.Rejected('Prepared carry departs from measured lift height')
+            lowest = min(lowest, cylinder_bottom(center, axis))
+            track(P.state_at(scene.robot_state, q))
+
+        # Include the controller's small move to the checked first point.
+        for q in np.linspace(start, path.points[0].positions, 7):
+            inspect(q)
+        P.replay(path, inspect, .50, 1.)
+        end = path.points[-1].positions
+        center, axis, *_ = ik.fk(end)
+        bottom = cylinder_bottom(center, axis)
+        offset = np.linalg.norm(center[:2] - destination.xyz[:2])
+        if (offset > .010 or not bins.RIM + .005 <= bottom <= destination.floor_z_m + .040
+                or axis @ np.asarray(planned['release_axis']) < math.cos(math.radians(1.))):
+            raise c.Rejected('Prepared release misses measured bin, height or axis tolerances')
+        opening = self.opening(scene, scene.robot_state, end)
+        return dict(full_preview=True, prepared=True, reason="", release_offset_mm=1000*offset,
+                    minimum_carry_clearance_mm=track.millimetres(),
+                    minimum_carry_cylinder_bottom_mm=1000*lowest,
+                    minimum_opening_clearance_mm=opening)
 
     def opening(self, world, state, q):
         # Test the gripper opening with the cylinder fixed at the initial
@@ -283,7 +321,10 @@ class Preview:
                         release_offset_mm=1000*np.linalg.norm(center[:2]-[x,y]))
 
         for target, direction in targets:
+            started = time.monotonic()
             q = ik.solve(target, start, direction, iterations=36)
+            if hasattr(self.node, 'timing'):
+                self.node.timing('release endpoint IK', started)
             center, axis, *_ = ik.fk(q)
             residual = float(np.linalg.norm(center-target))
             axis_error = math.degrees(math.acos(float(np.clip(axis @ direction, -1., 1.))))
@@ -338,7 +379,8 @@ class Preview:
             row.update(result, full_preview=True, reason='', failure_stage='',
                        release_exceeds_pickup_cap=bool(end[1] > PICKUP_CAP),
                        minimum_carry_clearance_mm=clearance, minimum_carry_cylinder_bottom_mm=1000*lowest,
-                       minimum_opening_clearance_mm=opening, carry_duration_s=P.time_seconds(path.points[-1]))
+                       minimum_opening_clearance_mm=opening, carry_duration_s=P.time_seconds(path.points[-1]),
+                       release_axis=axis.tolist())
             return row, (path, end)
 
         if 'endpoint_clearance_mm' not in row:

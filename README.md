@@ -108,3 +108,20 @@ tracked the closure and reached a stable gap but failed the cylinder retention
 test. The qualified startup profiles retain the original gripper. The
 [Batch 18C report](experiments/cylinder_sorting/2026-12-04_batch18c/REPORT.md)
 contains the bench commands, evidence and remaining validation steps.
+
+
+Batch 18E adds guarded Gazebo performance settings. Start the qualified model
+with `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional --performance-profile reference`.
+The experimental choices are `velocity-1`, `velocity-1.5`, and `velocity-2`.
+The independent guard still applies the 0.02 rad tracking limit. Review the
+[Batch 18E report](experiments/cylinder_sorting/2026-12-04_batch18e/REPORT.md)
+before selecting an experimental profile.
+
+The sorting wrapper accepts `SORTING_LIFT_TIMING=reference|half|quarter`,
+`SORTING_DESCENT_SCALE=1|0.75`, and `SORTING_PREPARED_CARRY=0|1`. Execution distance diagnostics are enabled
+by default and can be separately compared with `SORTING_EXECUTION_DISTANCES=0`.
+The optional `SORTING_FREE_SCALE`, `SORTING_CARRY_SCALE`, and
+`SORTING_RETURN_SCALE` request a factor of 1 or 0.85. Free-space acceleration
+can be bounded at 0.6 or 0.4 rad/s² with `SORTING_FREE_ACCELERATION`.
+The retimer lengthens a requested move when required by its velocity or
+acceleration limits. Default values select the Batch 18B timing.

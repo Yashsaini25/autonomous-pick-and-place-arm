@@ -13,7 +13,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from robot_arm_control.mass_profile import apply as apply_mass_profile
-from robot_arm_control.actuator_profile import apply as apply_actuator_profile
+from robot_arm_control.actuator_profile import apply as apply_actuator_profile, apply_velocity
 
 
 def generate_launch_description():
@@ -25,7 +25,7 @@ def generate_launch_description():
     urdf_path = share / 'urdf' / 'robot_fourbar_moveit_gazebo.urdf'
     controller_path = share / 'config' / 'controllers_fourbar_test.yaml'
 
-    gazebo_description = apply_actuator_profile(apply_mass_profile(urdf_path.read_text()))
+    gazebo_description = apply_velocity(apply_actuator_profile(apply_mass_profile(urdf_path.read_text())))
 
     # Resolve controller configuration without changing the URDF file.
     gazebo_description = gazebo_description.replace(

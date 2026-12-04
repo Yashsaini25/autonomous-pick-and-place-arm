@@ -6,6 +6,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/sim_common.sh"
 scene=cylinder
 robot_model=baseline
 actuator_profile=baseline
+performance_profile=reference
 guard_enabled=0
 prior_guards=()
 headless=1
@@ -26,6 +27,10 @@ while (( $# )); do
             (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
             scene=$2
             shift ;;
+        --performance-profile)
+            (( $# >= 2 )) || fail "Give a performance profile."
+            performance_profile=$2
+            shift ;;
         --actuator-profile)
             (( $# >= 2 )) || fail "Give --actuator-profile baseline or provisional."
             actuator_profile=$2
@@ -35,7 +40,7 @@ while (( $# )); do
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--prior-stopped-guard ID] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--performance-profile reference|velocity-1|velocity-1.5|velocity-2] [--prior-stopped-guard ID] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -47,6 +52,13 @@ done
 [[ $actuator_profile != provisional || $robot_model == realistic ]] || fail "Provisional actuators require --robot-model realistic."
 if [[ $actuator_profile == provisional ]]; then guard_enabled=1; fi
 [[ $guard_enabled == 0 || $robot_model == realistic ]] || fail "The guard requires --robot-model realistic."
+case $performance_profile in
+    reference) ;;
+    velocity-1|velocity-1.5|velocity-2)
+        [[ $actuator_profile == provisional ]] || fail "Performance profiles require the guarded provisional actuators." ;;
+    *) fail "Unknown performance profile." ;;
+esac
+export ROBOT_PERFORMANCE_PROFILE="$performance_profile"
 export ROBOT_MASS_PROFILE="$robot_model" ROBOT_ACTUATOR_PROFILE="$actuator_profile"
 log_begin start-sim
 
@@ -55,6 +67,7 @@ if (( dry )); then
         'Would refuse duplicate Gazebo, MoveIt or controller processes.' \
         'Would start the server with: gz sim -s -r empty.sdf'
     printf 'Would use robot mass profile: %s; actuator profile: %s\n' "$robot_model" "$actuator_profile"
+    printf 'Would use performance profile: %s\n' "$performance_profile"
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
     printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers." \
         'Would run: ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false'

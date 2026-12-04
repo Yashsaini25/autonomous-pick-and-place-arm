@@ -21,3 +21,20 @@ def apply(xml, mode=None):
         if interface is not None and interface.find("state_interface[@name='effort']") is None:
             ET.SubElement(interface, 'state_interface', {'name': 'effort'})
     return ET.tostring(root, encoding='unicode')
+
+# Free-space execution applies an additional scaling factor to these arm limits.
+VELOCITIES = {'reference': .5, 'velocity-1': 1., 'velocity-1.5': 1.5, 'velocity-2': 2.}
+
+
+def apply_velocity(xml, profile=None):
+    profile = os.environ.get('ROBOT_PERFORMANCE_PROFILE', 'reference') if profile is None else profile
+    velocity = VELOCITIES[profile]
+    if profile == 'reference':
+        return xml
+    root = ET.fromstring(xml)
+    for name in LIMITS:
+        limit = root.find(f"joint[@name='{name}']/limit")
+        if limit is None:
+            raise ValueError(f'Missing arm joint limit: {name}')
+        limit.set('velocity', str(velocity))
+    return ET.tostring(root, encoding='unicode')

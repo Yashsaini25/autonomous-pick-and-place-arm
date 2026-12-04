@@ -105,7 +105,7 @@ def load_models(call, state, model_cache=None):
     request.names = ['robot_description', 'robot_description_semantic']
     params = call(GetParameters, '/move_group/get_parameters', request)
     from robot_arm_control.mass_profile import apply as apply_mass_profile
-    from robot_arm_control.actuator_profile import apply as apply_actuator_profile
+    from robot_arm_control.actuator_profile import VELOCITIES, apply as apply_actuator_profile, apply_velocity
     descriptions=[];robot_xml=urdf.read_text()
     for index,(param, file) in enumerate(zip(params.values, (urdf, srdf), strict=True)):
         active=ET.canonicalize(param.string_value, strip_text=True)
@@ -114,7 +114,10 @@ def load_models(call, state, model_cache=None):
             accepted=[baseline]
             if active != baseline:
                 realistic = apply_mass_profile(robot_xml,'realistic')
-                accepted.extend(ET.canonicalize(value, strip_text=True) for value in (realistic, apply_actuator_profile(realistic,'provisional')))
+                calibrated = apply_actuator_profile(realistic,'provisional')
+                variants = [realistic, *(apply_velocity(calibrated, profile) for profile in VELOCITIES)]
+                generated_by_xml = {ET.canonicalize(value, strip_text=True):value for value in variants}
+                accepted.extend(generated_by_xml)
         else:accepted=[ET.canonicalize(from_file=file,strip_text=True)]
         if active not in accepted:
             raise RuntimeError(f'Active MoveIt model differs from {file.name}')
@@ -127,8 +130,7 @@ def load_models(call, state, model_cache=None):
             # MoveIt RobotModel requires a file; use a private, content-addressed
             # generated variant rather than maintaining a second source URDF.
             model_path=Path(tempfile.gettempdir())/f'robot_mass_{fingerprint}.urdf'
-            realistic=apply_mass_profile(robot_xml,'realistic')
-            generated = realistic if descriptions[0] == ET.canonicalize(realistic,strip_text=True) else apply_actuator_profile(realistic,'provisional')
+            generated = generated_by_xml[descriptions[0]]
             if model_path.exists():
                 if model_path.read_text()!=generated:raise RuntimeError('Generated robot model cache does not match its fingerprint')
             else:

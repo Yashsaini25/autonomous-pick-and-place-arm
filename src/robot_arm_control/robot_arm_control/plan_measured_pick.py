@@ -105,13 +105,10 @@ def time_seconds(point):
     return point.time_from_start.sec + 1e-9*point.time_from_start.nanosec
 
 
-def replay(trajectory, inspect, max_velocity, max_acceleration):
-    """Check sampled cubic or quintic interpolation, including motion limits."""
-    count = 0
-    inspect(np.array(trajectory.points[0].positions))
+def interpolation_segments(trajectory):
     for left, right in zip(trajectory.points, trajectory.points[1:]):
         dt = time_seconds(right) - time_seconds(left)
-        if dt <= 0:
+        if not math.isfinite(dt) or dt <= 0:
             raise RuntimeError('Trajectory timestamps must increase')
         qa, qb = np.array(left.positions), np.array(right.positions)
         va, vb = np.array(left.velocities)*dt, np.array(right.velocities)*dt
@@ -122,9 +119,33 @@ def replay(trajectory, inspect, max_velocity, max_acceleration):
                      -15*dq+8*va+7*vb+1.5*aa-ab, 6*dq-3*va-3*vb-.5*aa+.5*ab]
         else:
             coeff = [qa, va, 3*dq-2*va-vb, -2*dq+va+vb]
+        yield dt, coeff
+
+
+def motion_peaks(trajectory):
+    """Compute interpolated velocity and acceleration extrema between waypoints."""
+    peaks = [0., 0.]
+    for dt, coeff in interpolation_segments(trajectory):
+        if not np.isfinite(coeff).all():
+            raise RuntimeError('Trajectory contains non-finite motion data')
+        for order in (1, 2):
+            values = np.polynomial.polynomial.polyder(coeff, m=order) / dt**order
+            for joint in values.T:
+                roots = np.polynomial.polynomial.polyroots(np.polynomial.polynomial.polyder(joint))
+                extrema = [0., 1., *(float(root.real) for root in roots if root.imag == 0 and 0 < root.real < 1)]
+                peak = max(abs(np.polynomial.polynomial.polyval(extrema, joint)))
+                peaks[order - 1] = max(peaks[order - 1], peak)
+    return peaks
+
+
+def replay(trajectory, inspect, max_velocity, max_acceleration, sample_period=.02):
+    """Check sampled cubic or quintic interpolation, including motion limits."""
+    count = 0
+    inspect(np.array(trajectory.points[0].positions))
+    for dt, coeff in interpolation_segments(trajectory):
         velocity = np.polynomial.polynomial.polyder(coeff) / dt
         acceleration = np.polynomial.polynomial.polyder(velocity) / dt
-        for u in np.linspace(0, 1, max(4, math.ceil(dt / .02)) + 1):
+        for u in np.linspace(0, 1, max(4, math.ceil(dt / sample_period)) + 1):
             if (np.max(abs(np.polynomial.polynomial.polyval(u, velocity))) > max_velocity or
                     np.max(abs(np.polynomial.polynomial.polyval(u, acceleration))) > max_acceleration):
                 raise RuntimeError('Timed path exceeds checked velocity or acceleration limits')

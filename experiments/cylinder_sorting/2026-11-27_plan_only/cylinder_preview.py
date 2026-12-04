@@ -267,25 +267,28 @@ class Geometry:
         lower, upper = limits(opening)
         return opening, (lower + upper) / 2
 
-    def candidates(self, center, yaw, upper):
-        original = self.kin.high[1]
-        self.kin.high[1] = upper
-        try:
-            for offset in range(-8, 9):
-                angle = yaw + math.radians(2.5 * offset)
-                axis = np.array((math.cos(angle), math.sin(angle), 0.))
-                found = []
-                for seed in (self.seed, self.current, np.zeros_like(self.current)):
+    def candidates(self, center, yaw, upper, *, near_first=False):
+        offsets = range(-8, 9)
+        if near_first:
+            offsets = (0, *(sign*i for i in range(1, 9) for sign in (1, -1)))
+        for offset in offsets:
+            angle = yaw + math.radians(2.5 * offset)
+            axis = np.array((math.cos(angle), math.sin(angle), 0.))
+            found = []
+            for seed in (self.seed, self.current, np.zeros_like(self.current)):
+                original = self.kin.high[1]
+                self.kin.high[1] = upper
+                try:
                     q = self.kin.solve(center, None, seed, 75, closing_axis=axis)
-                    actual, _, _, _, closing, _ = self.kin.fk(q, True)
-                    if any(np.max(abs(q - old)) < .001 for old in found):
-                        continue
-                    found.append(q)
-                    error = float(np.linalg.norm(actual - center))
-                    alignment = closing @ axis >= math.cos(math.radians(1.))
-                    yield error, alignment, angle, axis, q
-        finally:
-            self.kin.high[1] = original
+                finally:
+                    self.kin.high[1] = original
+                actual, _, _, _, closing, _ = self.kin.fk(q, True)
+                if any(np.max(abs(q - old)) < .001 for old in found):
+                    continue
+                found.append(q)
+                error = float(np.linalg.norm(actual - center))
+                alignment = closing @ axis >= math.cos(math.radians(1.))
+                yield error, alignment, angle, axis, q
 
     def balance(self, center, candidate, cap):
         _, _, angle, axis, q = candidate
@@ -334,11 +337,11 @@ def bottom_gap(tf):
 
 
 class Check:
-    def __init__(self, local):
+    def __init__(self, local, *, distance=True):
         self.local = local
         from moveit.core.collision_detection import CollisionRequest
         self.request = CollisionRequest()
-        self.request.distance = True
+        self.request.distance = distance
         self.minimum = math.inf
 
     def __call__(self, state):
@@ -348,14 +351,14 @@ class Check:
         self.local.check_collision(self.request, result)
         if result.collision:
             raise Rejected('private collision check failed')
-        if 0 <= result.distance < 10.:
+        if self.request.distance and 0 <= result.distance < 10.:
             self.minimum = min(self.minimum, result.distance)
 
     def millimetres(self):
         return self.minimum * 1000 if math.isfinite(self.minimum) else None
 
 
-def task_pick(node, scene, model, geometry, target, grasp):
+def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=None):
     kin, base, jaw = geometry.kin, scene.robot_state, geometry.jaw
     upper = kin.high.copy()
     upper[1] = min(upper[1], math.radians(42.))
@@ -364,12 +367,6 @@ def task_pick(node, scene, model, geometry, target, grasp):
     preclose = jaw(1. - .025 / 1.14)
     opened = P.local_scene(scene, model)
     opening_check = Check(opened)
-    closed = P.local_scene(scene, model)
-    for finger in ('finger_1', 'finger_2'):
-        closed.allowed_collision_matrix.set_entry(finger, target.id, True)
-    closure_check = Check(closed)
-    local_held = P.local_scene(scene_with(scene, omit=(target.id,)), model)
-    lift_check = Check(local_held)
 
     def arm_state(q, aperture):
         return P.state_at(base, q, aperture)
@@ -386,10 +383,15 @@ def task_pick(node, scene, model, geometry, target, grasp):
     start_check = Check(opened)
     stage = 'pre-close'
     try:
-        open_ = jaw(1.)
-        for t in np.linspace(0, 1, 101):
-            start_check(arm_state(q0, {name: open_[name] + t*(preclose[name] - open_[name])
-                                       for name in P.GRIPPER}))
+        # Each candidate in this private scene shares the same start and pre-close.
+        # The caller's cache is confined to one synchronous candidate search.
+        if preclose_scenes is None or not any(saved is scene for saved in preclose_scenes):
+            open_ = jaw(1.)
+            for t in np.linspace(0, 1, 101):
+                start_check(arm_state(q0, {name: open_[name] + t*(preclose[name] - open_[name])
+                                           for name in P.GRIPPER}))
+            if preclose_scenes is not None:
+                preclose_scenes.append(scene)
         stage = '40 mm descent'
         old = kin.high[1]
         try:
@@ -400,6 +402,10 @@ def task_pick(node, scene, model, geometry, target, grasp):
 
         stage = 'closure'
         memory_check()
+        closed = P.local_scene(scene, model)
+        for finger in ('finger_1', 'finger_2'):
+            closed.allowed_collision_matrix.set_entry(finger, target.id, True)
+        closure_check = Check(closed)
         closure = P.timed_path([[preclose[n] for n in P.GRIPPER], [close[n] for n in P.GRIPPER]],
                                P.GRIPPER, 4.)
         center = np.array((target.pose.position.x, target.pose.position.y, target.pose.position.z))
@@ -415,6 +421,8 @@ def task_pick(node, scene, model, geometry, target, grasp):
         closed.set_current_state(state)
         tool = closed.current_state.get_pose(held.TOOL_LINK)
         attached, relation = P.attach_to_grasp(target, tool)
+        local_held = P.local_scene(scene_with(scene, omit=(target.id,)), model)
+        lift_check = Check(local_held)
         minimum = {}
         lifts = []
         q = grasp['arm']

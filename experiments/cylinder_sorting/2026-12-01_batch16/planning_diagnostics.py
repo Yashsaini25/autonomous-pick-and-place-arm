@@ -5,8 +5,8 @@ from collections import deque
 def install(c, path, drop=None):
     original=getattr(c.Check, "_diagnostic_original", c.Check)
     class DiagnosticCheck(original):
-        def __init__(self,local):
-            super().__init__(local);self.check_index=0;self.recent_states=deque(maxlen=1024)
+        def __init__(self,local,**options):
+            super().__init__(local,**options);self.check_index=0;self.recent_states=deque(maxlen=1024)
         def __call__(self,state):
             self.check_index+=1
             self.recent_states.append(list(state.joint_state.position))

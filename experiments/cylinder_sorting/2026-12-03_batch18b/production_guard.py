@@ -17,7 +17,7 @@ from emergency_stop import FaultLatch,PauseVerifier,discover_world
 from effort_monitor import EffortPolicy,NAMES
 from managed_shutdown import shutdown_manifest
 from command_interlock import CommandInterlock
-from runtime_profile import classify,verify_gazebo
+from runtime_profile import VELOCITIES,classify,verify_gazebo
 from rcl_interfaces.srv import GetParameters
 
 class ProductionGuard:
@@ -32,6 +32,7 @@ class ProductionGuard:
   request=GetParameters.Request();request.names=['robot_description'];future=client.call_async(request);rclpy.spin_until_future_complete(self.node,future,timeout_sec=5.)
   if not future.done() or future.result() is None:raise RuntimeError('Active MoveIt description query failed')
   xml=future.result().values[0].string_value;self.profile=classify(xml);self.node.destroy_client(client)
+  if self.profile in VELOCITIES:self.profile='provisional_actuators'
   self.gz=GzNode();verify_gazebo(xml,self.gz)
   if self.profile not in ('realistic_mass_only','provisional_actuators'):raise RuntimeError('Guard only supports approved realistic profiles')
   self.node.create_subscription(JointState,'/joint_states',self.joints,qos_profile_sensor_data);self.node.create_subscription(JointTrajectoryControllerState,'/arm_controller/controller_state',self.arm,qos_profile_sensor_data)

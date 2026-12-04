@@ -19,6 +19,7 @@ from control_msgs.msg import JointTolerance, JointTrajectoryControllerState
 from gz.msgs.boolean_pb2 import Boolean
 from gz.msgs.entity_factory_pb2 import EntityFactory
 from gz.msgs.entity_pb2 import Entity
+from gz.msgs.world_stats_pb2 import WorldStatistics
 from gz.transport import Node as GazeboNode
 from moveit_msgs.srv import ApplyPlanningScene
 from rclpy.action import ActionClient
@@ -40,7 +41,7 @@ from set_pose_checked import apply as checked_set_pose
 from freshness import FeedbackMonitor, run_queue, finite_slow
 from gripper_guards import check as check_gripper_tracking
 sys.path.insert(0,str(ROOT/'experiments/cylinder_sorting/2026-12-03_batch18b'))
-from runtime_profile import read_profile
+from runtime_profile import VELOCITIES, read_profile
 from guard_client import attach_active
 from identities import IdentityLedger
 from instance_reset import InstanceReset
@@ -77,6 +78,20 @@ def require(condition, message):
 
 
 class PlanNode(c.PlanNode):
+    def timing(self, name, started):
+        timings = getattr(self, 'cycle_timings', None)
+        if timings is not None:
+            values = timings.setdefault(name, {'calls': 0, 'wall_s': 0.})
+            values['calls'] += 1
+            values['wall_s'] += time.monotonic() - started
+
+    def call(self, service_type, name, request, timeout=8.):
+        started = time.monotonic()
+        try:
+            return super().call(service_type, name, request, timeout=timeout)
+        finally:
+            self.timing(name, started)
+
     def action(self, action_type, name, goal, timeout=60.):
         if action_type is not c.MoveGroup or name != '/move_action' or not goal.planning_options.plan_only:
             raise RuntimeError('Only private MoveGroup plan-only actions are permitted')
@@ -90,6 +105,7 @@ class PlanNode(c.PlanNode):
         guard=getattr(self,'actuator_guard',None)
         if watch:watch.check()
         if guard:guard.check()
+        started=time.monotonic()
         client=ActionClient(self,action_type,name);handle=None;result=None
         try:
             require(client.wait_for_server(timeout_sec=5.),f'Action unavailable: {name}')
@@ -120,7 +136,9 @@ class PlanNode(c.PlanNode):
                 if not result.done():
                     raise RuntimeError('Planning cancellation did not finish; hold still')
             raise
-        finally:client.destroy()
+        finally:
+            client.destroy()
+            self.timing(name, started)
 
 
 def measured_pose(proto):
@@ -152,9 +170,29 @@ def time_free_space(path):
     raise RuntimeError('Could not retime the free-space trajectory within 0.30/0.60 scaling.')
 
 
+def scaled_timing(path, velocity, acceleration, requested=1.):
+    """Uniformly retime the same interpolated curve, with margin for timestamp rounding."""
+    peak_velocity, peak_acceleration = p.motion_peaks(path)
+    scale = max(requested, 1.001*peak_velocity/velocity, math.sqrt(1.001*peak_acceleration/acceleration))
+    candidate = deepcopy(path)
+    for point in candidate.points:
+        time_ns = round(p.time_seconds(point)*scale*1e9)
+        point.time_from_start.sec, point.time_from_start.nanosec = divmod(time_ns, 10**9)
+        point.velocities = [v/scale for v in point.velocities]
+        point.accelerations = [a/scale**2 for a in point.accelerations]
+    peaks = p.motion_peaks(candidate)
+    require(peaks[0] <= velocity and peaks[1] <= acceleration,
+            'Interpolated trajectory exceeds its motion limits after retiming.')
+    return candidate, scale, peaks
+
+
+LIFT_DURATIONS = {'reference': (8., 18.), 'half': (4., 9.), 'quarter': (2., 4.5)}
+
+
 class OneCycle:
     def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False):
         self.node, self.gz, self.output = node, gz, output
+        setup_started = time.monotonic()
         active_profile = read_profile(node)
         if active_profile == 'provisional_actuators':
             if getattr(node, 'actuator_guard', None) is None:
@@ -177,7 +215,9 @@ class OneCycle:
                                 if spec.floor_z_m is not None and spec.color == self.pick.color)
         require(first.basket is not None and self.next_pick.basket is not None,
                 'The first two sample colors need verified bins.')
+        preview_started = time.monotonic()
         self.preview = drop.Preview(node,cylinder_id=cylinder_id)
+        preview_wall = time.monotonic() - preview_started
         scene = node.scene()
         self.fixture_ids = {spec.name for spec in self.specs if not spec.cylinder}
         names = self.fixture_ids | {self.cylinder_id}
@@ -210,6 +250,32 @@ class OneCycle:
         self.feedback=FeedbackMonitor(self.arm_state,lambda:self.phase,
                                       self.output.with_name('stale_feedback.jsonl'))
         self.feedback.wait_initial()
+        self.record['profile_setup_wall_s'] = time.monotonic() - setup_started
+        self.record['preview_construction_wall_s'] = preview_wall
+        self.lift_timing = os.environ.get('SORTING_LIFT_TIMING','reference')
+        self.descent_scale = float(os.environ.get('SORTING_DESCENT_SCALE','1'))
+        self.free_acceleration = float(os.environ.get('SORTING_FREE_ACCELERATION','0.6'))
+        self.free_scale = float(os.environ.get('SORTING_FREE_SCALE','1'))
+        self.carry_scale = float(os.environ.get('SORTING_CARRY_SCALE',str(self.free_scale)))
+        self.return_scale = float(os.environ.get('SORTING_RETURN_SCALE',str(self.free_scale)))
+        scales = (self.free_scale, self.carry_scale, self.return_scale)
+        require(self.lift_timing in LIFT_DURATIONS and self.descent_scale in (.75, 1.)
+                and self.free_acceleration in (.4, .6) and all(scale in (.85, 1.) for scale in scales),
+                'Invalid performance timing selection.')
+        require(active_profile == 'provisional_actuators' or
+                (self.lift_timing == 'reference' and self.descent_scale == 1.
+                 and scales == (1., 1., 1.) and self.free_acceleration == .6),
+                'Experimental trajectory timing requires the guarded provisional profile.')
+        self.record['performance_profile'] = getattr(node,'performance_profile','reference')
+        self.record['lift_timing'] = self.lift_timing
+        self.record['descent_scale'] = self.descent_scale
+        self.record['free_space_timing'] = dict(acceleration_rad_s2=self.free_acceleration,
+                                                other=self.free_scale, carry=self.carry_scale,
+                                                return_scale=self.return_scale)
+        self.prepared = {} if os.environ.get('SORTING_PREPARED_CARRY', '0') == '1' else None
+        self.record['prepared_carry_enabled'] = self.prepared is not None
+        self.execution_distances = os.environ.get('SORTING_EXECUTION_DISTANCES','1') != '0'
+        self.record['execution_collision_distance_diagnostics'] = self.execution_distances
 
     def close(self):
         self.trace.close()
@@ -398,6 +464,7 @@ class OneCycle:
 
     def execute(self, stage, path, scene, *, collision=None, arm_cap=False,
                 closing_axis=None, seated=False, free=False):
+        validation_started = time.monotonic()
         self.phase='validating '+stage
         self.event({'event':'phase_start','stage':stage})
         arm, grip = self.joints(scene)
@@ -409,12 +476,45 @@ class OneCycle:
         self.record['stages'].append(progress)
         self.save()
         try:
+            performance = getattr(self.node,'performance_profile','reference')
+            velocity, acceleration = (.15, .60) if free else (.50, 1.)
+            sample_period = .02
             if free:
-                path = time_free_space(path)
+                acceleration = getattr(self,'free_acceleration',.60)
+                requested = getattr(self,'free_scale',1.)
+                if stage == 'free-space carry':
+                    requested = getattr(self,'carry_scale',requested)
+                elif 'return' in stage:
+                    requested = getattr(self,'return_scale',requested)
+                if performance != 'reference':
+                    velocity = .30 * VELOCITIES[performance]
+                    requested *= .1
+                    # Preserve the endpoint-stop behavior of the reference retimer.
+                    path = deepcopy(path)
+                    path.points[-1].velocities = [0.] * len(path.points[-1].velocities)
+                else:
+                    path = time_free_space(path)
+                if requested != 1. or acceleration != .60:
+                    path, scale, peaks = scaled_timing(path, velocity, acceleration, requested)
+                    sample_period *= min(1., scale)
+                    progress['commanded_peak_velocity_rad_s'], progress['commanded_peak_acceleration_rad_s2'] = peaks
+            elif arm_motion and (stage == '40 mm pickup descent' or 'lift' in stage):
+                requested = getattr(self,'descent_scale',1.) if stage == '40 mm pickup descent' else 1.
+                if requested != 1. or getattr(self,'lift_timing','reference') != 'reference':
+                    if 'lift' in stage:
+                        # Match the original pickup planner's contact-phase motion limits.
+                        velocity, acceleration = .07, .25
+                    path, scale, peaks = scaled_timing(path, velocity, acceleration, requested)
+                    sample_period *= min(1., scale)
+                    if 'lift' in stage:
+                        original = LIFT_DURATIONS['reference'][stage == 'extra 20 mm lift']
+                        sample_period *= min(1., p.time_seconds(path.points[-1]) / original)
+                    progress['commanded_peak_velocity_rad_s'], progress['commanded_peak_acceleration_rad_s2'] = peaks
             require(arm_motion or path.joint_names == p.GRIPPER, 'Unexpected trajectory joint list.')
             require(max(abs(start-path.points[0].positions)) <= .002, f'{stage} is off the checked start.')
             if collision is None:
-                checker = drop.ContactCheck(p.local_scene(scene, self.preview.model))
+                checker = drop.ContactCheck(p.local_scene(scene, self.preview.model),
+                                            distance=getattr(self,'execution_distances',True))
                 collision = checker
             def inspect(q):
                 if arm_motion:
@@ -425,8 +525,13 @@ class OneCycle:
                     collision(p.state_at(scene.robot_state, arm, dict(zip(p.GRIPPER,q,strict=True))))
             for q in np.linspace(start, path.points[0].positions, 7):
                 inspect(q)
-            p.replay(path, inspect, .15 if free else .50, .60 if free else 1.)
+            if sample_period == .02:
+                p.replay(path, inspect, velocity, acceleration)
+            else:
+                p.replay(path, inspect, velocity, acceleration, sample_period)
             self.check_pose_feed(seated)
+            progress['validation_wall_s'] = time.monotonic() - validation_started
+            progress['commanded_duration_s'] = p.time_seconds(path.points[-1])
         except BaseException as error:
             target=np.asarray(path.points[-1].positions)
             progress['endpoint_errors_rad']=(start-target).tolist()
@@ -462,6 +567,10 @@ class OneCycle:
                 return
             peak = max(abs(e) for e in values.error.positions)
             progress['peak_rad'] = max(progress['peak_rad'], peak)
+            speeds = values.actual.velocities
+            if len(speeds) == len(path.joint_names) and all(map(math.isfinite, speeds)):
+                progress['measured_peak_velocity_rad_s'] = max(
+                    progress.get('measured_peak_velocity_rad_s', 0.), max(map(abs, speeds)))
             limit = .02 if arm_motion else .06
             try:
                 stamp, current_pose = self.check_pose_feed()
@@ -527,9 +636,11 @@ class OneCycle:
                     self.feedback_error=f'{stage}: {error}'
 
         handle = result = None
+        execution_started = time.monotonic()
+        execution_sim_start = None
         try:
             require(client.wait_for_server(timeout_sec=4.), f'{arm_controller} is unavailable.')
-            _,latest_pose=self.check_pose_feed(seated)
+            execution_sim_start,latest_pose=self.check_pose_feed(seated)
             if stage=='initial 5 mm lift' and getattr(self,'held_xy_guard',None) is not None:
                 self.record['immediate_pre_lift_readback']={
                     'xyz_m':xyz(latest_pose),
@@ -556,7 +667,11 @@ class OneCycle:
                 self.check_pose_feed(seated)
                 require(time.monotonic()-last <= 1. and time.monotonic() < deadline,
                         f'{stage} lost feedback or timed out.')
-            self.check_pose_feed(seated)
+            execution_sim_end, _ = self.check_pose_feed(seated)
+            if math.isfinite(execution_sim_end) and execution_sim_end > execution_sim_start:
+                progress['execution_sim_s'] = execution_sim_end - execution_sim_start
+            else:
+                progress['execution_sim_timing_unavailable'] = 'Pose clock did not advance'
             response = result.result()
             require(response.status == GoalStatus.STATUS_SUCCEEDED and response.result.error_code == 0
                     and progress['feedback_samples'] > 0, f'{stage} reported a controller error.')
@@ -587,6 +702,9 @@ class OneCycle:
             self.record['tracking_trips'].append(str(error))
             raise
         finally:
+            progress['execution_wall_s'] = time.monotonic() - execution_started
+            if 'execution_sim_s' in progress and progress['execution_wall_s'] > 0:
+                progress['execution_real_time_factor'] = progress['execution_sim_s'] / progress['execution_wall_s']
             self.executing=False
             self.phase='settling '+stage
             self.event({'event':'controller_end','stage':stage})
@@ -658,10 +776,25 @@ class OneCycle:
         planning_diagnostics.install(c, self.output.with_suffix('.planning.jsonl'), drop)
         mode=os.environ.get('SORTING_PICKUP_PLANNER','improved')
         watch=getattr(self.node,'memory_watch',None)
-        pickup,planned,selection=candidate_planner.choose(
-            self.preview,x,y,self.fixtures,self.destination,c,p,mode=mode,
-            evidence_dir=self.output.with_suffix('.candidates'),
-            check=watch.check if watch else available_memory)
+        kin = self.preview.kin
+        solve = kin.solve
+
+        def timed_solve(*args, **kwargs):
+            began = time.monotonic()
+            try:
+                return solve(*args, **kwargs)
+            finally:
+                if hasattr(self.node, 'timing'):
+                    self.node.timing('pickup arm IK', began)
+
+        kin.solve = timed_solve
+        try:
+            pickup,planned,selection=candidate_planner.choose(
+                self.preview,x,y,self.fixtures,self.destination,c,p,mode=mode,
+                evidence_dir=self.output.with_suffix('.candidates'),
+                check=watch.check if watch else available_memory,prepared=getattr(self,'prepared',None))
+        finally:
+            kin.solve = solve
         self.record['candidate_selection']=selection
         self.record['planned_release'] = planned
         self.record.setdefault('planning_wall_s',{})['pickup_and_release']=time.monotonic()-started
@@ -687,14 +820,18 @@ class OneCycle:
         kin = self.preview.kin
         origin, axis, *_ = kin.fk(arm)
         knots = [arm]
+        ik_started = time.monotonic()
         for z in np.linspace(0., height, round(height/(.00025 if initial else .0005))+1)[1:]:
             target = origin + [0.,0.,z]
             q = kin.solve(target, axis, knots[-1], 100)
             require(np.linalg.norm(kin.fk(q)[0]-target) <= .00015 and max(abs(q-knots[-1])) <= .04,
                     'Measured lift IK missed the vertical target.')
             knots.append(q)
+        if hasattr(self.node,'timing'):
+            self.node.timing('measured lift IK', ik_started)
         path = p.timed_path(knots, p.ARM, duration)
-        check = drop.ContactCheck(p.local_scene(scene,self.preview.model))
+        check = drop.ContactCheck(p.local_scene(scene,self.preview.model),
+                                  distance=getattr(self,'execution_distances',True))
         attachment = scene.robot_state.attached_collision_objects[0]
         relation = p.pose_transform(attachment.object.pose)
         def inspect(state):
@@ -713,7 +850,12 @@ class OneCycle:
     def cylinder_pose(self):
         # Keep the continuous safety monitor subscribed while performing
         # an independent one-shot read on a separate transport node.
-        return read_poses(GazeboNode(),{self.cylinder_id})[self.cylinder_id]
+        started = time.monotonic()
+        try:
+            return read_poses(GazeboNode(),{self.cylinder_id})[self.cylinder_id]
+        finally:
+            if hasattr(self.node,'timing'):
+                self.node.timing('Gazebo independent cylinder pose', started)
 
     def sync(self, position):
         scene = self.node.scene()
@@ -743,7 +885,8 @@ class OneCycle:
             require(np.linalg.norm(kin.fk(q)[0]-target) <= .00015 and max(abs(q-knots[-1])) <= .04,
                     'The 40 mm retreat failed vertical IK validation.')
             knots.append(q)
-        local = drop.ContactCheck(p.local_scene(scene,self.preview.model))
+        local = drop.ContactCheck(p.local_scene(scene,self.preview.model),
+                                  distance=getattr(self,'execution_distances',True))
         def inspect(state):
             q = np.array([p.joint_values(state)[n] for n in p.ARM])
             require(np.linalg.norm(kin.fk(q)[0][:2]-origin[:2]) <= .0002,
@@ -796,11 +939,48 @@ class OneCycle:
         self.save()
 
     def run(self):
+        first = latest = None
+        started = time.monotonic()
+
+        def observe(message):
+            nonlocal first, latest
+            sim_time = message.sim_time.sec + 1e-9 * message.sim_time.nsec
+            latest = (time.monotonic(), sim_time, int(message.iterations))
+            if first is None:
+                first = latest
+
+        topic = f'{WORLD}/stats'
+        clock = GazeboNode()
+        subscribed = clock.subscribe(WorldStatistics, topic, observe)
+        self.node.cycle_timings = self.record.setdefault('service_and_planner_timings', {})
+        try:
+            return self._run()
+        finally:
+            end = time.monotonic()
+            last = latest
+            timing = {'wall_s': end-started}
+            if (first is not None and last is not None and end-last[0] <= 1.
+                    and last[1] > first[1] and last[2] > first[2] and last[0] > first[0]):
+                timing['sim_s'] = last[1]-first[1]
+                timing['clock_start_delay_s'] = first[0]-started
+                timing['clock_sample_wall_s'] = last[0]-first[0]
+                timing['real_time_factor'] = timing['sim_s']/timing['clock_sample_wall_s']
+            else:
+                timing['sim_timing_unavailable'] = 'Fresh advancing Gazebo world statistics unavailable'
+            self.record['cycle_timing'] = timing
+            self.node.cycle_timings = None
+            if subscribed:
+                clock.unsubscribe(topic)
+            self.save()
+
+    def _run(self):
+        feed_started = time.monotonic()
         # Feed verification before the expensive private pickup planning.
         cutoff = time.monotonic()+5.
         while not self.trace.samples and time.monotonic() < cutoff:
             rclpy.spin_once(self.node,timeout_sec=.05)
         self.check_pose_feed(seated=True)
+        self.record['initial_pose_wait_wall_s'] = time.monotonic()-feed_started
         _, _, _, pick, balance = self.prepare()
         self.grasp_axis=balance['axis']
         current = self.node.scene()
@@ -826,7 +1006,8 @@ class OneCycle:
                 self.record.setdefault('approach_rejections',[]).append(str(error));self.save()
                 raise PreMotionPathRejected('Approach candidate replanning exhausted: '+str(error)) from error
         current = self.execute('40 mm pickup descent',pick['descent'],current,seated=True,arm_cap=True)
-        closing = drop.ContactCheck(p.local_scene(current,self.preview.model))
+        closing = drop.ContactCheck(p.local_scene(current,self.preview.model),
+                                    distance=getattr(self,'execution_distances',True))
         for finger in ('finger_1','finger_2'):
             closing.local.allowed_collision_matrix.set_entry(finger,self.cylinder_id,True)
         current = self.execute('closure',pick['closure'],current,collision=closing,closing_axis=balance['axis'])
@@ -837,7 +1018,8 @@ class OneCycle:
 
     def run_after_closure(self,current):
         seated = self.cylinder_pose()
-        current = self.lift(current,seated,.005,8.,True)
+        first_duration, extra_duration = LIFT_DURATIONS[getattr(self,'lift_timing','reference')]
+        current = self.lift(current,seated,.005,first_duration,True)
         seen = self.cylinder_pose()
         rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['first_lift_mm'] = 1000*rise
@@ -846,18 +1028,33 @@ class OneCycle:
             self.save()
             raise RuntimeError('Cylinder failed first lift: measured rise below 4 mm.')
         require(rise <= .006, 'Measured first lift exceeded 6 mm; keep the scene still.')
-        current = self.lift(current,seen,.020,18.,False)
+        current = self.lift(current,seen,.020,extra_duration,False)
         seen = self.cylinder_pose()
         rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['total_lift_mm'] = 1000*rise
         require(.023 <= rise <= .027, 'Measured cylinder failed to rise to carry height.')
+        return self.run_after_lift(current, seen)
+
+    def run_after_lift(self, current, seen):
         with_payload, ik = self.attached_scene(deepcopy(current),seen)
         start, _ = self.joints(current)
         aim = (0,0,*self.destination.xyz[:2])
         self.phase='planning carry'
         carry_started=time.monotonic()
-        record, route = self.preview.evaluate(aim,(ik,start,with_payload.robot_state,None,None),
-                                              self.fixtures,self.destination.yaw)
+        record = None
+        prepared = getattr(self,'prepared',None)
+        if prepared is not None and 'path' in prepared:
+            path = prepared.pop('path')
+            try:
+                record = self.preview.check_prepared_carry(
+                    with_payload, ik, start, path, self.record['planned_release'], self.destination)
+                route = path, path.points[-1].positions
+            except c.Rejected as error:
+                self.record['prepared_carry_rejection'] = str(error)
+                self.check_pose_feed()
+        if record is None:
+            record, route = self.preview.evaluate(aim,(ik,start,with_payload.robot_state,None,None),
+                                                  self.fixtures,self.destination.yaw)
         self.record.setdefault('planning_wall_s',{})['measured_carry']=time.monotonic()-carry_started
         require(record['full_preview'], f'Measured carry failed validation. {record["reason"]}')
         self.record['measured_carry_preview'] = record
@@ -881,14 +1078,18 @@ class OneCycle:
         payload, _ = self.attached_scene(current,released)
         self.trace.clear()
         # Keep an observed fresh cylinder sample available before commanding open.
-        limit = time.monotonic()+2.
+        release_wait_started = time.monotonic()
+        limit = release_wait_started+2.
         while not self.trace.samples and time.monotonic() < limit:
             time.sleep(.02)
+        self.record['release_pose_wait_wall_s'] = time.monotonic()-release_wait_started
         self.record['hold_duration_s']=time.monotonic()-self.closure_completed_monotonic
         self.save()
         self.held_gripper_target=None
         self.execute('open for drop',self.grip_path(payload,1.),payload)
+        drop_started = time.monotonic()
         samples, settled = self.trace.settled(self.destination)
+        self.record['drop_settle_wall_s'] = time.monotonic()-drop_started
         result = test_result(self.destination,(0.,0.),samples,settled)
         self.record['drop'] = result
         require(result['contained'], 'The cylinder did not settle in the correct bin.')

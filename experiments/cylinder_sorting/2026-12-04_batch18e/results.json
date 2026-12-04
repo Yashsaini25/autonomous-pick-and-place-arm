@@ -1,0 +1,714 @@
+{
+  "batch18b": {
+    "reference_wall_s": 361.5305176709953,
+    "planning_wall_s": {
+      "pickup_and_release": 108.55614308900113,
+      "measured_carry": 24.95660404500086,
+      "scene_reset": 9.706130421000125
+    },
+    "hold_wall_s": 102.0896133080023,
+    "phase_timing": {
+      "0.025 rad pre-close": {
+        "stage_start_through_controller_end_wall_s": 7.306981515997904,
+        "feedback_wall_span_s": 4.50932264799485,
+        "feedback_sim_span_s": 3.9439999999999884
+      },
+      "free-space pregrasp": {
+        "stage_start_through_controller_end_wall_s": 14.749819625001692,
+        "feedback_wall_span_s": 9.588974636004423,
+        "feedback_sim_span_s": 7.439999999999998
+      },
+      "40 mm pickup descent": {
+        "stage_start_through_controller_end_wall_s": 46.19587136700284,
+        "feedback_wall_span_s": 26.598249552000198,
+        "feedback_sim_span_s": 17.932999999999993
+      },
+      "closure": {
+        "stage_start_through_controller_end_wall_s": 8.359983962000115,
+        "feedback_wall_span_s": 4.45507914400514,
+        "feedback_sim_span_s": 3.9010000000000105
+      },
+      "initial 5 mm lift": {
+        "stage_start_through_controller_end_wall_s": 16.340736095997272,
+        "feedback_wall_span_s": 8.24926553000114,
+        "feedback_sim_span_s": 7.932000000000016
+      },
+      "extra 20 mm lift": {
+        "stage_start_through_controller_end_wall_s": 32.6120346050011,
+        "feedback_wall_span_s": 18.701700208002876,
+        "feedback_sim_span_s": 17.93300000000005
+      },
+      "free-space carry": {
+        "stage_start_through_controller_end_wall_s": 25.986567138999817,
+        "feedback_wall_span_s": 17.74813192700094,
+        "feedback_sim_span_s": 16.873999999999967
+      },
+      "open for drop": {
+        "stage_start_through_controller_end_wall_s": 6.897566202002054,
+        "feedback_wall_span_s": 4.0512008959995,
+        "feedback_sim_span_s": 3.941000000000031
+      },
+      "40 mm staged retreat": {
+        "stage_start_through_controller_end_wall_s": 18.912733869001386,
+        "feedback_wall_span_s": 11.249403929003165,
+        "feedback_sim_span_s": 10.913999999999987
+      },
+      "OMPL return": {
+        "stage_start_through_controller_end_wall_s": 13.235044471002766,
+        "feedback_wall_span_s": 9.199700490993564,
+        "feedback_sim_span_s": 8.946000000000026
+      }
+    },
+    "first_to_last_action_feedback_sim_s": 196.513,
+    "offline_lift_limit_replay": {
+      "first_lift": [
+        {
+          "requested_duration_s": 8.0,
+          "checked_duration_s": 8.0,
+          "peak_velocity_rad_s": 0.013634063219640497,
+          "peak_acceleration_rad_s2": 0.00529491146597195,
+          "samples": 801
+        },
+        {
+          "requested_duration_s": 4.0,
+          "checked_duration_s": 4.0,
+          "peak_velocity_rad_s": 0.027268126439280994,
+          "peak_acceleration_rad_s2": 0.0211796458638878,
+          "samples": 801
+        },
+        {
+          "requested_duration_s": 2.0,
+          "checked_duration_s": 2.0,
+          "peak_velocity_rad_s": 0.05453625287856199,
+          "peak_acceleration_rad_s2": 0.0847185834555512,
+          "samples": 801
+        }
+      ],
+      "extra_lift": [
+        {
+          "requested_duration_s": 18.0,
+          "checked_duration_s": 18.0,
+          "peak_velocity_rad_s": 0.02605659501993022,
+          "peak_acceleration_rad_s2": 0.004606566075744257,
+          "samples": 1801
+        },
+        {
+          "requested_duration_s": 9.0,
+          "checked_duration_s": 9.0,
+          "peak_velocity_rad_s": 0.05211319003986044,
+          "peak_acceleration_rad_s2": 0.018426264302977027,
+          "samples": 1801
+        },
+        {
+          "requested_duration_s": 4.5,
+          "checked_duration_s": 6.706967558,
+          "peak_velocity_rad_s": 0.0699300722929677,
+          "peak_acceleration_rad_s2": 0.03317927139759688,
+          "samples": 1801
+        }
+      ]
+    },
+    "closure_gap_mm": 19.887962864017055,
+    "closure_settling_s": 0.9162419709973619,
+    "first_lift_mm": 4.995613395418264,
+    "total_lift_mm": 24.98007777587575,
+    "release_error_mm": 0.01881894630308234,
+    "reset_complete": true,
+    "peak_arm_tracking_rad": 0.012702368802445463
+  },
+  "runs": {
+    "half_resumed": {
+      "execution_wall_s": 93.5076409000103,
+      "validation_wall_s": 68.45467778198508,
+      "peak_arm_tracking_rad": 0.012680892119907639,
+      "peak_measured_arm_velocity_rad_s": 0.1405921449817383,
+      "max_abs_projected_reaction_wrench_nm": [
+        0.03467253795715247,
+        0.20322263477597255,
+        0.11613892674061188,
+        0.02642398964342757,
+        0.16820585202291247
+      ],
+      "observations_with_suspected_saturation": 0,
+      "guard_observations": {
+        "near_limit_reaction_observation": 1,
+        "fault_latched": 0
+      },
+      "minimum_available_mib": 2526.6015625,
+      "peak_runner_rss_mib": 217.203125,
+      "closure_gap_mm": 19.887955722614773,
+      "closure_settling_s": 0.7460956379945856,
+      "contained": true,
+      "stages": [
+        {
+          "stage": "0.025 rad pre-close",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.024000000000001,
+          "execution_wall_s": 4.405174733001331,
+          "validation_wall_s": 2.2044252999985474,
+          "peak_rad": 0.0010712661717265076,
+          "settling_time_s": 0.6739392610033974
+        },
+        {
+          "stage": "free-space pregrasp",
+          "commanded_duration_s": 7.492497968,
+          "execution_sim_s": 7.530000000000001,
+          "execution_wall_s": 7.756515750996186,
+          "validation_wall_s": 3.259926783000992,
+          "peak_rad": 0.012386887224357324,
+          "settling_time_s": 0.6099747710031806
+        },
+        {
+          "stage": "40 mm pickup descent",
+          "commanded_duration_s": 18.0,
+          "execution_sim_s": 18.03800000000001,
+          "execution_wall_s": 19.204803979002463,
+          "validation_wall_s": 13.686314228994888,
+          "peak_rad": 0.0030615217518827897,
+          "settling_time_s": 0.017705506004858762
+        },
+        {
+          "stage": "closure",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.015999999999991,
+          "execution_wall_s": 4.406095345999347,
+          "validation_wall_s": 3.71145420299581,
+          "peak_rad": 0.03434448622709235
+        },
+        {
+          "stage": "initial 5 mm lift",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.006,
+          "execution_wall_s": 4.16275779499847,
+          "validation_wall_s": 5.659061346996168,
+          "peak_rad": 0.002458699661440522,
+          "settling_time_s": 0.013965056998131331
+        },
+        {
+          "stage": "extra 20 mm lift",
+          "commanded_duration_s": 9.0,
+          "execution_sim_s": 9.046999999999997,
+          "execution_wall_s": 9.520120273002249,
+          "validation_wall_s": 10.412756634999823,
+          "peak_rad": 0.004716092106437475,
+          "settling_time_s": 0.05520011100452393
+        },
+        {
+          "stage": "free-space carry",
+          "commanded_duration_s": 16.942059796,
+          "execution_sim_s": 16.998000000000047,
+          "execution_wall_s": 18.129481420000957,
+          "validation_wall_s": 12.078982643004565,
+          "peak_rad": 0.012680892119907639,
+          "settling_time_s": 0.644559731001209
+        },
+        {
+          "stage": "open for drop",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.0160000000000196,
+          "execution_wall_s": 4.354952462002984,
+          "validation_wall_s": 3.4542492370019318,
+          "peak_rad": 0.03526069025305628,
+          "settling_time_s": 0.6145522269944195
+        },
+        {
+          "stage": "40 mm staged retreat",
+          "commanded_duration_s": 11.0,
+          "execution_sim_s": 11.01400000000001,
+          "execution_wall_s": 12.011681338000926,
+          "validation_wall_s": 9.075003048994404,
+          "peak_rad": 0.00796843844887346,
+          "settling_time_s": 0.10045674400316784
+        },
+        {
+          "stage": "OMPL return",
+          "commanded_duration_s": 9.037905671,
+          "execution_sim_s": 9.045999999999992,
+          "execution_wall_s": 9.556057803005388,
+          "validation_wall_s": 4.912504355997953,
+          "peak_rad": 0.012420911980210059,
+          "settling_time_s": 0.6240298080010689
+        }
+      ],
+      "cycle_timing": {
+        "wall_s": 187.4210645810017,
+        "sim_timing_unavailable": "Fresh advancing Gazebo world statistics unavailable"
+      },
+      "resume_wall_s": 100.56142486399767,
+      "planning_wall_s": {
+        "pickup_and_release": 81.7938915650011,
+        "measured_carry": 16.569785340005183,
+        "scene_reset": 0.5649994220002554
+      },
+      "candidate_selection": {
+        "mode": "improved",
+        "examined": 7,
+        "fallback": false,
+        "wall_s": 81.79323761500564,
+        "pickup_wall_s": 50.67592033899564,
+        "release_preview_wall_s": 31.117023364000488
+      },
+      "hold_duration_s": 196.42780779500026,
+      "first_lift_mm": 4.9931687821177375,
+      "total_lift_mm": 24.977308794768728,
+      "release_error_mm": 0.09360486096737317,
+      "saved_start_error_rad": 0.00038445199215814824,
+      "reset_complete": true,
+      "service_and_planner_timings": {
+        "/move_action": {
+          "calls": 2,
+          "wall_s": 1.5826743629950215
+        },
+        "/get_planning_scene": {
+          "calls": 40,
+          "wall_s": 0.9955724830651889
+        },
+        "Gazebo independent cylinder pose": {
+          "calls": 6,
+          "wall_s": 0.06638786299299682
+        },
+        "/compute_fk": {
+          "calls": 5,
+          "wall_s": 0.085445336997509
+        },
+        "/apply_planning_scene": {
+          "calls": 3,
+          "wall_s": 0.018570869004179258
+        }
+      },
+      "measured_carry_preview": {
+        "full_preview": true,
+        "prepared": true,
+        "reason": "",
+        "release_offset_mm": 0.08857323374527869,
+        "minimum_carry_clearance_mm": 7.450576170907486e-08,
+        "minimum_carry_cylinder_bottom_mm": 63.3799400109492,
+        "minimum_opening_clearance_mm": 7.450576743135634e-08
+      },
+      "preview_construction_wall_s": 0.16190870499849552,
+      "profile_setup_wall_s": 0.4414757090053172,
+      "drop_settle_wall_s": 0.009178718995826785,
+      "release_pose_wait_wall_s": 0.020134220998443197,
+      "initial_pose_wait_wall_s": 0.0004832839986192994
+    },
+    "quarter": {
+      "execution_wall_s": 83.82523194099485,
+      "validation_wall_s": 66.48816182999872,
+      "peak_arm_tracking_rad": 0.012679185627790801,
+      "peak_measured_arm_velocity_rad_s": 0.14087984029344958,
+      "max_abs_projected_reaction_wrench_nm": [
+        0.03348898089133055,
+        0.20322512063890083,
+        0.11117412581446624,
+        0.02635701183236044,
+        0.16818755989960707
+      ],
+      "observations_with_suspected_saturation": 0,
+      "guard_observations": {
+        "near_limit_reaction_observation": 1,
+        "fault_latched": 0
+      },
+      "minimum_available_mib": 2515.69921875,
+      "peak_runner_rss_mib": 221.75390625,
+      "closure_gap_mm": 19.88794628402179,
+      "closure_settling_s": 0.7402191020009923,
+      "contained": true,
+      "stages": [
+        {
+          "stage": "0.025 rad pre-close",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.046999999999912,
+          "execution_wall_s": 4.206159656001546,
+          "validation_wall_s": 2.18743297799665,
+          "peak_rad": 0.0010592568941757956,
+          "settling_time_s": 0.6230989590039826
+        },
+        {
+          "stage": "free-space pregrasp",
+          "commanded_duration_s": 7.492743474,
+          "execution_sim_s": 7.5330000000000155,
+          "execution_wall_s": 7.806499515994801,
+          "validation_wall_s": 4.342033670000092,
+          "peak_rad": 0.012477843551288337,
+          "settling_time_s": 0.6134515430021565
+        },
+        {
+          "stage": "40 mm pickup descent",
+          "commanded_duration_s": 13.5,
+          "execution_sim_s": 13.533999999999992,
+          "execution_wall_s": 14.305218461006007,
+          "validation_wall_s": 15.66809518700029,
+          "peak_rad": 0.004074095227264762,
+          "settling_time_s": 0.09480906499811681
+        },
+        {
+          "stage": "closure",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.035000000000082,
+          "execution_wall_s": 4.307012093995581,
+          "validation_wall_s": 2.9170010819943855,
+          "peak_rad": 0.03453031670518558
+        },
+        {
+          "stage": "initial 5 mm lift",
+          "commanded_duration_s": 2.0,
+          "execution_sim_s": 2.01400000000001,
+          "execution_wall_s": 2.214076597003441,
+          "validation_wall_s": 4.705921847002173,
+          "peak_rad": 0.004844316337409338,
+          "settling_time_s": 0.01675457999954233
+        },
+        {
+          "stage": "extra 20 mm lift",
+          "commanded_duration_s": 6.706372961,
+          "execution_sim_s": 6.748000000000047,
+          "execution_wall_s": 7.00877321799635,
+          "validation_wall_s": 9.06343580599787,
+          "peak_rad": 0.0063331111097686965,
+          "settling_time_s": 0.09396635699522449
+        },
+        {
+          "stage": "free-space carry",
+          "commanded_duration_s": 16.942059796,
+          "execution_sim_s": 16.978999999999928,
+          "execution_wall_s": 18.06207032000384,
+          "validation_wall_s": 9.782490274999873,
+          "peak_rad": 0.012679185627790801,
+          "settling_time_s": 0.617329309003253
+        },
+        {
+          "stage": "open for drop",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.0200000000000955,
+          "execution_wall_s": 4.204777337996347,
+          "validation_wall_s": 3.1584464760017,
+          "peak_rad": 0.035465506252177925,
+          "settling_time_s": 0.696335706001264
+        },
+        {
+          "stage": "40 mm staged retreat",
+          "commanded_duration_s": 11.0,
+          "execution_sim_s": 11.034999999999968,
+          "execution_wall_s": 12.20710165699711,
+          "validation_wall_s": 9.690039120003348,
+          "peak_rad": 0.00800112206771475,
+          "settling_time_s": 0.016396032995544374
+        },
+        {
+          "stage": "OMPL return",
+          "commanded_duration_s": 9.03709447,
+          "execution_sim_s": 9.052000000000021,
+          "execution_wall_s": 9.50354308399983,
+          "validation_wall_s": 4.973265389002336,
+          "peak_rad": 0.01245785608082045,
+          "settling_time_s": 0.6207100419997005
+        }
+      ],
+      "cycle_timing": {
+        "wall_s": 252.24034712900175,
+        "sim_s": 233.05899999999997,
+        "clock_start_delay_s": 0.02599315000406932,
+        "clock_sample_wall_s": 252.124552923,
+        "real_time_factor": 0.9243804195110551
+      },
+      "planning_wall_s": {
+        "pickup_and_release": 77.8480256019975,
+        "measured_carry": 12.634356089001813,
+        "scene_reset": 0.6352837290032767
+      },
+      "candidate_selection": {
+        "mode": "improved",
+        "examined": 2,
+        "fallback": false,
+        "wall_s": 77.8475850620016,
+        "pickup_wall_s": 47.728504418999364,
+        "release_preview_wall_s": 30.118937134997395
+      },
+      "hold_duration_s": 65.47340928800259,
+      "first_lift_mm": 4.9803559712963406,
+      "total_lift_mm": 24.96552084663987,
+      "release_error_mm": 0.08769190479574948,
+      "saved_start_error_rad": 0.0003771167351568267,
+      "reset_complete": true,
+      "service_and_planner_timings": {
+        "pickup arm IK": {
+          "calls": 232,
+          "wall_s": 0.7144389349923586
+        },
+        "/move_action": {
+          "calls": 2,
+          "wall_s": 1.2279718389982008
+        },
+        "release endpoint IK": {
+          "calls": 7,
+          "wall_s": 0.028681377014436293
+        },
+        "carry waypoint IK": {
+          "calls": 180,
+          "wall_s": 0.29825435900420416
+        },
+        "/get_planning_scene": {
+          "calls": 39,
+          "wall_s": 1.1773593179896125
+        },
+        "Gazebo independent cylinder pose": {
+          "calls": 6,
+          "wall_s": 0.0660251300141681
+        },
+        "/compute_fk": {
+          "calls": 4,
+          "wall_s": 0.02368769599706866
+        },
+        "measured lift IK": {
+          "calls": 2,
+          "wall_s": 0.19035341899871128
+        },
+        "/apply_planning_scene": {
+          "calls": 3,
+          "wall_s": 0.18027757399977418
+        }
+      },
+      "measured_carry_preview": {
+        "full_preview": true,
+        "prepared": true,
+        "reason": "",
+        "release_offset_mm": 0.09174807221941261,
+        "minimum_carry_clearance_mm": 7.450576032315458e-08,
+        "minimum_carry_cylinder_bottom_mm": 63.40948112212735,
+        "minimum_opening_clearance_mm": 7.450576621332573e-08
+      },
+      "preview_construction_wall_s": 0.0572093550072168,
+      "profile_setup_wall_s": 0.4018031020023045,
+      "drop_settle_wall_s": 0.013524346002668608,
+      "release_pose_wait_wall_s": 0.020089976998860948,
+      "initial_pose_wait_wall_s": 0.0009765360009623691
+    },
+    "quarter_boolean": {
+      "execution_wall_s": 85.99700491902331,
+      "validation_wall_s": 22.8587686789906,
+      "peak_arm_tracking_rad": 0.012658126347664278,
+      "peak_measured_arm_velocity_rad_s": 0.14064584829201265,
+      "max_abs_projected_reaction_wrench_nm": [
+        0.03418793975447292,
+        0.2032056598419801,
+        0.11613732653000945,
+        0.026391719690776316,
+        0.16819947587742243
+      ],
+      "observations_with_suspected_saturation": 0,
+      "guard_observations": {
+        "near_limit_reaction_observation": 1,
+        "fault_latched": 0
+      },
+      "minimum_available_mib": 2504.953125,
+      "peak_runner_rss_mib": 222.69140625,
+      "closure_gap_mm": 19.887957677927517,
+      "closure_settling_s": 0.7182278680047602,
+      "contained": true,
+      "stages": [
+        {
+          "stage": "0.025 rad pre-close",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 3.995999999999981,
+          "execution_wall_s": 4.16176786700089,
+          "validation_wall_s": 1.0114460109980428,
+          "peak_rad": 0.0010582275334373344,
+          "settling_time_s": 0.6483782620052807
+        },
+        {
+          "stage": "free-space pregrasp",
+          "commanded_duration_s": 7.495612826,
+          "execution_sim_s": 7.526000000000067,
+          "execution_wall_s": 7.905635413000709,
+          "validation_wall_s": 1.4718801340059144,
+          "peak_rad": 0.01241323150689172,
+          "settling_time_s": 0.6182203130010748
+        },
+        {
+          "stage": "40 mm pickup descent",
+          "commanded_duration_s": 13.5,
+          "execution_sim_s": 13.548000000000002,
+          "execution_wall_s": 14.10767089100409,
+          "validation_wall_s": 4.5769319600003655,
+          "peak_rad": 0.004060917340202308,
+          "settling_time_s": 0.021471926003869157
+        },
+        {
+          "stage": "closure",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.048999999999978,
+          "execution_wall_s": 4.206689013000869,
+          "validation_wall_s": 0.9855578229980893,
+          "peak_rad": 0.03435155420727459
+        },
+        {
+          "stage": "initial 5 mm lift",
+          "commanded_duration_s": 2.0,
+          "execution_sim_s": 2.033999999999992,
+          "execution_wall_s": 2.1050977730046725,
+          "validation_wall_s": 1.7358915160002653,
+          "peak_rad": 0.004845704813074669,
+          "settling_time_s": 0.007363577002251986
+        },
+        {
+          "stage": "extra 20 mm lift",
+          "commanded_duration_s": 6.706229136,
+          "execution_sim_s": 6.742999999999938,
+          "execution_wall_s": 10.026094466003997,
+          "validation_wall_s": 4.18087224199553,
+          "peak_rad": 0.00635038576089092,
+          "settling_time_s": 0.1062810459989123
+        },
+        {
+          "stage": "free-space carry",
+          "commanded_duration_s": 16.942059796,
+          "execution_sim_s": 17.00500000000011,
+          "execution_wall_s": 17.909372062997136,
+          "validation_wall_s": 3.288791578997916,
+          "peak_rad": 0.012658126347664278,
+          "settling_time_s": 0.623739688002388
+        },
+        {
+          "stage": "open for drop",
+          "commanded_duration_s": 4.0,
+          "execution_sim_s": 4.054000000000087,
+          "execution_wall_s": 4.206615822004096,
+          "validation_wall_s": 1.0102094109970494,
+          "peak_rad": 0.03538920524940409,
+          "settling_time_s": 0.6089844920061296
+        },
+        {
+          "stage": "40 mm staged retreat",
+          "commanded_duration_s": 11.0,
+          "execution_sim_s": 11.034000000000106,
+          "execution_wall_s": 11.958804526002496,
+          "validation_wall_s": 3.269320448001963,
+          "peak_rad": 0.007982579545400326,
+          "settling_time_s": 0.03616659300314495
+        },
+        {
+          "stage": "OMPL return",
+          "commanded_duration_s": 9.035909464,
+          "execution_sim_s": 9.07899999999995,
+          "execution_wall_s": 9.409257085004356,
+          "validation_wall_s": 1.3278675549954642,
+          "peak_rad": 0.012435392624490116,
+          "settling_time_s": 0.6403551480034366
+        }
+      ],
+      "cycle_timing": {
+        "wall_s": 218.8810768139956,
+        "sim_s": 199.52800000000002,
+        "clock_start_delay_s": 0.04225977700116346,
+        "clock_sample_wall_s": 218.7695501929993,
+        "real_time_factor": 0.9120464882977347
+      },
+      "qualification_wall_s": 221.90235484199366,
+      "planning_wall_s": {
+        "pickup_and_release": 82.6739418549987,
+        "measured_carry": 13.758127828994475,
+        "scene_reset": 5.058158394997008
+      },
+      "candidate_selection": {
+        "mode": "improved",
+        "examined": 2,
+        "fallback": false,
+        "wall_s": 82.66883811900334,
+        "pickup_wall_s": 47.78934845000185,
+        "release_preview_wall_s": 34.87916361999669
+      },
+      "hold_duration_s": 55.172052598994924,
+      "first_lift_mm": 4.983780852144778,
+      "total_lift_mm": 24.962876523933613,
+      "release_error_mm": 0.08926163280090724,
+      "saved_start_error_rad": 0.0002843740435127459,
+      "reset_complete": true,
+      "service_and_planner_timings": {
+        "pickup arm IK": {
+          "calls": 232,
+          "wall_s": 0.6691974780042074
+        },
+        "/move_action": {
+          "calls": 2,
+          "wall_s": 1.6626692379941233
+        },
+        "release endpoint IK": {
+          "calls": 7,
+          "wall_s": 0.029522268996515777
+        },
+        "carry waypoint IK": {
+          "calls": 180,
+          "wall_s": 0.27271661497070454
+        },
+        "/get_planning_scene": {
+          "calls": 38,
+          "wall_s": 0.7243522829812719
+        },
+        "Gazebo independent cylinder pose": {
+          "calls": 6,
+          "wall_s": 0.06922303300234489
+        },
+        "/compute_fk": {
+          "calls": 4,
+          "wall_s": 0.11127054000098724
+        },
+        "measured lift IK": {
+          "calls": 2,
+          "wall_s": 0.29950561299483525
+        },
+        "/apply_planning_scene": {
+          "calls": 3,
+          "wall_s": 0.017286481001065113
+        }
+      },
+      "measured_carry_preview": {
+        "full_preview": true,
+        "prepared": true,
+        "reason": "",
+        "release_offset_mm": 0.09319226618403295,
+        "minimum_carry_clearance_mm": 7.450576183283392e-08,
+        "minimum_carry_cylinder_bottom_mm": 63.40856583821912,
+        "minimum_opening_clearance_mm": 7.45057652263053e-08
+      },
+      "preview_construction_wall_s": 0.14816874700045446,
+      "profile_setup_wall_s": 0.4152846650031279,
+      "drop_settle_wall_s": 0.006832205996033736,
+      "release_pose_wait_wall_s": 0.02008323200425366,
+      "initial_pose_wait_wall_s": 0.00046550800470868126
+    }
+  },
+  "collision_replay": {
+    "fast_01": {
+      "samples": 1801,
+      "colliding": 1801,
+      "with_distance_wall_s": 9.275760879994777,
+      "boolean_wall_s": 2.319000376999611
+    },
+    "fast_07": {
+      "samples": 1801,
+      "colliding": 0,
+      "with_distance_wall_s": 10.821539796001161,
+      "boolean_wall_s": 3.1049565529974643
+    }
+  },
+  "velocity_1": {
+    "profile": "velocity-1",
+    "complete": false,
+    "stages": [
+      {
+        "stage": "out",
+        "samples": 18,
+        "collision_samples": 401,
+        "command_s": 2.5025,
+        "command_peak_rad_s": 0.2997002997002997,
+        "command_peak_rad_s2": 0.36893226653463024,
+        "peak_error_rad": 0.019798208848438137,
+        "peak_actual_rad_s": 0.21998009829907467,
+        "peak_overshoot_rad": 0.0,
+        "wall_s": 0.9679768660062109,
+        "feedback_sim_s": 0.8199999999999932
+      }
+    ],
+    "error": "Action did not pass"
+  }
+}
