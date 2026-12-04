@@ -1,0 +1,126 @@
+{
+  "scheduled": 20,
+  "attempted": 9,
+  "outcomes": {
+    "ABORTED": 4,
+    "SUCCESS": 5,
+    "UNATTEMPTED": 11
+  },
+  "planning_success": {
+    "n": 7,
+    "total": 9,
+    "rate": 0.7777777777777778,
+    "wilson_95": [
+      0.45258896910698887,
+      0.9367748928821533
+    ]
+  },
+  "physical_success_all_attempts": {
+    "n": 7,
+    "total": 9,
+    "rate": 0.7777777777777778,
+    "wilson_95": [
+      0.45258896910698887,
+      0.9367748928821533
+    ]
+  },
+  "physical_success_determinate": {
+    "n": 7,
+    "total": 7,
+    "rate": 1.0,
+    "wilson_95": [
+      0.6456695649333126,
+      1.0
+    ]
+  },
+  "unknown_physical_outcomes": 2,
+  "complete_protocol": {
+    "n": 5,
+    "total": 9,
+    "rate": 0.5555555555555556,
+    "wilson_95": [
+      0.26665129349549305,
+      0.8112214789023355
+    ]
+  },
+  "complete_protocol_scheduled": {
+    "n": 5,
+    "total": 20,
+    "rate": 0.25,
+    "wilson_95": [
+      0.11186170140766569,
+      0.468700877618744
+    ]
+  },
+  "uninterrupted_protocol": {
+    "n": 5,
+    "total": 9,
+    "rate": 0.5555555555555556,
+    "wilson_95": [
+      0.26665129349549305,
+      0.8112214789023355
+    ]
+  },
+  "by_colour": {
+    "red": {
+      "scheduled": 7,
+      "attempted": 3,
+      "complete": 2,
+      "physical_success": 2
+    },
+    "green": {
+      "scheduled": 7,
+      "attempted": 3,
+      "complete": 1,
+      "physical_success": 2
+    },
+    "blue": {
+      "scheduled": 6,
+      "attempted": 3,
+      "complete": 2,
+      "physical_success": 3
+    }
+  },
+  "cycle_wall_s_completed": {
+    "n": 5,
+    "mean": 170.28472076120087,
+    "median": 177.98771171700355,
+    "min": 146.3713105259958,
+    "max": 189.7662270630026,
+    "sample_sd": 19.37820170897046
+  },
+  "cycle_sim_s_completed": {
+    "n": 5,
+    "mean": 140.6902,
+    "median": 145.089,
+    "min": 123.98899999999998,
+    "max": 153.42100000000002,
+    "sample_sd": 13.769689782271804
+  },
+  "failure_reasons": {
+    "Spawn or MoveIt add was unconfirmed despite readback; hold until outstanding request is reconciled": 1,
+    "No valid pickup and carry in 5 distinct candidates: initial carry: Endpoint: collision | Carry: collision | Opening: collision | candidate_02 pickup: 40 mm descent: private collision check failed | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed": 1,
+    "No valid pickup and carry in 7 distinct candidates: initial carry: Endpoint: collision | Carry: collision | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed": 1,
+    "Transit failed validation: Timed path exceeds checked velocity or acceleration limits": 1
+  },
+  "recoveries_reserved": 4,
+  "recovery_results": {
+    "Stopped-host restart completed": 1,
+    "recovered and next sample verified": 2,
+    "Guarded return replan rejected before motion": 1
+  },
+  "stop": "Recovery 4 rejected the return plan before motion: Timed path exceeds checked velocity or acceleration limits",
+  "unattempted_trials": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ]
+}

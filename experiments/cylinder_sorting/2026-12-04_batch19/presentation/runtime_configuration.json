@@ -1,0 +1,33 @@
+{
+  "revision": "230a1bd9256f392d03bfdb652db1c6b9ca330b62",
+  "seed": 20261208,
+  "guard_session": "20261204T173158Z-107378",
+  "gain": 0.2,
+  "controller_hz": 100,
+  "physics_step_s": 0.001,
+  "actuator_profile": "provisional",
+  "performance_profile": "velocity-1",
+  "mass_profile": "realistic",
+  "packages": [
+    "ros-lyrical-gz-ros2-control 3.0.9-1resolute.20260930.000648",
+    "ros-lyrical-gz-sim-vendor 0.4.6-1resolute.20260929.224954"
+  ],
+  "environment": {
+    "SORTING_LIFT_TIMING": "quarter",
+    "SORTING_DESCENT_SCALE": ".75",
+    "SORTING_FREE_ACCELERATION": ".60",
+    "SORTING_FREE_SCALE": "1",
+    "SORTING_CARRY_SCALE": "1",
+    "SORTING_RETURN_SCALE": "1",
+    "SORTING_PLANNING_DISTANCES": "0",
+    "SORTING_EXECUTION_DISTANCES": "0",
+    "SORTING_PREPARED_CARRY": "1",
+    "SORTING_FRESH_RESET_READBACK": "1",
+    "SORTING_PICKUP_PLANNER": "improved",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "memory": {
+    "available_kib": 2520484,
+    "swap_used_kib": 249024
+  }
+}

@@ -1447,3 +1447,39 @@ Zero evaluation trials ran. The final simulator was stopped. The
 continuation report, results and evidence preserve all attempts, guard
 outcomes and outstanding scene-transport findings. Vision, single-servo
 gripper dynamics and physical calibration remain deferred.
+
+## Batch 19 — partial randomized evaluation and presentation evidence
+
+Batch 18E speed optimization is closed and successfully qualified.
+Commit 230a1bd is on origin/main. Batch 19 used the frozen 1.0 rad/s profile,
+gain 0.2, 100 Hz controller, 1 ms physics, existing collision and command
+guards, and the exact 20-row seed-20261208 manifest. The 218.88 s configuration
+and the earlier profiles remain available.
+
+Nine trials were attempted in order. Five completed the full protocol,
+seven verified settled bin containment, four were aborted, and two
+physical outcomes are unknown. Trial 1 sorted physically but its next
+spawn reply was unconfirmed. The stopped-host recovery prepared a fresh
+identity for trial 2, and subsequent reset mutations used fresh transport
+processes with the same acknowledgement and readback requirements. Trials
+6 and 7 exhausted their bounded collision-checked planning searches and
+used validated automatic recoveries. Trial 9 sorted physically and the
+return planner rejected its trajectory before issuing motion. Recovery 4
+rejected the same return validation, exhausting the budget. Trials 10–20
+remain unattempted, with all original coordinates and colours preserved.
+
+Complete and uninterrupted protocol success were 5/9 each (95% Wilson
+26.7–81.1%). Verified physical sorting was 7/9 across attempts (45.3–93.7%)
+and 7/7 among determinate outcomes (64.6–100%). Complete cycle wall time
+averaged 170.28 s across five successes, with a median of 177.99 s.
+Peak arm action tracking was 0.01247 rad and peak measured arm speed
+was 0.312 rad/s. The [Batch 19 report](experiments/cylinder_sorting/2026-12-04_batch19/REPORT.md)
+contains the full denominators, timings and separate outcome labels.
+
+The separate plan-only grid passed 10 of 12 frozen-model positions. The
+workspace map identifies all source configurations across 49 positions,
+including the 11 untested manifest entries. The presentation directory
+contains reproducible evidence, tables, charts and demo instructions. The
+managed Gazebo session was stopped after final independent scene readback.
+Vision, physical calibration, single-servo gripper redesign and further
+speed optimization remain deferred.

@@ -190,7 +190,7 @@ LIFT_DURATIONS = {'reference': (8., 18.), 'half': (4., 9.), 'quarter': (2., 4.5)
 
 
 class OneCycle:
-    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False):
+    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False, *, samples=None):
         self.node, self.gz, self.output = node, gz, output
         setup_started = time.monotonic()
         active_profile = read_profile(node)
@@ -204,10 +204,16 @@ class OneCycle:
         self.cylinder_id = cylinder_id
         self.sample_index = sample_index
         self.reset_to_same_sample = reset_to_same_sample
-        self.sampler = SortingSampler(config['baskets'])
-        for _ in range(sample_index): self.sampler.draw()
-        first = self.sampler.draw()
-        self.next_pick = first if reset_to_same_sample else self.sampler.draw()
+        if samples is None:
+            self.sampler = SortingSampler(config['baskets'])
+            for _ in range(sample_index):
+                self.sampler.draw()
+            first = self.sampler.draw()
+            self.next_pick = first if reset_to_same_sample else self.sampler.draw()
+        else:
+            first = samples[sample_index]
+            following = min(sample_index + 1, len(samples) - 1)
+            self.next_pick = first if reset_to_same_sample else samples[following]
         self.specs = objects(config,first.x,first.y,first.color)
         self.specs[-1] = replace(self.specs[-1],name=cylinder_id)
         self.pick = self.specs[-1]
@@ -799,9 +805,9 @@ class OneCycle:
                 check=watch.check if watch else available_memory,prepared=getattr(self,'prepared',None))
         finally:
             kin.solve = solve
+            self.record.setdefault('planning_wall_s', {})['pickup_and_release'] = time.monotonic() - started
         self.record['candidate_selection']=selection
         self.record['planned_release'] = planned
-        self.record.setdefault('planning_wall_s',{})['pickup_and_release']=time.monotonic()-started
         return pickup
 
     def grip_path(self, scene, aperture):
@@ -933,7 +939,10 @@ class OneCycle:
         ledger=IdentityLedger(self.output.with_name('identities.json'))
         fresh_reset = os.environ.get('SORTING_FRESH_RESET_READBACK') == '1'
         self.record['fresh_reset_readback'] = fresh_reset
-        reset=InstanceReset(InstanceBackend(self.node,self.gz,fresh_readback=fresh_reset),ledger,self.event)
+        fresh_transactions = os.environ.get('SORTING_FRESH_RESET_TRANSPORT') == '1'
+        self.record['fresh_reset_transactions'] = fresh_transactions
+        reset = InstanceReset(InstanceBackend(self.node, self.gz, fresh_readback=fresh_reset,
+                                              fresh_transactions=fresh_transactions), ledger, self.event)
         reset.remove(self.cylinder_id)
         if next_number<=20:
             identity=reset.spawn(spec,next_number)

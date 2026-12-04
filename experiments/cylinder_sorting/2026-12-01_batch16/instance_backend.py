@@ -20,9 +20,10 @@ from scene_reconcile import ReadbackUnavailable
 PROBE = Path(__file__).resolve().parents[3] / 'scripts' / 'sim_probe.py'
 
 class Backend:
-    def __init__(self,node,gz, *, fresh_readback=False):
+    def __init__(self,node,gz, *, fresh_readback=False, fresh_transactions=False):
         self.node=node
         self.fresh_readback = fresh_readback
+        self.fresh_transactions = fresh_transactions
         # Keep reset requests and independent readback off the long-lived
         # pose-subscription node, whose scene queries intermittently timed out.
         self.gz=GazeboNode();self.reader=GazeboNode()
@@ -51,15 +52,27 @@ class Backend:
             raise
     def moveit_names(self):
         self.check();return {o.id for o in self.node.scene().world.collision_objects}
+    def _gazebo_transaction(self, operation, request, kind):
+        self.check()
+        if self.fresh_transactions:
+            try:
+                result = subprocess.run(
+                    [sys.executable, str(PROBE.with_name('gazebo_scene_operation.py')), operation],
+                    input=request.SerializeToString(), capture_output=True, check=True, timeout=7.)
+            except (subprocess.SubprocessError, OSError):
+                # The request may have reached Gazebo. Leave reconciliation to the ledger.
+                return False
+            return result.stdout.strip() == b'confirmed'
+        ok, reply = self.gz.request(f'{WORLD}/{operation}', request, kind, Boolean, 5000)
+        return bool(ok and reply.data)
+
     def remove(self,name):
-        self.check()
-        ok,reply=self.gz.request(f'{WORLD}/remove',Entity(name=name,type=Entity.MODEL),Entity,Boolean,5000)
-        return bool(ok and reply.data)
+        return self._gazebo_transaction('remove', Entity(name=name,type=Entity.MODEL), Entity)
+
     def spawn(self,spec):
-        self.check()
-        req=EntityFactory(name=spec.name,sdf=sdf(spec),allow_renaming=False)
-        ok,reply=self.gz.request(f'{WORLD}/create',req,EntityFactory,Boolean,5000)
-        return bool(ok and reply.data)
+        request = EntityFactory(name=spec.name,sdf=sdf(spec),allow_renaming=False)
+        return self._gazebo_transaction('create', request, EntityFactory)
+
     def verify_gazebo(self,spec):
         self.check()
         observed=read_poses(self.reader,{spec.name},settle_seconds=1.)[spec.name]
