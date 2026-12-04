@@ -1,0 +1,334 @@
+{
+  "evidence": "Reconstruction, not the original rejected MoveIt results",
+  "plans": [
+    {
+      "index": 1,
+      "phase": "frozen_01",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": {
+        "segment": 44,
+        "segment_duration_s": 0.0002397699999994174,
+        "fraction": 0.25,
+        "time_s": 4.4000599425,
+        "q_rad": [
+          0.10022037301728438,
+          0.059460879887773856,
+          -0.060553067930441816,
+          0.0002489315329472612,
+          0.0011662776162259458
+        ],
+        "velocity_rad_s": [
+          -6.237794266977375e-05,
+          2.442947159496952e-06,
+          -6.019678358647341e-05,
+          -2.4535403418426114e-06,
+          -4.224204993279277e-05
+        ],
+        "acceleration_rad_s2": [
+          -1.7625061972354137,
+          0.06902615449657871,
+          -1.7008769378987432,
+          -0.06932546781750584,
+          -1.1935609222515673
+        ]
+      },
+      "original_peaks": [
+        0.30316664695397,
+        1.7694799178905658
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 2,
+      "phase": "frozen_02",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": null,
+      "original_peaks": [
+        0.3029909579192565,
+        0.8012589205462728
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 3,
+      "phase": "frozen_03",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": null,
+      "original_peaks": [
+        0.3029065517816359,
+        1.0276766940417827
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 4,
+      "phase": "frozen_04",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": null,
+      "original_peaks": [
+        0.3029490439475955,
+        0.9083896199320092
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 5,
+      "phase": "frozen_05",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": null,
+      "original_peaks": [
+        0.30298180556828813,
+        0.8002091537279866
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 6,
+      "phase": "frozen_06",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": {
+        "segment": 44,
+        "segment_duration_s": 0.0003899279999997063,
+        "fraction": 0.25,
+        "time_s": 4.4000974820000005,
+        "q_rad": [
+          0.10017535364024076,
+          0.059422295773038675,
+          -0.06027866274571359,
+          0.00041742850181060095,
+          0.0010960196904527464
+        ],
+        "velocity_rad_s": [
+          -0.00010144247007184283,
+          3.969358297515632e-06,
+          -9.78677923828974e-05,
+          -3.975322141439002e-06,
+          -6.869981240015045e-05
+        ],
+        "acceleration_rad_s2": [
+          -1.7625036084978463,
+          0.06896527967502322,
+          -1.7003956735246093,
+          -0.06906889800446037,
+          -1.193619074566034
+        ]
+      },
+      "original_peaks": [
+        0.3031374293121382,
+        1.7694773226613958
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 7,
+      "phase": "frozen_07",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": {
+        "segment": 44,
+        "segment_duration_s": 0.0003710879999996308,
+        "fraction": 0.25,
+        "time_s": 4.400092772000001,
+        "q_rad": [
+          0.10018100128703537,
+          0.059771797561847355,
+          -0.06018751205569279,
+          -0.0002794449292751005,
+          0.0012375717308704373
+        ],
+        "velocity_rad_s": [
+          -9.654144063704374e-05,
+          3.8064394319974098e-06,
+          -9.313239673355763e-05,
+          -3.840775502445683e-06,
+          -6.536932829445514e-05
+        ],
+        "acceleration_rad_s2": [
+          -1.762508308991456,
+          0.06949224173317345,
+          -1.7002711168152254,
+          -0.07011909799330733,
+          -1.1934148021779913
+        ]
+      },
+      "original_peaks": [
+        0.3031410950717045,
+        1.7694820349414768
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    },
+    {
+      "index": 8,
+      "phase": "frozen_08",
+      "moveit_code": 1,
+      "points": 46,
+      "first_timing_excess": {
+        "segment": 44,
+        "segment_duration_s": 0.00032618699999975576,
+        "fraction": 0.25,
+        "time_s": 4.40008154675,
+        "q_rad": [
+          0.10019446262157657,
+          0.06008791488636061,
+          -0.06019003683662912,
+          0.0002674116600498396,
+          0.0009740733901081929
+        ],
+        "velocity_rad_s": [
+          -8.485962193323848e-05,
+          3.3688126835905253e-06,
+          -8.186420800741738e-05,
+          -3.336408426102388e-06,
+          -5.7479204355005834e-05
+        ],
+        "acceleration_rad_s2": [
+          -1.7625005758488705,
+          0.06996889883922786,
+          -1.7002870207276333,
+          -0.06929587521477126,
+          -1.1938201993713258
+        ]
+      },
+      "original_peaks": [
+        0.3031498320232811,
+        1.7694742824083862
+      ],
+      "first_point_rad": [
+        1.2702922187626497,
+        0.013636609818668004,
+        1.0686050711684965,
+        0.046271906188435095,
+        0.7935334379970931
+      ]
+    }
+  ],
+  "measured_hold_arm_rad": [
+    1.2653328807462845,
+    0.5024271288133643,
+    0.9085219016357559,
+    0.06821979973391099,
+    0.7507650743615785
+  ],
+  "measured_hold_gripper_rad": {
+    "gripper_joint_1": -5.640368804315298e-06,
+    "gripper_joint_2": -4.104351825387956e-12,
+    "gripper_joint_3": -5.6724271195249594e-05,
+    "gripper_joint_4": -5.053314306137956e-12,
+    "gripper_guide_left_joint": -9.569327026587111e-13,
+    "gripper_guide_right_joint": -2.18770506162422e-12
+  },
+  "reconstructed_risen_start_arm_rad": [
+    1.2702922187626497,
+    0.013636609818668004,
+    1.0686050711684965,
+    0.046271906188435095,
+    0.7935334379970931
+  ],
+  "private_scene_objects": [
+    "ground_plane",
+    "sorting_pick_table",
+    "sorting_cylinder_20261129_009_5d6787033f27464885acc5fd0393471d",
+    "sorting_bin_blue",
+    "sorting_bin_green",
+    "sorting_bin_red"
+  ],
+  "retreat_check_samples": 1101,
+  "frozen_attempts": [
+    {
+      "rejection": "Transit failed validation: Timed path exceeds checked velocity or acceleration limits"
+    },
+    {
+      "raw_validated_samples": 301,
+      "execution_start_error_rad": 0.0,
+      "execution_peaks": [
+        0.2620606510244893,
+        0.5994005455247498
+      ],
+      "execution_validated_samples": 314
+    },
+    {
+      "raw_validated_samples": 301,
+      "execution_start_error_rad": 0.0,
+      "execution_peaks": [
+        0.23133375115380592,
+        0.5994007259743592
+      ],
+      "execution_validated_samples": 358
+    },
+    {
+      "raw_validated_samples": 301,
+      "execution_start_error_rad": 0.0,
+      "execution_peaks": [
+        0.24608893748961552,
+        0.5994013204146844
+      ],
+      "execution_validated_samples": 358
+    },
+    {
+      "raw_validated_samples": 301,
+      "execution_start_error_rad": 0.0,
+      "execution_peaks": [
+        0.2622245682283231,
+        0.5994006377864877
+      ],
+      "execution_validated_samples": 314
+    },
+    {
+      "rejection": "Transit failed validation: Timed path exceeds checked velocity or acceleration limits"
+    },
+    {
+      "rejection": "Transit failed validation: Timed path exceeds checked velocity or acceleration limits"
+    },
+    {
+      "rejection": "Transit failed validation: Timed path exceeds checked velocity or acceleration limits"
+    }
+  ]
+}

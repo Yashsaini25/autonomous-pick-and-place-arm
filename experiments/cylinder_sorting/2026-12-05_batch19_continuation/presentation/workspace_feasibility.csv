@@ -1,0 +1,50 @@
+id,source,configuration,x_m,y_m,z_m,colour,planning_status,physical_sort,evidence
+17B-8,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.0641866416306053,0.1376490445458285,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-10,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.09071682303819997,0.11446377954762973,0.05,green,PLANNING_REJECTED,,2026-12-02_batch17b/regression_details.csv
+17B-12,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.050334884803303795,0.14126088653923333,0.05,red,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-13,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.038814502101456,0.14407419170641547,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-14,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.03804177348752879,0.13541381625172516,0.05,green,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-16,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.012480933334352618,0.1532682945403804,0.05,red,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-17,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.043122731865784046,0.14521195640395487,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-18,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.030460036979626508,0.1485654272853339,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-19,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.050866750574453376,0.13508114646204733,0.05,red,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-20,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.06177985068931233,0.1369679185582771,0.05,green,PLANNING_REJECTED,,2026-12-02_batch17b/regression_details.csv
+17B-21,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.003835070710475814,0.1509547018407312,0.05,red,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-22,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.02042729886706733,0.1388005924876827,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-23,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.014479587407723964,0.1494655636756957,0.05,green,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-24,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.0590289575717694,0.1305567957435155,0.05,green,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-25,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",0.027409200688202396,0.14764447342271933,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-26,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.014092757598486055,0.14324334622339305,0.05,red,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+17B-27,Batch 17B archived planning,"Baseline arm model, improved private planner, historical bins",-0.009817011906758447,0.14512553104829756,0.05,blue,VALID_PICKUP_AND_CARRY,,2026-12-02_batch17b/regression_details.csv
+19-1,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.01831839072416977,0.14671658438907259,0.050,blue,VALID_PICKUP_AND_CARRY,SUCCESS,trial_01.json
+19-2,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.038137625511901876,0.14781418667945712,0.050,red,VALID_PICKUP_AND_CARRY,SUCCESS,trial_02.json
+19-3,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.059884941094709557,0.13690949887580656,0.050,blue,VALID_PICKUP_AND_CARRY,SUCCESS,trial_03.json
+19-4,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.051427849561839989,0.13889084877595995,0.050,blue,VALID_PICKUP_AND_CARRY,SUCCESS,trial_04.json
+19-5,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.00013965486902467613,0.14947287979585086,0.050,green,VALID_PICKUP_AND_CARRY,SUCCESS,trial_05.json
+19-6,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.06618999910391006,0.13870161213777074,0.050,green,PLANNING_REJECTED,UNKNOWN,trial_06.json
+19-7,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.085610502632646829,0.11792899038208211,0.050,red,PLANNING_REJECTED,UNKNOWN,trial_07.json
+19-8,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.025927575382672343,0.14505518999009534,0.050,red,VALID_PICKUP_AND_CARRY,SUCCESS,trial_08.json
+19-9,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.087847347804802675,0.12506618050937063,0.050,green,VALID_PICKUP_AND_CARRY,SUCCESS,trial_09.json
+19-10,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.015681340964993427,0.14825879520032592,0.050,red,UNTESTED,,
+19-11,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.066904949945442882,0.12607296608811794,0.050,red,UNTESTED,,
+19-12,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.046397540279366746,0.14380417086892466,0.050,red,UNTESTED,,
+19-13,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.09385383741616489,0.12068481309886789,0.050,green,UNTESTED,,
+19-14,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.062871349933984466,0.12937407122086772,0.050,blue,UNTESTED,,
+19-15,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.028500957724501459,0.14218454514646497,0.050,green,UNTESTED,,
+19-16,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.076914750124072326,0.13409302117820573,0.050,green,UNTESTED,,
+19-17,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.072151907560184941,0.13299501186564683,0.050,blue,UNTESTED,,
+19-18,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.043491377168003185,0.1333768370472514,0.050,red,UNTESTED,,
+19-19,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",-0.025656234156303005,0.13883010181944386,0.050,green,UNTESTED,,
+19-20,Batch 19 trial planning,"Frozen realistic profile, trial planning before motion",0.026801000550769585,0.14169613215337432,0.050,blue,UNTESTED,,
+grid-01,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.08999026535611553,0.10724622203665693,0.05,red,PLANNING_REJECTED,,workspace/point_01.json
+grid-02,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.040932038661183154,0.13388266583482497,0.05,green,VALID_PICKUP_AND_CARRY,,workspace/point_02.json
+grid-03,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.01706170807672063,0.1389564612297851,0.05,blue,VALID_PICKUP_AND_CARRY,,workspace/point_03.json
+grid-04,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.06999999999999998,0.12124355652982143,0.05,red,VALID_PICKUP_AND_CARRY,,workspace/point_04.json
+grid-05,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.09481117242876455,0.11299155536004925,0.05,green,VALID_PICKUP_AND_CARRY,,workspace/point_05.json
+grid-06,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.04312482644660367,0.14105495150454772,0.05,blue,VALID_PICKUP_AND_CARRY,,workspace/point_06.json
+grid-07,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.017975728152259236,0.146400557367095,0.05,red,VALID_PICKUP_AND_CARRY,,workspace/point_07.json
+grid-08,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.07374999999999997,0.1277387470582047,0.05,green,PLANNING_REJECTED,,workspace/point_08.json
+grid-09,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.0996320795014136,0.1187368886834416,0.05,blue,VALID_PICKUP_AND_CARRY,,workspace/point_09.json
+grid-10,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",0.0453176142320242,0.1482272371742705,0.05,red,VALID_PICKUP_AND_CARRY,,workspace/point_10.json
+grid-11,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.01888974822779784,0.15384465350440493,0.05,green,VALID_PICKUP_AND_CARRY,,workspace/point_11.json
+grid-12,Frozen profile private grid,"Frozen realistic profile, private plan-only, 6 candidates / 55 s",-0.07749999999999997,0.134233937586588,0.05,blue,VALID_PICKUP_AND_CARRY,,workspace/point_12.json

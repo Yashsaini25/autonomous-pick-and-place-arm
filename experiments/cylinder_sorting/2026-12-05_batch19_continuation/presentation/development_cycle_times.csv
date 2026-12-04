@@ -1,0 +1,4 @@
+stage,wall_s,n,includes_preflight,evidence
+18B calibrated reference,361.53,1,True,../2026-12-04_batch18e/REPORT.md
+18E reference rollback,221.9,1,True,../2026-12-04_batch18e/REPORT.md
+18E frozen 1.0 green,162.96655664799619,1,True,../2026-12-04_batch18e_continuation/results.json

@@ -1483,3 +1483,37 @@ contains reproducible evidence, tables, charts and demo instructions. The
 managed Gazebo session was stopped after final independent scene readback.
 Vision, physical calibration, single-servo gripper redesign and further
 speed optimization remain deferred.
+
+## Batch 19 — completed randomized campaign after reviewed restart
+
+The approved commit ffdd5e5 was verified and pushed to origin/main.
+The diagnostic isolated Trial 9's stop to pre-execution velocity or
+acceleration replay. Its original rejected return trajectory and
+private return scene were unavailable. A labelled private reconstruction
+reproduced acceleration excursions around 1.77 rad/s² in four of eight
+returns and found four routes that passed frozen collision and execution
+checks. No return motion was sent in the diagnostic.
+
+The operator authorized one fresh simulation startup before sample 10,
+and amended the recovery cap from four to six cumulatively. The
+continuation retained the exact manifest and frozen ffdd5e5 motion stack,
+including the 1.0 rad/s ceiling, gain 0.2 and 0.02 rad tracking limit.
+There was no return-timing recurrence. Samples 11 and 18 exhausted
+bounded planning and used the two remaining recoveries. Sample 20
+completed with verified reset and the managed simulator was stopped.
+
+All 20 samples were attempted once. Verified physical sorting was 16/20
+(95% Wilson 58.4–91.9%), or 16/16 among determinate outcomes
+(80.6–100%). Complete and uninterrupted protocol success were 14/20
+each (48.1–85.5%). Six attempts aborted and four physical outcomes were
+unknown. Complete-cycle wall time averaged 150.09 s across 14 cycles.
+The original five complete cycles averaged 170.28 s and the continuation's
+nine averaged 138.87 s. Peak measured tracking error was 0.01247 rad.
+
+The [campaign report](experiments/cylinder_sorting/2026-12-05_batch19_continuation/REPORT.md)
+and [presentation index](experiments/cylinder_sorting/2026-12-05_batch19_continuation/README.md)
+contain per-segment and combined results, Trial 9 evidence, audited
+recovery timing, charts and the existing 49-coordinate feasibility map.
+The review ZIP includes the updated handoff, demonstration instructions
+and individual trial records. The historical report and guard records
+remain preserved.

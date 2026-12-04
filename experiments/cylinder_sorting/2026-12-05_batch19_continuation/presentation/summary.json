@@ -1,0 +1,413 @@
+{
+  "scheduled": 20,
+  "attempted": 20,
+  "outcomes": {
+    "ABORTED": 6,
+    "SUCCESS": 14
+  },
+  "planning_success": {
+    "n": 16,
+    "total": 20,
+    "rate": 0.8,
+    "wilson_95": [
+      0.5839825677481064,
+      0.919342337420202
+    ]
+  },
+  "physical_success_all_attempts": {
+    "n": 16,
+    "total": 20,
+    "rate": 0.8,
+    "wilson_95": [
+      0.5839825677481064,
+      0.919342337420202
+    ]
+  },
+  "physical_success_determinate": {
+    "n": 16,
+    "total": 16,
+    "rate": 1.0,
+    "wilson_95": [
+      0.8063923194655637,
+      1.0
+    ]
+  },
+  "unknown_physical_outcomes": 4,
+  "complete_protocol": {
+    "n": 14,
+    "total": 20,
+    "rate": 0.7,
+    "wilson_95": [
+      0.4810271816464765,
+      0.8545227551323956
+    ]
+  },
+  "complete_protocol_scheduled": {
+    "n": 14,
+    "total": 20,
+    "rate": 0.7,
+    "wilson_95": [
+      0.4810271816464765,
+      0.8545227551323956
+    ]
+  },
+  "uninterrupted_protocol": {
+    "n": 14,
+    "total": 20,
+    "rate": 0.7,
+    "wilson_95": [
+      0.4810271816464765,
+      0.8545227551323956
+    ]
+  },
+  "by_colour": {
+    "red": {
+      "scheduled": 7,
+      "attempted": 7,
+      "complete": 4,
+      "physical_success": 4
+    },
+    "green": {
+      "scheduled": 7,
+      "attempted": 7,
+      "complete": 5,
+      "physical_success": 6
+    },
+    "blue": {
+      "scheduled": 6,
+      "attempted": 6,
+      "complete": 5,
+      "physical_success": 6
+    }
+  },
+  "cycle_wall_s_completed": {
+    "n": 14,
+    "mean": 150.08912426128623,
+    "median": 143.14370860549752,
+    "min": 124.62310723500559,
+    "max": 189.7662270630026,
+    "sample_sd": 22.8269444572725
+  },
+  "cycle_sim_s_completed": {
+    "n": 14,
+    "mean": 129.32657142857147,
+    "median": 124.41600000000003,
+    "min": 112.71800000000002,
+    "max": 153.42100000000002,
+    "sample_sd": 15.405886935315882
+  },
+  "failure_reasons": {
+    "Spawn or MoveIt add was unconfirmed despite readback; hold until outstanding request is reconciled": 1,
+    "No valid pickup and carry in 5 distinct candidates: initial carry: Endpoint: collision | Carry: collision | Opening: collision | candidate_02 pickup: 40 mm descent: private collision check failed | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed": 1,
+    "No valid pickup and carry in 7 distinct candidates: initial carry: Endpoint: collision | Carry: collision | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed": 1,
+    "Transit failed validation: Timed path exceeds checked velocity or acceleration limits": 1,
+    "No valid pickup and carry in 8 distinct candidates: initial carry: Endpoint: collision | Carry: collision | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed | candidate_08 pickup: 40 mm descent: private collision check failed": 1,
+    "No valid pickup and carry in 8 distinct candidates: initial carry: Endpoint: collision | Carry: collision | Carry: collision | Timed path exceeds checked velocity or acceleration limits | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed | candidate_08 pickup: 40 mm descent: private collision check failed": 1
+  },
+  "recoveries_reserved": 6,
+  "recovery_results": {
+    "Stopped-host restart completed": 1,
+    "recovered and next sample verified": 4,
+    "Guarded return replan rejected before motion": 1
+  },
+  "stop": null,
+  "unattempted_trials": [],
+  "segments": {
+    "original": {
+      "scheduled": 9,
+      "attempted": 9,
+      "outcomes": {
+        "ABORTED": 4,
+        "SUCCESS": 5
+      },
+      "planning_success": {
+        "n": 7,
+        "total": 9,
+        "rate": 0.7777777777777778,
+        "wilson_95": [
+          0.45258896910698887,
+          0.9367748928821533
+        ]
+      },
+      "physical_success_all_attempts": {
+        "n": 7,
+        "total": 9,
+        "rate": 0.7777777777777778,
+        "wilson_95": [
+          0.45258896910698887,
+          0.9367748928821533
+        ]
+      },
+      "physical_success_determinate": {
+        "n": 7,
+        "total": 7,
+        "rate": 1.0,
+        "wilson_95": [
+          0.6456695649333126,
+          1.0
+        ]
+      },
+      "unknown_physical_outcomes": 2,
+      "complete_protocol": {
+        "n": 5,
+        "total": 9,
+        "rate": 0.5555555555555556,
+        "wilson_95": [
+          0.26665129349549305,
+          0.8112214789023355
+        ]
+      },
+      "complete_protocol_scheduled": {
+        "n": 5,
+        "total": 9,
+        "rate": 0.5555555555555556,
+        "wilson_95": [
+          0.26665129349549305,
+          0.8112214789023355
+        ]
+      },
+      "uninterrupted_protocol": {
+        "n": 5,
+        "total": 9,
+        "rate": 0.5555555555555556,
+        "wilson_95": [
+          0.26665129349549305,
+          0.8112214789023355
+        ]
+      },
+      "by_colour": {
+        "red": {
+          "scheduled": 3,
+          "attempted": 3,
+          "complete": 2,
+          "physical_success": 2
+        },
+        "green": {
+          "scheduled": 3,
+          "attempted": 3,
+          "complete": 1,
+          "physical_success": 2
+        },
+        "blue": {
+          "scheduled": 3,
+          "attempted": 3,
+          "complete": 2,
+          "physical_success": 3
+        }
+      },
+      "cycle_wall_s_completed": {
+        "n": 5,
+        "mean": 170.28472076120087,
+        "median": 177.98771171700355,
+        "min": 146.3713105259958,
+        "max": 189.7662270630026,
+        "sample_sd": 19.37820170897046
+      },
+      "cycle_sim_s_completed": {
+        "n": 5,
+        "mean": 140.6902,
+        "median": 145.089,
+        "min": 123.98899999999998,
+        "max": 153.42100000000002,
+        "sample_sd": 13.769689782271804
+      },
+      "failure_reasons": {
+        "Spawn or MoveIt add was unconfirmed despite readback; hold until outstanding request is reconciled": 1,
+        "No valid pickup and carry in 5 distinct candidates: initial carry: Endpoint: collision | Carry: collision | Opening: collision | candidate_02 pickup: 40 mm descent: private collision check failed | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed": 1,
+        "No valid pickup and carry in 7 distinct candidates: initial carry: Endpoint: collision | Carry: collision | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed": 1,
+        "Transit failed validation: Timed path exceeds checked velocity or acceleration limits": 1
+      },
+      "recoveries_reserved": 4,
+      "recovery_results": {
+        "Stopped-host restart completed": 1,
+        "recovered and next sample verified": 2,
+        "Guarded return replan rejected before motion": 1
+      },
+      "stop": null,
+      "unattempted_trials": [],
+      "automatic_recovery_uses_in_segment": 4
+    },
+    "operator_restart": {
+      "scheduled": 11,
+      "attempted": 11,
+      "outcomes": {
+        "SUCCESS": 9,
+        "ABORTED": 2
+      },
+      "planning_success": {
+        "n": 9,
+        "total": 11,
+        "rate": 0.8181818181818182,
+        "wilson_95": [
+          0.523019438039156,
+          0.9486323102539149
+        ]
+      },
+      "physical_success_all_attempts": {
+        "n": 9,
+        "total": 11,
+        "rate": 0.8181818181818182,
+        "wilson_95": [
+          0.523019438039156,
+          0.9486323102539149
+        ]
+      },
+      "physical_success_determinate": {
+        "n": 9,
+        "total": 9,
+        "rate": 1.0,
+        "wilson_95": [
+          0.7008549515804559,
+          1.0
+        ]
+      },
+      "unknown_physical_outcomes": 2,
+      "complete_protocol": {
+        "n": 9,
+        "total": 11,
+        "rate": 0.8181818181818182,
+        "wilson_95": [
+          0.523019438039156,
+          0.9486323102539149
+        ]
+      },
+      "complete_protocol_scheduled": {
+        "n": 9,
+        "total": 11,
+        "rate": 0.8181818181818182,
+        "wilson_95": [
+          0.523019438039156,
+          0.9486323102539149
+        ]
+      },
+      "uninterrupted_protocol": {
+        "n": 9,
+        "total": 11,
+        "rate": 0.8181818181818182,
+        "wilson_95": [
+          0.523019438039156,
+          0.9486323102539149
+        ]
+      },
+      "by_colour": {
+        "red": {
+          "scheduled": 4,
+          "attempted": 4,
+          "complete": 2,
+          "physical_success": 2
+        },
+        "green": {
+          "scheduled": 4,
+          "attempted": 4,
+          "complete": 4,
+          "physical_success": 4
+        },
+        "blue": {
+          "scheduled": 3,
+          "attempted": 3,
+          "complete": 3,
+          "physical_success": 3
+        }
+      },
+      "cycle_wall_s_completed": {
+        "n": 9,
+        "mean": 138.8693484280003,
+        "median": 135.9039345850033,
+        "min": 124.62310723500559,
+        "max": 169.54166864499712,
+        "sample_sd": 16.200240695536586
+      },
+      "cycle_sim_s_completed": {
+        "n": 9,
+        "mean": 123.01344444444449,
+        "median": 119.37,
+        "min": 112.71800000000002,
+        "max": 151.96400000000017,
+        "sample_sd": 12.858167298560813
+      },
+      "failure_reasons": {
+        "No valid pickup and carry in 8 distinct candidates: initial carry: Endpoint: collision | Carry: collision | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed | candidate_08 pickup: 40 mm descent: private collision check failed": 1,
+        "No valid pickup and carry in 8 distinct candidates: initial carry: Endpoint: collision | Carry: collision | Carry: collision | Timed path exceeds checked velocity or acceleration limits | candidate_03 pickup: 40 mm descent: private collision check failed | candidate_04 pickup: 40 mm descent: private collision check failed | candidate_05 pickup: 40 mm descent: private collision check failed | candidate_06 pickup: 40 mm descent: private collision check failed | candidate_07 pickup: 40 mm descent: private collision check failed | candidate_08 pickup: 40 mm descent: private collision check failed": 1
+      },
+      "recoveries_reserved": 6,
+      "recovery_results": {
+        "recovered and next sample verified": 2
+      },
+      "stop": null,
+      "unattempted_trials": [],
+      "automatic_recovery_uses_in_segment": 2
+    }
+  },
+  "timing": {
+    "total_campaign_elapsed_including_gap": {
+      "start_utc": "2026-12-04T17:33:57+00:00",
+      "end_utc": "2026-12-04T19:02:44+00:00",
+      "elapsed_s": 5326.473118543625
+    },
+    "original_segment": {
+      "start_utc": "2026-12-04T17:33:57+00:00",
+      "end_utc": "2026-12-04T18:02:16+00:00",
+      "elapsed_s": 1698.7610473632812
+    },
+    "operator_review_and_stopped_gap": {
+      "start_utc": "2026-12-04T18:02:16+00:00",
+      "end_utc": "2026-12-04T18:37:33+00:00",
+      "elapsed_s": 2116.2794535160065
+    },
+    "continuation_segment": {
+      "start_utc": "2026-12-04T18:37:33+00:00",
+      "end_utc": "2026-12-04T19:02:44+00:00",
+      "elapsed_s": 1511.4326176643372
+    },
+    "operator_reinitialization": {
+      "start_utc": "2026-12-04T18:37:33+00:00",
+      "end_utc": "2026-12-04T18:38:42+00:00",
+      "elapsed_s": 69.33405566215515
+    },
+    "automatic_recovery_1_reservation_to_verified": {
+      "start_utc": "2026-12-04T17:38:24+00:00",
+      "end_utc": "2026-12-04T17:39:52+00:00",
+      "elapsed_s": 87.4679639339447
+    },
+    "automatic_recovery_4_reservation_to_last_worker_sample": {
+      "start_utc": "2026-12-04T18:01:07+00:00",
+      "end_utc": "2026-12-04T18:01:11+00:00",
+      "elapsed_s": 4.376780986785889
+    },
+    "automatic_recovery_4_reservation_to_logged_stop": {
+      "start_utc": "2026-12-04T18:01:07+00:00",
+      "end_utc": "2026-12-04T18:02:16+00:00",
+      "elapsed_s": 69.71753072738647
+    },
+    "other_automatic_recoveries_observed_lower_bounds": [
+      {
+        "trial": 6,
+        "start_utc": "2026-12-04T17:53:32+00:00",
+        "end_utc": "2026-12-04T17:53:37+00:00",
+        "elapsed_s": 4.736579895019531
+      },
+      {
+        "trial": 7,
+        "start_utc": "2026-12-04T17:54:23+00:00",
+        "end_utc": "2026-12-04T17:54:28+00:00",
+        "elapsed_s": 4.39781928062439
+      },
+      {
+        "trial": 11,
+        "start_utc": "2026-12-04T18:42:40+00:00",
+        "end_utc": "2026-12-04T18:42:44+00:00",
+        "elapsed_s": 4.497631311416626
+      },
+      {
+        "trial": 18,
+        "start_utc": "2026-12-04T18:57:16+00:00",
+        "end_utc": "2026-12-04T18:57:21+00:00",
+        "elapsed_s": 4.816021919250488
+      }
+    ],
+    "minimum_observed_automatic_recovery_downtime_s": 110.29279732704163
+  },
+  "complete_under_180_s": 12,
+  "profile_revision": "ffdd5e5",
+  "protocol_amendment": "One operator reinitialization at sample 10; cumulative automatic-recovery cap six, with four inherited"
+}

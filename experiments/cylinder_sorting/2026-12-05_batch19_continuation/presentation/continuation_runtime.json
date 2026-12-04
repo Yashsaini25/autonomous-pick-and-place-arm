@@ -1,0 +1,47 @@
+{
+  "guard_session": "20261204T183733Z-112753",
+  "controller_hz": 100,
+  "gain": 0.2,
+  "physics_step_s": 0.001,
+  "performance_profile": "velocity-1",
+  "mass_profile": "realistic",
+  "actuator_profile": "provisional",
+  "motion_implementation_revision": "ffdd5e5",
+  "operator_intervention": true,
+  "automatic_recovery_cap": 6,
+  "automatic_recoveries_inherited": 4,
+  "startup_arm_rad": [
+    2.2577264813845767e-15,
+    4.459771217575831e-12,
+    8.848407992486406e-12,
+    -1.2864477156480533e-11,
+    1.7171397309181464e-12
+  ],
+  "startup_gripper_rad": [
+    -3.5893183886923385e-05,
+    -2.6458443843053964e-11,
+    -2.8462977618499584e-05,
+    -2.8275509965653798e-11,
+    -8.66593530415114e-12,
+    -1.6006770147949515e-05
+  ],
+  "startup_system": {
+    "available_kib": 2534272,
+    "swap_used_kib": 266004
+  },
+  "environment": {
+    "SORTING_LIFT_TIMING": "quarter",
+    "SORTING_DESCENT_SCALE": ".75",
+    "SORTING_FREE_ACCELERATION": ".60",
+    "SORTING_FREE_SCALE": "1",
+    "SORTING_CARRY_SCALE": "1",
+    "SORTING_RETURN_SCALE": "1",
+    "SORTING_PLANNING_DISTANCES": "0",
+    "SORTING_EXECUTION_DISTANCES": "0",
+    "SORTING_PREPARED_CARRY": "1",
+    "SORTING_FRESH_RESET_READBACK": "1",
+    "SORTING_PICKUP_PLANNER": "improved",
+    "OPENBLAS_NUM_THREADS": "1",
+    "SORTING_FRESH_RESET_TRANSPORT": "1"
+  }
+}
