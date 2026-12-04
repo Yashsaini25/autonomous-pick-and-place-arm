@@ -1,0 +1,20 @@
+{
+  "classification": "hypothetical reduced-order simulation, not measured Gazebo contact",
+  "assumed_pad_stiffness_per_finger_n_m": 10000.0,
+  "assumed_inertia_kg_m2": 0.002,
+  "assumed_kp": 0.8,
+  "assumed_kd": 0.08,
+  "theta_target_rad": 0.95,
+  "torque_ceiling_nm": 0.17,
+  "final": {
+    "time_s": 2.99,
+    "theta": 0.8087766658381369,
+    "velocity": -6.629113924461194e-12,
+    "servo_torque_nm": 0.11297866732988147,
+    "modeled_normal_n": 2.104905173109014,
+    "contact_reaction_nm": -0.1129786673332308,
+    "gap_m": 0.019579018965378198
+  },
+  "peak_servo_torque_nm": 0.17,
+  "peak_modeled_normal_n": 6.30841480372157
+}

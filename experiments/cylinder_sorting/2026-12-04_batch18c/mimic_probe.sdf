@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.11">
+ <world name="mimic_probe">
+  <gravity>0 0 0</gravity>
+  <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <model name="probe">
+   <link name="base"><inertial><mass>1</mass><inertia><ixx>.01</ixx><iyy>.01</iyy><izz>.01</izz></inertia></inertial></link>
+   <link name="driver_link"><pose>0.3 0 0 0 0 0</pose><inertial><mass>1</mass><inertia><ixx>.01</ixx><iyy>.01</iyy><izz>.01</izz></inertia></inertial></link>
+   <link name="follower_link"><pose>-0.3 0 0 0 0 0</pose><inertial><mass>1</mass><inertia><ixx>.01</ixx><iyy>.01</iyy><izz>.01</izz></inertia></inertial></link>
+   <joint name="base_fixed" type="fixed"><parent>world</parent><child>base</child></joint>
+   <joint name="driver" type="revolute"><parent>base</parent><child>driver_link</child><axis><xyz>0 0 1</xyz><limit><lower>-2</lower><upper>2</upper><effort>0.17</effort><velocity>1</velocity></limit></axis></joint>
+   <joint name="follower" type="revolute"><parent>base</parent><child>follower_link</child><axis><xyz>0 0 1</xyz><limit><lower>-2</lower><upper>2</upper><effort>0.17</effort><velocity>1</velocity></limit><mimic joint="driver" axis="axis"><multiplier>-1</multiplier></mimic></axis></joint>
+   <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>driver</joint_name><initial_velocity>0.3</initial_velocity></plugin>
+   <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"><joint_name>driver</joint_name><joint_name>follower</joint_name></plugin>
+  </model>
+ </world>
+</sdf>

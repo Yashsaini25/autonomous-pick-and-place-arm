@@ -101,3 +101,9 @@ and exact `--prior-stopped-guard` session IDs. The Batch 18B report records
 the original stop and the successful fresh-session retry.
 `--actuator-profile baseline` is the default. The qualified mass-only model uses
 `scripts/start_sim.sh --robot-model realistic`.
+
+Batch 18C includes an offline single-input gripper model and an isolated DART
+coupling probe. The single-servo Gazebo gripper profile is **not yet available**:
+the installed engine did not enforce the tested mimic constraint. See
+`experiments/cylinder_sorting/2026-12-04_batch18c/REPORT.md` for the blocker,
+assumptions and commands for the preserved baseline and qualified arm profiles.

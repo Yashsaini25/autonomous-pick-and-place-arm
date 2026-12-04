@@ -1,0 +1,64 @@
+{
+  "topic": "/world/mimic_probe/model/probe/joint_state",
+  "samples": 4883,
+  "first": {
+    "wall": 1796344467.4532082,
+    "joints": {
+      "driver": {
+        "position": 0.026600999999989057,
+        "velocity": 0.3
+      },
+      "follower": {
+        "position": 0.0,
+        "velocity": 0.0
+      }
+    }
+  },
+  "last": {
+    "wall": 1796344472.4607925,
+    "joints": {
+      "driver": {
+        "position": 1.4912009999998956,
+        "velocity": 0.3
+      },
+      "follower": {
+        "position": 0.0,
+        "velocity": 0.0
+      }
+    }
+  },
+  "driver_delta_rad": 1.4645999999999066,
+  "follower_delta_rad": 0.0,
+  "memory": [
+    {
+      "wall": 1796344466.7442749,
+      "available_kib": 3149584,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344467.745061,
+      "available_kib": 3141164,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344468.7454448,
+      "available_kib": 3124308,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344469.745672,
+      "available_kib": 3124056,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344470.7459037,
+      "available_kib": 3124796,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344471.7461398,
+      "available_kib": 3124920,
+      "swap_used_kib": 304960
+    }
+  ]
+}

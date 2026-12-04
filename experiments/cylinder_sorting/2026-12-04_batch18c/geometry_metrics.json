@@ -1,0 +1,78 @@
+{
+  "inputs": {
+    "source": "Batch 18B retry selected sample-14 private candidate, not a physical measurement",
+    "arm_rad": [
+      0.18951731224760526,
+      0.6292871433993644,
+      0.9094317046570449,
+      0.2062892005773487,
+      0.6152172737188908
+    ],
+    "grasp_axis_world": [
+      0.9788375190627246,
+      0.2046389778979807,
+      0.0
+    ],
+    "ideal_servo_ceiling_nm": 0.17
+  },
+  "at_20mm": {
+    "theta_rad": 0.8330496088092996,
+    "joint_1_rad": -0.8330496088092996,
+    "gap_mm": 19.99999999999996,
+    "gap_derivative_mm_per_rad": -58.22165380981033,
+    "ideal_normal_force_per_finger_n": 2.919875834433186,
+    "mechanical_advantage_referenced_to_30mm": 0.5152722060764445,
+    "joint_jacobian": {
+      "gripper_joint_1": -1.0,
+      "gripper_joint_2": 1.0,
+      "gripper_joint_3": -0.970235316870546,
+      "gripper_joint_4": 1.0036356402555338,
+      "gripper_guide_left_joint": 1.008184138411453,
+      "gripper_guide_right_joint": -0.9902840694842701
+    },
+    "inner_face_derivatives_mm_per_rad": [
+      30.93063189428535,
+      -27.291021915260004
+    ],
+    "midpoint_derivative_mm_per_rad": 1.8198049895126744,
+    "face_speed_imbalance_fraction": 0.06251299543862562
+  },
+  "linear_fit": {
+    "gripper_joint_1": {
+      "slope_per_closure": -1.0000000000000004,
+      "max_linear_residual_rad": 5.551115123125783e-16
+    },
+    "gripper_joint_2": {
+      "slope_per_closure": 1.0000000000000004,
+      "max_linear_residual_rad": 5.551115123125783e-16
+    },
+    "gripper_joint_3": {
+      "slope_per_closure": -0.9751158545918731,
+      "max_linear_residual_rad": 0.0047660965834255276
+    },
+    "gripper_joint_4": {
+      "slope_per_closure": 1.0002439999316948,
+      "max_linear_residual_rad": 0.0020161308439186065
+    },
+    "gripper_guide_left_joint": {
+      "slope_per_closure": 1.0027448674948918,
+      "max_linear_residual_rad": 0.004067873946413725
+    },
+    "gripper_guide_right_joint": {
+      "slope_per_closure": -0.9912759671089496,
+      "max_linear_residual_rad": 0.0009318629450425497
+    }
+  },
+  "payload_kg": 0.02,
+  "illustrative_static_force_per_finger_n": {
+    "0.2": 0.4905,
+    "0.5": 0.1962,
+    "1.0": 0.0981
+  },
+  "limitations": [
+    "perfect unilateral symmetric static contact, no friction loss, no actuator speed/torque curve, no structural deflection or backlash",
+    "the SDF has empty ODE friction parameters and no verified effective DART friction coefficient",
+    "virtual work uses modeled gap, not measured contact force",
+    "joint_1 as the physical servo drive is an unverified assumption"
+  ]
+}

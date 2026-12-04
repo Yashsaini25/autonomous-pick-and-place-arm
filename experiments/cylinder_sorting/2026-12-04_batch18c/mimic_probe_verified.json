@@ -1,0 +1,67 @@
+{
+  "engine_libraries": [
+    "/opt/ros/lyrical/opt/gz_physics_vendor/lib/gz-physics-9/engine-plugins/libgz-physics-dartsim-plugin.so.9.5.2"
+  ],
+  "topic": "/world/mimic_probe/model/probe/joint_state",
+  "samples": 4931,
+  "first": {
+    "wall": 1796344680.332274,
+    "joints": {
+      "driver": {
+        "position": 0.010100999999988999,
+        "velocity": 0.3
+      },
+      "follower": {
+        "position": 0.0,
+        "velocity": 0.0
+      }
+    }
+  },
+  "last": {
+    "wall": 1796344685.351767,
+    "joints": {
+      "driver": {
+        "position": 1.4891009999998959,
+        "velocity": 0.3
+      },
+      "follower": {
+        "position": 0.0,
+        "velocity": 0.0
+      }
+    }
+  },
+  "driver_delta_rad": 1.4789999999999068,
+  "follower_delta_rad": 0.0,
+  "memory": [
+    {
+      "wall": 1796344679.9285614,
+      "available_kib": 3116636,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344680.9295583,
+      "available_kib": 3100168,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344681.93005,
+      "available_kib": 3099860,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344682.9302928,
+      "available_kib": 3098884,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344683.930746,
+      "available_kib": 3099148,
+      "swap_used_kib": 304960
+    },
+    {
+      "wall": 1796344684.9311013,
+      "available_kib": 3097728,
+      "swap_used_kib": 304960
+    }
+  ]
+}
