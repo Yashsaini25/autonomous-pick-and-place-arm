@@ -63,6 +63,26 @@
       "max_linear_residual_rad": 0.0009318629450425497
     }
   },
+  "off_axis_motion_omitted_by_parallel_rails": {
+    "finger_1": {
+      "translation_mm": [
+        -19.399602839943075,
+        15.100473571150685,
+        -3.9765829421548813
+      ],
+      "off_axis_translation_mm": 19.167854587063573,
+      "orientation_change_degrees": 0.09380768949045239
+    },
+    "finger_2": {
+      "translation_mm": [
+        15.124207713509774,
+        19.847301533255756,
+        -3.4636700056704663
+      ],
+      "off_axis_translation_mm": 16.69552071897315,
+      "orientation_change_degrees": 1.0235841061825977
+    }
+  },
   "payload_kg": 0.02,
   "illustrative_static_force_per_finger_n": {
     "0.2": 0.4905,

@@ -1,4 +1,4 @@
-# Batch 18C — single-servo gripper investigation (incomplete)
+# Batch 18C — single-servo gripper investigation
 
 Batch 18B is provisionally qualified, preserving the original aborted attempt and the successful retry. The arm effort feedback is projected reaction wrench, not direct motor torque; planning-cancellation acknowledgement was unconfirmed in one test despite verified physics pause; no physical actuator validation has occurred. Commit `249c053` was pushed and verified. The qualified simulator was read back stationary, open, without a cylinder or attachment, then stopped through the registered script before the isolated test. One simulator ran at a time. The isolated simulator exited; no production robot or physical hardware was commanded.
 
@@ -22,12 +22,67 @@ An isolated two-joint SDF (`mimic_probe.sdf`) was parsed successfully and run he
 
 The matching [gz_ros2_control 3.0.9 source](https://github.com/ros-controls/gz_ros2_control/blob/3.0.9/gz_ros2_control/src/gz_system.cpp) implements mimic following by writing a velocity command to the follower. Therefore a ros2_control mimic declaration alone is not evidence of a passive bilateral mechanical constraint or a single shared actuator torque budget. The installed SDF test contains four-bar closures but does not establish a power-conserving 1:1 gear connection between the two sides. Switching the production physics engine or silently using velocity-driven followers would invalidate this batch's configuration and force-fidelity objectives.
 
-A defensible next implementation needs a tested power-conserving coupled constraint or custom Gazebo system that applies the one capped servo torque and transmits opposing contact loads through the gear and both nonlinear linkages. It must be checked against known external torques and contact forces, power balance, closure stability, and the active gripper command/feedback interface before a production profile or live grasp is enabled. The current offline reduced model is a reference for such tests, not a substitute for coupling Gazebo dynamics.
+## Force-only Gazebo benches
 
-No single-servo Gazebo profile was implemented or enabled, and no opening/closing, cylinder contact, grasp or sorting qualification was attempted. The requested torque enforcement, force transmission, contact stability and joint-5 reaction-wrench validation remain unproven. The actual blocker is the missing native mimic constraint in the installed DART test plus the absence of a validated alternative single-actuator power-transmission implementation. Do not use the existing software-driven six-joint gripper as evidence that the requested single-servo model passed.
+Commit `bc31a14` was pushed and verified before the continuation. The experiments used isolated headless Gazebo Sim 10.5.0 and the installed DART engine (`libgz-physics-dartsim-plugin.so.9.5.2`). No bench ran concurrently with another Gazebo server. Neither plugin uses position or velocity commands, position resets, or payload attachments. There is no ROS gripper action or production arm in either bench.
 
-## State and rollback
+### Parallel-jaw reduction
 
-The original baseline, qualified realistic mass-only and qualified realistic mass-and-arm-actuator profiles are unchanged. The simulator is stopped after the isolated test. Existing startup commands are `scripts/start_sim.sh` (baseline) and `scripts/start_sim.sh --robot-model realistic` (mass-only). The actuator-calibrated profile uses `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional`, but historical guard latches remain and require the existing explicit prior-stopped-guard handling; no latch was cleared. A separate selectable gripper profile remains to be implemented and validated.
+The rail model projects the original aperture and midpoint motion onto two physical prismatic pads. Its single servo coordinate is inferred from their measured total travel. If `h = -dg/dtheta`, the motor contributes `tau/h` to each rail and their summed instantaneous power is `tau * theta_dot`. The command is clipped once at ±0.17 N·m. A bounded spring-damper acts in the relative-position coordinate, with the derivative of the nonlinear midpoint included in its force mapping. This allows unequal loading to both displace the relative coordinate and backdrive the servo. The bench uses illustrative rail inertias and passive compliance. It retains the cylinder's production 20 g mass, 20 mm diameter, inertia and empty ODE friction element.
 
-For a later explicitly authorized restart of the qualified arm profile in this workspace, the stopped-session guard records present at this handoff are `20261203T152405Z-84812`, `20261203T152721Z-85950`, and `20261203T171806Z-88965`. The middle one is the preserved Batch 18B grasp-stabilization stop; the first and third record watchdog exit during controlled shutdowns. The startup script requires each applicable exact ID via `--prior-stopped-guard ID`; this does not delete or clear those historical records. Inspect the records and current processes before using those IDs, and do not assume a future new fault is covered by this list.
+| Case | Measured result |
+| --- | --- |
+| Unloaded closure and reopening | Settled gaps 4.9445 mm closed and 55.3947 mm open. Peak error in relative jaw displacement 0.0044 mm. |
+| 1 N opposing load per rail | Settled gap 17.307 mm at 0.05925 N·m commanded torque. |
+| 4 N opposing load per rail | Backdrove to 42.628 mm at the 0.170 N·m command ceiling. |
+| 2 N opposing load on one rail | Settled gap 17.642 mm and peak relative linkage error 0.983 mm. |
+| Centered cylinder | Gap 19.9998 mm, 0.13452 N·m command and 2.154/2.140 N pad normals from simulated contact wrenches. Cylinder moved about 0.0032 mm laterally. |
+| Cylinder initially offset 6 mm | Settled at 19.9998 mm with approximately 2.086/2.218 N pad normals. The cylinder moved about 5.97 mm, outside the existing 0.5 mm allowed pickup drift. |
+| Tangential retention | Upward input reached 4.25 N with the jaws closed, and cylinder rise stayed below 0.001 mm. The open-jaw control rose 5.97 mm after applying 0.40 N and cutting the load at 3 mm. This is retention in a fixed rig using the installed contact settings. |
+
+Motor torque in these results is the commanded generalized input. Normal forces are projections of Gazebo's per-contact wrench outputs; the ideal 2.92 N estimate is a separate virtual-work calculation at the full torque ceiling. The pull test does not identify an effective friction coefficient or reproduce acceleration of the moving wrist. The friction coefficient remains unverified for DART and for the actual pad material. The 0.17 N·m value is a provisional MG90S reference, not a safe continuous torque rating.
+
+Over the stepped load case, reducing the timestep from 1 ms to 0.25 ms reduced peak finite-step motor-to-rail work mismatch from 1.567 to 0.400 mJ and the accumulated positive spring work-plus-potential residual from 0.130 to 0.031 mJ. The final rail work-balance residual fell from 5.914 to 1.415 mJ. The balance does not model all integration losses and stop impulses. The refinement demonstrates timestep sensitivity and does not prove exact passivity. The early high-damping rail prototype oscillated and was excluded from the final settings.
+
+The parallel jaws preserve projected gap and midpoint, which shifts 1.75 mm from open to the 20 mm aperture at the reconstructed grasp. They omit about 19.17 mm and 16.70 mm of transverse pad displacement and 0.09° and 1.02° of pad rotation. That changes the collision sweep and the location of potential contact. The rig cannot substitute for the original six-joint positions in the production grasp checks. Matching aperture alone does not qualify this geometry as a replacement.
+
+### Original rotary geometry on a fixed wrist
+
+The rotary bench extracts the gripper from the qualified Gazebo description with its realistic mass overlay, fixes link 5 at the recorded Batch 18B grasp orientation, and places the production cylinder at the recorded pickup position to printed precision. Five passive compliant coordinates follow the existing nonlinear four-bar table. The plugin applies each capped spring-damper force to its follower and the corresponding gradient-transpose reaction to the motor joint. Only the servo contributes powered effort. The bench logs positive integration residual and damping work separately. The motor clips at ±0.17 N·m, but the internal constraint forces are separate from that motor input.
+
+The bench uses a linear two-second ramp to the prior endpoint, rounded to 0.83809 rad. The table compares tracking against the corresponding six-joint four-bar targets. A reported stable window checks the existing gap, position error, displacement and time thresholds in the isolated trace. It does not include the production collision or arm-tracking checks.
+
+| Rotary setting | Peak active closure error with cylinder | Gap at 3 s | First stable window begins | Retention |
+| --- | ---: | ---: | ---: | --- |
+| 0.15 N·m/rad constraint stiffness, 0.8 N·m/rad motor gain | 0.12282 rad | 20.0345 mm | 3.112 s | No applied pull |
+| 1.5 N·m/rad constraint stiffness, 0.8 N·m/rad motor gain | 0.06968 rad | 19.9134 mm | 2.677 s | No applied pull |
+| 1.5 N·m/rad constraint stiffness, 1.6 N·m/rad motor gain | 0.03769 rad | 19.9157 mm | 2.427 s | Slipped under 0.220 N upward |
+
+The first two settings exceeded the unchanged 0.06 rad active-gripper tracking threshold. The final setting passed the isolated closure tracking and numerical stabilization checks with the cylinder seated. At 3 s, the command was only 0.00129 N·m and the pad wrench normals were about 0.01385 and 0.00478 N. The cylinder rose 3.119 mm from its reference pose under 0.220 N upward input, only 0.0238 N above its own weight. The load was cut at 3 mm displacement. Thus the retained geometry and calibrated closure setpoint produced insufficient clamping for this transmission and servo law. This is not evidence that the physical MG90S reached its torque limit. The final test's peak motor command throughout closure was 0.05004 N·m and its accumulated positive spring integration residual under the pull was about 4 µJ.
+
+The rotary bench did not make the production wrist dynamic, so joint-5 reaction wrench cannot be inferred from it. Both benches omit the production controller and guard integration and have no full pickup/lift/carry trajectory. They were isolated behind the existing memory watchdog. The lowest sampled available memory across the final benches was 2962 MiB; the watchdog did not warn or stop.
+
+## Disposition and next measurements
+
+**Batch 18C is deferred.** The force-only parallel-jaw reduction demonstrates a shared torque command, load response and free-cylinder contact, but changes the finger collision sweep. The force-only rotary reduction preserves the finger geometry and can track the closure, but failed the cylinder retention check. No single-servo startup profile was enabled, no production arm trajectory or sorting cycle ran, and no hardware was commanded.
+
+A future simulation implementation should keep the existing swept geometry, measure force through both branches of the linkage and model the servo's contact preload or compliance without changing the torque ceiling. Before proceeding to a moving wrist, require the same start and closure setpoints to pass a repeatable bilateral contact and tangential retention test, with the six measured joint states, wrench data and force/work budget traced together. Then repeat on the production wrist with projected joint-5 wrench and the current interlock. The sampled wrench remains a reaction measurement. An installed engine change or a full source rebuild was outside this continuation.
+
+When the parts are assembled, first identify the driven gear and verify rotation direction, backlash and free finger travel using a powered-off linkage. Under separate hardware authorization, measure servo angle against left/right jaw position and midpoint at low speed and measured supply voltage. Then measure pad normal force with a force gauge, record servo current and supply voltage, and check pull-out force with a suspended or otherwise restrained 20 g cylinder. Use short load applications and record any slip, deflection and heating. Those measurements will distinguish the transmission, friction and servo characteristics that are uncertain in these benches. No physical axis range or continuous torque rating follows from these tests. Independent speed or vision work can use the qualified Batch 18B profile under its own authorization.
+
+## Reproduction and rollback
+
+The three qualified startup options remain unchanged. Use `scripts/start_sim.sh` for the baseline, `scripts/start_sim.sh --robot-model realistic` for the qualified mass-only model, or `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional` for the qualified arm profile with the existing six-command gripper. The calibrated startup still uses the existing prior-stopped-guard checks and exact session IDs. The stopped simulator and historical latches were preserved. The experimental plugins are absent from those launch paths.
+
+Build and run the isolated benches from the workspace root with the installed ROS/Gazebo environment sourced, and with all production simulator servers stopped:
+
+```bash
+batch=experiments/cylinder_sorting/2026-12-04_batch18c
+cmake -S "$batch/single_actuator" -B /tmp/batch18c-build
+cmake --build /tmp/batch18c-build -j2
+python3 "$batch/single_actuator/run_bench.py" /tmp/batch18c-build/libsingle_actuator.so /tmp/gripper-rails
+python3 "$batch/single_actuator/run_bench.py" /tmp/batch18c-build/libsingle_actuator.so /tmp/gripper-rails-fine loads --step .00025
+python3 "$batch/single_actuator/run_rotary.py" /tmp/batch18c-build/librotary_linkage.so /tmp/gripper-rotary rotary_unloaded rotary_contact rotary_pull --stiffness 1.5 --position-gain 1.6
+```
+
+`single_actuator/evidence.tar.gz` contains compressed synchronized trace, world and watchdog evidence for the six rail cases, the refined load case and the rotary comparisons. Memory records omit process-command fields. The adjacent JSON summaries tabulate the trace results. Recorded world plugin paths preserve the original evidence paths. The runners generate new paths and world files on a repeat.
