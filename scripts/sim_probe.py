@@ -42,12 +42,15 @@ def moveit_scene(node):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('probe', choices=('gazebo', 'controllers', 'moveit', 'status'))
+    parser.add_argument('probe', choices=('gazebo', 'gazebo-models', 'controllers', 'moveit', 'status'))
     args = parser.parse_args()
-    if args.probe == 'gazebo':
+    if args.probe in ('gazebo', 'gazebo-models'):
         from gz.transport import Node
-        gazebo_models(Node())
-        print('Gazebo server is responding.')
+        names = gazebo_models(Node())
+        if args.probe == 'gazebo-models':
+            print(json.dumps(sorted(names)))
+        else:
+            print('Gazebo server is responding.')
         return
     import rclpy
     from robot_arm_control.reset_pick_start import INITIAL, ARM, GRIPPER, ResetPickStart

@@ -1,9 +1,24 @@
 # Handoff
 
-Batch 16 remains closed at 19 attempts with sample 20 UNATTEMPTED and its historical stop preserved. Batch 17E, mass-only Batch 18A and Batch 18B are closed; Batch 18B is provisionally qualified, preserving its original ABORTED qualification and successful fresh retry. Projected wrench is not motor torque, one planning cancellation acknowledgement was unconfirmed despite physics pause, and physical actuator capability is unvalidated.
+Batch 18E continuation is complete. The Gazebo simulator stopped after the
+1.5 rad/s blue preparation timeout. Host readback found the blue cylinder in
+Gazebo only, with the arm at saved start and no attachment. The unfinished
+identity and all historical latches remain preserved. Check actual host
+processes and live state before startup. Use the documented explicit
+prior-stopped-guard IDs for any authorized fresh calibrated session.
 
-Batch 18C is deferred. Both force-only DART benches and their evidence are in `experiments/cylinder_sorting/2026-12-04_batch18c/single_actuator/`. The parallel-rail rig demonstrated the shared 0.17 N·m command limit, backdrive and cylinder retention, but omits 16.7–19.2 mm of transverse finger travel. The fixed-wrist rig kept the rotary geometry, passed the isolated 0.06 rad active closure limit in its final test and reached a stable 19.916 mm gap, but the cylinder slipped under a 0.220 N upward load. Production qualification did not run. The report includes reproduction commands and physical measurements needed before another gripper attempt.
+Batch 19 is frozen at the 1.0 rad/s model with gain 0.2, 100 Hz controller,
+1 ms physics, 0.30 rad/s and 0.60 rad/s² free-space commands, quarter lifts,
+0.75 descent scale, measured carry revalidation, boolean collision checks
+and fresh reset readback. Green/red/blue passed in 149.97/146.03/163.62 s
+with 0.012364 rad peak arm tracking. The 218.88 s reference profile remains
+the rollback. The 1.5 rad/s profile reached 0.468 rad/s on a qualified red
+path but its green and red cycles were longer. The later blue preparation
+stopped before motion. No higher stage ran.
 
-The isolated servers exited. Verify live state again before any future startup. Baseline, realistic mass-only and calibrated-arm profiles remain available with their original grippers and the existing historical guard latches. No latch was cleared and the calibrated profile still requires the documented prior-stopped-guard handling. Batch 18C commit 82f7188 is on origin/main.
-
-Batch 18E is qualified in Gazebo. The fastest green sample-14 run took 218.88 s through reset and 221.90 s including preflight. It used the 0.5 rad/s reference profile, a 13.5 s descent, 2.0/6.706 s lifts, measured prepared-carry revalidation and execution collision checks with distance diagnostics off. The 1.0 rad/s unloaded test tripped joint-1 tracking. Session 20261204T012205Z-94953 was paused and stopped with its latch preserved. The 1.5 and 2.0 rad/s settings remain unqualified. The fresh guarded reference session completed return and scene reset. Verify live state before further work. See the Batch 18E report for commands, comparison, and preserved aborted and resumed evidence. The Batch 18E commit requires explicit push approval.
+Review the [continuation report](experiments/cylinder_sorting/2026-12-04_batch18e_continuation/REPORT.md)
+and [Batch 19 plan](experiments/cylinder_sorting/2026-12-04_batch18e_continuation/BATCH19.md)
+before launching the 20-trial schedule. Zero evaluation trials ran. Batch 16
+remains closed with sample 20 unattempted. Single-servo gripper dynamics,
+physical joint-limit calibration and vision remain deferred. Historical
+fdf481a is on origin/main. The continuation is local pending push approval.

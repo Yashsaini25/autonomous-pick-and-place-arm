@@ -23,10 +23,12 @@ from memory_watch import MemoryWatch
 import one_cycle as w
 
 
-def run(output, expected):
+def run(output, expected, travel=.40):
+    if not .10 <= travel <= 1.15:
+        raise ValueError("Unloaded test travel must be within 0.10–1.15 rad")
     with output.open('x') as stream:
         stream.write('{}\n')
-    data = {'profile': expected, 'complete': False, 'stages': []}
+    data = {'profile': expected, 'travel_rad': travel, 'complete': False, 'stages': []}
 
     def save():
         output.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
@@ -73,7 +75,7 @@ def run(output, expected):
         local = w.p.local_scene(scene, model)
         local.apply_collision_object(ground_object())
         target = arm.copy()
-        target[0] += .40 if arm[0] <= 0 else -.40
+        target[0] += travel if arm[0] <= 0 else -travel
 
         def inspect(q):
             w.require(abs(q[0]) < 1.5708-math.radians(1.) and
@@ -175,5 +177,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('profile', choices=VELOCITIES)
+    parser.add_argument('--travel', type=float, default=.40, help='Joint-1 travel in radians')
     args = parser.parse_args()
-    run(args.output, args.profile)
+    run(args.output, args.profile, args.travel)

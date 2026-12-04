@@ -1409,3 +1409,41 @@ The 1.0 rad/s unloaded probe tripped the independent 0.02 rad joint-1 tracking g
 The reference-velocity model completed two uninterrupted green sample-14 cycles with a 13.5 s descent, 2.0 s first lift, and a 6.706 s additional lift set by the 0.07 rad/s contact-phase limit. The 4/9 s lift trial also sorted and reset after a software interruption and verified held-state recovery. Prepared carry revalidation passed. Archived paired collision replay matched all 3,602 decisions with and without the optional distance result. Skipping the unused distance result during execution validation reduced validation wall time from 66.49 to 22.86 s while preserving collision checks and on-failure contact diagnostics.
 
 Fastest qualified run was 218.88 s through reset and 221.90 s including preflight, compared with 361.53 s in Batch 18B. Grasp hold fell from 102.09 to 55.17 s. The cylinder settled in the green bin, with 0.01266 rad peak arm tracking error, 0.089 mm pre-release error and 0.000284 rad saved-start error. The 180 s objective remains open. Batch 18C stays deferred and the original startup and trajectory settings remain the default. See the Batch 18E report and evidence.
+
+## Batch 18E continuation — three-colour qualification and Batch 19 freeze
+
+The historical fdf481a file list was verified and the commit pushed to
+origin/main. Host readback found the previous reference Gazebo session
+running at saved start. It was stopped before the new guarded experiments.
+The archived 1.0 rad/s failure was joint-1 position-loop lag at gain 0.1
+and 100 Hz, with 0.020078 rad error, a 0.252 rad/s reference, a 0.223 rad/s
+measured speed, matching feedback timestamps and low joint-1 reaction
+wrench. Gain 0.2 passed that same unloaded trajectory at 0.012104 rad
+maximum error over outbound and return. Physics stayed at 1 ms per step.
+
+The 0.75 rad/s unloaded test passed. One green sort aborted during the
+agent-server interruption at closure. The fresh 0.75 retry physically
+sorted and returned but aborted at Gazebo reset readback. Fresh-process
+scene probes subsequently verified all three 1.0 rad/s resets. Green,
+red and blue cycles at gain 0.2 took 149.97, 146.03 and 163.62 s. The
+selected profile measured 0.308 rad/s peak arm speed and 0.012364 rad
+peak arm tracking. Maximum sampled J1–J5 projected reaction magnitudes
+were 0.0407/0.2210/0.1112/0.0311/0.1688 N·m, with no suspected saturation
+or safety trip in those cycles.
+
+The 1.5 rad/s model passed the unloaded probe and green and red cycles
+in 173.83 and 178.82 s. Actual arm speed reached 0.468 rad/s and peak
+tracking reached 0.018732 rad. Blue preparation timed out after spawn,
+before MoveIt sync and before motion. The 2.0 and higher model settings
+were withheld because the measured lag predicts errors over the fixed
+tracking budget at their free-space targets. No effort or acceleration
+limit was raised.
+
+Batch 19 is frozen at the three-colour 1.0 rad/s configuration, gain 0.2,
+100 Hz, 0.30 rad/s free-space command cap and 0.60 rad/s² acceleration.
+The 218.88 s reference remains available. Batch 19 seed 20261208 and its
+20 coordinates and criteria are published in the continuation folder.
+Zero evaluation trials ran. The final simulator was stopped. The
+continuation report, results and evidence preserve all attempts, guard
+outcomes and outstanding scene-transport findings. Vision, single-servo
+gripper dynamics and physical calibration remain deferred.

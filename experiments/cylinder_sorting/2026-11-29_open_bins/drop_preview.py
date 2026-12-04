@@ -99,9 +99,10 @@ class ContactCheck(c.Check):
 
 
 class Preview:
-    def __init__(self, node, cylinder_id=c.CYLINDER):
+    def __init__(self, node, cylinder_id=c.CYLINDER, *, distance=True):
         self.node = node
         self.cylinder_id = cylinder_id
+        self.distance = distance
         self.live = self.verify_live()
         self.seed, self.jaw = P.load_pick_inputs()
         self.initial = P.state_at(self.live.robot_state, c.reset.INITIAL, self.jaw(1.))
@@ -179,7 +180,7 @@ class Preview:
         problems = []
         for route in routes:
             knots = [start]
-            track = ContactCheck(P.local_scene(world, self.model))
+            track = ContactCheck(P.local_scene(world, self.model), distance=self.distance)
             lowest = math.inf
             length = sum(np.linalg.norm(b-a) for a, b in zip(route, route[1:]))
             travelled = 0.
@@ -224,7 +225,7 @@ class Preview:
         """Recheck a planned route using fresh joints, the measured grasp and the live scene."""
         if max(abs(start - path.points[0].positions)) > .002:
             raise c.Rejected('Measured carry start differs from prepared trajectory')
-        track = ContactCheck(P.local_scene(scene, self.model))
+        track = ContactCheck(P.local_scene(scene, self.model), distance=self.distance)
         initial_height = ik.fk(start)[0][2]
         lowest = math.inf
 
@@ -256,7 +257,7 @@ class Preview:
     def opening(self, world, state, q):
         # Test the gripper opening with the cylinder fixed at the initial
         # release pose. Allowed contact is restricted to the two pad links.
-        opened = ContactCheck(P.local_scene(world, self.model))
+        opened = ContactCheck(P.local_scene(world, self.model), distance=self.distance)
         grip = P.joint_values(state)
         target = self.jaw(1.)
         path = P.timed_path([[grip[n] for n in P.GRIPPER], [target[n] for n in P.GRIPPER]],
@@ -345,7 +346,7 @@ class Preview:
                     or current['release_offset_mm'] > 10.):
                 reasons.append('Release missed the rim, drop-height or XY tolerance')
                 continue
-            endpoint_check = ContactCheck(endpoint_scene)
+            endpoint_check = ContactCheck(endpoint_scene, distance=self.distance)
             try:
                 endpoint_check(P.state_at(state, q))
             except c.Rejected as error:

@@ -112,10 +112,12 @@ contains the bench commands, evidence and remaining validation steps.
 
 Batch 18E adds guarded Gazebo performance settings. Start the qualified model
 with `scripts/start_sim.sh --robot-model realistic --actuator-profile provisional --performance-profile reference`.
-The experimental choices are `velocity-1`, `velocity-1.5`, and `velocity-2`.
-The independent guard still applies the 0.02 rad tracking limit. Review the
-[Batch 18E report](experiments/cylinder_sorting/2026-12-04_batch18e/REPORT.md)
-before selecting an experimental profile.
+The selectable model ceilings are `reference`, `velocity-0.75`, `velocity-1`,
+`velocity-1.5`, `velocity-2`, and `velocity-3`. The guarded simulator also
+accepts `--controller-profile gain-0.2` independently of the velocity
+selection. The independent guard applies the 0.02 rad arm tracking limit.
+The [Batch 18E continuation report](experiments/cylinder_sorting/2026-12-04_batch18e_continuation/REPORT.md)
+records the qualified settings, measured speeds and original 218.88 s rollback.
 
 The sorting wrapper accepts `SORTING_LIFT_TIMING=reference|half|quarter`,
 `SORTING_DESCENT_SCALE=1|0.75`, and `SORTING_PREPARED_CARRY=0|1`. Execution distance diagnostics are enabled

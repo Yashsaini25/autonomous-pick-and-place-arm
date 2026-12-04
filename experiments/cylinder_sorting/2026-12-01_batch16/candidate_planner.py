@@ -43,6 +43,9 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
     task_options = {'preclose_scenes': []} if prepared is not None else {}
     def run_task(node,scene,model,geometry,target,balance):
         return original_task(node,scene,model,geometry,target,balance,**task_options)
+    fast_options = dict(task_options)
+    if not getattr(preview, 'distance', True):
+        fast_options['distance'] = False
     directory=Path(evidence_dir) if evidence_dir else None
     if directory:directory.mkdir(parents=True,exist_ok=True)
     def fast_task(node,scene,model,geometry,target,balance):
@@ -58,7 +61,7 @@ def choose(preview, x, y, fixtures, destination, c, P, *, mode='improved',
             (directory/f'{prefix}.scene.cdr').write_bytes(serialize_message(scene))
             (directory/f'{prefix}.grasp.json').write_text(json.dumps({'arm':np.asarray(balance['arm']).tolist(),'axis':np.asarray(balance['axis']).tolist(),'angle':float(balance['angle'])})+'\n')
         try:
-            return run_task(node,scene,model,geometry,target,balance)
+            return original_task(node,scene,model,geometry,target,balance,**fast_options)
         except c.Rejected as error:
             if directory:
                 with (directory/'rejections.jsonl').open('a') as stream:

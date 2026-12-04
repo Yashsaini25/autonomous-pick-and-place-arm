@@ -1,5 +1,9 @@
 """Gazebo and MoveIt transport for identity-aware reset."""
+import json
 import math
+from pathlib import Path
+import subprocess
+import sys
 from gz.msgs.boolean_pb2 import Boolean
 from gz.msgs.entity_pb2 import Entity
 from gz.msgs.entity_factory_pb2 import EntityFactory
@@ -13,9 +17,12 @@ from restore_scene import read_poses
 from restore_cylinder_scene import WORLD,sdf,verify_pose,available_memory
 from scene_reconcile import ReadbackUnavailable
 
+PROBE = Path(__file__).resolve().parents[3] / 'scripts' / 'sim_probe.py'
+
 class Backend:
-    def __init__(self,node,gz):
+    def __init__(self,node,gz, *, fresh_readback=False):
         self.node=node
+        self.fresh_readback = fresh_readback
         # Keep reset requests and independent readback off the long-lived
         # pose-subscription node, whose scene queries intermittently timed out.
         self.gz=GazeboNode();self.reader=GazeboNode()
@@ -25,6 +32,19 @@ class Backend:
         if watch:watch.check()
     def gazebo_names(self):
         self.check()
+        if self.fresh_readback:
+            # Read the same scene service from a separate transport process.
+            # A timeout or malformed response can never establish absence.
+            try:
+                probe = subprocess.run([sys.executable, str(PROBE), 'gazebo-models'],
+                                       capture_output=True, text=True, timeout=6., check=True)
+                names = json.loads(probe.stdout)
+            except (subprocess.SubprocessError, OSError, ValueError) as error:
+                raise ReadbackUnavailable(f'Fresh Gazebo scene probe failed: {error}') from error
+            if (not isinstance(names, list) or not all(isinstance(name, str) for name in names)
+                    or not {'robotic_arm', 'ground_plane'}.issubset(names)):
+                raise ReadbackUnavailable('Fresh Gazebo scene probe lacks the arm or ground')
+            return set(names)
         try:return {m.name for m in gazebo_scene(self.reader).model}
         except RuntimeError as error:
             if 'did not answer' in str(error):raise ReadbackUnavailable(str(error)) from error

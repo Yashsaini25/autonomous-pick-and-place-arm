@@ -37,10 +37,11 @@ def preflight(identity,pick,allow_cancel_check=False):
   b=Backend(n,GazeboNode());pilot.preflight(n,b,feedback,identity,allow_cancel_check=allow_cancel_check)
   spec=pilot.mk_spec(pick,identity);pose=b.verify_gazebo(spec);b.verify_moveit(spec,pose)
  finally:feedback.close();n.destroy_node();rclpy.shutdown()
-def restore_and_return(identity,watch):
+def restore_and_return(identity,watch,pick=None):
  # The existing scene-restoration function performs collision validation before
  # creating fixtures and the freshly allocated cylinder, and independent reads.
- specs=w.objects(w.load(),pilot.samples()[1].x,pilot.samples()[1].y,pilot.samples()[1].color);specs[-1]=replace(specs[-1],name=identity)
+ if pick is None:pick=pilot.samples()[1]
+ specs=w.objects(w.load(),pick.x,pick.y,pick.color);specs[-1]=replace(specs[-1],name=identity)
  live_restore(w.load(),specs,False)
  watch.check()
  rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs']);n=w.PlanNode();n.memory_watch=watch;gz=GazeboNode();cycle=None

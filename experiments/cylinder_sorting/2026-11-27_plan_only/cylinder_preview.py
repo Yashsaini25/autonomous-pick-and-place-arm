@@ -358,7 +358,7 @@ class Check:
         return self.minimum * 1000 if math.isfinite(self.minimum) else None
 
 
-def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=None):
+def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=None, distance=True):
     kin, base, jaw = geometry.kin, scene.robot_state, geometry.jaw
     upper = kin.high.copy()
     upper[1] = min(upper[1], math.radians(42.))
@@ -366,7 +366,7 @@ def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=No
     close = jaw(grasp['close'])
     preclose = jaw(1. - .025 / 1.14)
     opened = P.local_scene(scene, model)
-    opening_check = Check(opened)
+    opening_check = Check(opened, distance=distance)
 
     def arm_state(q, aperture):
         return P.state_at(base, q, aperture)
@@ -380,7 +380,7 @@ def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=No
         opening_check(arm_state(q, preclose))
 
     q0 = geometry.current
-    start_check = Check(opened)
+    start_check = Check(opened, distance=distance)
     stage = 'pre-close'
     try:
         # Each candidate in this private scene shares the same start and pre-close.
@@ -405,7 +405,7 @@ def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=No
         closed = P.local_scene(scene, model)
         for finger in ('finger_1', 'finger_2'):
             closed.allowed_collision_matrix.set_entry(finger, target.id, True)
-        closure_check = Check(closed)
+        closure_check = Check(closed, distance=distance)
         closure = P.timed_path([[preclose[n] for n in P.GRIPPER], [close[n] for n in P.GRIPPER]],
                                P.GRIPPER, 4.)
         center = np.array((target.pose.position.x, target.pose.position.y, target.pose.position.z))
@@ -422,7 +422,7 @@ def task_pick(node, scene, model, geometry, target, grasp, *, preclose_scenes=No
         tool = closed.current_state.get_pose(held.TOOL_LINK)
         attached, relation = P.attach_to_grasp(target, tool)
         local_held = P.local_scene(scene_with(scene, omit=(target.id,)), model)
-        lift_check = Check(local_held)
+        lift_check = Check(local_held, distance=distance)
         minimum = {}
         lifts = []
         q = grasp['arm']

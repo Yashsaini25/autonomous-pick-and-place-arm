@@ -23,7 +23,8 @@ def apply(xml, mode=None):
     return ET.tostring(root, encoding='unicode')
 
 # Free-space execution applies an additional scaling factor to these arm limits.
-VELOCITIES = {'reference': .5, 'velocity-1': 1., 'velocity-1.5': 1.5, 'velocity-2': 2.}
+VELOCITIES = {'reference': .5, 'velocity-0.75': .75, 'velocity-1': 1.,
+              'velocity-1.5': 1.5, 'velocity-2': 2., 'velocity-3': 3.}
 
 
 def apply_velocity(xml, profile=None):

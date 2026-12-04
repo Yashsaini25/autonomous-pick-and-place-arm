@@ -20,7 +20,7 @@ class Reset:
  def spawn(self,spec,index):events.append(('spawn',index));return 'sorting_cylinder_unique'
 spec=S(color='red',xyz=(.01,.14,.05))
 with patch.object(w,'IdentityLedger',lambda *a:None),patch.object(w,'InstanceReset',Reset),\
- patch.object(w,'InstanceBackend',lambda *a:None),patch.object(w,'objects',lambda *a:[spec]),\
+ patch.object(w,'InstanceBackend',lambda *a,**kwargs:None),patch.object(w,'objects',lambda *a:[spec]),\
  patch.object(w,'load',lambda:{}),patch.object(w.c,'pose',lambda *a:S()),\
  patch.object(w.p,'local_scene',lambda *a:None),patch.object(w.p,'clear',lambda *a:True):
  cycle.respawn_next()

@@ -216,7 +216,10 @@ class OneCycle:
         require(first.basket is not None and self.next_pick.basket is not None,
                 'The first two sample colors need verified bins.')
         preview_started = time.monotonic()
-        self.preview = drop.Preview(node,cylinder_id=cylinder_id)
+        planning_distances = os.environ.get('SORTING_PLANNING_DISTANCES', '1') != '0'
+        require(planning_distances or active_profile == 'provisional_actuators',
+                'Experimental planning diagnostics require the guarded provisional profile.')
+        self.preview = drop.Preview(node, cylinder_id=cylinder_id, distance=planning_distances)
         preview_wall = time.monotonic() - preview_started
         scene = node.scene()
         self.fixture_ids = {spec.name for spec in self.specs if not spec.cylinder}
@@ -273,6 +276,7 @@ class OneCycle:
                                                 other=self.free_scale, carry=self.carry_scale,
                                                 return_scale=self.return_scale)
         self.prepared = {} if os.environ.get('SORTING_PREPARED_CARRY', '0') == '1' else None
+        self.record['planning_collision_distance_diagnostics'] = planning_distances
         self.record['prepared_carry_enabled'] = self.prepared is not None
         self.execution_distances = os.environ.get('SORTING_EXECUTION_DISTANCES','1') != '0'
         self.record['execution_collision_distance_diagnostics'] = self.execution_distances
@@ -927,7 +931,9 @@ class OneCycle:
             require(p.clear(p.local_scene(proposed,self.preview.model),proposed.robot_state),
                     'The next cylinder pose would collide with the arm')
         ledger=IdentityLedger(self.output.with_name('identities.json'))
-        reset=InstanceReset(InstanceBackend(self.node,self.gz),ledger,self.event)
+        fresh_reset = os.environ.get('SORTING_FRESH_RESET_READBACK') == '1'
+        self.record['fresh_reset_readback'] = fresh_reset
+        reset=InstanceReset(InstanceBackend(self.node,self.gz,fresh_readback=fresh_reset),ledger,self.event)
         reset.remove(self.cylinder_id)
         if next_number<=20:
             identity=reset.spawn(spec,next_number)

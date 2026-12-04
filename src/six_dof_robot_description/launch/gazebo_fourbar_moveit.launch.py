@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -26,6 +27,17 @@ def generate_launch_description():
     controller_path = share / 'config' / 'controllers_fourbar_test.yaml'
 
     gazebo_description = apply_velocity(apply_actuator_profile(apply_mass_profile(urdf_path.read_text())))
+
+    controller_profile = os.environ.get('ROBOT_CONTROLLER_PROFILE', 'reference')
+    if controller_profile != 'reference':
+        if controller_profile != 'gain-0.2' or os.environ.get('ROBOT_ACTUATOR_PROFILE') != 'provisional':
+            raise ValueError(f'Invalid controller experiment: {controller_profile}')
+        model = ET.fromstring(gazebo_description)
+        plugin = model.find("gazebo/plugin[@name='gz_ros2_control::GazeboSimROS2ControlPlugin']")
+        if plugin is None or plugin.find('position_proportional_gain') is not None:
+            raise ValueError('Expected the unmodified Gazebo controller plugin')
+        ET.SubElement(plugin, 'position_proportional_gain').text = '0.2'
+        gazebo_description = ET.tostring(model, encoding='unicode')
 
     # Resolve controller configuration without changing the URDF file.
     gazebo_description = gazebo_description.replace(

@@ -42,7 +42,7 @@ class PerformanceTests(unittest.TestCase):
         q = np.zeros(5)
         dest = SimpleNamespace(xyz=(.1, .1, 0.), floor_z_m=.022)
         scene = SimpleNamespace(robot_state=object())
-        preview = SimpleNamespace(model=None, opening=lambda *_: 1.)
+        preview = SimpleNamespace(model=None, distance=True, opening=lambda *_: 1.)
         ik = SimpleNamespace(fk=lambda _: (np.array([.1,.1,.070]), np.array([0.,0.,1.])))
         path = w.p.timed_path([q, q], w.p.ARM, 1.)
         validate = w.drop.Preview.check_prepared_carry
