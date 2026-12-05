@@ -11,9 +11,10 @@ Batch 19 is complete. All 20 original samples were attempted once.
 There were 16 verified simulated physical sorts, 14 complete and
 uninterrupted protocols, six aborts and four unknown physical outcomes.
 Trials 1–9 retain their historical results. Trial 9 sorted, then
-failed return timing validation before motion. The saved original
-return was incomplete, so the diagnosis used a labelled private
-reconstruction. The frozen motion code at ffdd5e5 stayed in use.
+failed return timing validation before motion. The original paths and
+private return scene were unavailable, so the diagnosis used a labelled
+private reconstruction. The original preflight recorded 230a1bd and the
+continuation used ffdd5e5. Both used the same frozen motion settings.
 
 One operator-authorized restart preceded sample 10. Automatic recoveries
 5 and 6 were used after planning aborts on samples 11 and 18. All six
@@ -23,7 +24,8 @@ return and empty attachment state. Preserve historical guard latches.
 
 Use the [current Batch 19 report](experiments/cylinder_sorting/2026-12-05_batch19_continuation/REPORT.md)
 and [review index](experiments/cylinder_sorting/2026-12-05_batch19_continuation/README.md)
-for the presentation. The approved ffdd5e5 push is on origin/main.
-Ask before pushing the continuation. All evidence is from simulation or
-planning. Vision, hardware calibration and single-servo gripper work
-remain deferred.
+for the presentation. The approved continuation commit 3919112 is on
+origin/main. The upload ZIP is `batch19_review.zip` at the workspace
+root. Demonstration visuals still need to be captured. Keep Gazebo
+stopped until a demonstration is requested. Vision, speed optimization,
+hardware calibration and single-servo gripper work remain deferred.

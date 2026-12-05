@@ -11,6 +11,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 ORIGINAL = HERE.parent/'2026-12-04_batch19'
 RUN = ROOT/'log'/'batch19-continuation'
+FROZEN_PROFILE_REVISION = '230a1bd9256f392d03bfdb652db1c6b9ca330b62'
+CONTINUATION_CHECKOUT = 'ffdd5e5e3a3569f7f96f12a1001ba97e13ea2bf2'
 sys.path.insert(0, str(ORIGINAL))
 from summarize import events, read, summarize, trial_metrics
 
@@ -125,7 +127,11 @@ def write(output):
                     row['failure_phase']=('last recorded phase: '+str(trace[-1].get('phase'))) if trace else 'admission or approach'
             else:
                 row['failure_phase']=''
-        row['motion_revision'] = 'ffdd5e5'
+        row['frozen_profile_revision'] = FROZEN_PROFILE_REVISION
+        row['recorded_checkout_revision'] = (
+            FROZEN_PROFILE_REVISION if number < 10 else CONTINUATION_CHECKOUT
+        )
+        row['fresh_reset_transport'] = number > 1
         rows.append(row)
     ordered = list(rows[0])
     rows = [{key:row.get(key) for key in ordered} for row in rows]
@@ -151,7 +157,9 @@ def write(output):
     total['complete_under_180_s'] = sum(row['outcome']=='SUCCESS' and
                                       row['cycle_wall_s'] is not None and
                                       float(row['cycle_wall_s']) < 180 for row in rows)
-    total['profile_revision']='ffdd5e5'
+    total['profile_revision'] = FROZEN_PROFILE_REVISION
+    total['segments']['original']['recorded_checkout_revision'] = FROZEN_PROFILE_REVISION
+    total['segments']['operator_restart']['recorded_checkout_revision'] = CONTINUATION_CHECKOUT
     total['protocol_amendment']='One operator reinitialization at sample 10; cumulative automatic-recovery cap six, with four inherited'
     (output/'summary.json').write_text(json.dumps(total,indent=2,allow_nan=False)+'\n')
     return total

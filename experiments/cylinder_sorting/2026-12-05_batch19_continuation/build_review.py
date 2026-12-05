@@ -35,6 +35,7 @@ def package(path):
              HERE/'reconstruction_results.json',HERE/'reconstruction_evidence.tar.gz',
              HERE/'continuation_evidence.tar.gz',
              ORIGINAL/'REPORT.md', ORIGINAL/'presentation/METHODOLOGY.md',
+             ORIGINAL/'presentation/runtime_configuration.json',
              ORIGINAL.parent/'2026-12-04_batch18e_continuation/REPORT.md',
              ORIGINAL.parent/'2026-12-03_batch18a/REPORT.md']
     paths.extend(sorted(p for p in PRESENTATION.iterdir() if p.is_file()))

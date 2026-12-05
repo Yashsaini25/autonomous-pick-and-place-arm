@@ -1496,7 +1496,7 @@ checks. No return motion was sent in the diagnostic.
 
 The operator authorized one fresh simulation startup before sample 10,
 and amended the recovery cap from four to six cumulatively. The
-continuation retained the exact manifest and frozen ffdd5e5 motion stack,
+continuation retained the exact manifest and frozen motion settings,
 including the 1.0 rad/s ceiling, gain 0.2 and 0.02 rad tracking limit.
 There was no return-timing recurrence. Samples 11 and 18 exhausted
 bounded planning and used the two remaining recoveries. Sample 20
@@ -1517,3 +1517,12 @@ recovery timing, charts and the existing 49-coordinate feasibility map.
 The review ZIP includes the updated handoff, demonstration instructions
 and individual trial records. The historical report and guard records
 remain preserved.
+
+The presentation configuration is frozen at the Batch 18E settings.
+The original preflight recorded checkout 230a1bd and the continuation
+recorded ffdd5e5. Fresh reset transport was in use from Trial 2 through
+Trial 20. The operator restart changed campaign administration and the
+recovery allowance. The motion planner, controller, validation and
+robot settings were retained. The approved continuation commit 3919112
+is on origin/main. The review ZIP is at the workspace root.
+Demonstration visuals still need to be captured.

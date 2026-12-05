@@ -1,4 +1,4 @@
-# Batch 19 interrupted reliability campaign
+# Batch 19 final reliability report
 
 ## Design and intervention
 
@@ -13,11 +13,12 @@ in-cycle recovery or observed scene timeout or unconfirmed reply.
 
 The original segment stopped after trial 9 and four automatic recoveries.
 Trial 9 physically sorted and both return attempts failed pre-execution
-timing replay. An isolated MoveIt reconstruction found four valid return
-plans and reproduced four acceleration rejections. It used the existing
-validator, collision permissions and frozen motion limits. The [diagnosis](DIAGNOSIS.md)
-documents the measured state, missing original trajectory and exact
-reconstructed states.
+timing replay. The original rejected paths and private return scene
+were unavailable. In an isolated MoveIt reconstruction, four of eight
+regenerated routes passed and four reached acceleration peaks around
+1.77 rad/s². Those values belong to the regenerated routes. The
+[diagnosis](DIAGNOSIS.md) documents the historical readback, the
+reconstruction inputs and the exact reconstructed states.
 
 One operator-authorized fresh Gazebo startup reinitialized the world at the
 original sample 10 with a fresh identity. It verified controller readiness,
@@ -27,14 +28,28 @@ were near zero and a collision-validated return established saved start.
 The prior trial 9 outcome remains ABORTED. The operator intervention does
 not reclassify the earlier result or start a new sample schedule.
 
-The arm motion implementation stayed at revision ffdd5e5. The configured
-velocity ceiling was 1.0 rad/s, gain 0.2, controller update 100 Hz, physics
-step 1 ms, free-space command limits 0.30 rad/s and 0.60 rad/s², and the
-mandatory tracking limit 0.02 rad. Mass, gripper, effort and joint limits
-were retained. The continuation uses a separate journal and permits two
-additional automatic recoveries, for a cumulative cap of six with four
-inherited. The overall estimates below describe an interrupted campaign
-with an operator restart and revised recovery cap.
+The [original preflight](../2026-12-04_batch19/presentation/runtime_configuration.json)
+recorded checkout `230a1bd9256f392d03bfdb652db1c6b9ca330b62`, the Batch
+18E freeze. That Git revision identifies the checkout, while the original
+trial runner and reset changes were captured later in `ffdd5e5`.
+The [continuation preflight](presentation/continuation_runtime.json)
+recorded `ffdd5e5` as its motion implementation baseline.
+Both segments used the `realistic` mass model, `provisional` actuator
+limits, `velocity-1` and `gain-0.2`. The ceiling was 1.0 rad/s, the
+controller ran at 100 Hz with a 1 ms physics step, and free-space
+commands were limited to 0.30 rad/s and 0.60 rad/s². The mandatory
+tracking limit was 0.02 rad. Mass, gripper, effort and joint limits
+were retained.
+
+After Trial 1's unconfirmed spawn reply, the original campaign switched
+reset mutations to fresh transport processes for Trials 2–9. Trials
+10–20 carried forward that reset behavior. The restart introduced a
+separate journal and two additional automatic recovery allowances.
+It introduced no behavior-changing correction to planning, motion,
+return validation, or the robot configuration. All six automatic
+recoveries were used across the two segments, four before and two
+after the operator restart. The operator reinitialization is recorded
+separately.
 
 ## Results
 
@@ -42,8 +57,10 @@ All 20 scheduled samples were attempted once. There were 14 SUCCESS,
 six ABORTED, zero FAILED and zero UNATTEMPTED. The four unknown physical
 outcomes were planning aborts before pickup motion. The main denominator
 includes all six aborts. The conditional result uses only trials with
-determinate physical outcomes. The Wilson 95% intervals are descriptive
-for this interrupted study with a single fixed sample schedule.
+determinate physical outcomes and describes sorting within that subset.
+Overall reliability is reported across all attempts. The Wilson 95%
+intervals are descriptive for this interrupted study with a single
+fixed sample schedule.
 
 | Measure | Observed | Wilson 95% interval |
 | --- | ---: | ---: |
@@ -136,4 +153,6 @@ known cylinder positions and provisional mass and actuator parameters
 in Gazebo. Loaded servo capability, physical gripper behavior and
 mechanical limits still require hardware validation. The two run
 segments share the frozen motion stack and differ in restart history
-and the approved recovery cap.
+and the approved recovery cap. Both evaluation segments ran headless.
+Presentation screenshots or video of a demonstration still need to
+be captured.

@@ -72,8 +72,7 @@ tracks each object through spawn and reset.
 All 20 Batch 19 samples were attempted in two segments with an operator
 restart and an amended recovery cap. The reported Wilson intervals describe
 that interrupted campaign. A candidate rejection is specific to the bounded
-search and scene. Simulated
-gripper contact and projected joint reactions leave physical grip and
+search and scene. Simulated gripper contact and projected joint reactions leave physical grip and
 actuator loading to be validated. Return-path timing, scene transport and
 operator recovery are the priorities before another formal campaign.
 Measured hardware inertias, single-servo gripper dynamics and mechanical
@@ -83,10 +82,12 @@ extension of the known-position workflow.
 ## Startup and demonstration
 
 From the repository root with ROS 2 Lyrical and the workspace built, use the
-explicit frozen simulation settings. Append the documented IDs of authorized
-prior stopped guard sessions if required by startup. The completed historical
-qualification in the following example is independent of the completed Batch 19
-ledger.
+frozen simulation settings. If startup reports historical guard latches,
+review them and pass one `--prior-stopped-guard ID` for each explicitly
+authorized stopped session. Preserve the latches. The example uses the
+historically qualified green-cylinder sample 14 from Batch 18E and a
+fresh demonstration evidence directory. It is separate from the closed
+Batch 19 trial ledger.
 
 ```bash
 source /opt/ros/lyrical/setup.bash
@@ -98,13 +99,15 @@ export OPENBLAS_NUM_THREADS=1 SORTING_DESCENT_SCALE=.75 SORTING_FREE_ACCELERATIO
 export SORTING_FREE_SCALE=1 SORTING_CARRY_SCALE=1 SORTING_RETURN_SCALE=1
 export SORTING_PLANNING_DISTANCES=0 SORTING_EXECUTION_DISTANCES=0 SORTING_FRESH_RESET_READBACK=1
 batch=experiments/cylinder_sorting/2026-12-04_batch18e
-python3 "$batch/qualify.py" prepare /tmp/frozen-green-demo --sample 14
-python3 "$batch/qualify.py" sort /tmp/frozen-green-demo --lifts quarter --profile velocity-1
+demo_dir="/tmp/frozen-green-demo-$(date -u +%Y%m%dT%H%M%SZ)"
+python3 "$batch/qualify.py" prepare "$demo_dir" --sample 14
+python3 "$batch/qualify.py" sort "$demo_dir" --lifts quarter --profile velocity-1
+scripts/status.sh
+scripts/stop_sim.sh
 ```
 
-Use a fresh evidence directory for the demonstration. For a visual run,
-`scripts/start_sim.sh --gui` can select a Gazebo client at startup.
-The project's MoveIt configuration provides RViz visualization. Actual
+Add `--gui` to the same startup command to open the Gazebo client.
+Demonstration screenshots or video still need to be captured. Actual
 throughput depends on simulator and VM load. See the
 [frozen experiment report](../../2026-12-04_batch18e_continuation/REPORT.md#frozen-configuration-for-batch-19)
 for rollback instructions and the qualified 218.88 s reference.
