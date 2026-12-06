@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(workstation_postupdate_profile LANGUAGES CXX)
+find_package(gz-sim REQUIRED)
+add_library(workstation_postupdate_profile SHARED postupdate_profile.cc)
+target_compile_features(workstation_postupdate_profile PRIVATE cxx_std_17)
+target_compile_options(workstation_postupdate_profile PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(workstation_postupdate_profile PRIVATE gz-sim::core ${CMAKE_DL_LIBS})

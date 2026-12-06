@@ -1748,3 +1748,37 @@ with previous and new latches preserved. No live sorting
 qualification or five-object planning began. The native
 Ubuntu and UTM comparison procedure is ready for review.
 See [progression measurements and the clock audit](experiments/cylinder_sorting/2026-12-06_workstation/PROGRESSION.md).
+
+## 5 GB Ubuntu VM comparison and PostUpdate worker attribution
+
+The guest reported four CPUs, 4,485,800 KiB of usable RAM and 4 GiB of
+swap after the operator reduced its UTM allocation from 6 GB to 5 GB.
+The three matched 120-second stationary windows used the robot and
+diagnostics from `579b8eb`. Both integrated workloads passed three
+private plans. The robot-only maximum step gap fell from 681.78 ms
+to 6.61 ms and its arm gap from 738.40 ms to 17.95 ms. The initial
+robot-only DDS delivery burst reached 330.56 ms. Its maximum after
+the first second was 3.88 ms.
+
+The integrated default-DDS and observer runs each exceeded the 100 ms
+step threshold six times. Their longest steps were 102.63 ms and
+109.56 ms. The observer source gap reached 123.12 ms. The independent
+heartbeats stayed below 10 ms. The lowest guest available memory was
+1,503.9 MiB, above the mandatory 1 GiB floor. The observer crossed the
+1.5 GiB warning threshold, and integrated default DDS recorded 20,399
+pages swapped out compared with zero in the corresponding 6 GB window.
+The operator is monitoring macOS separately.
+
+A separately instrumented 120-second window identified
+`SceneBroadcaster::PostUpdate` on TID 8807 as the last callback in
+five 99.92–106.50 ms completion-barrier waits. It used at most 0.118 ms
+of thread CPU in those calls. The internal wait owner is unresolved.
+The extra trace also registered a 139.91 ms guest heartbeat gap and
+246.40 ms simulation step during a broader interruption.
+
+All 35 existing offline tests passed. Gazebo was stopped after all
+four diagnostic windows. The 100 ms admission requirement kept
+three-object execution and five-object planning and execution held.
+All historical results, guard records, rollback configurations and
+`boundary_checks.jsonl` were preserved.
+[Matched measurements, methodology and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation_memory_5gb/README.md)
