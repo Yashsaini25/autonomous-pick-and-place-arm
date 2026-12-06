@@ -19,3 +19,14 @@ target_link_libraries(workstation_ros_timing PRIVATE rclcpp::rclcpp
     control_msgs::control_msgs__rosidl_typesupport_cpp
     rosgraph_msgs::rosgraph_msgs__rosidl_typesupport_cpp
     sensor_msgs::sensor_msgs__rosidl_typesupport_cpp)
+
+add_library(workstation_progression SHARED progression.cc)
+target_compile_features(workstation_progression PRIVATE cxx_std_17)
+target_link_libraries(workstation_progression PRIVATE gz-sim::core)
+
+add_library(workstation_wait_profile SHARED wait_profile.cc)
+target_compile_features(workstation_wait_profile PRIVATE cxx_std_17)
+target_link_libraries(workstation_wait_profile PRIVATE ${CMAKE_DL_LIBS})
+
+add_executable(workstation_guest_clock guest_clock.cc)
+target_compile_features(workstation_guest_clock PRIVATE cxx_std_17)

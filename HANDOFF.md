@@ -77,5 +77,17 @@ Gazebo sessions are stopped and their latches are preserved.
 Work remaining is to identify the server wait owner or eliminate
 the step stalls. Kernel scheduler tracing is restricted in this
 environment. [Diagnostic record and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation/SYNCHRONIZED_STATE.md)
-Keep this investigation commit local until the operator approves
-pushing it. Preserve boundary_checks.jsonl and historical rollbacks.
+
+The approved 2d7afbe is on origin/main. Five stationary progression
+configurations and the separate caller trace are complete. The
+robot-only step reached 681.78 ms with a simultaneous 620 ms sampler
+gap. Two 102 ms integrated waits were located at Gazebo's PostUpdate
+completion barrier. The delayed worker remains unidentified.
+UDPv4 and the observer remain selectable. Thirty-five offline tests
+passed, with all current calibration and safety limits preserved.
+
+Gazebo is stopped. The 100 ms gate kept sorting and five-object
+planning closed. Preserve boundary_checks.jsonl and all rollbacks.
+The [progression report](experiments/cylinder_sorting/2026-12-06_workstation/PROGRESSION.md)
+includes the raw traces, clock audit, and native Ubuntu/UTM procedure.
+Keep this investigation commit local pending push approval.

@@ -8,7 +8,7 @@ and its evidence.
 
 The integrated station is unqualified. Freshness gaps in the stationary
 monitoring tests kept the sorting gate closed. The separately selectable
-same-iteration observer is experimental. [Latest monitoring results](SYNCHRONIZED_STATE.md) · [Earlier protected stops](FEEDBACK_PIPELINE.md)
+same-iteration observer is experimental. [Simulator progression and clock audit](PROGRESSION.md) · [Same-iteration monitoring](SYNCHRONIZED_STATE.md) · [Earlier protected stops](FEEDBACK_PIPELINE.md)
 
 ## Fixture geometry
 

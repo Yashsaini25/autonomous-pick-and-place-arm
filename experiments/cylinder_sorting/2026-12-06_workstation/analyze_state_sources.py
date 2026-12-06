@@ -95,14 +95,18 @@ def summarize(rows):
 def summarize_ros(lines, python_rows):
     by_topic = defaultdict(list)
     names = next(lines).split()
+    partial = 0
     for line in lines:
+        if not line.endswith('\n'):
+            partial += 1
+            continue
         topic,*values = line.split()
         by_topic[topic].append(dict(zip(names[1:],map(int,values),strict=True)))
     own = defaultdict(dict)
     for row in python_rows:
         if 'sim_ns' in row:
             own[row['source']].setdefault(row['sim_ns'],row['received_s'])
-    result = {}
+    result = {'discarded_unterminated_records':partial}
     for name, rows in by_topic.items():
         progress = [r for index,r in enumerate(rows) if index==0 or r['sim_ns']>rows[index-1]['sim_ns']]
         mid = [r for r in progress if 0<r['dds_source_ns']<=r['dds_receive_ns']<=r['callback_realtime_ns']]

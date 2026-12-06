@@ -1722,3 +1722,29 @@ No full three-object or five-object sorting run was admitted.
 The accepted geometry, qualified narrow and single-object demos,
 Batch 19 and boundary_checks.jsonl were preserved.
 [Source attribution, measurements and reproduction](experiments/cylinder_sorting/2026-12-06_workstation/SYNCHRONIZED_STATE.md)
+
+## Simulator progression and Gazebo wait attribution
+
+The approved 2d7afbe revision was verified and pushed. Full-phase
+Gazebo timing, native DDS timestamps, Linux process and thread
+metrics and a guest heartbeat were captured during stationary
+120-second windows. The controlled five configurations were the
+robot alone, preserved narrow scene, integrated scene, integrated
+with UDPv4 and integrated with the same-iteration observer. All scene
+cases passed private planning. Guarded sorting admission remained
+closed under the unchanged 100 ms threshold.
+
+The robot-only trace recorded a 681.78 ms step and a simultaneous
+620 ms independent scheduler-sample gap. In a separate integrated
+pattern, the guest heartbeat kept advancing while Gazebo stalled.
+Two scoped caller traces identified the PostUpdate completion barrier
+in SimulationRunner. The late worker and host contribution remain
+unresolved. This matched DDS comparison did not reproduce the prior
+large UDPv4 latency improvement. The same-iteration observer's p99
+collection took 0.147 ms, with a 111.44 ms source gap.
+
+All 35 offline tests passed. All diagnostic sessions were stopped,
+with previous and new latches preserved. No live sorting
+qualification or five-object planning began. The native
+Ubuntu and UTM comparison procedure is ready for review.
+See [progression measurements and the clock audit](experiments/cylinder_sorting/2026-12-06_workstation/PROGRESSION.md).
