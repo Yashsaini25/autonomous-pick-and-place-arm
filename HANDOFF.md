@@ -11,23 +11,26 @@ durable latch files. The approved local revisions `6c79d94` and
 `1a3b52a` were pushed to `origin/main`. New work stays local until
 approved. Keep motion held pending sustained diagnostics and admission.
 
-The verified 6 GB investigation is complete. All managed simulator
-processes have stopped. Preserve all 39 pending latches. The latest
-session `20261206T163649Z-9357` plus its reviewed list contains the set.
-The first instrumented session's duplicate plugin evidence is retained
-and excluded from timing comparisons.
+Approved commit `3f4a8ba` was verified and pushed to `origin/main`.
+The continuous-subscriber study completed a staged three-object private
+plan and a persistent-reader three-object private plan. A timed-out
+additional plan-only repeat reached managed shutdown without cancellation
+acknowledgment from the shutting-down ROS context. No actuator goals were
+sent. Gazebo is stopped. Preserve all 40 pending guard records. Latest
+session `20261206T171634Z-12811` plus its reviewed list contains the set.
 
-A single SceneBroadcaster connection check waited 100.062 ms while
-Transport service TID 9542 slept holding the same mutex. A persistent
-independent scene client eliminated these measured stalls after warmup.
-All nine private plans passed over the three 120-second corrected
-windows. The native arm subscriber still had 336–340 ms startup gaps.
-Physics progression, observer source and guest heartbeat gaps stayed
-below 100 ms during those windows. The unchanged freshness gate kept
-motion and five-object planning held. Continue in a reviewed stationary
-session with continuous DDS receivers and the existing fault/admission
-checks. Ask before pushing the investigation.
-[6 GB investigation](experiments/cylinder_sorting/2026-12-06_scene_broadcaster_6gb/README.md)
+Both already-connected arm receivers got all 34 consecutive DDS
+publications in a 333 ms interval, with 33 copies of the same simulation
+timestamp. The observed ROS clock and physics observer advanced. The
+late Python reader separately experienced 226 ms DDS delivery latency.
+The guest heartbeat also had a 180 ms interruption. Motion admission is
+closed under the unchanged 100 ms freshness gate. Keep the persistent
+independent scene reader as the candidate and the original path for
+rollback. Next isolate the controller manager's own ROS clock and its
+state timestamp path with stationary, version-matched instrumentation.
+Do not retry motion admission with the current evidence. Ask before
+pushing new work.
+[Subscriber lifecycle study and audit](experiments/cylinder_sorting/2026-12-06_subscriber_lifecycle/README.md)
 
 The 5 GB VM comparison is complete. The robot and primary diagnostics
 used `579b8eb` with the saved handoff from `5fce875`. Four guarded

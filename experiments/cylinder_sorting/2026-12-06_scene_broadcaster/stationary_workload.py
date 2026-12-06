@@ -1,7 +1,7 @@
 """Run read-only inventory or private planning on an already staged guarded station."""
 
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -42,10 +42,11 @@ def inventory():
 
 
 def planning(staged, output, persistent=False, repeats=1, spacing=0, start_gate=None,
-             monitor_every=0, status_only=False):
+             monitor_every=0, status_only=False, persistent_poses=False):
     sys.path.insert(0, str(HERE.with_name("2026-12-06_workstation")))
     import station
     from scene_readback import PersistentSceneReader
+    from world_pose_reader import PersistentWorldPoses
 
     status = json.loads((staged / "status.json").read_text())
     saved = json.loads((staged / "layout.json").read_text())
@@ -73,7 +74,10 @@ def planning(staged, output, persistent=False, repeats=1, spacing=0, start_gate=
         if guard.path.name != status["guard_session"]:
             raise RuntimeError("Planning stage belongs to a different managed session")
         gz = station.w.GazeboNode()
-        with PersistentSceneReader() if persistent else nullcontext() as reader:
+        with ExitStack() as connections:
+            reader = connections.enter_context(PersistentSceneReader()) if persistent else None
+            pose_reader = connections.enter_context(PersistentWorldPoses(gz)) if persistent_poses else None
+            read_poses = pose_reader.read if pose_reader is not None else None
             def read_names():
                 start = time.monotonic_ns()
                 names = reader.models()
@@ -82,7 +86,8 @@ def planning(staged, output, persistent=False, repeats=1, spacing=0, start_gate=
                 return names
 
             readback = read_names if reader is not None else None
-            poses = station.check_staged_scene(node, gz, specs, read_gazebo_names=readback)
+            poses = station.check_staged_scene(node, gz, specs, read_gazebo_names=readback,
+                                           read_gazebo_poses=read_poses)
             if status_only:
                 print(json.dumps(dict(guard=guard.path.name, verified_models=sorted(poses),
                                       monotonic_ns=time.monotonic_ns())), flush=True)
@@ -103,7 +108,8 @@ def planning(staged, output, persistent=False, repeats=1, spacing=0, start_gate=
                     target.mkdir()
                 started = time.monotonic()
                 print(json.dumps(dict(plan=index + 1, start_ns=time.monotonic_ns())), flush=True)
-                station.plan(node, gz, specs, samples, slots, target, read_gazebo_names=readback)
+                station.plan(node, gz, specs, samples, slots, target, read_gazebo_names=readback,
+                                           read_gazebo_poses=read_poses)
                 print(json.dumps(dict(plan=index + 1, stop_ns=time.monotonic_ns())), flush=True)
                 node.actuator_guard.check()
                 if index < repeats - 1:
@@ -112,7 +118,8 @@ def planning(staged, output, persistent=False, repeats=1, spacing=0, start_gate=
                         node.actuator_guard.check()
                         watch.check()
                         if monitor_every and time.monotonic() >= next_monitor:
-                            station.check_staged_scene(node, gz, specs, read_gazebo_names=readback)
+                            station.check_staged_scene(node, gz, specs, read_gazebo_names=readback,
+                                           read_gazebo_poses=read_poses)
                             next_monitor = time.monotonic() + monitor_every
                         time.sleep(.5)
     finally:
@@ -134,6 +141,7 @@ def main():
     plan.add_argument("stage", type=Path)
     plan.add_argument("output", type=Path)
     plan.add_argument("--persistent-scene-reader", action="store_true")
+    plan.add_argument("--persistent-pose-reader", action="store_true")
     plan.add_argument("--repeats", type=int, choices=range(1, 5), default=1)
     plan.add_argument("--spacing", type=int, default=0)
     plan.add_argument("--start-gate", type=Path)
@@ -149,7 +157,8 @@ def main():
         if not 0 <= args.monitor_every <= 180:
             parser.error("--monitor-every must be between 0 and 180 seconds")
         planning(args.stage, args.output, args.persistent_scene_reader,
-                 args.repeats, args.spacing, args.start_gate, args.monitor_every)
+                 args.repeats, args.spacing, args.start_gate, args.monitor_every,
+                 persistent_poses=args.persistent_pose_reader)
 
 
 if __name__ == "__main__":

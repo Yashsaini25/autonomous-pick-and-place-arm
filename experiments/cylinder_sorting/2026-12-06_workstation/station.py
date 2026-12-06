@@ -30,8 +30,9 @@ SETTLED_RADIUS = .010*(1. + math.sin(math.radians(3.)))
 PASSIVE_CLEARANCE = .002
 
 
-def check_staged_scene(node, gz, specs, *, read_gazebo_names=None):
-    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
+def check_staged_scene(node, gz, specs, *, read_gazebo_names=None, read_gazebo_poses=None):
+    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names,
+                              read_gazebo_poses=read_gazebo_poses)
     by_id = {obj.id: obj for obj in scene.world.collision_objects}
     for spec in specs:
         kind = w.c.SolidPrimitive.CYLINDER if spec.cylinder else w.c.SolidPrimitive.BOX
@@ -265,9 +266,7 @@ class Cycle(MultiCycle):
         self.placement.check_settled(pose)
 
     def respawn_next(self):
-        super().respawn_next()
-        _, poses = check_scene(self.node, self.gz, self.all_specs, self.passive_poses, saved_start=True,
-                               read_gazebo_names=self.read_gazebo_names)
+        poses = super().respawn_next(read_gazebo_names=self.read_gazebo_names)
         self.validate_settled(poses[self.cylinder_id])
 
 
@@ -279,8 +278,9 @@ def select_slot(active, slots, occupied, key):
                      [xy for used, xy in occupied.items() if used in same_color])
 
 
-def plan(node, gz, specs, samples, slots, root, *, read_gazebo_names=None):
-    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
+def plan(node, gz, specs, samples, slots, root, *, read_gazebo_names=None, read_gazebo_poses=None):
+    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names,
+                                  read_gazebo_poses=read_gazebo_poses)
     occupied, forecasts, rejections = {}, [], []
     for i, (active, sample) in enumerate(zip((item for item in specs if item.cylinder), samples, strict=True)):
         available = [slot for slot in slots[active.color] if slot.key not in occupied]
@@ -304,10 +304,12 @@ def plan(node, gz, specs, samples, slots, root, *, read_gazebo_names=None):
                 pilot.atomic(root/'planning-rejections.json', rejections)
                 if slot is available[-1] or not w.rclpy.ok():
                     raise
-                check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names)
+                check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names,
+                                  read_gazebo_poses=read_gazebo_poses)
             finally:
                 node.private_world = []
-        actual, _ = check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names)
+        actual, _ = check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names,
+                                read_gazebo_poses=read_gazebo_poses)
         w.require(actual.allowed_collision_matrix == scene.allowed_collision_matrix,
                   'Planning modified shared collision permissions')
         placed = next(obj for obj in scene.world.collision_objects if obj.id == active.name)

@@ -90,7 +90,8 @@ def same_pose(observed, expected):
     return math.dist(w.xyz(observed), w.xyz(expected)) <= TOLERANCE_M and angle <= .002
 
 
-def check_scene(node, gz, specs, expected=None, *, saved_start=False, read_gazebo_names=None):
+def check_scene(node, gz, specs, expected=None, *, saved_start=False, read_gazebo_names=None,
+                read_gazebo_poses=None):
     scene = node.scene()
     world = {obj.id: obj for obj in scene.world.collision_objects}
     names = {spec.name for spec in specs}
@@ -110,7 +111,8 @@ def check_scene(node, gz, specs, expected=None, *, saved_start=False, read_gazeb
               'Unexpected MoveIt attachment at a demonstration boundary')
     w.require(all(w.controller_states(node).get(name) == 'active' for name in w.CONTROLLERS),
               'A required controller is inactive')
-    poses = w.read_poses(w.GazeboNode(), names)
+    poses = (read_gazebo_poses(names) if read_gazebo_poses is not None
+             else w.read_poses(w.GazeboNode(), names))
     for spec in specs:
         pose = poses[spec.name]
         w.require(same_pose(pose, world[spec.name].pose), f'Scene readback mismatch for {spec.name}')
@@ -169,9 +171,10 @@ class MultiCycle(w.OneCycle):
         self.check_pose_feed(seated=True)
         return result
 
-    def respawn_next(self):
+    def respawn_next(self, *, read_gazebo_names=None, read_gazebo_poses=None):
         self.phase = 'verify persistent scene after return'
-        _, poses = check_scene(self.node, self.gz, self.all_specs, self.passive_poses, saved_start=True)
+        _, poses = check_scene(self.node, self.gz, self.all_specs, self.passive_poses, saved_start=True,
+                               read_gazebo_names=read_gazebo_names, read_gazebo_poses=read_gazebo_poses)
         settled = poses[self.cylinder_id]
         gap, bottom, _ = w.geometry(settled, self.destination)
         w.require(gap >= 0 and abs(bottom-self.destination.floor_z_m) <= .001,
@@ -179,6 +182,7 @@ class MultiCycle(w.OneCycle):
         self.record['persistent_boundary'] = {'verified': True, 'scene_reset': False,
                                               'settled_xyz_m': w.xyz(settled)}
         self.save()
+        return poses
 
 
 def plan_demo(node, gz, specs, samples, root):

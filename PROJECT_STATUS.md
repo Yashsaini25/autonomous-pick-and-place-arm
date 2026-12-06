@@ -1874,3 +1874,48 @@ startup with a continuous receiver in a reviewed stationary session and
 complete the existing admission procedure before qualifying. New work
 was kept local for push approval.
 [Measurements, reproduction and raw records](experiments/cylinder_sorting/2026-12-06_scene_broadcaster_6gb/README.md)
+
+## 2026-12-06 — Continuous DDS subscriber lifecycle
+
+Verified the 31 committed paths in `3f4a8ba` and pushed that exact
+commit to `origin/main`. Rechecked the 39 previously pending durable
+guard records before starting the authorized stationary capture. Both
+native and production-class DDS receivers remained connected through
+startup, staging and a complete persistent three-object private
+planning set. A late pair was added in the guarded stationary session
+after the first complete corrected set.
+
+The early native and Python arm callbacks both had an approximately
+333 ms advancing gap during staging, despite 34 contiguous DDS
+publications. The simulation stamp repeated on 33 messages while the
+independent clock and observer advanced. A late production-class
+receiver separately showed 226.23 ms DDS delivery latency at recovery
+from a 334.88 ms arm gap. During the complete persistent planning set
+the already-connected receivers still had advancing arm gaps of
+122.91 and 122.86 ms. The physics maximum was 121.63 ms, the observer
+maximum 195.82 ms and a separate guest heartbeat interruption reached
+180.14 ms. Admission remains closed at 100 ms. Tagged source data
+show that controller-manager 6.10.1 passes its own ROS time to
+controller updates, so its local clock-to-state timestamp path is
+the next stationary measurement. The causal point has not been located.
+
+Preserved all required independent checks and added a selectable
+stationary persistent pose receiver that requires a new advancing
+frame and rejects missing, duplicate or regressing data. The previously
+validated independent persistent scene reader remains the preferred
+candidate and the original paths are retained for rollback. The
+audit located further per-cycle feedback/clock/observer lifetimes,
+separate lift-state service subprocesses, and temporary pre-pickup
+return readers that remain outside the stationary correction.
+The redundant integrated post-return scene query was consolidated
+while retaining the independent state check and both containment tests.
+
+Both complete private plan sets passed. An additional repeat timed out
+in plan-only work, and cancellation was not acknowledged after the
+planning ROS context shut down. Managed shutdown succeeded. The new
+watchdog latch was recorded during shutdown, bringing the pending
+inventory to 40. No actuator goal, integrated qualification or
+five-object planning was admitted. All 63 relevant regressions passed.
+The historical diagnostics, Batch 19, demos, rollback profiles and
+pre-existing local state of `boundary_checks.jsonl` remain intact.
+[Subscriber lifecycle evidence and audit](experiments/cylinder_sorting/2026-12-06_subscriber_lifecycle/README.md)
