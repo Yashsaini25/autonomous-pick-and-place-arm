@@ -2,39 +2,38 @@
 
 ## Current workstation state
 
-The operator is restoring the VM allocation from 5 GB to 6 GB with all
-other virtualization settings unchanged. Keep Gazebo stopped and hold
-all investigation until the operator returns after reboot and gives
-fresh direction. This checkpoint was recorded before the reboot.
+Gazebo remains stopped. The operator intends to restore the VM to
+6 GB with four cores. The latest instruction permits offline source
+analysis and diagnostic development. Live startup and stationary
+validation require fresh operator authorization after reconfiguration.
 
 The 5 GB VM comparison is complete. The robot and primary diagnostics
 used `579b8eb` with the saved handoff from `5fce875`. Four guarded
 Gazebo sessions completed the stationary captures and stopped. The
 last was `20261206T151832Z-8489`. The active manifest directory has
 no `.tsv` sessions. Preserve all 36 pending historical and new latches.
-The operator approved study commit `532a62c`. Its committed file
-list was verified, the push succeeded, and `origin/main` resolves
-to that commit.
+The approved explicit push of study commit `532a62c` returned
+“Everything up-to-date” after its seven committed files were verified.
+Both integrated windows breached 100 ms and guest paging increased.
+The historical worker trace identified SceneBroadcaster in five near-100 ms
+waits. The operator's macOS sample was not aligned to those stalls.
 
-Both integrated windows breached 100 ms despite guest heartbeat maxima
-under 10 ms. The observer source gap reached 123.12 ms. The separate
-worker trace identified `SceneBroadcaster::PostUpdate` in five
-approximately 100 ms barrier waits. Its internal wait owner is unresolved.
-The worker trace also saw a broader guest interruption. Guest available
-memory reached 1,503.9 MiB in the matched observer window. Retain the
-1.5 GiB memory warning, 1 GiB mandatory floor, runner memory guards and
-all freshness, actuator, tracking, lift and attachment thresholds.
-[5 GB report and evidence](experiments/cylinder_sorting/2026-12-06_workstation_memory_5gb/README.md)
+The installed Transport binary sleeps for 100 ms under
+`NodeShared::mutex` on several new-endpoint paths. SceneBroadcaster's
+publisher checks acquire that mutex. Live attribution remains open.
+The [offline investigation](experiments/cylinder_sorting/2026-12-06_scene_broadcaster/README.md)
+has a version-checked replacement plugin, bounded capture, owner probes
+and a stationary comparison procedure. Offline build, plugin registration
+and local trace checks passed. Kernel tracing needs approved access.
 
-Keep three-object execution and five-object planning and execution held
-until sustained representative monitoring and the required fault and
-admission checks pass. Any future simulated startup must name the exact
-reviewed stopped guard IDs and preserve their files. The latest managed
-session's `prior-stopped-guards.txt` plus its own ID contains the current
-set. Check live state again before use. Correlate the UTC windows in the
-report with the operator's macOS observations. If stationary diagnosis
-continues, time the blocking path inside `SceneBroadcaster::PostUpdate`
-using the verified Gazebo build before considering any mitigation.
+After operator confirmation and fresh authorization, verify 6 GB, four
+CPUs, and the reviewed stopped guard IDs from the last managed session's
+`prior-stopped-guards.txt` plus its own ID. Compare stock and instrumented
+stationary windows and then persistent versus fresh scene query clients.
+Retain all feedback, actuator, clock, memory and interlock protections.
+Hold three-object qualification until representative monitoring and the
+required checks pass. Five-object planning follows a successful
+three-object qualification. Ask before pushing this investigation.
 
 ## Preserved work
 

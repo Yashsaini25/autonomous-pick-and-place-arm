@@ -1782,3 +1782,48 @@ three-object execution and five-object planning and execution held.
 All historical results, guard records, rollback configurations and
 `boundary_checks.jsonl` were preserved.
 [Matched measurements, methodology and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation_memory_5gb/README.md)
+
+## 2026-12-06 — SceneBroadcaster offline investigation and reboot hold
+
+Verified the seven paths and whitespace in approved study commit `532a62c`.
+Pushing that exact commit to `origin/main` returned “Everything up-to-date.”
+The 5 GB tests did not resolve integrated freshness failures and increased
+guest paging. The operator intends to restore the original VM allocation
+to 6 GB with four CPUs. Gazebo and MoveIt processes and active manifests
+were absent at the offline check. The 36 historical guard directories were
+preserved.
+
+The operator supplied ten approximately one-second macOS `vm_stat`
+intervals. Excluding the initial cumulative row, they showed zero new
+swap-outs, approximately 32 MiB of swap-ins, and approximately 1,218 MiB
+compressed and 1,842 MiB decompressed in uncompressed page equivalents.
+These observations were not aligned to individual Gazebo stalls and do
+not attribute them to host memory management.
+
+The ROS vendor release recipes and installed binaries identify Sim
+10.5.0 and Transport 15.1.0. Transport's ZeroMQ service reply, request and
+discovery paths can sleep for 100 ms when connecting a new endpoint while
+holding the shared recursive mutex also taken by SceneBroadcaster's
+publisher connection checks. Source and installed ARM64 disassembly
+confirm the path. The worker archive did not capture the internal
+operation or lock owner. Four coarse archived scheduler brackets for
+the SceneBroadcaster worker show 26.71–68.87 ms of accumulated Linux
+runnable delay around the affected waits. Guest scheduling and host
+vCPU interruptions still require separate evidence.
+
+Built an isolated, version- and hash-checked SceneBroadcaster plugin
+with bounded spans for mutex acquisition, connection checks, publication,
+ECM state construction and service handling. The plugin registered all
+four expected interfaces, and an offline socket smoke test passed. Added
+build-ID-gated Transport probes for mutex identity and owner TID and a
+stationary query workload to compare fresh versus persistent clients.
+Tracefs access was denied, so the kernel probes and live overhead remain
+unverified. No installed library or production configuration changed.
+
+Live Gazebo, stationary validation, sorting qualification and native
+migration remain held. Next action is the approved 6 GB stationary
+comparison with the existing 100 ms, 4 mm and 0.02 rad limits and all
+guard, feedback, clock, emergency pause, interlock and memory checks.
+Batch 19, qualified demos, rollback profiles, guard history and the
+pre-existing local state of `boundary_checks.jsonl` remain intact.
+[Source, diagnostic build and controlled comparisons](experiments/cylinder_sorting/2026-12-06_scene_broadcaster/README.md)

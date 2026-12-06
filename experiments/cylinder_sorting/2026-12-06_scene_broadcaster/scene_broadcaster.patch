@@ -1,0 +1,113 @@
+--- a/SceneBroadcaster.cc
++++ b/SceneBroadcaster.cc
+@@ -18,0 +19,3 @@
++#include "scene_trace.hh"
++
++using namespace workstation::scene_trace;
+@@ -363,0 +367,2 @@
++  Iteration iteration(_info.iterations);
++  Span trace("post_update");
+@@ -368 +373 @@
+-    this->dataPtr->SceneGraphAddEntities(_manager);
++    WithSpan("graph_add", [&] { this->dataPtr->SceneGraphAddEntities(_manager); });
+@@ -375 +380 @@
+-    this->dataPtr->sdfScene = sceneComp->Data();
++    WithSpan("scene_copy", [&] { this->dataPtr->sdfScene = sceneComp->Data(); });
+@@ -378,2 +383,2 @@
+-  if (this->dataPtr->dyPosePub.HasConnections() ||
+-      this->dataPtr->posePub.HasConnections())
++  if (WithSpan("dynamic_pose_connections", [&] { return this->dataPtr->dyPosePub.HasConnections(); }) ||
++      WithSpan("pose_connections", [&] { return this->dataPtr->posePub.HasConnections(); }))
+@@ -386 +391 @@
+-  this->dataPtr->SceneGraphRemoveEntities(_manager);
++  WithSpan("graph_remove", [&] { this->dataPtr->SceneGraphRemoveEntities(_manager); });
+@@ -389 +394 @@
+-  _manager.UpdatePeriodicChangeCache(this->dataPtr->changedComponents);
++  WithSpan("periodic_change_cache", [&] { _manager.UpdatePeriodicChangeCache(this->dataPtr->changedComponents); });
+@@ -409 +414 @@
+-  auto shouldPublish = this->dataPtr->statePub.HasConnections() &&
++  auto shouldPublish = WithSpan("state_connections", [&] { return this->dataPtr->statePub.HasConnections(); }) &&
+@@ -414 +419,2 @@
+-    std::unique_lock<std::mutex> lock(this->dataPtr->stateMutex);
++    Span state("state_update");
++    auto lock = Acquire(this->dataPtr->stateMutex, "state_update_lock");
+@@ -422 +428 @@
+-      _manager.State(*this->dataPtr->stepMsg.mutable_state(), {}, {}, true);
++      WithSpan("state_full", [&] { _manager.State(*this->dataPtr->stepMsg.mutable_state(), {}, {}, true); });
+@@ -427 +433 @@
+-      _manager.ChangedState(*this->dataPtr->stepMsg.mutable_state());
++      WithSpan("state_changed", [&] { _manager.ChangedState(*this->dataPtr->stepMsg.mutable_state()); });
+@@ -461,2 +467,2 @@
+-      _manager.PeriodicStateFromCache(*this->dataPtr->stepMsg.mutable_state(),
+-        this->dataPtr->changedComponents);
++      WithSpan("state_periodic", [&] { _manager.PeriodicStateFromCache(*this->dataPtr->stepMsg.mutable_state(),
++        this->dataPtr->changedComponents); });
+@@ -470 +476 @@
+-      this->dataPtr->stateCv.notify_all();
++      WithSpan("state_notify", [&] { this->dataPtr->stateCv.notify_all(); });
+@@ -478 +484 @@
+-        this->dataPtr->node->Request(reqSrv, this->dataPtr->stepMsg);
++        WithSpan("state_async_response", [&] { this->dataPtr->node->Request(reqSrv, this->dataPtr->stepMsg); });
+@@ -489 +495 @@
+-      this->dataPtr->statePub.Publish(this->dataPtr->stepMsg);
++      WithSpan("state_publish", [&] { this->dataPtr->statePub.Publish(this->dataPtr->stepMsg); });
+@@ -507,0 +514 @@
++  Span trace("pose_update");
+@@ -519,2 +526,2 @@
+-  bool dyPoseConnections = this->dyPosePub.HasConnections();
+-  bool poseConnections = this->posePub.HasConnections();
++  bool dyPoseConnections = WithSpan("dynamic_pose_recheck", [&] { return this->dyPosePub.HasConnections(); });
++  bool poseConnections = WithSpan("pose_recheck", [&] { return this->posePub.HasConnections(); });
+@@ -588 +595 @@
+-    this->dyPosePub.Publish(*dyPoseMsg);
++    WithSpan("dynamic_pose_publish", [&] { this->dyPosePub.Publish(*dyPoseMsg); });
+@@ -624 +631 @@
+-    this->posePub.Publish(*poseMsg);
++    WithSpan("pose_publish", [&] { this->posePub.Publish(*poseMsg); });
+@@ -630 +637 @@
+-  this->arena.Reset();
++  WithSpan("pose_arena_reset", [&] { this->arena.Reset(); });
+@@ -738 +745,2 @@
+-  std::lock_guard<std::mutex> lock(this->graphMutex);
++  Span trace("scene_info_service", &this->graphMutex, 0);
++  auto lock = Acquire(this->graphMutex, "scene_info_service_lock");
+@@ -758 +766,2 @@
+-  std::unique_lock<std::mutex> lock(this->stateMutex);
++  Span trace("state_async_service", &this->stateMutex, 0);
++  auto lock = Acquire(this->stateMutex, "state_async_service_lock");
+@@ -766,0 +776 @@
++  Span trace("state_service", &this->stateMutex, 0);
+@@ -770 +780 @@
+-  std::unique_lock<std::mutex> lock(this->stateMutex);
++  auto lock = Acquire(this->stateMutex, "state_service_lock");
+@@ -773,3 +783,5 @@
+-  auto success = this->stateCv.wait_for(lock, 5s, [&]
+-  {
+-    return this->stepMsg.has_state() && !this->stateServiceRequest;
++  auto success = WithSpan("state_service_cv", [&] {
++    return this->stateCv.wait_for(lock, 5s, [&]
++    {
++      return this->stepMsg.has_state() && !this->stateServiceRequest;
++    });
+@@ -779 +791 @@
+-    _res.CopyFrom(this->stepMsg);
++    WithSpan("state_service_copy", [&] { _res.CopyFrom(this->stepMsg); });
+@@ -789 +801,2 @@
+-  std::lock_guard<std::mutex> lock(this->graphMutex);
++  Span trace("scene_graph_service", &this->graphMutex, 0);
++  auto lock = Acquire(this->graphMutex, "scene_graph_service_lock");
+@@ -1165 +1178 @@
+-    std::lock_guard<std::mutex> lock(this->graphMutex);
++    auto lock = Acquire(this->graphMutex, "graph_add_lock");
+@@ -1188 +1201 @@
+-      this->SetupTransport(this->worldName);
++      WithSpan("setup_transport", [&] { this->SetupTransport(this->worldName); });
+@@ -1198 +1211 @@
+-    this->scenePub.Publish(sceneMsg);
++    WithSpan("scene_publish", [&] { this->scenePub.Publish(sceneMsg); });
+@@ -1206 +1219 @@
+-  std::lock_guard<std::mutex> lock(this->graphMutex);
++  auto lock = Acquire(this->graphMutex, "graph_remove_lock");
+@@ -1243 +1256 @@
+-    this->deletionPub.Publish(deletionMsg);
++    WithSpan("deletion_publish", [&] { this->deletionPub.Publish(deletionMsg); });

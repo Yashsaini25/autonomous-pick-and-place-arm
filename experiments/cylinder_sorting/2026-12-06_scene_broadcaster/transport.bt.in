@@ -1,0 +1,82 @@
+/* Addresses apply only to the ARM64 build identified by transport_probes.sh.
+ * $1 is the Gazebo server PID, $2 is the maximum trace time in seconds. */
+uprobe:@TRANSPORT@:0x37498 /pid == $1/
+{
+    @reply_start[tid] = nsecs;
+    /* At this instruction x20 is NodeShared *, with mutex at offset 0x60. */
+    @reply_mutex[tid] = reg("x20") + 0x60;
+}
+
+uprobe:@TRANSPORT@:0x3749c /pid == $1 && @reply_start[tid]/
+{
+    printf("reply_sleep %d %llu %llu 0x%llx\n",
+           tid, @reply_start[tid], nsecs, @reply_mutex[tid]);
+    delete(@reply_start[tid]);
+    delete(@reply_mutex[tid]);
+}
+
+uprobe:@TRANSPORT@:0x3f684 /pid == $1/
+{
+    @request_start[tid] = nsecs;
+    @request_mutex[tid] = reg("x21") + 0x60;
+}
+
+uprobe:@TRANSPORT@:0x3f688 /pid == $1 && @request_start[tid]/
+{
+    printf("request_sleep %d %llu %llu 0x%llx\n",
+           tid, @request_start[tid], nsecs, @request_mutex[tid]);
+    delete(@request_start[tid]);
+    delete(@request_mutex[tid]);
+}
+
+uprobe:@TRANSPORT@:0x430f8 /pid == $1/
+{
+    @discovery_start[tid] = nsecs;
+    @discovery_mutex[tid] = reg("x25") + 0x60;
+}
+
+uprobe:@TRANSPORT@:0x43104 /pid == $1 && @discovery_start[tid]/
+{
+    printf("discovery_sleep %d %llu %llu 0x%llx\n",
+           tid, @discovery_start[tid], nsecs, @discovery_mutex[tid]);
+    delete(@discovery_start[tid]);
+    delete(@discovery_mutex[tid]);
+}
+
+uprobe:@TRANSPORT@:0x1ca48 /pid == $1/
+{
+    @connection_start[tid] = nsecs;
+    @connection_mutex[tid] = reg("x0");
+}
+
+uprobe:@TRANSPORT@:0x1ca4c /pid == $1 && @connection_start[tid]/
+{
+    if (nsecs - @connection_start[tid] >= 5000000) {
+        printf("connection_lock %d %llu %llu 0x%llx %d\n",
+               tid, @connection_start[tid], nsecs, @connection_mutex[tid],
+               reg("x0"));
+    }
+    delete(@connection_start[tid]);
+    delete(@connection_mutex[tid]);
+}
+
+interval:s:1
+{
+    @elapsed++;
+    if (@elapsed >= $2) {
+        exit();
+    }
+}
+
+END
+{
+    clear(@reply_start);
+    clear(@reply_mutex);
+    clear(@request_start);
+    clear(@request_mutex);
+    clear(@discovery_start);
+    clear(@discovery_mutex);
+    clear(@connection_start);
+    clear(@connection_mutex);
+    clear(@elapsed);
+}
