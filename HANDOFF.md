@@ -62,8 +62,20 @@ bracket 103.88 ms old. Both stopped at the existing freshness limit.
 Seventeen offline tests passed. No arm motion or five-object plan was
 admitted. Gazebo is stopped and both shutdown latches are preserved.
 
-Further workstation development is paused pending fresh approval.
-Use the qualified narrow-platform demo for presentation. The
-[bench record](experiments/cylinder_sorting/2026-12-06_workstation/FEEDBACK_PIPELINE.md)
-contains the exact failure, raw evidence and offline reproduction.
-Keep the local investigation commit unpushed until approved.
+The approved 7c4bc4e is on origin/main. The earlier rejected repeat
+bench remains closed. Newly reviewed stationary diagnostics found
+Gazebo progression gaps even with the robot alone and separate
+native DDS delivery delays. The opt-in same-iteration observer reads
+all 11 actual joints and cylinder/fixture poses. Twenty-six tests
+and four narrow/integrated private plan sets passed. A deliberate
+Gazebo pause latched the independent actuator guard.
+
+Serial dispatch and UDPv4 were tested independently of robot settings.
+The UDP capture reached 110.22 ms physics and 111.49 ms arm gaps.
+No sorting run or five-object planning was admitted. All four new
+Gazebo sessions are stopped and their latches are preserved.
+Work remaining is to identify the server wait owner or eliminate
+the step stalls. Kernel scheduler tracing is restricted in this
+environment. [Diagnostic record and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation/SYNCHRONIZED_STATE.md)
+Keep this investigation commit local until the operator approves
+pushing it. Preserve boundary_checks.jsonl and historical rollbacks.

@@ -7,4 +7,15 @@ target_link_libraries(workstation_pose_reader PRIVATE gz-transport::core)
 find_package(gz-sim REQUIRED)
 add_library(workstation_pose_observer SHARED observer.cc)
 target_compile_features(workstation_pose_observer PRIVATE cxx_std_17)
-target_link_libraries(workstation_pose_observer PRIVATE gz-sim::core)
+target_link_libraries(workstation_pose_observer PRIVATE gz-sim::core gz-transport::core)
+
+find_package(rclcpp REQUIRED)
+find_package(control_msgs REQUIRED)
+find_package(rosgraph_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+add_executable(workstation_ros_timing ros_timing.cc)
+target_compile_features(workstation_ros_timing PRIVATE cxx_std_17)
+target_link_libraries(workstation_ros_timing PRIVATE rclcpp::rclcpp
+    control_msgs::control_msgs__rosidl_typesupport_cpp
+    rosgraph_msgs::rosgraph_msgs__rosidl_typesupport_cpp
+    sensor_msgs::sensor_msgs__rosidl_typesupport_cpp)

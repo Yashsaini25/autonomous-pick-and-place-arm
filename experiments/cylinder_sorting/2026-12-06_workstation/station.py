@@ -20,7 +20,7 @@ from demo import (OPTIONS, MultiCycle, check_scene, configure_private, init_ros,
 from layout import (PICK, MARKERS, PICKUPS, SLOT_RELEASE, SLOT_SETTLE, Object,
                     bins, build, make_sdf, tray_collision, validate, wall_clearance)
 from lift_feedback import LiftFeedback
-from carry_feedback import Arm, CarryFeedbackError, CarryWorker, SimulationClock
+from carry_feedback import Arm, CarryFeedbackError, CarryWorker, PhysicsAlignment, SimulationClock
 from pipeline_feedback import IsolatedTrace
 
 FALL_RADIUS = math.sqrt(2)*.010
@@ -135,11 +135,13 @@ class Cycle(MultiCycle):
         self.carry_arms = deque(maxlen=128)
         self.carry_arm_lock = Lock()
         self.carry_arm_error = None
+        self.physics_carry = os.environ.get('WORKSTATION_CARRY_MONITOR') == 'physics-state'
         fixtures = [item for item in specs if not item.cylinder]
         cylinder_ids = {item.name for item in specs if item.cylinder}
 
         def make_trace(_transport, fixture_ids, *, cylinder_id):
-            return IsolatedTrace(cylinder_id,fixture_ids,cylinder_ids)
+            joints = (w.p.ARM,w.p.GRIPPER) if self.physics_carry else None
+            return IsolatedTrace(cylinder_id,fixture_ids,cylinder_ids,joint_names=joints)
 
         w.OneCycle.__init__(self, node, gz, output, config, index, cylinder_id=active.name,
                             samples=samples, specs=[*fixtures, active],trace_factory=make_trace)
@@ -209,12 +211,13 @@ class Cycle(MultiCycle):
         if self.carry_worker is None:
             relation, grip = self.carry_watch
 
-            def expected(arm):
-                values = dict(zip(w.p.ARM+w.p.GRIPPER, (*arm,*grip), strict=True))
+            def expected(arm, measured_grip=grip):
+                values = dict(zip(w.p.ARM+w.p.GRIPPER, (*arm,*measured_grip), strict=True))
                 frames = self.preview.kin.transforms(values)
                 return (frames[w.c.held.TOOL_LINK] @ relation)[:3,3]
 
-            self.carry_worker = CarryWorker(self.carry_sources,expected)
+            alignment = PhysicsAlignment() if self.physics_carry else None
+            self.carry_worker = CarryWorker(self.carry_sources,expected,alignment=alignment)
             self.carry_worker.__enter__()
         self.carry_worker.check()
 

@@ -38,6 +38,29 @@ class Cylinder:
     xyz: tuple
 
 
+@dataclass(frozen=True)
+class PhysicsSample(Cylinder):
+    iteration: int
+    joints: tuple
+    gripper: tuple
+
+
+def check_live_inputs(arms, poses, now, clock):
+    if not arms or not 0 <= now-arms[-1].wall_s <= MAX_AGE:
+        raise CarryFeedbackError('Carry arm feedback exceeds 100 ms wall freshness')
+    if not poses or not 0 <= now-poses[-1].producer_s <= MAX_AGE:
+        raise CarryFeedbackError('Carry cylinder feedback exceeds 100 ms wall freshness')
+    latest = arms[-1]
+    if clock is not None:
+        clock_sim_s, clock_wall_s = clock
+        if not 0 <= now-clock_wall_s <= MAX_AGE:
+            raise CarryFeedbackError('Carry simulation clock exceeds 100 ms wall freshness')
+        if max(abs(clock_sim_s-latest.sim_s),abs(clock_sim_s-poses[-1].sim_s)) > MAX_AGE:
+            raise CarryFeedbackError('Carry feedback is more than 100 ms from the simulation clock')
+    if abs(latest.sim_s-poses[-1].sim_s) > MAX_AGE:
+        raise CarryFeedbackError('Carry pose and arm streams differ by more than 100 ms simulation time')
+
+
 def joint_bracket(arms, pose_sim_s):
     index = bisect_left(arms, pose_sim_s, key=lambda arm: arm.sim_s)
     if index < len(arms) and arms[index].sim_s == pose_sim_s:
@@ -68,19 +91,8 @@ class Alignment:
         self.peak_m = 0.
 
     def check(self, arms, poses, now, project, fixture_sim_s=None, clock=None):
-        if not arms or not 0 <= now-arms[-1].wall_s <= MAX_AGE:
-            raise CarryFeedbackError('Carry arm feedback exceeds 100 ms wall freshness')
-        if not poses or not 0 <= now-poses[-1].producer_s <= MAX_AGE:
-            raise CarryFeedbackError('Carry cylinder feedback exceeds 100 ms wall freshness')
+        check_live_inputs(arms,poses,now,clock)
         latest = arms[-1]
-        if clock is not None:
-            clock_sim_s, clock_wall_s = clock
-            if not 0 <= now-clock_wall_s <= MAX_AGE:
-                raise CarryFeedbackError('Carry simulation clock exceeds 100 ms wall freshness')
-            if max(abs(clock_sim_s-latest.sim_s),abs(clock_sim_s-poses[-1].sim_s)) > MAX_AGE:
-                raise CarryFeedbackError('Carry feedback is more than 100 ms from the simulation clock')
-        if abs(latest.sim_s-poses[-1].sim_s) > MAX_AGE:
-            raise CarryFeedbackError('Carry pose and arm streams differ by more than 100 ms simulation time')
 
         if self.last is None:
             # Arm is still stationary at admission. Discard buffered history
@@ -130,6 +142,51 @@ class Alignment:
             raise CarryFeedbackError('No fresh time-aligned carry comparison within 100 ms')
 
 
+class PhysicsAlignment(Alignment):
+    """Check attachment from a single physics iteration with independent ROS liveness."""
+
+    def check(self, arms, poses, now, project, fixture_sim_s=None, clock=None):
+        if clock is None:
+            raise CarryFeedbackError('Independent carry simulation clock is unavailable')
+        check_live_inputs(arms,poses,now,clock)
+        pending = poses[-1:] if self.last is None else (
+            pose for pose in poses if pose.sequence>self.last.sequence)
+        for pose in pending:
+            if (not 0<=now-pose.producer_s<=MAX_AGE or not 0<=now-pose.wall_s<=MAX_AGE
+                    or abs(clock[0]-pose.sim_s)>MAX_AGE):
+                raise CarryFeedbackError('Physics attachment observation exceeds 100 ms freshness')
+            if self.last is not None and (
+                    pose.sequence!=self.last.sequence+1 or pose.iteration<=self.last.iteration
+                    or not 0<pose.sim_s-self.last.sim_s<=MAX_AGE
+                    or not 0<pose.producer_s-self.last.producer_s<=MAX_AGE):
+                raise CarryFeedbackError('Physics attachment observation has a sequence or timestamp gap')
+            expected = tuple(map(float,project(pose.joints,pose.gripper)))
+            error = math.dist(pose.xyz,expected)
+            self.rows.append(dict(sequence=pose.sequence,iteration=pose.iteration,
+                                  pose_sim_s=pose.sim_s,pose_producer_monotonic_s=pose.producer_s,
+                                  pose_received_monotonic_s=pose.wall_s,checked_monotonic_s=now,
+                                  latest_arm_sim_s=arms[-1].sim_s,
+                                  latest_arm_received_monotonic_s=arms[-1].wall_s,clock=clock,
+                                  arm_joints_rad=pose.joints,gripper_joints_rad=pose.gripper,
+                                  observed_xyz_m=pose.xyz,expected_xyz_m=expected,
+                                  attachment_error_mm=1000*error))
+            self.peak_m = max(self.peak_m,error)
+            if not math.isfinite(error) or error>LIMIT_M:
+                raise CarryFeedbackError('Cylinder departed the physics attachment by more than 4 mm during carry')
+            self.last = pose
+
+        # Cross-check whichever prior sample can be compared with independent
+        # controller feedback. Attachment checks never wait for that bracket.
+        comparable = next((pose for pose in reversed(poses) if pose.sim_s<=arms[-1].sim_s),None)
+        if comparable is not None and 0<=now-comparable.producer_s<=MAX_AGE:
+            try:
+                joints,_ = interpolate(arms,comparable.sim_s)
+            except CarryFeedbackError:
+                return  # Independent wall and simulation liveness still applies.
+            if max(abs(q-r) for q,r in zip(joints,comparable.joints,strict=True))>.02:
+                raise CarryFeedbackError('Physics arm state disagrees with independent controller feedback by over 0.02 rad')
+
+
 class SimulationClock:
     def __init__(self, node):
         from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -158,10 +215,10 @@ class SimulationClock:
 class CarryWorker:
     """Continue consuming bounded pairs while the action executor handles ROS."""
 
-    def __init__(self, sources, project):
+    def __init__(self, sources, project, alignment=None):
         self.sources = sources
         self.project = project
-        self.alignment = Alignment()
+        self.alignment = alignment if alignment is not None else Alignment()
         self.ready = Event()
         self.stop = Event()
         self.error = None

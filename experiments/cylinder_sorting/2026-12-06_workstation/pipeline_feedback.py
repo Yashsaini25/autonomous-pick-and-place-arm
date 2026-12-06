@@ -13,7 +13,7 @@ import time
 from gz.msgs.pose_pb2 import Pose
 
 from demo import ROOT, w
-from carry_feedback import CarryFeedbackError, Cylinder
+from carry_feedback import CarryFeedbackError, Cylinder, PhysicsSample
 
 
 @dataclass(frozen=True)
@@ -26,21 +26,50 @@ class Frame:
     published_entities: int
     published_bytes: int
     poses: dict
+    iteration: int | None = None
+    pre_s: float | None = None
+    collected_s: float | None = None
+    robot: int | None = None
+    joints: dict | None = None
 
     def timing(self):
-        return dict(source=self.source, sequence=self.sequence, sim_s=self.sim_s,
-                    producer_s=self.producer_s, received_s=self.received_s,
-                    published_entities=self.published_entities, published_bytes=self.published_bytes)
+        row = dict(source=self.source, sequence=self.sequence, sim_s=self.sim_s,
+                   producer_s=self.producer_s, received_s=self.received_s,
+                   published_entities=self.published_entities, published_bytes=self.published_bytes)
+        if self.iteration is not None:
+            row.update(iteration=self.iteration, pre_s=self.pre_s, collected_s=self.collected_s,
+                       robot=self.robot, joints=self.joints)
+        return row
 
 
 def parse_frame(line, arrival):
     fields = line.split()
     source, sequence = map(int, fields[:2])
-    sim_ns, producer_ns = map(float, fields[2:4])
+    sim_ns, producer_ns = map(float, fields[2:4])  # Legacy native reader uses scientific notation.
     entities, size = map(int, fields[4:6])
-    if source not in (0,1,2) or sequence<1 or not all(map(math.isfinite,(sim_ns,producer_ns))):
+    if (source not in (0,1,2,3,4,5) or sequence<1 or entities<0 or size<0
+            or not all(math.isfinite(ns) and ns>0 for ns in (sim_ns,producer_ns))):
         raise ValueError('Invalid Gazebo pose frame header')
     rows = fields[6:]
+    extra = {}
+    if source == 3:
+        iteration, pre_ns, collected_ns, robot, joint_count = map(int,rows[:5])
+        if (iteration<1 or robot<0 or not 0<pre_ns<=producer_ns<=collected_ns
+                or not 0<=joint_count<=(len(rows)-5)//3):
+            raise ValueError('Invalid physics observation header')
+        joints = {}
+        end = 5+3*joint_count
+        for index in range(5,end,3):
+            name, identity, position = rows[index:index+3]
+            identity, position = int(identity), float(position)
+            if name in joints or identity<=0 or not math.isfinite(position):
+                raise ValueError('Invalid or duplicate physics joint observation')
+            joints[name] = (identity,position)
+        rows = rows[end:]
+        extra.update(iteration=iteration,pre_s=pre_ns*1e-9,collected_s=collected_ns*1e-9,
+                     robot=robot,joints=joints)
+    if len(rows)%9 or (source in (2,3) and len(rows)//9 != entities):
+        raise ValueError('Truncated Gazebo model pose frame')
     poses = {}
     for index in range(0,len(rows),9):
         name, identity, *coords = rows[index:index+9]
@@ -53,13 +82,16 @@ def parse_frame(line, arrival):
         pose.position.x,pose.position.y,pose.position.z = values[:3]
         pose.orientation.x,pose.orientation.y,pose.orientation.z,pose.orientation.w = values[3:]
         poses[name] = pose
-    return Frame(source,sequence,sim_ns*1e-9,producer_ns*1e-9,arrival,entities,size,poses)
+    return Frame(source,sequence,sim_ns*1e-9,producer_ns*1e-9,arrival,entities,size,poses,**extra)
 
 
 def verify_order(previous, frame):
-    if previous is not None and (frame.sequence != previous.sequence+1
+    if previous is not None and (frame.source != previous.source
+                                 or frame.sequence != previous.sequence+1
                                  or frame.sim_s <= previous.sim_s
-                                 or frame.producer_s <= previous.producer_s):
+                                 or frame.producer_s <= previous.producer_s
+                                 or (frame.iteration is not None and
+                                     frame.iteration <= previous.iteration)):
         raise CarryFeedbackError('Gazebo pose frame sequence gap or out-of-order timestamp')
 
 
@@ -71,7 +103,7 @@ def binary_path():
 class IsolatedTrace(w.PoseTrace):
     """Read physics observations or use split transport topics for diagnostics."""
 
-    def __init__(self, cylinder_id, fixture_ids, cylinder_ids):
+    def __init__(self, cylinder_id, fixture_ids, cylinder_ids, joint_names=None):
         self.cylinder_id = cylinder_id
         self.static = set(fixture_ids)
         self.dynamic = set(cylinder_ids)
@@ -79,6 +111,8 @@ class IsolatedTrace(w.PoseTrace):
         self.fixture_poses = {}
         self.samples = deque(maxlen=5000)
         self.active = deque(maxlen=128)
+        self.joint_names = joint_names
+        self.robot_identity = None
         self.frames = [None,None]
         self.rates = [deque(maxlen=8192),deque(maxlen=8192)]
         self.ids = {}
@@ -89,6 +123,8 @@ class IsolatedTrace(w.PoseTrace):
         self.error = None
         self.socket_path = os.environ.get('WORKSTATION_OBSERVER_SOCKET')
         self.child = None
+        if joint_names and not self.socket_path:
+            raise CarryFeedbackError('Synchronized physics feedback requires an observer socket')
         if self.socket_path:
             self.receiver = socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM)
             try:
@@ -114,6 +150,10 @@ class IsolatedTrace(w.PoseTrace):
         try:
             for line in self.packets():
                 frame = parse_frame(line,time.monotonic())
+                if frame.source in (4,5):
+                    continue  # Supplemental transport telemetry belongs to the diagnostic collector.
+                if bool(self.joint_names) != (frame.source==3):
+                    raise CarryFeedbackError('Gazebo observer stream differs from the selected monitoring mode')
                 required = self.dynamic if frame.source==1 else self.static | self.dynamic
                 if set(frame.poses) != required:
                     raise CarryFeedbackError(f'Gazebo pose frame has unexpected names for source {frame.source}')
@@ -123,6 +163,15 @@ class IsolatedTrace(w.PoseTrace):
                     for name,pose in frame.poses.items():
                         if self.ids.setdefault(name,pose.id)!=pose.id:
                             raise CarryFeedbackError('Gazebo model identity changed during monitoring')
+                    if self.joint_names:
+                        arm, grip = self.joint_names
+                        if not frame.robot or set(frame.joints) != set(arm+grip):
+                            raise CarryFeedbackError('Gazebo physics observation has incomplete robot joints')
+                        identity = (frame.robot,*(frame.joints[name][0] for name in arm+grip))
+                        if self.robot_identity is None:
+                            self.robot_identity = identity
+                        elif self.robot_identity != identity:
+                            raise CarryFeedbackError('Gazebo robot or joint identity changed during monitoring')
                     if frame.source!=1:
                         self.frames[0] = frame
                         self.rates[0].append(frame.timing())
@@ -133,8 +182,14 @@ class IsolatedTrace(w.PoseTrace):
                         pose = frame.poses[self.cylinder_id]
                         self.samples.append((frame.sim_s,pose))
                         self.latest_wall = frame.producer_s
-                        self.active.append(Cylinder(frame.sequence,frame.sim_s,frame.producer_s,
-                                                    frame.received_s,w.xyz(pose)))
+                        observation = (frame.sequence,frame.sim_s,frame.producer_s,
+                                       frame.received_s,w.xyz(pose))
+                        if self.joint_names:
+                            positions = tuple(frame.joints[name][1] for name in arm+grip)
+                            self.active.append(PhysicsSample(*observation,frame.iteration,
+                                                             positions[:len(arm)],positions[len(arm):]))
+                        else:
+                            self.active.append(Cylinder(*observation))
                         self.fixture_poses.update({name:frame.poses[name] for name in self.dynamic
                                                    if name!=self.cylinder_id})
                     if all(self.frames):

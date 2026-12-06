@@ -1690,3 +1690,35 @@ Gazebo was stopped and both shutdown latches were retained. Further
 work is paused pending operator approval. The qualified narrow-platform
 demonstration remains the presentation fallback. See the
 [feedback record and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation/FEEDBACK_PIPELINE.md).
+
+## Same-iteration workstation observer and source attribution
+
+The approved 7c4bc4e revision was verified and pushed. A distinct
+set of reviewed stationary diagnostics compared the qualified narrow
+scene, the integrated workstation and the robot alone. The historical
+repeat-bench rejection remains in force for that procedure. There were
+no robot goals. All four narrow/integrated private planning sequences
+passed and all managed sessions were stopped.
+
+The new selectable physics-state observer reads all five arm and six
+gripper actual joint positions and the monitored model poses in one
+Gazebo physics iteration. It retains independent ROS controller and
+clock liveness, action tracking, actuator, memory and safety guards.
+All 26 offline checks passed, including displacement, stale, missing
+and reordered observations. An actual Gazebo pause produced a stale
+physics rejection in replay and latched the independent actuator guard.
+
+The robot-only trace reproduced a 112.28 ms physics gap. Integrated
+parallel and serial post-update captures reached 136.45 and 141.56 ms.
+Native DDS diagnostics separated a 172.74 ms source-to-receive delay
+from Python callback scheduling. UDPv4 reduced the measured DDS
+maximum to 7.09 ms, but physics and arm gaps still reached 110.22
+and 111.49 ms. Replay accepted 3,018 synchronized UDP observations
+before an independent arm freshness stop. Linux recorded server futex
+waits but the lock owner remains unidentified. The environment's
+performance-event permissions prevent unprivileged scheduler tracing.
+
+No full three-object or five-object sorting run was admitted.
+The accepted geometry, qualified narrow and single-object demos,
+Batch 19 and boundary_checks.jsonl were preserved.
+[Source attribution, measurements and reproduction](experiments/cylinder_sorting/2026-12-06_workstation/SYNCHRONIZED_STATE.md)

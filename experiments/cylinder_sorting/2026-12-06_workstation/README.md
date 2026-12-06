@@ -6,9 +6,9 @@ campaign and single-object demonstration retain their existing entry points.
 Commit `bdcb02b` contains the qualified narrow-platform three-object rollback
 and its evidence.
 
-The integrated station is unqualified. The latest guarded monitoring
-bench stopped at the freshness limit before sorting was admitted. Further
-qualification is paused. [Feedback pipeline and bench evidence](FEEDBACK_PIPELINE.md)
+The integrated station is unqualified. Freshness gaps in the stationary
+monitoring tests kept the sorting gate closed. The separately selectable
+same-iteration observer is experimental. [Latest monitoring results](SYNCHRONIZED_STATE.md) · [Earlier protected stops](FEEDBACK_PIPELINE.md)
 
 ## Fixture geometry
 
