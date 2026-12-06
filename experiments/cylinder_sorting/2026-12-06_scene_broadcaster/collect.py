@@ -2,8 +2,13 @@
 
 import argparse
 from pathlib import Path
+import signal
 import socket
 import time
+
+
+def stop_collection(_signal, _frame):
+    raise KeyboardInterrupt
 
 
 def main():
@@ -15,8 +20,9 @@ def main():
     if not 1 <= args.seconds <= 1800:
         parser.error("--seconds must be between 1 and 1800")
 
+    signal.signal(signal.SIGTERM, stop_collection)
     address = args.socket.resolve()
-    with args.output.open("xb") as output, socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as listener:
+    with args.output.open("xb", buffering=0) as output, socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as listener:
         listener.bind(str(address))
         try:
             deadline = time.monotonic() + args.seconds
@@ -30,6 +36,8 @@ def main():
                 except TimeoutError:
                     break
                 output.write(packet)
+        except KeyboardInterrupt:
+            pass
         finally:
             address.unlink()
 

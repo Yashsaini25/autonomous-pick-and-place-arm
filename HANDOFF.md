@@ -2,10 +2,32 @@
 
 ## Current workstation state
 
-Gazebo remains stopped. The operator intends to restore the VM to
-6 GB with four cores. The latest instruction permits offline source
-analysis and diagnostic development. Live startup and stationary
-validation require fresh operator authorization after reconfiguration.
+The operator confirmed restoration to 6 GB and authorized guarded
+stationary SceneBroadcaster tests. The guest reports 5,386 MiB usable
+(1,030,148 KiB more than at 5 GB), four online CPUs and 4 GiB swap.
+Before startup no simulator processes or active manifests were found.
+All 36 pending guard IDs matched the previously reviewed set and had
+durable latch files. The approved local revisions `6c79d94` and
+`1a3b52a` were pushed to `origin/main`. New work stays local until
+approved. Keep motion held pending sustained diagnostics and admission.
+
+The verified 6 GB investigation is complete. All managed simulator
+processes have stopped. Preserve all 39 pending latches. The latest
+session `20261206T163649Z-9357` plus its reviewed list contains the set.
+The first instrumented session's duplicate plugin evidence is retained
+and excluded from timing comparisons.
+
+A single SceneBroadcaster connection check waited 100.062 ms while
+Transport service TID 9542 slept holding the same mutex. A persistent
+independent scene client eliminated these measured stalls after warmup.
+All nine private plans passed over the three 120-second corrected
+windows. The native arm subscriber still had 336–340 ms startup gaps.
+Physics progression, observer source and guest heartbeat gaps stayed
+below 100 ms during those windows. The unchanged freshness gate kept
+motion and five-object planning held. Continue in a reviewed stationary
+session with continuous DDS receivers and the existing fault/admission
+checks. Ask before pushing the investigation.
+[6 GB investigation](experiments/cylinder_sorting/2026-12-06_scene_broadcaster_6gb/README.md)
 
 The 5 GB VM comparison is complete. The robot and primary diagnostics
 used `579b8eb` with the saved handoff from `5fce875`. Four guarded
@@ -17,23 +39,6 @@ The approved explicit push of study commit `532a62c` returned
 Both integrated windows breached 100 ms and guest paging increased.
 The historical worker trace identified SceneBroadcaster in five near-100 ms
 waits. The operator's macOS sample was not aligned to those stalls.
-
-The installed Transport binary sleeps for 100 ms under
-`NodeShared::mutex` on several new-endpoint paths. SceneBroadcaster's
-publisher checks acquire that mutex. Live attribution remains open.
-The [offline investigation](experiments/cylinder_sorting/2026-12-06_scene_broadcaster/README.md)
-has a version-checked replacement plugin, bounded capture, owner probes
-and a stationary comparison procedure. Offline build, plugin registration
-and local trace checks passed. Kernel tracing needs approved access.
-
-After operator confirmation and fresh authorization, verify 6 GB, four
-CPUs, and the reviewed stopped guard IDs from the last managed session's
-`prior-stopped-guards.txt` plus its own ID. Compare stock and instrumented
-stationary windows and then persistent versus fresh scene query clients.
-Retain all feedback, actuator, clock, memory and interlock protections.
-Hold three-object qualification until representative monitoring and the
-required checks pass. Five-object planning follows a successful
-three-object qualification. Ask before pushing this investigation.
 
 ## Preserved work
 

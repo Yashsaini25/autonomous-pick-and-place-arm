@@ -17,7 +17,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent / '2026-12-04_batch19'))
 from evaluate import OPTIONS, init_ros, pilot, verify_runtime, w
 import restart_recovery
-from restore_cylinder_scene import Object, live_restore
+from restore_cylinder_scene import Object, available_memory, live_restore
 from robot_arm_control.planning_ground import ground_object, same_ground
 
 ORDER = (14, 16, 13)
@@ -90,11 +90,17 @@ def same_pose(observed, expected):
     return math.dist(w.xyz(observed), w.xyz(expected)) <= TOLERANCE_M and angle <= .002
 
 
-def check_scene(node, gz, specs, expected=None, *, saved_start=False):
+def check_scene(node, gz, specs, expected=None, *, saved_start=False, read_gazebo_names=None):
     scene = node.scene()
     world = {obj.id: obj for obj in scene.world.collision_objects}
     names = {spec.name for spec in specs}
-    live_names = pilot.Backend(node, gz, fresh_readback=True).gazebo_names()
+    if read_gazebo_names is None:
+        live_names = pilot.Backend(node, gz, fresh_readback=True).gazebo_names()
+    else:
+        available_memory()
+        if node.memory_watch is not None:
+            node.memory_watch.check()
+        live_names = read_gazebo_names()
     ground = ground_object()
     w.require(live_names == names | {'ground_plane', 'robotic_arm'} and
               len(scene.world.collision_objects) == len(world) and

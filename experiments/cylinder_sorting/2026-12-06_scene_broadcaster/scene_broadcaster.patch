@@ -6,7 +6,7 @@
 +using namespace workstation::scene_trace;
 @@ -363,0 +367,2 @@
 +  Iteration iteration(_info.iterations);
-+  Span trace("post_update");
++  Span trace("post_update", nullptr, _info.iterations % 1024 == 0 ? 0 : 5000000);
 @@ -368 +373 @@
 -    this->dataPtr->SceneGraphAddEntities(_manager);
 +    WithSpan("graph_add", [&] { this->dataPtr->SceneGraphAddEntities(_manager); });

@@ -1827,3 +1827,50 @@ guard, feedback, clock, emergency pause, interlock and memory checks.
 Batch 19, qualified demos, rollback profiles, guard history and the
 pre-existing local state of `boundary_checks.jsonl` remain intact.
 [Source, diagnostic build and controlled comparisons](experiments/cylinder_sorting/2026-12-06_scene_broadcaster/README.md)
+
+## 2026-12-06 — 6 GB SceneBroadcaster and Transport comparisons
+
+Verified and pushed the approved reboot and offline diagnostic commits
+`6c79d94` and `1a3b52a`. The restored VM reported 5,515,948 KiB usable
+RAM, four online CPUs and 4 GiB swap. The stock 120-second stationary
+window had zero lost iterations and a maximum 6.19 ms physics step.
+The first instrumented world and default server config inadvertently
+loaded two broadcasters. That attempt was stopped and preserved, and
+the valid rerun used a private matching server config and verified
+exactly one instrumented broadcaster with all expected endpoints.
+
+The user-space diagnostic saw the publisher's dynamic-pose connection
+check block for 100.062 ms on the same `NodeShared::mutex` while Transport
+service receive TID 9542 slept in the new-reply-endpoint branch. The
+waiting worker was TID 9682, and the overlap was 99.856 ms. The
+worker used 0.0478 ms CPU. The 6 GB independent workloads produced
+0, 2, 14, 1, 5 and 3 matched waits for monitoring, private planning,
+planning with optional status, persistent queries, fresh-endpoint
+queries and overlapping queries, respectively. The persistent client's
+single wait occurred on its first request. Instrumentation added
+approximately 4.83 µs to median sampled SceneBroadcaster callback
+duration in the paired monitoring windows. No system libraries changed
+and no kernel tracing restriction was bypassed.
+
+The selectable independent persistent reader issues a new bounded
+scene request for each verification. It serializes requests and fails
+closed on missing, malformed or timed-out replies. All nine private
+plans passed over 360 seconds of monitored workloads, with zero
+Transport reply sleeps or same-mutex waits after warmup. Warm service
+readbacks took 30.41–72.32 ms. Maximum physics step, observer source
+gap and guest heartbeat gap were 45.86, 87.31 and 32.06 ms.
+Native arm startup gaps still reached 339.95 ms, with a 335.07 ms
+native clock startup gap. After the initial three seconds the arm
+maximum was 89.30 ms. These are separate DDS receiver startup
+observations, and the full-window 100 ms admission gate remains closed.
+The 4 mm attachment and 0.02 rad tracking thresholds and all guard,
+feedback, clock, interlock, pause and memory checks remain in force.
+
+All managed sessions stopped. No robot motion goal, workstation
+qualification or five-object plan was admitted. All 39 pending guards,
+Batch 19, qualified demos, rollback profiles and the pre-existing local
+state of `boundary_checks.jsonl` were preserved. Next, isolate DDS
+startup with a continuous receiver in a reviewed stationary session and
+complete the existing admission procedure before qualifying. New work
+was kept local for push approval.
+[Measurements, reproduction and raw records](experiments/cylinder_sorting/2026-12-06_scene_broadcaster_6gb/README.md)

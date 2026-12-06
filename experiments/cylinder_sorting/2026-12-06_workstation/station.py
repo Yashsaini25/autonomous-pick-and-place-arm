@@ -1,6 +1,7 @@
 """Stage, privately plan and qualify the integrated Gazebo workstation."""
 
 import argparse
+from contextlib import nullcontext
 from collections import deque
 from copy import deepcopy
 import fcntl
@@ -22,14 +23,15 @@ from layout import (PICK, MARKERS, PICKUPS, SLOT_RELEASE, SLOT_SETTLE, Object,
 from lift_feedback import LiftFeedback
 from carry_feedback import Arm, CarryFeedbackError, CarryWorker, PhysicsAlignment, SimulationClock
 from pipeline_feedback import IsolatedTrace
+from scene_readback import PersistentSceneReader
 
 FALL_RADIUS = math.sqrt(2)*.010
 SETTLED_RADIUS = .010*(1. + math.sin(math.radians(3.)))
 PASSIVE_CLEARANCE = .002
 
 
-def check_staged_scene(node, gz, specs):
-    scene, poses = check_scene(node, gz, specs)
+def check_staged_scene(node, gz, specs, *, read_gazebo_names=None):
+    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
     by_id = {obj.id: obj for obj in scene.world.collision_objects}
     for spec in specs:
         kind = w.c.SolidPrimitive.CYLINDER if spec.cylinder else w.c.SolidPrimitive.BOX
@@ -131,7 +133,9 @@ class Preview(w.drop.Preview):
 
 
 class Cycle(MultiCycle):
-    def __init__(self, node, gz, output, config, index, samples, active, specs, snapshot, poses, placement):
+    def __init__(self, node, gz, output, config, index, samples, active, specs, snapshot, poses, placement,
+                 *, read_gazebo_names=None):
+        self.read_gazebo_names = read_gazebo_names
         self.carry_arms = deque(maxlen=128)
         self.carry_arm_lock = Lock()
         self.carry_arm_error = None
@@ -262,7 +266,8 @@ class Cycle(MultiCycle):
 
     def respawn_next(self):
         super().respawn_next()
-        _, poses = check_scene(self.node, self.gz, self.all_specs, self.passive_poses, saved_start=True)
+        _, poses = check_scene(self.node, self.gz, self.all_specs, self.passive_poses, saved_start=True,
+                               read_gazebo_names=self.read_gazebo_names)
         self.validate_settled(poses[self.cylinder_id])
 
 
@@ -274,8 +279,8 @@ def select_slot(active, slots, occupied, key):
                      [xy for used, xy in occupied.items() if used in same_color])
 
 
-def plan(node, gz, specs, samples, slots, root):
-    scene, poses = check_scene(node, gz, specs)
+def plan(node, gz, specs, samples, slots, root, *, read_gazebo_names=None):
+    scene, poses = check_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
     occupied, forecasts, rejections = {}, [], []
     for i, (active, sample) in enumerate(zip((item for item in specs if item.cylinder), samples, strict=True)):
         available = [slot for slot in slots[active.color] if slot.key not in occupied]
@@ -299,10 +304,10 @@ def plan(node, gz, specs, samples, slots, root):
                 pilot.atomic(root/'planning-rejections.json', rejections)
                 if slot is available[-1] or not w.rclpy.ok():
                     raise
-                check_scene(node, gz, specs, poses)
+                check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names)
             finally:
                 node.private_world = []
-        actual, _ = check_scene(node, gz, specs, poses)
+        actual, _ = check_scene(node, gz, specs, poses, read_gazebo_names=read_gazebo_names)
         w.require(actual.allowed_collision_matrix == scene.allowed_collision_matrix,
                   'Planning modified shared collision permissions')
         placed = next(obj for obj in scene.world.collision_objects if obj.id == active.name)
@@ -316,7 +321,7 @@ def plan(node, gz, specs, samples, slots, root):
     return poses
 
 
-def execute(node, gz, config, specs, samples, slots, root, poses, journal, forecasts):
+def execute(node, gz, config, specs, samples, slots, root, poses, journal, forecasts, *, read_gazebo_names=None):
     started = time.monotonic()
     occupied = {}
     for i, active in enumerate(item for item in specs if item.cylinder):
@@ -327,14 +332,16 @@ def execute(node, gz, config, specs, samples, slots, root, poses, journal, forec
         pilot.atomic(root/'status.json', journal)
         cycle = None
         try:
-            scene, boundary = check_scene(node, gz, specs, poses, saved_start=True)
+            scene, boundary = check_scene(node, gz, specs, poses, saved_start=True,
+                                          read_gazebo_names=read_gazebo_names)
             cycle = Cycle(node, gz, root/f'object_{i+1:02}.json', config, i, samples,
-                          active, specs, scene, boundary, placement)
+                          active, specs, scene, boundary, placement, read_gazebo_names=read_gazebo_names)
             cycle.wait_cancel_stationary()
             cycle.wait_pose_boundary()
             cycle.run()
             w.require(cycle.record['complete'], 'Motion protocol incomplete')
-            _, poses = check_scene(node, gz, specs, cycle.passive_poses, saved_start=True)
+            _, poses = check_scene(node, gz, specs, cycle.passive_poses, saved_start=True,
+                                   read_gazebo_names=read_gazebo_names)
             settled = w.xyz(poses[active.name])
             occupied[placement.slot.key] = settled[:2]
             stage.update(result='COMPLETE', settled_xyz_m=settled,
@@ -353,7 +360,8 @@ def execute(node, gz, config, specs, samples, slots, root, poses, journal, forec
             pilot.atomic(root/'status.json', journal)
 
 
-def run(root, count, qualify_from, execute_plan, resume_from=None, resume_staging=None):
+def run(root, count, qualify_from, execute_plan, resume_from=None, resume_staging=None,
+        *, read_gazebo_names=None):
     if execute_plan:
         w.require(os.environ.get('WORKSTATION_OBSERVER_SOCKET'),
                   'Workstation motion requires the qualified physics pose observer')
@@ -435,9 +443,9 @@ def run(root, count, qualify_from, execute_plan, resume_from=None, resume_stagin
             gz = w.GazeboNode()
             if execute_plan:
                 w.require(guard.path.name == journal['guard_session'], 'The checked Gazebo session is no longer active')
-                poses = check_staged_scene(node, gz, specs)
+                poses = check_staged_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
                 if resume_from:
-                    check_scene(node, gz, specs, poses, saved_start=True)
+                    check_scene(node, gz, specs, poses, saved_start=True, read_gazebo_names=read_gazebo_names)
                 if count == 5:
                     with (qualify_from/'five-attempt.json').open('x') as claim:
                         json.dump(dict(directory=str(root), guard_session=guard.path.name), claim)
@@ -449,7 +457,8 @@ def run(root, count, qualify_from, execute_plan, resume_from=None, resume_stagin
                     restart_recovery.HERE = root
                     restart_recovery.return_prepared_to_start(specs[-count].name, watch, specs, node=node)
                 journal['state'] = 'SORTING'
-                execute(node, gz, config, specs, samples, slots, root, poses, journal, forecast['plans'])
+                execute(node, gz, config, specs, samples, slots, root, poses, journal, forecast['plans'],
+                        read_gazebo_names=read_gazebo_names)
                 journal['state'] = 'COMPLETE'
             else:
                 if resume_staging:
@@ -467,7 +476,12 @@ def run(root, count, qualify_from, execute_plan, resume_from=None, resume_stagin
                     for item in specs:
                         w.verify_pose(item.name, poses[item.name], item.xyz, item.yaw)
                     synchronized = moveit_names == ids | {'ground_plane'}
-                w.require(backend.gazebo_names() == expected and (synchronized or not moveit_names),
+                if read_gazebo_names is None:
+                    live_names = backend.gazebo_names()
+                else:
+                    backend.check()
+                    live_names = read_gazebo_names()
+                w.require(live_names == expected and (synchronized or not moveit_names),
                           'Gazebo or MoveIt does not match the required staging boundary')
                 if not synchronized:
                     node.destroy_node()
@@ -481,7 +495,7 @@ def run(root, count, qualify_from, execute_plan, resume_from=None, resume_stagin
                     verify_runtime(node)
                 journal['state'] = 'PLAN_ONLY'
                 pilot.atomic(root/'status.json', journal)
-                poses = check_staged_scene(node, gz, specs)
+                poses = check_staged_scene(node, gz, specs, read_gazebo_names=read_gazebo_names)
                 arm_feedback = pilot.FeedbackMonitor(lambda _: None, lambda: 'lift clock preflight',
                                                      root/'preflight-feedback.jsonl')
                 try:
@@ -498,7 +512,7 @@ def run(root, count, qualify_from, execute_plan, resume_from=None, resume_stagin
                                            stationary_arm_state=arm_feedback.snapshot)
                 finally:
                     arm_feedback.close()
-                plan(node, gz, specs, samples, slots, root)
+                plan(node, gz, specs, samples, slots, root, read_gazebo_names=read_gazebo_names)
                 journal['state'] = 'PLAN_ONLY_PASSED'
         except BaseException as error:
             journal.update(state='STOPPED', reason=str(error))
@@ -520,11 +534,15 @@ if __name__ == '__main__':
     parser.add_argument('--qualified-three', type=Path)
     parser.add_argument('--resume-pre-pickup', type=Path)
     parser.add_argument('--resume-staging', type=Path)
+    parser.add_argument('--persistent-scene-reader', action='store_true',
+                        help='Reuse an independent Gazebo scene-query process for fresh boundary reads')
     args = parser.parse_args()
     if args.resume_pre_pickup and not args.execute_plan:
         parser.error('--resume-pre-pickup requires --execute-plan')
     if args.resume_staging and args.execute_plan:
         parser.error('--resume-staging runs planning only')
     os.environ.update(OPTIONS)
-    run(args.directory.resolve(), args.count, args.qualified_three, args.execute_plan,
-        args.resume_pre_pickup, args.resume_staging)
+    with PersistentSceneReader() if args.persistent_scene_reader else nullcontext() as reader:
+        run(args.directory.resolve(), args.count, args.qualified_three, args.execute_plan,
+            args.resume_pre_pickup, args.resume_staging,
+            read_gazebo_names=reader.models if reader is not None else None)

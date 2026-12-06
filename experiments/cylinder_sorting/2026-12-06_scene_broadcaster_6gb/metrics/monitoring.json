@@ -1,0 +1,1095 @@
+{
+  "samples": 114420,
+  "lost_iterations": 0,
+  "duration_s": 120.014750313,
+  "rtf": 0.9533744785669577,
+  "phases_ms": {
+    "pre_to_physics": {
+      "p50": 0.032043,
+      "p95": 0.067421,
+      "p99": 0.147216,
+      "maximum": 2.881149
+    },
+    "physics_wall": {
+      "p50": 0.257305,
+      "p95": 0.483691,
+      "p99": 1.028594,
+      "maximum": 14.172773
+    },
+    "physics_cpu": {
+      "p50": 0.222583,
+      "p95": 0.365416,
+      "p99": 0.551875,
+      "maximum": 5.624083
+    },
+    "physics_off_cpu": {
+      "p50": 0.017685,
+      "p95": 0.16173,
+      "p99": 0.574594,
+      "maximum": 12.332938
+    },
+    "physics_end_to_post": {
+      "p50": 0.051795,
+      "p95": 0.461107,
+      "p99": 0.970966,
+      "maximum": 4.374559
+    },
+    "post_to_next_pre": {
+      "p50": 0.629949,
+      "p95": 0.858086,
+      "p99": 1.685628,
+      "maximum": 13.503613
+    },
+    "step_interval": {
+      "p50": 0.997635,
+      "p95": 1.702212,
+      "p99": 2.772268,
+      "maximum": 17.398481
+    },
+    "socket_delivery": {
+      "p50": 0.089505,
+      "p95": 0.321933,
+      "p99": 0.900421,
+      "maximum": 6.432332
+    }
+  },
+  "gaps_over_100ms": 0,
+  "max_10_step_gap_ms": 90.777724,
+  "slow_steps": [],
+  "observer": {
+    "samples": 11441,
+    "dropped": 0,
+    "callback_wall_ms": {
+      "p50": 0.040669,
+      "p95": 0.092379,
+      "p99": 0.171383,
+      "maximum": 1.23673
+    },
+    "wall_source_gap_ms": {
+      "p50": 10.05181,
+      "p95": 12.692447,
+      "p99": 14.812223,
+      "maximum": 83.592103
+    },
+    "producer_to_collector_ms": {
+      "p50": 0.114714,
+      "p95": 0.503193,
+      "p99": 1.159268,
+      "maximum": 5.026884
+    }
+  },
+  "guest_clock": {
+    "samples": 23994,
+    "gap_ms": {
+      "p50": 5.000175,
+      "p95": 5.255771,
+      "p99": 5.893054,
+      "maximum": 27.167443
+    },
+    "over_100ms": 0,
+    "worst": [
+      {
+        "wall_ms": 27.167443,
+        "ending_monotonic_s": 3779.932830994,
+        "raw_ms": 27.16675,
+        "boot_ms": 27.16811,
+        "cpu_ms": 0.03125
+      },
+      {
+        "wall_ms": 11.053611,
+        "ending_monotonic_s": 3755.081870951,
+        "raw_ms": 11.052417,
+        "boot_ms": 11.05307,
+        "cpu_ms": 1.370542
+      },
+      {
+        "wall_ms": 9.454404,
+        "ending_monotonic_s": 3779.964273074,
+        "raw_ms": 9.458666,
+        "boot_ms": 9.459196,
+        "cpu_ms": 0.018167
+      },
+      {
+        "wall_ms": 9.25431,
+        "ending_monotonic_s": 3751.374115733,
+        "raw_ms": 9.253916,
+        "boot_ms": 9.254435,
+        "cpu_ms": 0.022375
+      },
+      {
+        "wall_ms": 8.429685,
+        "ending_monotonic_s": 3755.063547965,
+        "raw_ms": 8.446042,
+        "boot_ms": 8.446519,
+        "cpu_ms": 0.033874
+      },
+      {
+        "wall_ms": 8.324346,
+        "ending_monotonic_s": 3741.803146093,
+        "raw_ms": 8.3265,
+        "boot_ms": 8.326929,
+        "cpu_ms": 0.165041
+      },
+      {
+        "wall_ms": 8.318554,
+        "ending_monotonic_s": 3788.693107367,
+        "raw_ms": 8.321375,
+        "boot_ms": 8.321804,
+        "cpu_ms": 0.011582
+      },
+      {
+        "wall_ms": 8.282677,
+        "ending_monotonic_s": 3791.338107526,
+        "raw_ms": 8.282709,
+        "boot_ms": 8.283094,
+        "cpu_ms": 0.015
+      },
+      {
+        "wall_ms": 8.052654,
+        "ending_monotonic_s": 3827.542907192,
+        "raw_ms": 8.055792,
+        "boot_ms": 8.056238,
+        "cpu_ms": 0.01525
+      },
+      {
+        "wall_ms": 8.018539,
+        "ending_monotonic_s": 3755.144190249,
+        "raw_ms": 8.044417,
+        "boot_ms": 8.044998,
+        "cpu_ms": 0.079709
+      },
+      {
+        "wall_ms": 7.90745,
+        "ending_monotonic_s": 3780.007723065,
+        "raw_ms": 7.908167,
+        "boot_ms": 7.908741,
+        "cpu_ms": 0.022791
+      },
+      {
+        "wall_ms": 7.768984,
+        "ending_monotonic_s": 3817.28758543,
+        "raw_ms": 7.768959,
+        "boot_ms": 7.769359,
+        "cpu_ms": 0.010625
+      },
+      {
+        "wall_ms": 7.752441,
+        "ending_monotonic_s": 3787.677605328,
+        "raw_ms": 7.752125,
+        "boot_ms": 7.752441,
+        "cpu_ms": 0.014292
+      },
+      {
+        "wall_ms": 7.595225,
+        "ending_monotonic_s": 3813.437412909,
+        "raw_ms": 7.596375,
+        "boot_ms": 7.596809,
+        "cpu_ms": 0.011166
+      },
+      {
+        "wall_ms": 7.483719,
+        "ending_monotonic_s": 3755.152390005,
+        "raw_ms": 7.483875,
+        "boot_ms": 7.48422,
+        "cpu_ms": 0.013375
+      }
+    ]
+  },
+  "native_ros": {
+    "discarded_unterminated_records": 0,
+    "joint_states": {
+      "samples": 11432,
+      "advancing": 11432,
+      "time_metadata_samples": 11432,
+      "native_callback_gap_ms": {
+        "p50": 10.104604,
+        "p95": 12.877206,
+        "p99": 14.967896999999999,
+        "maximum": 100.043493
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.10933899999999999,
+        "p95": 0.8265009999999999,
+        "p99": 1.5167869999999999,
+        "maximum": 10.212735
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.041084999999999997,
+        "p95": 0.5627369999999999,
+        "p99": 0.975884,
+        "maximum": 3.7713609999999997
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.043493,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858154893,
+          "callback_realtime_ns": 1796575202217394833,
+          "dds_source_ns": 1796575202217171446,
+          "dds_receive_ns": 1796575202217366873,
+          "publication_sequence": 16258
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958198386,
+          "callback_realtime_ns": 1796575202317438367,
+          "dds_source_ns": 1796575202303586778,
+          "dds_receive_ns": 1796575202313799513,
+          "publication_sequence": 16259
+        }
+      }
+    },
+    "clock": {
+      "samples": 114317,
+      "advancing": 114317,
+      "time_metadata_samples": 114317,
+      "native_callback_gap_ms": {
+        "p50": 0.994671,
+        "p95": 1.9919779999999998,
+        "p99": 3.3071699999999997,
+        "maximum": 28.699521999999998
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.101714,
+        "p95": 0.501151,
+        "p99": 1.072805,
+        "maximum": 10.508459
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.042044,
+        "p95": 0.22580299999999998,
+        "p99": 0.7622059999999999,
+        "maximum": 5.19506
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 28.699521999999998,
+        "first": {
+          "sim_ns": 172998000000,
+          "callback_mono_ns": 3779907787077,
+          "callback_realtime_ns": 1796575202267027017,
+          "dds_source_ns": 1796575202266795547,
+          "dds_receive_ns": 1796575202266969223,
+          "publication_sequence": 172563
+        },
+        "second": {
+          "sim_ns": 172999000000,
+          "callback_mono_ns": 3779936486599,
+          "callback_realtime_ns": 1796575202295726539,
+          "dds_source_ns": 1796575202294527227,
+          "dds_receive_ns": 1796575202295633826,
+          "publication_sequence": 172564
+        }
+      }
+    },
+    "arm": {
+      "samples": 11432,
+      "advancing": 11432,
+      "time_metadata_samples": 11432,
+      "native_callback_gap_ms": {
+        "p50": 10.096688,
+        "p95": 12.886415,
+        "p99": 15.052192999999999,
+        "maximum": 100.11220499999999
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.100755,
+        "p95": 0.730371,
+        "p99": 1.440699,
+        "maximum": 12.544981
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.052086,
+        "p95": 0.558196,
+        "p99": 0.998968,
+        "maximum": 7.560724
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.11220499999999,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858198520,
+          "callback_realtime_ns": 1796575202217438460,
+          "dds_source_ns": 1796575202217291869,
+          "dds_receive_ns": 1796575202217374831,
+          "publication_sequence": 16219
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958310725,
+          "callback_realtime_ns": 1796575202317550664,
+          "dds_source_ns": 1796575202304419362,
+          "dds_receive_ns": 1796575202316964343,
+          "publication_sequence": 16220
+        }
+      }
+    },
+    "gripper": {
+      "samples": 11432,
+      "advancing": 11432,
+      "time_metadata_samples": 11432,
+      "native_callback_gap_ms": {
+        "p50": 10.093271,
+        "p95": 12.845912,
+        "p99": 14.949895999999999,
+        "maximum": 100.137456
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.088046,
+        "p95": 0.737251,
+        "p99": 1.260398,
+        "maximum": 13.368438999999999
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.050878,
+        "p95": 0.49077499999999996,
+        "p99": 0.9637159999999999,
+        "maximum": 3.115535
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.137456,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858168560,
+          "callback_realtime_ns": 1796575202217408500,
+          "dds_source_ns": 1796575202217308245,
+          "dds_receive_ns": 1796575202217378290,
+          "publication_sequence": 16065
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958306016,
+          "callback_realtime_ns": 1796575202317545914,
+          "dds_source_ns": 1796575202303599487,
+          "dds_receive_ns": 1796575202316967926,
+          "publication_sequence": 16066
+        }
+      }
+    }
+  },
+  "native_ros_after_3_seconds": {
+    "discarded_unterminated_records": 0,
+    "clock": {
+      "samples": 111579,
+      "advancing": 111579,
+      "time_metadata_samples": 111579,
+      "native_callback_gap_ms": {
+        "p50": 0.9946339999999999,
+        "p95": 1.992769,
+        "p99": 3.301962,
+        "maximum": 28.699521999999998
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.101922,
+        "p95": 0.502693,
+        "p99": 1.075014,
+        "maximum": 10.508459
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.042044,
+        "p95": 0.225928,
+        "p99": 0.760581,
+        "maximum": 5.19506
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 28.699521999999998,
+        "first": {
+          "sim_ns": 172998000000,
+          "callback_mono_ns": 3779907787077,
+          "callback_realtime_ns": 1796575202267027017,
+          "dds_source_ns": 1796575202266795547,
+          "dds_receive_ns": 1796575202266969223,
+          "publication_sequence": 172563
+        },
+        "second": {
+          "sim_ns": 172999000000,
+          "callback_mono_ns": 3779936486599,
+          "callback_realtime_ns": 1796575202295726539,
+          "dds_source_ns": 1796575202294527227,
+          "dds_receive_ns": 1796575202295633826,
+          "publication_sequence": 172564
+        }
+      }
+    },
+    "arm": {
+      "samples": 11158,
+      "advancing": 11158,
+      "time_metadata_samples": 11158,
+      "native_callback_gap_ms": {
+        "p50": 10.09747,
+        "p95": 12.887205999999999,
+        "p99": 15.063986,
+        "maximum": 100.11220499999999
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.10088,
+        "p95": 0.7308709999999999,
+        "p99": 1.4546999999999999,
+        "maximum": 12.544981
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.052003,
+        "p95": 0.5586949999999999,
+        "p99": 1.003344,
+        "maximum": 7.560724
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.11220499999999,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858198520,
+          "callback_realtime_ns": 1796575202217438460,
+          "dds_source_ns": 1796575202217291869,
+          "dds_receive_ns": 1796575202217374831,
+          "publication_sequence": 16219
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958310725,
+          "callback_realtime_ns": 1796575202317550664,
+          "dds_source_ns": 1796575202304419362,
+          "dds_receive_ns": 1796575202316964343,
+          "publication_sequence": 16220
+        }
+      }
+    },
+    "joint_states": {
+      "samples": 11158,
+      "advancing": 11158,
+      "time_metadata_samples": 11158,
+      "native_callback_gap_ms": {
+        "p50": 10.104687,
+        "p95": 12.877206,
+        "p99": 14.980398,
+        "maximum": 100.043493
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.10942199999999999,
+        "p95": 0.8275009999999999,
+        "p99": 1.530829,
+        "maximum": 10.212735
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.041044,
+        "p95": 0.5634009999999999,
+        "p99": 0.98576,
+        "maximum": 3.7713609999999997
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.043493,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858154893,
+          "callback_realtime_ns": 1796575202217394833,
+          "dds_source_ns": 1796575202217171446,
+          "dds_receive_ns": 1796575202217366873,
+          "publication_sequence": 16258
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958198386,
+          "callback_realtime_ns": 1796575202317438367,
+          "dds_source_ns": 1796575202303586778,
+          "dds_receive_ns": 1796575202313799513,
+          "publication_sequence": 16259
+        }
+      }
+    },
+    "gripper": {
+      "samples": 11158,
+      "advancing": 11158,
+      "time_metadata_samples": 11158,
+      "native_callback_gap_ms": {
+        "p50": 10.094270999999999,
+        "p95": 12.854579999999999,
+        "p99": 15.023482999999999,
+        "maximum": 100.137456
+      },
+      "source_to_dds_receive_ms": {
+        "p50": 0.088505,
+        "p95": 0.7387039999999999,
+        "p99": 1.269232,
+        "maximum": 13.368438999999999
+      },
+      "dds_receive_to_cpp_callback_ms": {
+        "p50": 0.050836,
+        "p95": 0.488942,
+        "p99": 0.971633,
+        "maximum": 3.115535
+      },
+      "cpp_to_python_callback_ms": {},
+      "worst_progress_gap": {
+        "elapsed_ms": 100.137456,
+        "first": {
+          "sim_ns": 172989000000,
+          "callback_mono_ns": 3779858168560,
+          "callback_realtime_ns": 1796575202217408500,
+          "dds_source_ns": 1796575202217308245,
+          "dds_receive_ns": 1796575202217378290,
+          "publication_sequence": 16065
+        },
+        "second": {
+          "sim_ns": 173000000000,
+          "callback_mono_ns": 3779958306016,
+          "callback_realtime_ns": 1796575202317545914,
+          "dds_source_ns": 1796575202303599487,
+          "dds_receive_ns": 1796575202316967926,
+          "publication_sequence": 16066
+        }
+      }
+    }
+  },
+  "workers": {
+    "coverage_records": 112,
+    "worker_types": [
+      "WorkstationPoseObserver",
+      "WorkstationStepFinish",
+      "gz::sim::v10::systems::Contact",
+      "gz::sim::v10::systems::SceneBroadcaster",
+      "gz_ros2_control::GazeboSimROS2ControlPlugin"
+    ],
+    "slow_waits": 0,
+    "last_worker_for_slow_waits": {},
+    "slow_wait_records": []
+  },
+  "scene_callback_samples": {
+    "samples": 112,
+    "wall_ms": {
+      "p50": 0.009042,
+      "p95": 0.020127,
+      "p99": 0.042169,
+      "maximum": 0.055503
+    },
+    "cpu_ms": {
+      "p50": 0.009375,
+      "p95": 0.020416,
+      "p99": 0.042459,
+      "maximum": 0.055833
+    }
+  },
+  "resources": {
+    "processes": {
+      "gazebo-server": {
+        "cpu_percent_of_one_core": 88.59124221130635,
+        "peak_rss_kib": 218764,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 210600,
+        "involuntary_context_switches": 128138
+      },
+      "robot-stack": {
+        "cpu_percent_of_one_core": 16.528778643144307,
+        "peak_rss_kib": 220452,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 13323,
+        "involuntary_context_switches": 1535
+      },
+      "moveit": {
+        "cpu_percent_of_one_core": 20.23437021142008,
+        "peak_rss_kib": 247860,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 59451,
+        "involuntary_context_switches": 5008
+      },
+      "actuator-watchdog": {
+        "cpu_percent_of_one_core": 11.551742563857433,
+        "peak_rss_kib": 183208,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 17072,
+        "involuntary_context_switches": 5799
+      }
+    },
+    "server_threads": {
+      "9521": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 44.769543771869046,
+        "runnable_wait_ms": 13536.958659,
+        "scheduled_slices": 338729,
+        "context_switches": [
+          210598,
+          128135
+        ]
+      },
+      "9539": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9540": {
+        "name": "ZMQbg/Reaper",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9541": {
+        "name": "ZMQbg/IO/0",
+        "cpu_percent_of_one_core": 4.234046937920394,
+        "runnable_wait_ms": 5715.674828,
+        "scheduled_slices": 130186,
+        "context_switches": [
+          115638,
+          14549
+        ]
+      },
+      "9542": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.00828579224966639,
+        "runnable_wait_ms": 19.818382,
+        "scheduled_slices": 487,
+        "context_switches": [
+          477,
+          10
+        ]
+      },
+      "9543": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.6890338100914211,
+        "runnable_wait_ms": 199.009504,
+        "scheduled_slices": 2854,
+        "context_switches": [
+          1674,
+          1180
+        ]
+      },
+      "9544": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.7091244158971418,
+        "runnable_wait_ms": 240.770485,
+        "scheduled_slices": 3060,
+        "context_switches": [
+          1584,
+          1476
+        ]
+      },
+      "9545": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0024198265769827584,
+        "runnable_wait_ms": 13.061117,
+        "scheduled_slices": 240,
+        "context_switches": [
+          239,
+          1
+        ]
+      },
+      "9546": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0026998086960272265,
+        "runnable_wait_ms": 17.446375,
+        "scheduled_slices": 240,
+        "context_switches": [
+          239,
+          1
+        ]
+      },
+      "9654": {
+        "name": "gz-sim-main-ust",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9655": {
+        "name": "gz-sim-main-ust",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9656": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0008208613058418061,
+        "runnable_wait_ms": 0.888083,
+        "scheduled_slices": 25,
+        "context_switches": [
+          24,
+          1
+        ]
+      },
+      "9657": {
+        "name": "dds.shm.wdog",
+        "cpu_percent_of_one_core": 0.0037207485252096686,
+        "runnable_wait_ms": 12.426335,
+        "scheduled_slices": 124,
+        "context_switches": [
+          120,
+          4
+        ]
+      },
+      "9658": {
+        "name": "dds.ev.0",
+        "cpu_percent_of_one_core": 0.010057863854504853,
+        "runnable_wait_ms": 14.339165,
+        "scheduled_slices": 260,
+        "context_switches": [
+          136,
+          124
+        ]
+      },
+      "9659": {
+        "name": "dds.udp.7414",
+        "cpu_percent_of_one_core": 0.006837773372758668,
+        "runnable_wait_ms": 28.617376,
+        "scheduled_slices": 313,
+        "context_switches": [
+          267,
+          46
+        ]
+      },
+      "9660": {
+        "name": "dds.udp.7400",
+        "cpu_percent_of_one_core": 0.005284056469629975,
+        "runnable_wait_ms": 28.313466,
+        "scheduled_slices": 405,
+        "context_switches": [
+          401,
+          4
+        ]
+      },
+      "9661": {
+        "name": "dds.shm.7415",
+        "cpu_percent_of_one_core": 4.392913999835271,
+        "runnable_wait_ms": 9248.834,
+        "scheduled_slices": 278761,
+        "context_switches": [
+          121090,
+          157675
+        ]
+      },
+      "9662": {
+        "name": "dds.udp.7415",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9663": {
+        "name": "dds.asyn.0.0",
+        "cpu_percent_of_one_core": 0.0005119237110123642,
+        "runnable_wait_ms": 0.219333,
+        "scheduled_slices": 10,
+        "context_switches": [
+          2,
+          8
+        ]
+      },
+      "9664": {
+        "name": "dds.tls.request",
+        "cpu_percent_of_one_core": 0.002612352552632658,
+        "runnable_wait_ms": 1.747707,
+        "scheduled_slices": 40,
+        "context_switches": [
+          38,
+          2
+        ]
+      },
+      "9665": {
+        "name": "dds.asyn.0.1",
+        "cpu_percent_of_one_core": 0.001761792979738919,
+        "runnable_wait_ms": 3.7185,
+        "scheduled_slices": 20,
+        "context_switches": [
+          13,
+          7
+        ]
+      },
+      "9666": {
+        "name": "dds.tls.replies",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9667": {
+        "name": "dds.shm.7002",
+        "cpu_percent_of_one_core": 0.005018639918526452,
+        "runnable_wait_ms": 18.559628,
+        "scheduled_slices": 369,
+        "context_switches": [
+          366,
+          3
+        ]
+      },
+      "9668": {
+        "name": "dds.udp.7002",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "9669": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.7461450110103108e-05,
+        "runnable_wait_ms": 0.007291,
+        "scheduled_slices": 1,
+        "context_switches": [
+          1,
+          0
+        ]
+      },
+      "9670": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.3030257493994326,
+        "runnable_wait_ms": 3628.538228,
+        "scheduled_slices": 86513,
+        "context_switches": [
+          75747,
+          10760
+        ]
+      },
+      "9671": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.3108794437414617,
+        "runnable_wait_ms": 3672.823663,
+        "scheduled_slices": 86463,
+        "context_switches": [
+          75685,
+          10779
+        ]
+      },
+      "9672": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.3022410958219486,
+        "runnable_wait_ms": 3691.905585,
+        "scheduled_slices": 86251,
+        "context_switches": [
+          75537,
+          10714
+        ]
+      },
+      "9673": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.31903354863533,
+        "runnable_wait_ms": 3670.227398,
+        "scheduled_slices": 86919,
+        "context_switches": [
+          75903,
+          11016
+        ]
+      },
+      "9674": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.517141925552328,
+        "runnable_wait_ms": 7688.107953,
+        "scheduled_slices": 143852,
+        "context_switches": [
+          142790,
+          1063
+        ]
+      },
+      "9675": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.784052760713421,
+        "runnable_wait_ms": 8648.636823,
+        "scheduled_slices": 228467,
+        "context_switches": [
+          227645,
+          824
+        ]
+      },
+      "9676": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.903135847087068,
+        "runnable_wait_ms": 8671.766119,
+        "scheduled_slices": 228422,
+        "context_switches": [
+          227549,
+          873
+        ]
+      },
+      "9682": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.544937508173163,
+        "runnable_wait_ms": 11007.889852,
+        "scheduled_slices": 280296,
+        "context_switches": [
+          255496,
+          24801
+        ]
+      },
+      "9683": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.6125293807939391,
+        "runnable_wait_ms": 10977.386938,
+        "scheduled_slices": 280709,
+        "context_switches": [
+          262527,
+          18182
+        ]
+      },
+      "9684": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.1651673448183133,
+        "runnable_wait_ms": 11226.64955,
+        "scheduled_slices": 279417,
+        "context_switches": [
+          258314,
+          21103
+        ]
+      },
+      "9685": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.763061514147658,
+        "runnable_wait_ms": 11009.646351,
+        "scheduled_slices": 280162,
+        "context_switches": [
+          259489,
+          20673
+        ]
+      },
+      "9686": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.4974602510904087,
+        "runnable_wait_ms": 11470.612961,
+        "scheduled_slices": 280203,
+        "context_switches": [
+          254327,
+          25874
+        ]
+      },
+      "9710": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.507886439379086,
+        "runnable_wait_ms": 7190.256106,
+        "scheduled_slices": 144862,
+        "context_switches": [
+          144204,
+          658
+        ]
+      },
+      "9711": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.47382417861838877,
+        "runnable_wait_ms": 1261.258755,
+        "scheduled_slices": 19281,
+        "context_switches": [
+          15440,
+          3841
+        ]
+      },
+      "9725": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.9641272740002151,
+        "runnable_wait_ms": 9320.492334,
+        "scheduled_slices": 166034,
+        "context_switches": [
+          144260,
+          21774
+        ]
+      },
+      "9726": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.43172945221911874,
+        "runnable_wait_ms": 1293.004441,
+        "scheduled_slices": 19561,
+        "context_switches": [
+          15735,
+          3826
+        ]
+      },
+      "9776": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.8718456557309324,
+        "runnable_wait_ms": 8749.710322,
+        "scheduled_slices": 158864,
+        "context_switches": [
+          145262,
+          13602
+        ]
+      },
+      "9777": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.47001223573562684,
+        "runnable_wait_ms": 1155.34402,
+        "scheduled_slices": 18253,
+        "context_switches": [
+          14377,
+          3876
+        ]
+      }
+    },
+    "min_mem_available_kib": 2470472,
+    "peak_guest_swap_kib": 56744,
+    "vmstat_delta": {
+      "pswpin": 280,
+      "pswpout": 0,
+      "pgmajfault": 103
+    },
+    "guest_steal_ticks": 0,
+    "max_scheduler_sample_gap_ms": 33.44355800027188,
+    "last_cpu_pressure": [
+      "some avg10=31.68 avg60=31.98 avg300=28.71 total=418218104",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+    ],
+    "last_memory_pressure": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=329333",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=270369"
+    ]
+  },
+  "span_integrity": {
+    "scene": {
+      "rows": 1137,
+      "last_sequence": 1136,
+      "duplicates": 0,
+      "missing": 0
+    },
+    "owner": {
+      "rows": 87,
+      "last_sequence": 86,
+      "duplicates": 0,
+      "missing": 0
+    }
+  },
+  "spans": {
+    "operations": {
+      "post_update": 112
+    },
+    "longest_ms": {
+      "post_update": 0.123714
+    },
+    "post_samples": 112,
+    "slow_callbacks": 0,
+    "callbacks_over_100ms": 0,
+    "owner_sleeps": 0,
+    "waits": 0,
+    "same_lock_pairs": 0,
+    "joins": []
+  },
+  "span_coverage": {
+    "expected": 112,
+    "received": 112,
+    "missed": []
+  }
+}

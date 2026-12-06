@@ -13,7 +13,12 @@
 #include <unistd.h>
 #include <utility>
 
-namespace workstation::scene_trace
+#ifndef WORKSTATION_TRACE_NAMESPACE
+#define WORKSTATION_TRACE_NAMESPACE scene_trace
+#define WORKSTATION_TRACE_SOCKET "WORKSTATION_SCENE_TRACE_SOCKET"
+#endif
+
+namespace workstation::WORKSTATION_TRACE_NAMESPACE
 {
 inline thread_local uint64_t iteration = 0;
 
@@ -31,7 +36,7 @@ class Iteration
 inline int trace_socket()
 {
   static const int fd = [] {
-    const char *path = std::getenv("WORKSTATION_SCENE_TRACE_SOCKET");
+    const char *path = std::getenv(WORKSTATION_TRACE_SOCKET);
     sockaddr_un address{};
     address.sun_family = AF_UNIX;
     if (!path || !*path || std::strlen(path) >= sizeof(address.sun_path))

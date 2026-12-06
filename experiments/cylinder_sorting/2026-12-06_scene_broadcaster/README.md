@@ -91,14 +91,17 @@ cmake --build /tmp/workstation-scene-build --parallel 1
 ```
 
 After approval, use a copy of the same observer world through the existing
-guarded launcher. Replace only the filename of its existing
-`gz::sim::systems::SceneBroadcaster` plugin with the absolute path to
-`libworkstation_scene_trace.so`. Keep the plugin name and its
-configuration, use exactly one SceneBroadcaster, and retain the existing
-worker and heartbeat collectors. Confirm the loaded library in the owned
-server's process maps and confirm all expected topics and services through
-the approved stationary checks. The original world restores the installed
-plugin. The instrumentation never installs over Gazebo.
+guarded launcher. In both the copied world and a private copy of the active server config,
+replace the existing SceneBroadcaster filename with the same absolute
+path to `libworkstation_scene_trace.so`. Point
+`GZ_SIM_SERVER_CONFIG_PATH` at the private config. Gazebo deduplicates
+plugins by filename, so changing the world alone can load a second
+broadcast system. Keep the plugin name and settings. Confirm that the
+owned server maps the instrumented plugin without the stock library and
+that the worker profiler sees exactly one SceneBroadcaster. Retain the
+existing heartbeat collector and verify the expected topics and services.
+The original world and server config restore stock loading.
+[Validated launcher and 6 GB results](../2026-12-06_scene_broadcaster_6gb/README.md)
 
 Start `collect.py SOCKET OUTPUT --seconds SECONDS` in a private capture
 directory before startup and set `WORKSTATION_SCENE_TRACE_SOCKET` to that
