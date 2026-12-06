@@ -1615,3 +1615,28 @@ A read-only test and four regression tests passed. The managed session
 was stopped with the protected evidence archived. Review the
 [lift diagnostic](experiments/cylinder_sorting/2026-12-06_workstation/LIFT_DIAGNOSTIC.md).
 A fresh motion qualification requires authorization.
+
+## Corrected lift timing passed and carry attachment gate stopped the run
+
+The approved 2853e1a commit was pushed. The fresh Gazebo session
+20261206T072252Z-9959 passed synchronized scene and stationary timing
+checks and all three private plans. Green 17B-14 passed the corrected
+first-lift snapshot check. The request was dispatched 0.345 ms after
+the observed action result. The state was 66 ms ahead of the last
+action feedback, below the 100 ms limit. The verified rises were
+4.996 mm initially and 24.983 mm in total.
+
+Carry was cancelled, acknowledged and stationary after the existing
+4 mm attachment guard reported 4.110104 mm. Peak arm tracking was
+0.010831 rad overall and 0.004516 rad on the cancelled carry. Carry
+pose timestamps lagged action feedback by 826–1767 ms. At the last
+emitted overlap, comparing by receipt order gave 3.603 mm offline
+deviation. Comparing at the pose's simulation time gave 0.0066 mm.
+Five supported timestamp-aligned comparisons and independent stopped
+pose readback support timing skew as the cause of the carry stop.
+The delay source was not isolated.
+
+The episode ended after 140.51 s, with zero placements and no
+five-object planning or execution. Gazebo was shut down after
+readback and the stopped-scene photos. The [qualification record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_STOP.md)
+links both live views and the raw timestamped evidence.

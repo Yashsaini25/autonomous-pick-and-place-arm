@@ -39,23 +39,22 @@ See the [demo instructions and evidence](experiments/cylinder_sorting/2026-12-06
 Gazebo was stopped after the final screenshots. The single-object demo,
 rollback profiles and Batch 19 remain available.
 
-The integrated workstation baseline 992006f is on origin/main and is
-not live-qualified. Preserve it, the bdcb02b rollback and Batch 19.
-The 430 × 400 mm layout is accepted. The original first-lift stop
-recorded 0 mm rise, then Gazebo later showed about 5 mm.
+Workstation baseline 992006f and lift correction 2853e1a are on
+origin/main. Preserve the accepted geometry, both earlier failure
+archives, bdcb02b and Batch 19. The integrated workstation has no
+completed sorting qualification.
 
-Fresh session 20261206T070702Z-7555 passed scene synchronization and
-three private plans. Its protected stop captured physical rise of
-about 5.001 mm. The full-state snapshot was 124 ms newer than the
-last action-feedback stamp and exceeded the 100 ms timestamp gate.
-No carry or placement occurred. Five-object planning and motion
-remain gated on a completed three-object qualification.
+The authorized early-dispatch run in Gazebo session
+20261206T072252Z-9959 passed both lift gates (4.996 and 24.983 mm).
+Its first snapshot was 66 ms ahead of last action feedback. Carry
+was cancelled and became stationary after the 4 mm attachment
+monitor recorded 4.110104 mm. Carry pose stamps lagged controller
+feedback by 826–1767 ms. Time-aligned offline comparisons gave
+0.0058–0.0073 mm residuals, with a 0.020 mm stopped-pose residual.
+No cylinder was placed. Five-object planning and motion were not
+admitted. Gazebo is stopped and the evidence is preserved.
 
-The local correction dispatches the snapshot at action-result
-observation while the normal endpoint validation proceeds. The same
-time, displacement and tracking limits apply. Four regression tests
-and a read-only scheduling test passed. Gazebo is stopped. New motion
-requires authorization. Start a fresh guarded three-object run with
-the same workstation and preserve both historical stops and latches.
-See the [lift evidence](experiments/cylinder_sorting/2026-12-06_workstation/LIFT_DIAGNOSTIC.md).
-Ask before pushing the qualification follow-up commit.
+See the [carry stop record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_STOP.md).
+Before requesting a fresh qualification, review a time-aligned carry
+monitor with the unchanged 4 mm threshold. New motion requires approval.
+Ask before pushing the qualification evidence commit.

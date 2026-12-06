@@ -119,7 +119,9 @@ leave memory and CPU available to the simulation and guard.
 See the [baseline record and images](REPORT.md) and the [lift timing
 investigation](LIFT_DIAGNOSTIC.md) for both protected stops. Commit
 `992006f` preserves the integrated workstation before live qualification.
-Neither integrated run completed a placement. The commands above reproduce the workflow if a new
+The [corrected lift timing run](CARRY_STOP.md) passed both lift gates
+and stopped on the existing attachment check during carry. The
+integrated workstation has no completed placement. The commands above reproduce the workflow if a new
 motion qualification is authorized. For a design-only image of all five
 cylinder positions, use the same sourced shell and run:
 
