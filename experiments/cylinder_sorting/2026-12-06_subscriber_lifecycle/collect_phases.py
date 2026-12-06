@@ -20,6 +20,8 @@ def main():
     parser.add_argument("scope", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("seconds", type=int, choices=range(1, 901), metavar="SECONDS")
+    parser.add_argument("--without-wait-trace", action="store_true",
+                        help="Capture with the stock server and no wait-profiler preload")
     args = parser.parse_args()
     pids = {fields[0]: int(fields[1])
             for line in args.manifest.read_text().splitlines()
@@ -28,8 +30,9 @@ def main():
                                            args.seconds, pids), daemon=True)
     guard = attach_active(HERE.parents[2], "provisional_actuators")
     scheduler.start()
+    wait_socket = None if args.without_wait_trace else args.scope / "wait.sock"
     capture(args.scope / "phase.sock", args.output / "phases.bin", args.seconds, guard,
-            args.scope / "poses.sock", args.scope / "wait.sock")
+            args.scope / "poses.sock", wait_socket)
     scheduler.join()
 
 

@@ -1968,3 +1968,46 @@ five-object planning or migration were attempted. Historical evidence,
 Batch 19, qualified demos, rollback paths, persistent readers and
 the pre-existing local state of `boundary_checks.jsonl` remain intact.
 [Controller-clock evidence and correction review](experiments/cylinder_sorting/2026-12-06_controller_clock/README.md)
+
+## 2026-12-07 — Native Ubuntu comparison preparation
+
+Verified the 18 committed paths in `5902a92`, checked its diff and pushed
+that exact revision to `origin/main` with the operator's approval. The
+VM remained at 6 GB and four vCPUs. The guest reports 5,386 MiB usable RAM
+and 4,095 MiB swap. No live diagnostic or motion ran, and there were no
+active managed manifests. The controller clock's observed lag of up to
+8 ms does not explain the historical 333 ms repeated timestamp event.
+The cause of that event remains open. The installed controller and
+upstream PR #3684 are unchanged.
+
+Prepared the native Ubuntu guide with exact VM package builds, destination
+dependency and overlay instructions, stock observer/progression build,
+persistent readers, matched stationary cases and conditional qualification.
+The original launcher resolves the canonical URDF's literal controller path
+to the new overlay. Existing VM diagnostic scripts required local build
+directories, observer worlds, latch lists and ARM64 binary offsets. The
+portable comparison rebuilds the observer and receivers, omits binary-specific
+instrumentation, and uses an independently reviewed destination registry.
+All tracked assets and profiles needed by the managed headless launch were
+available in the clean checkout. The optional warehouse package was absent
+from the reference installation. Documentation explains its rosdep handling.
+
+Offline check used an isolated `git archive` checkout of `5902a92` with
+the new diagnostic tools. All three colcon packages and both CMake projects
+built, 66 targeted tests plus six subtests passed, and the stock world,
+appended observer/progression entries, controller YAML resolution, installed
+mesh paths and managed launch dry run were verified. Destination apt/rosdep,
+native amd64 and live plugin interfaces remain to be checked when authorized.
+Keep the original 100 ms freshness, 4 mm attachment and 0.02 rad tracking
+criteria, all independent protections and robot settings.
+
+The 41 pending latch IDs match the prior review list and the latest
+session `20261206T174235Z-15338`. The existing local latches, guard
+records and working `boundary_checks.jsonl` remain in place. A separate
+archive plus checksum and ID inventory in
+`logs/native-ubuntu-source-evidence-20261207/` preserves a copy of each.
+These are historical evidence. The source archive omits the managed process
+registry and machine-specific build artifacts. Batch 19, qualified
+demonstrations and rollback profiles are preserved. The new work is local
+pending separate push approval.
+[Native Ubuntu guide](experiments/cylinder_sorting/2026-12-07_native_ubuntu/README.md)
