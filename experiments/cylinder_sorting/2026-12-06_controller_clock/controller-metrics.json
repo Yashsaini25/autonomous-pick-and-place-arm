@@ -1,0 +1,335 @@
+{
+  "counts": {
+    "clock_take": 317928,
+    "clock_qos": 1,
+    "clock_apply": 317927,
+    "config": 1,
+    "read": 33784,
+    "manager_update": 33784,
+    "manager_now": 366855,
+    "arm_update": 33304,
+    "arm_publish": 33296
+  },
+  "sequence_high": 1136900,
+  "missing": 21,
+  "duplicate_rows": 0,
+  "sequence_holes": [
+    {
+      "after_sequence": 1136628,
+      "before_sequence": 1136630,
+      "start_ns": 7931925265402,
+      "end_ns": 7931926524523
+    },
+    {
+      "after_sequence": 1136661,
+      "before_sequence": 1136663,
+      "start_ns": 7931936954362,
+      "end_ns": 7931937231028
+    },
+    {
+      "after_sequence": 1136696,
+      "before_sequence": 1136698,
+      "start_ns": 7931950585941,
+      "end_ns": 7931953050099
+    },
+    {
+      "after_sequence": 1136729,
+      "before_sequence": 1136731,
+      "start_ns": 7931966402803,
+      "end_ns": 7931968712254
+    },
+    {
+      "after_sequence": 1136762,
+      "before_sequence": 1136764,
+      "start_ns": 7931980684963,
+      "end_ns": 7931983058330
+    },
+    {
+      "after_sequence": 1136795,
+      "before_sequence": 1136797,
+      "start_ns": 7931991863758,
+      "end_ns": 7931992125549
+    },
+    {
+      "after_sequence": 1136828,
+      "before_sequence": 1136830,
+      "start_ns": 7932005278296,
+      "end_ns": 7932005473462
+    },
+    {
+      "after_sequence": 1136863,
+      "before_sequence": 1136865,
+      "start_ns": 7932016595257,
+      "end_ns": 7932021223658
+    },
+    {
+      "after_sequence": 1136882,
+      "before_sequence": 1136896,
+      "start_ns": 7932028987006,
+      "end_ns": 7932031720747
+    }
+  ],
+  "clock_take_to_apply_ms": {
+    "p50": 0.001125,
+    "p99": 0.004416,
+    "maximum": 3.359814
+  },
+  "configurations": [
+    [
+      0,
+      7546051482948,
+      15673,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "clock_qos": [
+    [
+      6,
+      7546052125000,
+      15666,
+      9,
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ]
+  ],
+  "arm_update_comparison": {
+    "internal_clock_sampled": 33304,
+    "matches_latest_internal_clock": 33304,
+    "physics_time_sampled": 33304,
+    "matches_physics_time": 20961
+  },
+  "arm_time_minus_physics_ms": {
+    "min": -8.0,
+    "max": 0.0
+  },
+  "arm_publication_headers_seen_at_update": 33296,
+  "largest_apply_gaps": [
+    {
+      "start_ns": 7690451573816,
+      "stop_ns": 7690556452133,
+      "gap_ms": 104.878317,
+      "previous_sim_ns": 132153000000,
+      "next_sim_ns": 132155000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 131529,
+        "last_sequence": 131529,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.270291,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7578706142026,
+      "stop_ns": 7578808208870,
+      "gap_ms": 102.066844,
+      "previous_sim_ns": 37115000000,
+      "next_sim_ns": 37117000000,
+      "completed_reads": 1,
+      "arm_updates": 1,
+      "native_clock": {
+        "callbacks": 2,
+        "distinct_stamps": 2,
+        "first_sequence": 36492,
+        "last_sequence": 36493,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.825245,
+        "max_callback_gap_ms": 0.009375
+      }
+    },
+    {
+      "start_ns": 7689828085803,
+      "stop_ns": 7689929596052,
+      "gap_ms": 101.510249,
+      "previous_sim_ns": 131676000000,
+      "next_sim_ns": 131677000000,
+      "completed_reads": 1,
+      "arm_updates": 1,
+      "native_clock": {
+        "callbacks": 2,
+        "distinct_stamps": 2,
+        "first_sequence": 131052,
+        "last_sequence": 131053,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.202041,
+        "max_callback_gap_ms": 101.036418
+      }
+    },
+    {
+      "start_ns": 7588497514675,
+      "stop_ns": 7588598940271,
+      "gap_ms": 101.425596,
+      "previous_sim_ns": 45549000000,
+      "next_sim_ns": 45550000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 44926,
+        "last_sequence": 44926,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.179041,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7574649274081,
+      "stop_ns": 7574750657511,
+      "gap_ms": 101.38343,
+      "previous_sim_ns": 33478000000,
+      "next_sim_ns": 33479000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 32855,
+        "last_sequence": 32855,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.520831,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7582037579293,
+      "stop_ns": 7582136960858,
+      "gap_ms": 99.381565,
+      "previous_sim_ns": 40228000000,
+      "next_sim_ns": 40229000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 2,
+        "distinct_stamps": 2,
+        "first_sequence": 39604,
+        "last_sequence": 39605,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 1.439742,
+        "max_callback_gap_ms": 99.011525
+      }
+    },
+    {
+      "start_ns": 7583025117856,
+      "stop_ns": 7583048407484,
+      "gap_ms": 23.289628,
+      "previous_sim_ns": 40996000000,
+      "next_sim_ns": 40997000000,
+      "completed_reads": 1,
+      "arm_updates": 1,
+      "native_clock": {
+        "callbacks": 2,
+        "distinct_stamps": 2,
+        "first_sequence": 40372,
+        "last_sequence": 40373,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.142041,
+        "max_callback_gap_ms": 22.499175
+      }
+    },
+    {
+      "start_ns": 7698693831524,
+      "stop_ns": 7698716538005,
+      "gap_ms": 22.706481,
+      "previous_sim_ns": 138977000000,
+      "next_sim_ns": 138978000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 138354,
+        "last_sequence": 138354,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 14.312935,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7583006362620,
+      "stop_ns": 7583025117856,
+      "gap_ms": 18.755236,
+      "previous_sim_ns": 40995000000,
+      "next_sim_ns": 40996000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 40371,
+        "last_sequence": 40371,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.229499,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7583451655925,
+      "stop_ns": 7583469522540,
+      "gap_ms": 17.866615,
+      "previous_sim_ns": 41297000000,
+      "next_sim_ns": 41298000000,
+      "completed_reads": 0,
+      "arm_updates": 0,
+      "native_clock": {
+        "callbacks": 0,
+        "distinct_stamps": 0,
+        "first_sequence": null,
+        "last_sequence": null,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": null,
+        "max_callback_gap_ms": null
+      }
+    },
+    {
+      "start_ns": 7698676590852,
+      "stop_ns": 7698693821774,
+      "gap_ms": 17.230922,
+      "previous_sim_ns": 138975000000,
+      "next_sim_ns": 138976000000,
+      "completed_reads": 1,
+      "arm_updates": 1,
+      "native_clock": {
+        "callbacks": 2,
+        "distinct_stamps": 2,
+        "first_sequence": 138352,
+        "last_sequence": 138353,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.647414,
+        "max_callback_gap_ms": 0.024458
+      }
+    },
+    {
+      "start_ns": 7588480434306,
+      "stop_ns": 7588495456936,
+      "gap_ms": 15.02263,
+      "previous_sim_ns": 45546000000,
+      "next_sim_ns": 45547000000,
+      "completed_reads": 1,
+      "arm_updates": 1,
+      "native_clock": {
+        "callbacks": 1,
+        "distinct_stamps": 1,
+        "first_sequence": 44923,
+        "last_sequence": 44923,
+        "sequence_missing": 0,
+        "max_source_to_receive_ms": 0.148041,
+        "max_callback_gap_ms": null
+      }
+    }
+  ],
+  "repeated_controller_timestamps": []
+}

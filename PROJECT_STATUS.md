@@ -1919,3 +1919,52 @@ five-object planning was admitted. All 63 relevant regressions passed.
 The historical diagnostics, Batch 19, demos, rollback profiles and
 pre-existing local state of `boundary_checks.jsonl` remain intact.
 [Subscriber lifecycle evidence and audit](experiments/cylinder_sorting/2026-12-06_subscriber_lifecycle/README.md)
+
+## 2026-12-06 — Controller manager clock and state header trace
+
+Verified the 19 paths in approved `c2d8b91` and pushed that exact
+commit to `origin/main`. The guarded capture checked the 40 previously
+pending latches. The stable VM allocation remained 6 GB and four CPUs.
+Version-matched source and installed call sites show the Gazebo control
+plugin supplying iteration time to the controller manager, which
+instead passes its local ROS time to controller updates. The arm
+controller publishes that update time in its state header.
+
+The isolated probe observed two complete three-object private plan
+sets and a separate late DDS join in a single 355-second guarded
+capture. All 33,304 arm updates matched the manager's local clock,
+and 12,343 lagged the physics input by up to 8 ms. The actual
+manager clock was active simulated time with a dedicated callback
+thread and best-effort, volatile, depth-one `/clock` subscription.
+All 33,296 recorded publication headers appeared in the update trace.
+The historic equal-stamp run did not recur. The longest internal
+clock-application gap was 104.88 ms, with zero reads or controller
+updates between its endpoints. The new trace fingerprints outgoing
+feedback vectors, but the historical trace cannot determine active
+measurement freshness during its repeated stamps.
+
+The prior 226.23 ms late Python DDS delay was specific to that
+receiver before callback dispatch. Three peers received the same
+publication in under 0.47 ms. The earlier 180.14 ms guest heartbeat
+interruption contained 20 physics steps. The current guest heartbeat
+maximum was 22.77 ms. Neither prior observation establishes a
+guest-wide or host cause. Full capture maxima included 123.19 ms
+native arm, 122.28 ms production-class arm, 102.54 ms physics and
+118.99 ms observer gaps, so the freshness gate stays closed.
+
+Upstream open PR #3684 is a candidate acquisition-time fix. It
+changes controller update time and period semantics and was not
+activated. There is no supported switch identified in the installed
+build. No timestamps, system libraries, controller parameters or
+robot configuration were changed. All 66 relevant offline tests
+passed. A dedicated mock test verified fail-closed handling when
+plan-only context shutdown prevents cancellation acknowledgement.
+The prior pending action was not confirmed cancelled, and the
+managed shutdown and admission latch were verified independently.
+
+All managed processes were stopped and the 41 pending latches were
+preserved. No actuator goals, three-object qualification,
+five-object planning or migration were attempted. Historical evidence,
+Batch 19, qualified demos, rollback paths, persistent readers and
+the pre-existing local state of `boundary_checks.jsonl` remain intact.
+[Controller-clock evidence and correction review](experiments/cylinder_sorting/2026-12-06_controller_clock/README.md)

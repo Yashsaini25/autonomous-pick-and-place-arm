@@ -1,0 +1,3723 @@
+{
+  "timeline_ns": {
+    "simulator_start": 7533390528334,
+    "guard_ready": 7576846863089,
+    "stage_start": 7576983502877,
+    "stage_done": 7685322841979,
+    "planning_done": 7795146555672,
+    "capture_complete": 7932003730093,
+    "capture_stop_requested": 7932031682289,
+    "late_readers_start": 7797339197377,
+    "late_readers_done": 7828689474571,
+    "plan_1_start": 7690871890789,
+    "plan_1_done": 7794544913519
+  },
+  "intervals": {
+    "simulator_startup": [
+      7533390528334,
+      7576846863089
+    ],
+    "integrated_setup": [
+      7576983502877,
+      7685322841979
+    ],
+    "continuous_planning": [
+      7685322841979,
+      7795146555672
+    ],
+    "first_complete_plan_set": [
+      7690871890789,
+      7794544913519
+    ],
+    "late_receiver_control": [
+      7797339197377,
+      7828689474571
+    ]
+  },
+  "native-early": {
+    "arm": {
+      "observations": 33305,
+      "advancing": 33305,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7550980752168,
+      "discovery_ns": 7550941210376,
+      "init_to_first_ms": 18346.498798,
+      "registered_to_first_ms": 18294.176891,
+      "discovery_to_first_ms": 39.541792,
+      "intervals": {
+        "all": {
+          "callbacks": 33305,
+          "source_to_receive_ms": {
+            "p50": 0.140416,
+            "p95": 1.284621,
+            "p99": 2.497868,
+            "maximum": 10.083698
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.053208,
+            "p95": 0.765663,
+            "p99": 1.593493,
+            "maximum": 5.645856
+          },
+          "advancing_gap_ms": {
+            "p50": 10.627422,
+            "p95": 16.223415,
+            "p99": 20.964891,
+            "maximum": 123.190983
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.575622,
+              "first_mono_ns": 7574644857896,
+              "second_mono_ns": 7574757433518,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2282,
+              "second_sequence": 2283,
+              "second_source_to_receive_ms": 0.046875,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.575622
+            },
+            {
+              "gap_ms": 115.166733,
+              "first_mono_ns": 7578693133136,
+              "second_mono_ns": 7578808299869,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2645,
+              "second_sequence": 2646,
+              "second_source_to_receive_ms": 0.841037,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.166733
+            },
+            {
+              "gap_ms": 109.640679,
+              "first_mono_ns": 7582033826562,
+              "second_mono_ns": 7582143467241,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2957,
+              "second_sequence": 2958,
+              "second_source_to_receive_ms": 0.057375,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.640679
+            },
+            {
+              "gap_ms": 123.190983,
+              "first_mono_ns": 7588482142463,
+              "second_mono_ns": 7588605333446,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3489,
+              "second_sequence": 3490,
+              "second_source_to_receive_ms": 0.076292,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.190983
+            },
+            {
+              "gap_ms": 109.732378,
+              "first_mono_ns": 7689828690176,
+              "second_mono_ns": 7689938422554,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12102,
+              "second_sequence": 12103,
+              "second_source_to_receive_ms": 0.02725,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.732378
+            },
+            {
+              "gap_ms": 115.109146,
+              "first_mono_ns": 7690443368853,
+              "second_mono_ns": 7690558477999,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12149,
+              "second_sequence": 12150,
+              "second_source_to_receive_ms": 0.017459,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.109146
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2485,
+          "source_to_receive_ms": {
+            "p50": 0.084625,
+            "p95": 0.72483,
+            "p99": 1.467909,
+            "maximum": 10.083698
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.047458,
+            "p95": 0.339664,
+            "p99": 0.865079,
+            "maximum": 3.906188
+          },
+          "advancing_gap_ms": {
+            "p50": 10.047823,
+            "p95": 12.382019,
+            "p99": 15.967,
+            "maximum": 112.575622
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.575622,
+              "first_mono_ns": 7574644857896,
+              "second_mono_ns": 7574757433518,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2282,
+              "second_sequence": 2283,
+              "second_source_to_receive_ms": 0.046875,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.575622
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.145666,
+            "p95": 1.322576,
+            "p99": 2.609279,
+            "maximum": 8.053583
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.049166,
+            "p95": 0.807662,
+            "p99": 1.690949,
+            "maximum": 5.459972
+          },
+          "advancing_gap_ms": {
+            "p50": 10.877152,
+            "p95": 17.105713,
+            "p99": 22.748089,
+            "maximum": 123.190983
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 115.166733,
+              "first_mono_ns": 7578693133136,
+              "second_mono_ns": 7578808299869,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2645,
+              "second_sequence": 2646,
+              "second_source_to_receive_ms": 0.841037,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.166733
+            },
+            {
+              "gap_ms": 109.640679,
+              "first_mono_ns": 7582033826562,
+              "second_mono_ns": 7582143467241,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2957,
+              "second_sequence": 2958,
+              "second_source_to_receive_ms": 0.057375,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.640679
+            },
+            {
+              "gap_ms": 123.190983,
+              "first_mono_ns": 7588482142463,
+              "second_mono_ns": 7588605333446,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3489,
+              "second_sequence": 3490,
+              "second_source_to_receive_ms": 0.076292,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.190983
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9257,
+          "source_to_receive_ms": {
+            "p50": 0.149832,
+            "p95": 1.486118,
+            "p99": 2.742571,
+            "maximum": 8.106463
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.051291,
+            "p95": 0.804746,
+            "p99": 1.673951,
+            "maximum": 5.113102
+          },
+          "advancing_gap_ms": {
+            "p50": 11.0107,
+            "p95": 17.230588,
+            "p99": 22.473774,
+            "maximum": 115.109146
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.732378,
+              "first_mono_ns": 7689828690176,
+              "second_mono_ns": 7689938422554,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12102,
+              "second_sequence": 12103,
+              "second_source_to_receive_ms": 0.02725,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.732378
+            },
+            {
+              "gap_ms": 115.109146,
+              "first_mono_ns": 7690443368853,
+              "second_mono_ns": 7690558477999,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12149,
+              "second_sequence": 12150,
+              "second_source_to_receive_ms": 0.017459,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.109146
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8732,
+          "source_to_receive_ms": {
+            "p50": 0.150624,
+            "p95": 1.487994,
+            "p99": 2.742571,
+            "maximum": 8.106463
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.051041,
+            "p95": 0.806913,
+            "p99": 1.673284,
+            "maximum": 4.492063
+          },
+          "advancing_gap_ms": {
+            "p50": 11.024284,
+            "p95": 17.309463,
+            "p99": 22.556273,
+            "maximum": 64.043585
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2653,
+          "source_to_receive_ms": {
+            "p50": 0.200666,
+            "p95": 1.615288,
+            "p99": 2.705949,
+            "maximum": 4.927769
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.063208,
+            "p95": 0.924789,
+            "p99": 2.021866,
+            "maximum": 5.645856
+          },
+          "advancing_gap_ms": {
+            "p50": 11.021325,
+            "p95": 16.758402,
+            "p99": 21.604843,
+            "maximum": 45.474088
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "gripper": {
+      "observations": 32986,
+      "advancing": 32986,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7554257747498,
+      "discovery_ns": 7554226460037,
+      "init_to_first_ms": 21623.494128,
+      "registered_to_first_ms": 21571.172221,
+      "discovery_to_first_ms": 31.287461,
+      "intervals": {
+        "all": {
+          "callbacks": 32986,
+          "source_to_receive_ms": {
+            "p50": 0.126166,
+            "p95": 1.209327,
+            "p99": 2.379989,
+            "maximum": 9.92149
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.050292,
+            "p95": 0.729789,
+            "p99": 1.521367,
+            "maximum": 6.732636
+          },
+          "advancing_gap_ms": {
+            "p50": 10.626494,
+            "p95": 16.252802,
+            "p99": 21.196362,
+            "maximum": 123.831064
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.597163,
+              "first_mono_ns": 7574644853188,
+              "second_mono_ns": 7574757450351,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 1964,
+              "second_sequence": 1965,
+              "second_source_to_receive_ms": 0.018208,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.597163
+            },
+            {
+              "gap_ms": 115.630314,
+              "first_mono_ns": 7578692333390,
+              "second_mono_ns": 7578807963704,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2327,
+              "second_sequence": 2328,
+              "second_source_to_receive_ms": 0.643163,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.630314
+            },
+            {
+              "gap_ms": 110.272801,
+              "first_mono_ns": 7582033609355,
+              "second_mono_ns": 7582143882156,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2639,
+              "second_sequence": 2640,
+              "second_source_to_receive_ms": 0.240582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.272801
+            },
+            {
+              "gap_ms": 123.831064,
+              "first_mono_ns": 7588481997797,
+              "second_mono_ns": 7588605828861,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3171,
+              "second_sequence": 3172,
+              "second_source_to_receive_ms": 0.547997,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.831064
+            },
+            {
+              "gap_ms": 109.344964,
+              "first_mono_ns": 7689828718425,
+              "second_mono_ns": 7689938063389,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 11784,
+              "second_sequence": 11785,
+              "second_source_to_receive_ms": 0.047125,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.344964
+            },
+            {
+              "gap_ms": 115.110646,
+              "first_mono_ns": 7690443354061,
+              "second_mono_ns": 7690558464707,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 11831,
+              "second_sequence": 11832,
+              "second_source_to_receive_ms": 0.055875,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.110646
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2167,
+          "source_to_receive_ms": {
+            "p50": 0.085916,
+            "p95": 0.679997,
+            "p99": 1.322577,
+            "maximum": 9.92149
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.046541,
+            "p95": 0.321457,
+            "p99": 0.77983,
+            "maximum": 3.703564
+          },
+          "advancing_gap_ms": {
+            "p50": 10.048656,
+            "p95": 12.433477,
+            "p99": 16.377998,
+            "maximum": 112.597163
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.597163,
+              "first_mono_ns": 7574644853188,
+              "second_mono_ns": 7574757450351,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 1964,
+              "second_sequence": 1965,
+              "second_source_to_receive_ms": 0.018208,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.597163
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.13425,
+            "p95": 1.302119,
+            "p99": 2.531612,
+            "maximum": 6.282092
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.046083,
+            "p95": 0.745037,
+            "p99": 1.647325,
+            "maximum": 4.061228
+          },
+          "advancing_gap_ms": {
+            "p50": 10.886283,
+            "p95": 17.023494,
+            "p99": 22.729132,
+            "maximum": 123.831064
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 115.630314,
+              "first_mono_ns": 7578692333390,
+              "second_mono_ns": 7578807963704,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2327,
+              "second_sequence": 2328,
+              "second_source_to_receive_ms": 0.643163,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.630314
+            },
+            {
+              "gap_ms": 110.272801,
+              "first_mono_ns": 7582033609355,
+              "second_mono_ns": 7582143882156,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2639,
+              "second_sequence": 2640,
+              "second_source_to_receive_ms": 0.240582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.272801
+            },
+            {
+              "gap_ms": 123.831064,
+              "first_mono_ns": 7588481997797,
+              "second_mono_ns": 7588605828861,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3171,
+              "second_sequence": 3172,
+              "second_source_to_receive_ms": 0.547997,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.831064
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9256,
+          "source_to_receive_ms": {
+            "p50": 0.134583,
+            "p95": 1.387952,
+            "p99": 2.624363,
+            "maximum": 8.314338
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.047999,
+            "p95": 0.800497,
+            "p99": 1.681034,
+            "maximum": 6.732636
+          },
+          "advancing_gap_ms": {
+            "p50": 11.031908,
+            "p95": 17.304505,
+            "p99": 22.514148,
+            "maximum": 115.110646
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.344964,
+              "first_mono_ns": 7689828718425,
+              "second_mono_ns": 7689938063389,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 11784,
+              "second_sequence": 11785,
+              "second_source_to_receive_ms": 0.047125,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.344964
+            },
+            {
+              "gap_ms": 115.110646,
+              "first_mono_ns": 7690443354061,
+              "second_mono_ns": 7690558464707,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 11831,
+              "second_sequence": 11832,
+              "second_source_to_receive_ms": 0.055875,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.110646
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8731,
+          "source_to_receive_ms": {
+            "p50": 0.135624,
+            "p95": 1.391077,
+            "p99": 2.632613,
+            "maximum": 8.314338
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.047458,
+            "p95": 0.800497,
+            "p99": 1.666201,
+            "maximum": 6.732636
+          },
+          "advancing_gap_ms": {
+            "p50": 11.044742,
+            "p95": 17.343379,
+            "p99": 22.52869,
+            "maximum": 50.208773
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2653,
+          "source_to_receive_ms": {
+            "p50": 0.168666,
+            "p95": 1.452328,
+            "p99": 2.654991,
+            "maximum": 8.203555
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.058541,
+            "p95": 0.856872,
+            "p99": 1.820284,
+            "maximum": 5.09932
+          },
+          "advancing_gap_ms": {
+            "p50": 11.052284,
+            "p95": 16.95384,
+            "p99": 22.269816,
+            "maximum": 44.344974
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "clock": {
+      "observations": 342998,
+      "advancing": 342998,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 30,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7538576094125,
+      "discovery_ns": 7538512665243,
+      "init_to_first_ms": 5941.840755,
+      "registered_to_first_ms": 5889.518848,
+      "discovery_to_first_ms": 63.428882,
+      "intervals": {
+        "all": {
+          "callbacks": 342998,
+          "source_to_receive_ms": {
+            "p50": 0.118916,
+            "p95": 0.812829,
+            "p99": 1.734453,
+            "maximum": 14.312935
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.041625,
+            "p95": 0.402082,
+            "p99": 1.037621,
+            "maximum": 9.029876
+          },
+          "advancing_gap_ms": {
+            "p50": 1.000745,
+            "p95": 2.68949,
+            "p99": 4.284819,
+            "maximum": 2145.220724
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.325051,
+              "first_mono_ns": 7543804359414,
+              "second_mono_ns": 7543905684465,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5250,
+              "second_sequence": 5251,
+              "second_source_to_receive_ms": 0.219587,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.325051
+            },
+            {
+              "gap_ms": 2145.220724,
+              "first_mono_ns": 7543905684465,
+              "second_mono_ns": 7546050905189,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5251,
+              "second_sequence": 5252,
+              "second_source_to_receive_ms": 0.939599,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 2145.220724
+            },
+            {
+              "gap_ms": 100.970391,
+              "first_mono_ns": 7574649104374,
+              "second_mono_ns": 7574750074765,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 32854,
+              "second_sequence": 32855,
+              "second_source_to_receive_ms": 0.520831,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.970391
+            },
+            {
+              "gap_ms": 101.841344,
+              "first_mono_ns": 7578706102110,
+              "second_mono_ns": 7578807943454,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 36491,
+              "second_sequence": 36492,
+              "second_source_to_receive_ms": 0.825245,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.841344
+            },
+            {
+              "gap_ms": 101.515179,
+              "first_mono_ns": 7588497385134,
+              "second_mono_ns": 7588598900313,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 44925,
+              "second_sequence": 44926,
+              "second_source_to_receive_ms": 0.179041,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.515179
+            },
+            {
+              "gap_ms": 101.036418,
+              "first_mono_ns": 7689828086762,
+              "second_mono_ns": 7689929123180,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131052,
+              "second_sequence": 131053,
+              "second_source_to_receive_ms": 0.202041,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.036418
+            },
+            {
+              "gap_ms": 104.88815,
+              "first_mono_ns": 7690451692857,
+              "second_mono_ns": 7690556581007,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131529,
+              "second_sequence": 131530,
+              "second_source_to_receive_ms": 0.290248,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 104.88815
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 34805,
+          "source_to_receive_ms": {
+            "p50": 0.082874,
+            "p95": 0.402706,
+            "p99": 1.030911,
+            "maximum": 8.893787
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.041083,
+            "p95": 0.23679,
+            "p99": 0.656996,
+            "maximum": 4.818808
+          },
+          "advancing_gap_ms": {
+            "p50": 0.994619,
+            "p95": 1.887115,
+            "p99": 3.036193,
+            "maximum": 2145.220724
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.325051,
+              "first_mono_ns": 7543804359414,
+              "second_mono_ns": 7543905684465,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5250,
+              "second_sequence": 5251,
+              "second_source_to_receive_ms": 0.219587,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.325051
+            },
+            {
+              "gap_ms": 2145.220724,
+              "first_mono_ns": 7543905684465,
+              "second_mono_ns": 7546050905189,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5251,
+              "second_sequence": 5252,
+              "second_source_to_receive_ms": 0.939599,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 2145.220724
+            },
+            {
+              "gap_ms": 100.970391,
+              "first_mono_ns": 7574649104374,
+              "second_mono_ns": 7574750074765,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 32854,
+              "second_sequence": 32855,
+              "second_source_to_receive_ms": 0.520831,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.970391
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 92084,
+          "source_to_receive_ms": {
+            "p50": 0.140374,
+            "p95": 0.91262,
+            "p99": 1.924074,
+            "maximum": 8.138374
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.037041,
+            "p95": 0.439831,
+            "p99": 1.086286,
+            "maximum": 6.981631
+          },
+          "advancing_gap_ms": {
+            "p50": 1.004286,
+            "p95": 2.91011,
+            "p99": 4.613226,
+            "maximum": 101.841344
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.841344,
+              "first_mono_ns": 7578706102110,
+              "second_mono_ns": 7578807943454,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 36491,
+              "second_sequence": 36492,
+              "second_source_to_receive_ms": 0.825245,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.841344
+            },
+            {
+              "gap_ms": 101.515179,
+              "first_mono_ns": 7588497385134,
+              "second_mono_ns": 7588598900313,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 44925,
+              "second_sequence": 44926,
+              "second_source_to_receive_ms": 0.179041,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.515179
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 92570,
+          "source_to_receive_ms": {
+            "p50": 0.152874,
+            "p95": 0.969163,
+            "p99": 1.988616,
+            "maximum": 14.312935
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.038458,
+            "p95": 0.456873,
+            "p99": 1.16787,
+            "maximum": 9.029876
+          },
+          "advancing_gap_ms": {
+            "p50": 1.005704,
+            "p95": 2.989819,
+            "p99": 4.669062,
+            "maximum": 104.88815
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.036418,
+              "first_mono_ns": 7689828086762,
+              "second_mono_ns": 7689929123180,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131052,
+              "second_sequence": 131053,
+              "second_source_to_receive_ms": 0.202041,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.036418
+            },
+            {
+              "gap_ms": 104.88815,
+              "first_mono_ns": 7690451692857,
+              "second_mono_ns": 7690556581007,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131529,
+              "second_sequence": 131530,
+              "second_source_to_receive_ms": 0.290248,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 104.88815
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 87315,
+          "source_to_receive_ms": {
+            "p50": 0.155124,
+            "p95": 0.974162,
+            "p99": 1.991616,
+            "maximum": 14.312935
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.038124,
+            "p95": 0.459457,
+            "p99": 1.179162,
+            "maximum": 9.029876
+          },
+          "advancing_gap_ms": {
+            "p50": 1.006037,
+            "p95": 3.000362,
+            "p99": 4.690813,
+            "maximum": 20.57924
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 26533,
+          "source_to_receive_ms": {
+            "p50": 0.133958,
+            "p95": 0.890205,
+            "p99": 1.909033,
+            "maximum": 11.087628
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.047291,
+            "p95": 0.482539,
+            "p99": 1.212161,
+            "maximum": 6.452437
+          },
+          "advancing_gap_ms": {
+            "p50": 1.006246,
+            "p95": 2.925698,
+            "p99": 4.594563,
+            "maximum": 13.211789
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "joint_states": {
+      "observations": 33474,
+      "advancing": 33474,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7549232122809,
+      "discovery_ns": 7549201221160,
+      "init_to_first_ms": 16597.869439,
+      "registered_to_first_ms": 16545.547532,
+      "discovery_to_first_ms": 30.901649,
+      "intervals": {
+        "all": {
+          "callbacks": 33474,
+          "source_to_receive_ms": {
+            "p50": 0.138874,
+            "p95": 1.276202,
+            "p99": 2.472739,
+            "maximum": 9.537159
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.040333,
+            "p95": 0.724623,
+            "p99": 1.528534,
+            "maximum": 5.61473
+          },
+          "advancing_gap_ms": {
+            "p50": 10.614077,
+            "p95": 16.214236,
+            "p99": 21.031072,
+            "maximum": 123.842229
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.606455,
+              "first_mono_ns": 7574644839521,
+              "second_mono_ns": 7574757445976,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2451,
+              "second_sequence": 2452,
+              "second_source_to_receive_ms": 0.034583,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.606455
+            },
+            {
+              "gap_ms": 115.791355,
+              "first_mono_ns": 7578692501014,
+              "second_mono_ns": 7578808292369,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2814,
+              "second_sequence": 2815,
+              "second_source_to_receive_ms": 0.818662,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.791355
+            },
+            {
+              "gap_ms": 111.114588,
+              "first_mono_ns": 7582033875270,
+              "second_mono_ns": 7582144989858,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 3126,
+              "second_sequence": 3127,
+              "second_source_to_receive_ms": 0.220665,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 111.114588
+            },
+            {
+              "gap_ms": 123.842229,
+              "first_mono_ns": 7588481977798,
+              "second_mono_ns": 7588605820027,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3658,
+              "second_sequence": 3659,
+              "second_source_to_receive_ms": 0.564872,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.842229
+            },
+            {
+              "gap_ms": 109.669754,
+              "first_mono_ns": 7689828743259,
+              "second_mono_ns": 7689938413013,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12271,
+              "second_sequence": 12272,
+              "second_source_to_receive_ms": 0.065333,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.669754
+            },
+            {
+              "gap_ms": 115.27952,
+              "first_mono_ns": 7690443332395,
+              "second_mono_ns": 7690558611915,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12318,
+              "second_sequence": 12319,
+              "second_source_to_receive_ms": 0.158916,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.27952
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2654,
+          "source_to_receive_ms": {
+            "p50": 0.078208,
+            "p95": 0.696163,
+            "p99": 1.35391,
+            "maximum": 9.537159
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.035208,
+            "p95": 0.296956,
+            "p99": 0.832538,
+            "maximum": 3.883813
+          },
+          "advancing_gap_ms": {
+            "p50": 10.056739,
+            "p95": 12.396352,
+            "p99": 16.192582,
+            "maximum": 112.606455
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.606455,
+              "first_mono_ns": 7574644839521,
+              "second_mono_ns": 7574757445976,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2451,
+              "second_sequence": 2452,
+              "second_source_to_receive_ms": 0.034583,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.606455
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.154958,
+            "p95": 1.353243,
+            "p99": 2.601112,
+            "maximum": 8.155624
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.036542,
+            "p95": 0.742788,
+            "p99": 1.60695,
+            "maximum": 5.005432
+          },
+          "advancing_gap_ms": {
+            "p50": 10.869026,
+            "p95": 17.116703,
+            "p99": 22.630132,
+            "maximum": 123.842229
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 115.791355,
+              "first_mono_ns": 7578692501014,
+              "second_mono_ns": 7578808292369,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2814,
+              "second_sequence": 2815,
+              "second_source_to_receive_ms": 0.818662,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.791355
+            },
+            {
+              "gap_ms": 111.114588,
+              "first_mono_ns": 7582033875270,
+              "second_mono_ns": 7582144989858,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 3126,
+              "second_sequence": 3127,
+              "second_source_to_receive_ms": 0.220665,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 111.114588
+            },
+            {
+              "gap_ms": 123.842229,
+              "first_mono_ns": 7588481977798,
+              "second_mono_ns": 7588605820027,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3658,
+              "second_sequence": 3659,
+              "second_source_to_receive_ms": 0.564872,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 123.842229
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9257,
+          "source_to_receive_ms": {
+            "p50": 0.155207,
+            "p95": 1.438535,
+            "p99": 2.735071,
+            "maximum": 8.255754
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.037666,
+            "p95": 0.782621,
+            "p99": 1.651784,
+            "maximum": 5.096435
+          },
+          "advancing_gap_ms": {
+            "p50": 11.0092,
+            "p95": 17.275506,
+            "p99": 22.342316,
+            "maximum": 115.27952
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.669754,
+              "first_mono_ns": 7689828743259,
+              "second_mono_ns": 7689938413013,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12271,
+              "second_sequence": 12272,
+              "second_source_to_receive_ms": 0.065333,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.669754
+            },
+            {
+              "gap_ms": 115.27952,
+              "first_mono_ns": 7690443332395,
+              "second_mono_ns": 7690558611915,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12318,
+              "second_sequence": 12319,
+              "second_source_to_receive_ms": 0.158916,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.27952
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8732,
+          "source_to_receive_ms": {
+            "p50": 0.156708,
+            "p95": 1.428077,
+            "p99": 2.708654,
+            "maximum": 8.255754
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.037542,
+            "p95": 0.782288,
+            "p99": 1.651784,
+            "maximum": 4.323106
+          },
+          "advancing_gap_ms": {
+            "p50": 11.027658,
+            "p95": 17.352089,
+            "p99": 22.36319,
+            "maximum": 52.841469
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2653,
+          "source_to_receive_ms": {
+            "p50": 0.206333,
+            "p95": 1.645534,
+            "p99": 2.91799,
+            "maximum": 5.215232
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.0515,
+            "p95": 0.854996,
+            "p99": 1.793867,
+            "maximum": 5.61473
+          },
+          "advancing_gap_ms": {
+            "p50": 11.032588,
+            "p95": 16.825048,
+            "p99": 21.541593,
+            "maximum": 45.452296
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    }
+  },
+  "production-early": {
+    "arm": {
+      "observations": 33305,
+      "advancing": 33305,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7550983827922,
+      "discovery_ns": 7550940589209,
+      "init_to_first_ms": 18196.703483,
+      "registered_to_first_ms": 17801.1789,
+      "discovery_to_first_ms": 43.238713,
+      "intervals": {
+        "all": {
+          "callbacks": 33305,
+          "source_to_receive_ms": {
+            "p50": 0.138916,
+            "p95": 1.202244,
+            "p99": 2.326784,
+            "maximum": 14.132243
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.427581,
+            "p95": 1.7092,
+            "p99": 3.199858,
+            "maximum": 18.841331
+          },
+          "advancing_gap_ms": {
+            "p50": 10.640827,
+            "p95": 16.358456,
+            "p99": 21.224946,
+            "maximum": 122.283905
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.390373,
+              "first_mono_ns": 7574645301477,
+              "second_mono_ns": 7574757691850,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2282,
+              "second_sequence": 2283,
+              "second_source_to_receive_ms": 0.051916,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.390373
+            },
+            {
+              "gap_ms": 114.852818,
+              "first_mono_ns": 7578693556842,
+              "second_mono_ns": 7578808409660,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2645,
+              "second_sequence": 2646,
+              "second_source_to_receive_ms": 0.824246,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.852818
+            },
+            {
+              "gap_ms": 109.601054,
+              "first_mono_ns": 7582034386309,
+              "second_mono_ns": 7582143987363,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2957,
+              "second_sequence": 2958,
+              "second_source_to_receive_ms": 0.1385,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.601054
+            },
+            {
+              "gap_ms": 122.283905,
+              "first_mono_ns": 7588483389373,
+              "second_mono_ns": 7588605673278,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3489,
+              "second_sequence": 3490,
+              "second_source_to_receive_ms": 0.086917,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.283905
+            },
+            {
+              "gap_ms": 109.821336,
+              "first_mono_ns": 7689828786009,
+              "second_mono_ns": 7689938607345,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12102,
+              "second_sequence": 12103,
+              "second_source_to_receive_ms": 0.047625,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.821336
+            },
+            {
+              "gap_ms": 114.604981,
+              "first_mono_ns": 7690443956809,
+              "second_mono_ns": 7690558561790,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12149,
+              "second_sequence": 12150,
+              "second_source_to_receive_ms": 0.028834,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.604981
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2485,
+          "source_to_receive_ms": {
+            "p50": 0.085708,
+            "p95": 0.59183,
+            "p99": 1.411617,
+            "maximum": 3.704564
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.309915,
+            "p95": 0.877704,
+            "p99": 1.644158,
+            "maximum": 4.308811
+          },
+          "advancing_gap_ms": {
+            "p50": 10.063614,
+            "p95": 12.486435,
+            "p99": 16.180374,
+            "maximum": 112.390373
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.390373,
+              "first_mono_ns": 7574645301477,
+              "second_mono_ns": 7574757691850,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2282,
+              "second_sequence": 2283,
+              "second_source_to_receive_ms": 0.051916,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.390373
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.142041,
+            "p95": 1.247868,
+            "p99": 2.372946,
+            "maximum": 7.785001
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.456289,
+            "p95": 1.930823,
+            "p99": 3.575398,
+            "maximum": 11.409816
+          },
+          "advancing_gap_ms": {
+            "p50": 10.905818,
+            "p95": 17.292785,
+            "p99": 22.920506,
+            "maximum": 122.283905
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 114.852818,
+              "first_mono_ns": 7578693556842,
+              "second_mono_ns": 7578808409660,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2645,
+              "second_sequence": 2646,
+              "second_source_to_receive_ms": 0.824246,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.852818
+            },
+            {
+              "gap_ms": 109.601054,
+              "first_mono_ns": 7582034386309,
+              "second_mono_ns": 7582143987363,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2957,
+              "second_sequence": 2958,
+              "second_source_to_receive_ms": 0.1385,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.601054
+            },
+            {
+              "gap_ms": 122.283905,
+              "first_mono_ns": 7588483389373,
+              "second_mono_ns": 7588605673278,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3489,
+              "second_sequence": 3490,
+              "second_source_to_receive_ms": 0.086917,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.283905
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9257,
+          "source_to_receive_ms": {
+            "p50": 0.142333,
+            "p95": 1.353202,
+            "p99": 2.60228,
+            "maximum": 6.364596
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.49729,
+            "p95": 2.050449,
+            "p99": 3.538359,
+            "maximum": 18.841331
+          },
+          "advancing_gap_ms": {
+            "p50": 11.042908,
+            "p95": 17.33663,
+            "p99": 22.374732,
+            "maximum": 114.604981
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.821336,
+              "first_mono_ns": 7689828786009,
+              "second_mono_ns": 7689938607345,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12102,
+              "second_sequence": 12103,
+              "second_source_to_receive_ms": 0.047625,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.821336
+            },
+            {
+              "gap_ms": 114.604981,
+              "first_mono_ns": 7690443956809,
+              "second_mono_ns": 7690558561790,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12149,
+              "second_sequence": 12150,
+              "second_source_to_receive_ms": 0.028834,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.604981
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8732,
+          "source_to_receive_ms": {
+            "p50": 0.143249,
+            "p95": 1.35341,
+            "p99": 2.591905,
+            "maximum": 5.91739
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.501706,
+            "p95": 2.065532,
+            "p99": 3.556568,
+            "maximum": 18.841331
+          },
+          "advancing_gap_ms": {
+            "p50": 11.056575,
+            "p95": 17.398296,
+            "p99": 22.414023,
+            "maximum": 65.228121
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2654,
+          "source_to_receive_ms": {
+            "p50": 0.229291,
+            "p95": 1.628911,
+            "p99": 2.75366,
+            "maximum": 5.228476
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.451748,
+            "p95": 1.765662,
+            "p99": 3.239444,
+            "maximum": 10.613077
+          },
+          "advancing_gap_ms": {
+            "p50": 11.086283,
+            "p95": 16.958567,
+            "p99": 22.350882,
+            "maximum": 43.306426
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "gripper": {
+      "observations": 32986,
+      "advancing": 32986,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7554258571661,
+      "discovery_ns": 7554231388594,
+      "init_to_first_ms": 21471.447222,
+      "registered_to_first_ms": 21075.922639,
+      "discovery_to_first_ms": 27.183067,
+      "intervals": {
+        "all": {
+          "callbacks": 32986,
+          "source_to_receive_ms": {
+            "p50": 0.122666,
+            "p95": 1.108287,
+            "p99": 2.236617,
+            "maximum": 14.092452
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.558873,
+            "p95": 2.046701,
+            "p99": 3.769816,
+            "maximum": 14.064978
+          },
+          "advancing_gap_ms": {
+            "p50": 10.648172,
+            "p95": 16.418968,
+            "p99": 21.518596,
+            "maximum": 122.66457
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.40404,
+              "first_mono_ns": 7574645434976,
+              "second_mono_ns": 7574757839016,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 1964,
+              "second_sequence": 1965,
+              "second_source_to_receive_ms": 0.0625,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.40404
+            },
+            {
+              "gap_ms": 115.701522,
+              "first_mono_ns": 7578692863054,
+              "second_mono_ns": 7578808564576,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2327,
+              "second_sequence": 2328,
+              "second_source_to_receive_ms": 0.843037,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.701522
+            },
+            {
+              "gap_ms": 110.96038,
+              "first_mono_ns": 7582033822396,
+              "second_mono_ns": 7582144782776,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2639,
+              "second_sequence": 2640,
+              "second_source_to_receive_ms": 0.869829,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.96038
+            },
+            {
+              "gap_ms": 122.66457,
+              "first_mono_ns": 7588483587247,
+              "second_mono_ns": 7588606251817,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3171,
+              "second_sequence": 3172,
+              "second_source_to_receive_ms": 0.611414,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.66457
+            },
+            {
+              "gap_ms": 109.827211,
+              "first_mono_ns": 7689829061674,
+              "second_mono_ns": 7689938888885,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 11784,
+              "second_sequence": 11785,
+              "second_source_to_receive_ms": 0.385582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.827211
+            },
+            {
+              "gap_ms": 113.428653,
+              "first_mono_ns": 7690445286261,
+              "second_mono_ns": 7690558714914,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 11831,
+              "second_sequence": 11832,
+              "second_source_to_receive_ms": 0.068958,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 113.428653
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2167,
+          "source_to_receive_ms": {
+            "p50": 0.085167,
+            "p95": 0.512997,
+            "p99": 1.051953,
+            "maximum": 2.487904
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.416289,
+            "p95": 1.063994,
+            "p99": 1.984864,
+            "maximum": 6.185176
+          },
+          "advancing_gap_ms": {
+            "p50": 10.05803,
+            "p95": 12.492184,
+            "p99": 16.420081,
+            "maximum": 112.40404
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.40404,
+              "first_mono_ns": 7574645434976,
+              "second_mono_ns": 7574757839016,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 1964,
+              "second_sequence": 1965,
+              "second_source_to_receive_ms": 0.0625,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.40404
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.125208,
+            "p95": 1.178745,
+            "p99": 2.254322,
+            "maximum": 8.989161
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.596706,
+            "p95": 2.284238,
+            "p99": 4.251355,
+            "maximum": 12.975307
+          },
+          "advancing_gap_ms": {
+            "p50": 10.907984,
+            "p95": 17.264327,
+            "p99": 23.300421,
+            "maximum": 122.66457
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 115.701522,
+              "first_mono_ns": 7578692863054,
+              "second_mono_ns": 7578808564576,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2327,
+              "second_sequence": 2328,
+              "second_source_to_receive_ms": 0.843037,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.701522
+            },
+            {
+              "gap_ms": 110.96038,
+              "first_mono_ns": 7582033822396,
+              "second_mono_ns": 7582144782776,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 2639,
+              "second_sequence": 2640,
+              "second_source_to_receive_ms": 0.869829,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.96038
+            },
+            {
+              "gap_ms": 122.66457,
+              "first_mono_ns": 7588483587247,
+              "second_mono_ns": 7588606251817,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3171,
+              "second_sequence": 3172,
+              "second_source_to_receive_ms": 0.611414,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.66457
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9256,
+          "source_to_receive_ms": {
+            "p50": 0.125124,
+            "p95": 1.256994,
+            "p99": 2.547905,
+            "maximum": 6.448179
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.649206,
+            "p95": 2.441905,
+            "p99": 4.19769,
+            "maximum": 10.438328
+          },
+          "advancing_gap_ms": {
+            "p50": 11.044825,
+            "p95": 17.517671,
+            "p99": 22.898188,
+            "maximum": 113.428653
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.827211,
+              "first_mono_ns": 7689829061674,
+              "second_mono_ns": 7689938888885,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 11784,
+              "second_sequence": 11785,
+              "second_source_to_receive_ms": 0.385582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.827211
+            },
+            {
+              "gap_ms": 113.428653,
+              "first_mono_ns": 7690445286261,
+              "second_mono_ns": 7690558714914,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 11831,
+              "second_sequence": 11832,
+              "second_source_to_receive_ms": 0.068958,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 113.428653
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8731,
+          "source_to_receive_ms": {
+            "p50": 0.126083,
+            "p95": 1.266328,
+            "p99": 2.54878,
+            "maximum": 6.448179
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.656456,
+            "p95": 2.456364,
+            "p99": 4.222481,
+            "maximum": 10.438328
+          },
+          "advancing_gap_ms": {
+            "p50": 11.0617,
+            "p95": 17.567129,
+            "p99": 22.92648,
+            "maximum": 51.355351
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2653,
+          "source_to_receive_ms": {
+            "p50": 0.174374,
+            "p95": 1.383621,
+            "p99": 2.562155,
+            "maximum": 5.188608
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.580873,
+            "p95": 2.011995,
+            "p99": 3.674904,
+            "maximum": 10.836826
+          },
+          "advancing_gap_ms": {
+            "p50": 11.078242,
+            "p95": 17.221567,
+            "p99": 22.187133,
+            "maximum": 42.143064
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "clock": {
+      "observations": 307145,
+      "advancing": 307145,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 35827,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7538576980515,
+      "discovery_ns": 7538521962688,
+      "init_to_first_ms": 5789.856076,
+      "registered_to_first_ms": 5394.331493,
+      "discovery_to_first_ms": 55.017827,
+      "intervals": {
+        "all": {
+          "callbacks": 307145,
+          "source_to_receive_ms": {
+            "p50": 0.096916,
+            "p95": 0.537748,
+            "p99": 1.102245,
+            "maximum": 14.43056
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.152207,
+            "p95": 0.735705,
+            "p99": 1.482743,
+            "maximum": 14.729933
+          },
+          "advancing_gap_ms": {
+            "p50": 1.020538,
+            "p95": 2.979615,
+            "p99": 4.7786,
+            "maximum": 2144.828425
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.319217,
+              "first_mono_ns": 7543804505417,
+              "second_mono_ns": 7543905824634,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5250,
+              "second_sequence": 5251,
+              "second_source_to_receive_ms": 0.642802,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.319217
+            },
+            {
+              "gap_ms": 2144.828425,
+              "first_mono_ns": 7543905824634,
+              "second_mono_ns": 7546050653059,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5251,
+              "second_sequence": 5252,
+              "second_source_to_receive_ms": 0.919974,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 2144.828425
+            },
+            {
+              "gap_ms": 101.121515,
+              "first_mono_ns": 7574649128957,
+              "second_mono_ns": 7574750250472,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 32854,
+              "second_sequence": 32855,
+              "second_source_to_receive_ms": 0.405956,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.121515
+            },
+            {
+              "gap_ms": 101.224431,
+              "first_mono_ns": 7578706381150,
+              "second_mono_ns": 7578807605581,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 36491,
+              "second_sequence": 36492,
+              "second_source_to_receive_ms": 0.122582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.224431
+            },
+            {
+              "gap_ms": 100.854141,
+              "first_mono_ns": 7582036346966,
+              "second_mono_ns": 7582137201107,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 39604,
+              "second_sequence": 39605,
+              "second_source_to_receive_ms": 0.321123,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.854141
+            },
+            {
+              "gap_ms": 102.173717,
+              "first_mono_ns": 7588497331718,
+              "second_mono_ns": 7588599505435,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 44925,
+              "second_sequence": 44926,
+              "second_source_to_receive_ms": 0.390789,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 102.173717
+            },
+            {
+              "gap_ms": 100.978377,
+              "first_mono_ns": 7689828352760,
+              "second_mono_ns": 7689929331137,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131052,
+              "second_sequence": 131053,
+              "second_source_to_receive_ms": 0.175208,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.978377
+            },
+            {
+              "gap_ms": 104.723401,
+              "first_mono_ns": 7690451620732,
+              "second_mono_ns": 7690556344133,
+              "sim_advance_ms": 2.0,
+              "first_sequence": 131529,
+              "second_sequence": 131531,
+              "second_source_to_receive_ms": 0.031417,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 104.723401
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 33272,
+          "source_to_receive_ms": {
+            "p50": 0.076543,
+            "p95": 0.276874,
+            "p99": 0.720497,
+            "maximum": 4.169603
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.11354,
+            "p95": 0.427414,
+            "p99": 0.904287,
+            "maximum": 4.164062
+          },
+          "advancing_gap_ms": {
+            "p50": 1.00162,
+            "p95": 2.004698,
+            "p99": 3.204275,
+            "maximum": 2144.828425
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.319217,
+              "first_mono_ns": 7543804505417,
+              "second_mono_ns": 7543905824634,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5250,
+              "second_sequence": 5251,
+              "second_source_to_receive_ms": 0.642802,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.319217
+            },
+            {
+              "gap_ms": 2144.828425,
+              "first_mono_ns": 7543905824634,
+              "second_mono_ns": 7546050653059,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 5251,
+              "second_sequence": 5252,
+              "second_source_to_receive_ms": 0.919974,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 2144.828425
+            },
+            {
+              "gap_ms": 101.121515,
+              "first_mono_ns": 7574649128957,
+              "second_mono_ns": 7574750250472,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 32854,
+              "second_sequence": 32855,
+              "second_source_to_receive_ms": 0.405956,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.121515
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 80232,
+          "source_to_receive_ms": {
+            "p50": 0.112458,
+            "p95": 0.601997,
+            "p99": 1.204578,
+            "maximum": 5.043224
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.165249,
+            "p95": 0.821579,
+            "p99": 1.659783,
+            "maximum": 11.533815
+          },
+          "advancing_gap_ms": {
+            "p50": 1.03387,
+            "p95": 3.241192,
+            "p99": 5.179514,
+            "maximum": 102.173717
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 101.224431,
+              "first_mono_ns": 7578706381150,
+              "second_mono_ns": 7578807605581,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 36491,
+              "second_sequence": 36492,
+              "second_source_to_receive_ms": 0.122582,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 101.224431
+            },
+            {
+              "gap_ms": 100.854141,
+              "first_mono_ns": 7582036346966,
+              "second_mono_ns": 7582137201107,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 39604,
+              "second_sequence": 39605,
+              "second_source_to_receive_ms": 0.321123,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.854141
+            },
+            {
+              "gap_ms": 102.173717,
+              "first_mono_ns": 7588497331718,
+              "second_mono_ns": 7588599505435,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 44925,
+              "second_sequence": 44926,
+              "second_source_to_receive_ms": 0.390789,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 102.173717
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 79143,
+          "source_to_receive_ms": {
+            "p50": 0.117916,
+            "p95": 0.631789,
+            "p99": 1.277244,
+            "maximum": 14.43056
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.180583,
+            "p95": 0.883871,
+            "p99": 1.699034,
+            "maximum": 14.729933
+          },
+          "advancing_gap_ms": {
+            "p50": 1.044287,
+            "p95": 3.385443,
+            "p99": 5.279809,
+            "maximum": 104.723401
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 100.978377,
+              "first_mono_ns": 7689828352760,
+              "second_mono_ns": 7689929331137,
+              "sim_advance_ms": 1.0,
+              "first_sequence": 131052,
+              "second_sequence": 131053,
+              "second_source_to_receive_ms": 0.175208,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 100.978377
+            },
+            {
+              "gap_ms": 104.723401,
+              "first_mono_ns": 7690451620732,
+              "second_mono_ns": 7690556344133,
+              "sim_advance_ms": 2.0,
+              "first_sequence": 131529,
+              "second_sequence": 131531,
+              "second_source_to_receive_ms": 0.031417,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 104.723401
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 74453,
+          "source_to_receive_ms": {
+            "p50": 0.119499,
+            "p95": 0.639372,
+            "p99": 1.286411,
+            "maximum": 14.43056
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.18225,
+            "p95": 0.896579,
+            "p99": 1.716325,
+            "maximum": 14.729933
+          },
+          "advancing_gap_ms": {
+            "p50": 1.046287,
+            "p95": 3.413277,
+            "p99": 5.298601,
+            "maximum": 28.629871
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 23528,
+          "source_to_receive_ms": {
+            "p50": 0.112667,
+            "p95": 0.612748,
+            "p99": 1.228412,
+            "maximum": 7.82239
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.163166,
+            "p95": 0.796205,
+            "p99": 1.59112,
+            "maximum": 9.086667
+          },
+          "advancing_gap_ms": {
+            "p50": 1.03508,
+            "p95": 3.182114,
+            "p99": 5.026483,
+            "maximum": 17.517129
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "joint_states": {
+      "observations": 33474,
+      "advancing": 33474,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7549232213183,
+      "discovery_ns": 7549217372993,
+      "init_to_first_ms": 16445.088744,
+      "registered_to_first_ms": 16049.564161,
+      "discovery_to_first_ms": 14.84019,
+      "intervals": {
+        "all": {
+          "callbacks": 33474,
+          "source_to_receive_ms": {
+            "p50": 0.140541,
+            "p95": 1.221452,
+            "p99": 2.364446,
+            "maximum": 14.092785
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.613164,
+            "p95": 2.231072,
+            "p99": 4.069773,
+            "maximum": 21.809485
+          },
+          "advancing_gap_ms": {
+            "p50": 10.632403,
+            "p95": 16.403248,
+            "p99": 21.499138,
+            "maximum": 122.666986
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.409539,
+              "first_mono_ns": 7574645489893,
+              "second_mono_ns": 7574757899432,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2451,
+              "second_sequence": 2452,
+              "second_source_to_receive_ms": 0.020125,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.409539
+            },
+            {
+              "gap_ms": 115.644231,
+              "first_mono_ns": 7578692988303,
+              "second_mono_ns": 7578808632534,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2814,
+              "second_sequence": 2815,
+              "second_source_to_receive_ms": 0.797912,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.644231
+            },
+            {
+              "gap_ms": 110.4843,
+              "first_mono_ns": 7582034451142,
+              "second_mono_ns": 7582144935442,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 3126,
+              "second_sequence": 3127,
+              "second_source_to_receive_ms": 0.099458,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.4843
+            },
+            {
+              "gap_ms": 122.666986,
+              "first_mono_ns": 7588483645372,
+              "second_mono_ns": 7588606312358,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3658,
+              "second_sequence": 3659,
+              "second_source_to_receive_ms": 0.62883,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.666986
+            },
+            {
+              "gap_ms": 109.795045,
+              "first_mono_ns": 7689829161382,
+              "second_mono_ns": 7689938956427,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12271,
+              "second_sequence": 12272,
+              "second_source_to_receive_ms": 0.089999,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.795045
+            },
+            {
+              "gap_ms": 114.761981,
+              "first_mono_ns": 7690445371594,
+              "second_mono_ns": 7690560133575,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12318,
+              "second_sequence": 12319,
+              "second_source_to_receive_ms": 1.219161,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.761981
+            }
+          ]
+        },
+        "simulator_startup": {
+          "callbacks": 2654,
+          "source_to_receive_ms": {
+            "p50": 0.079416,
+            "p95": 0.541914,
+            "p99": 1.201286,
+            "maximum": 2.949068
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.433414,
+            "p95": 1.149786,
+            "p99": 2.215697,
+            "maximum": 15.12688
+          },
+          "advancing_gap_ms": {
+            "p50": 10.069735,
+            "p95": 12.523935,
+            "p99": 16.359373,
+            "maximum": 112.409539
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 112.409539,
+              "first_mono_ns": 7574645489893,
+              "second_mono_ns": 7574757899432,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2451,
+              "second_sequence": 2452,
+              "second_source_to_receive_ms": 0.020125,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 112.409539
+            }
+          ]
+        },
+        "integrated_setup": {
+          "callbacks": 9209,
+          "source_to_receive_ms": {
+            "p50": 0.153416,
+            "p95": 1.315493,
+            "p99": 2.409113,
+            "maximum": 8.962286
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.663414,
+            "p95": 2.439112,
+            "p99": 4.44848,
+            "maximum": 14.85884
+          },
+          "advancing_gap_ms": {
+            "p50": 10.919443,
+            "p95": 17.278035,
+            "p99": 22.936922,
+            "maximum": 122.666986
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 115.644231,
+              "first_mono_ns": 7578692988303,
+              "second_mono_ns": 7578808632534,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 2814,
+              "second_sequence": 2815,
+              "second_source_to_receive_ms": 0.797912,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 115.644231
+            },
+            {
+              "gap_ms": 110.4843,
+              "first_mono_ns": 7582034451142,
+              "second_mono_ns": 7582144935442,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 3126,
+              "second_sequence": 3127,
+              "second_source_to_receive_ms": 0.099458,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 110.4843
+            },
+            {
+              "gap_ms": 122.666986,
+              "first_mono_ns": 7588483645372,
+              "second_mono_ns": 7588606312358,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 3658,
+              "second_sequence": 3659,
+              "second_source_to_receive_ms": 0.62883,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 122.666986
+            }
+          ]
+        },
+        "continuous_planning": {
+          "callbacks": 9257,
+          "source_to_receive_ms": {
+            "p50": 0.154999,
+            "p95": 1.374494,
+            "p99": 2.607904,
+            "maximum": 7.528382
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.729871,
+            "p95": 2.631613,
+            "p99": 4.622729,
+            "maximum": 21.809485
+          },
+          "advancing_gap_ms": {
+            "p50": 11.030741,
+            "p95": 17.461171,
+            "p99": 22.665356,
+            "maximum": 114.761981
+          },
+          "gaps_over_100ms": [
+            {
+              "gap_ms": 109.795045,
+              "first_mono_ns": 7689829161382,
+              "second_mono_ns": 7689938956427,
+              "sim_advance_ms": 10.0,
+              "first_sequence": 12271,
+              "second_sequence": 12272,
+              "second_source_to_receive_ms": 0.089999,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 109.795045
+            },
+            {
+              "gap_ms": 114.761981,
+              "first_mono_ns": 7690445371594,
+              "second_mono_ns": 7690560133575,
+              "sim_advance_ms": 9.0,
+              "first_sequence": 12318,
+              "second_sequence": 12319,
+              "second_source_to_receive_ms": 1.219161,
+              "received_callbacks_including_endpoints": 2,
+              "distinct_sim_stamps": 2,
+              "max_raw_callback_gap_ms": 114.761981
+            }
+          ]
+        },
+        "first_complete_plan_set": {
+          "callbacks": 8732,
+          "source_to_receive_ms": {
+            "p50": 0.156166,
+            "p95": 1.374452,
+            "p99": 2.601114,
+            "maximum": 7.528382
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.735663,
+            "p95": 2.643488,
+            "p99": 4.65602,
+            "maximum": 21.809485
+          },
+          "advancing_gap_ms": {
+            "p50": 11.056408,
+            "p95": 17.557754,
+            "p99": 22.707814,
+            "maximum": 59.232691
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2654,
+          "source_to_receive_ms": {
+            "p50": 0.222666,
+            "p95": 1.675243,
+            "p99": 2.970615,
+            "maximum": 5.061024
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.633414,
+            "p95": 2.166534,
+            "p99": 4.226148,
+            "maximum": 11.485073
+          },
+          "advancing_gap_ms": {
+            "p50": 11.024046,
+            "p95": 17.092965,
+            "p99": 22.545757,
+            "maximum": 42.463678
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    }
+  },
+  "native-late": {
+    "arm": {
+      "observations": 2302,
+      "advancing": 2302,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7800369839998,
+      "discovery_ns": 7800364965437,
+      "init_to_first_ms": 2959.465277,
+      "registered_to_first_ms": 2867.34836,
+      "discovery_to_first_ms": 4.874561,
+      "intervals": {
+        "all": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.213166,
+            "p95": 1.627787,
+            "p99": 2.769699,
+            "maximum": 5.774231
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.057666,
+            "p95": 0.86033,
+            "p99": 1.870742,
+            "maximum": 10.986762
+          },
+          "advancing_gap_ms": {
+            "p50": 11.042129,
+            "p95": 16.788663,
+            "p99": 21.073386,
+            "maximum": 43.897559
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.213166,
+            "p95": 1.627787,
+            "p99": 2.769699,
+            "maximum": 5.774231
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.057666,
+            "p95": 0.86033,
+            "p99": 1.870742,
+            "maximum": 10.986762
+          },
+          "advancing_gap_ms": {
+            "p50": 11.042129,
+            "p95": 16.788663,
+            "p99": 21.073386,
+            "maximum": 43.897559
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "gripper": {
+      "observations": 2302,
+      "advancing": 2302,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7800369818207,
+      "discovery_ns": 7800364965437,
+      "init_to_first_ms": 2959.443486,
+      "registered_to_first_ms": 2867.326569,
+      "discovery_to_first_ms": 4.85277,
+      "intervals": {
+        "all": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.180082,
+            "p95": 1.429411,
+            "p99": 2.704908,
+            "maximum": 8.202139
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.055083,
+            "p95": 0.826579,
+            "p99": 1.904785,
+            "maximum": 10.97647
+          },
+          "advancing_gap_ms": {
+            "p50": 11.035046,
+            "p95": 16.888025,
+            "p99": 21.278095,
+            "maximum": 44.042308
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.180082,
+            "p95": 1.429411,
+            "p99": 2.704908,
+            "maximum": 8.202139
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.055083,
+            "p95": 0.826579,
+            "p99": 1.904785,
+            "maximum": 10.97647
+          },
+          "advancing_gap_ms": {
+            "p50": 11.035046,
+            "p95": 16.888025,
+            "p99": 21.278095,
+            "maximum": 44.042308
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "clock": {
+      "observations": 22967,
+      "advancing": 22967,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7800425463788,
+      "discovery_ns": 7800431781135,
+      "init_to_first_ms": 3015.089067,
+      "registered_to_first_ms": 2922.97215,
+      "discovery_to_first_ms": -6.317347,
+      "intervals": {
+        "all": {
+          "callbacks": 22967,
+          "source_to_receive_ms": {
+            "p50": 0.191458,
+            "p95": 1.023747,
+            "p99": 2.152451,
+            "maximum": 13.951202
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.041458,
+            "p95": 0.41979,
+            "p99": 1.207746,
+            "maximum": 10.983595
+          },
+          "advancing_gap_ms": {
+            "p50": 1.00308,
+            "p95": 2.937448,
+            "p99": 4.657853,
+            "maximum": 21.093819
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 22967,
+          "source_to_receive_ms": {
+            "p50": 0.191458,
+            "p95": 1.023747,
+            "p99": 2.152451,
+            "maximum": 13.951202
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.041458,
+            "p95": 0.41979,
+            "p99": 1.207746,
+            "maximum": 10.983595
+          },
+          "advancing_gap_ms": {
+            "p50": 1.00308,
+            "p95": 2.937448,
+            "p99": 4.657853,
+            "maximum": 21.093819
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "joint_states": {
+      "observations": 2302,
+      "advancing": 2302,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7800371043576,
+      "discovery_ns": 7800364965437,
+      "init_to_first_ms": 2960.668855,
+      "registered_to_first_ms": 2868.551938,
+      "discovery_to_first_ms": 6.078139,
+      "intervals": {
+        "all": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.220791,
+            "p95": 1.712578,
+            "p99": 2.875365,
+            "maximum": 5.899688
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.045208,
+            "p95": 0.795414,
+            "p99": 1.753077,
+            "maximum": 10.944262
+          },
+          "advancing_gap_ms": {
+            "p50": 11.028421,
+            "p95": 16.727091,
+            "p99": 21.326302,
+            "maximum": 44.22489
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2302,
+          "source_to_receive_ms": {
+            "p50": 0.220791,
+            "p95": 1.712578,
+            "p99": 2.875365,
+            "maximum": 5.899688
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.045208,
+            "p95": 0.795414,
+            "p99": 1.753077,
+            "maximum": 10.944262
+          },
+          "advancing_gap_ms": {
+            "p50": 11.028421,
+            "p95": 16.727091,
+            "p99": 21.326302,
+            "maximum": 44.22489
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    }
+  },
+  "production-late": {
+    "arm": {
+      "observations": 2557,
+      "advancing": 2557,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7798378116510,
+      "discovery_ns": 7798397205090,
+      "init_to_first_ms": 750.208189,
+      "registered_to_first_ms": 1.274953,
+      "discovery_to_first_ms": -19.08858,
+      "intervals": {
+        "all": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.196124,
+            "p95": 1.563703,
+            "p99": 2.806949,
+            "maximum": 5.079858
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.461373,
+            "p95": 1.81287,
+            "p99": 3.353027,
+            "maximum": 6.986726
+          },
+          "advancing_gap_ms": {
+            "p50": 11.046587,
+            "p95": 16.956818,
+            "p99": 20.971095,
+            "maximum": 40.737266
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.196124,
+            "p95": 1.563703,
+            "p99": 2.806949,
+            "maximum": 5.079858
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.461373,
+            "p95": 1.81287,
+            "p99": 3.353027,
+            "maximum": 6.986726
+          },
+          "advancing_gap_ms": {
+            "p50": 11.046587,
+            "p95": 16.956818,
+            "p99": 20.971095,
+            "maximum": 40.737266
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "gripper": {
+      "observations": 2557,
+      "advancing": 2557,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7798377685095,
+      "discovery_ns": 7798397205090,
+      "init_to_first_ms": 749.776774,
+      "registered_to_first_ms": 0.843538,
+      "discovery_to_first_ms": -19.519995,
+      "intervals": {
+        "all": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.162332,
+            "p95": 1.407077,
+            "p99": 2.794241,
+            "maximum": 5.340642
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.583372,
+            "p95": 2.096786,
+            "p99": 3.783987,
+            "maximum": 6.694394
+          },
+          "advancing_gap_ms": {
+            "p50": 10.999492,
+            "p95": 17.044673,
+            "p99": 21.607302,
+            "maximum": 46.211051
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.162332,
+            "p95": 1.407077,
+            "p99": 2.794241,
+            "maximum": 5.340642
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.583372,
+            "p95": 2.096786,
+            "p99": 3.783987,
+            "maximum": 6.694394
+          },
+          "advancing_gap_ms": {
+            "p50": 10.999492,
+            "p95": 17.044673,
+            "p99": 21.607302,
+            "maximum": 46.211051
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "clock": {
+      "observations": 22546,
+      "advancing": 22546,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 3020,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7798379100255,
+      "discovery_ns": 7798397205090,
+      "init_to_first_ms": 751.191934,
+      "registered_to_first_ms": 2.258698,
+      "discovery_to_first_ms": -18.104835,
+      "intervals": {
+        "all": {
+          "callbacks": 22546,
+          "source_to_receive_ms": {
+            "p50": 0.165499,
+            "p95": 0.671956,
+            "p99": 1.394037,
+            "maximum": 6.105604
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.164583,
+            "p95": 0.789248,
+            "p99": 1.632745,
+            "maximum": 9.354801
+          },
+          "advancing_gap_ms": {
+            "p50": 1.037038,
+            "p95": 3.156031,
+            "p99": 5.062816,
+            "maximum": 15.081866
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 22546,
+          "source_to_receive_ms": {
+            "p50": 0.165499,
+            "p95": 0.671956,
+            "p99": 1.394037,
+            "maximum": 6.105604
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.164583,
+            "p95": 0.789248,
+            "p99": 1.632745,
+            "maximum": 9.354801
+          },
+          "advancing_gap_ms": {
+            "p50": 1.037038,
+            "p95": 3.156031,
+            "p99": 5.062816,
+            "maximum": 15.081866
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    },
+    "joint_states": {
+      "observations": 2557,
+      "advancing": 2557,
+      "backward_clock_or_state_stamps": 0,
+      "whole_sequence_skips": 0,
+      "sequence_regressions": 0,
+      "first_callback_ns": 7798378263842,
+      "discovery_ns": 7798397205090,
+      "init_to_first_ms": 750.355521,
+      "registered_to_first_ms": 1.422285,
+      "discovery_to_first_ms": -18.941248,
+      "intervals": {
+        "all": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.203833,
+            "p95": 1.638828,
+            "p99": 3.160906,
+            "maximum": 5.271857
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.642539,
+            "p95": 2.304617,
+            "p99": 4.022815,
+            "maximum": 7.157226
+          },
+          "advancing_gap_ms": {
+            "p50": 11.039012,
+            "p95": 16.817776,
+            "p99": 22.111092,
+            "maximum": 46.094426
+          },
+          "gaps_over_100ms": []
+        },
+        "late_receiver_control": {
+          "callbacks": 2557,
+          "source_to_receive_ms": {
+            "p50": 0.203833,
+            "p95": 1.638828,
+            "p99": 3.160906,
+            "maximum": 5.271857
+          },
+          "receive_to_callback_ms": {
+            "p50": 0.642539,
+            "p95": 2.304617,
+            "p99": 4.022815,
+            "maximum": 7.157226
+          },
+          "advancing_gap_ms": {
+            "p50": 11.039012,
+            "p95": 16.817776,
+            "p99": 22.111092,
+            "maximum": 46.094426
+          },
+          "gaps_over_100ms": []
+        }
+      }
+    }
+  },
+  "physics": {
+    "samples": 308040,
+    "lost_iterations": 0,
+    "duration_s": 355.009466592,
+    "rtf": 0.8676923546774556,
+    "phases_ms": {
+      "pre_to_physics": {
+        "p50": 0.038292,
+        "p95": 0.109375,
+        "p99": 0.242499,
+        "maximum": 17.325785
+      },
+      "physics_wall": {
+        "p50": 0.350123,
+        "p95": 1.002536,
+        "p99": 1.852699,
+        "maximum": 13.177898
+      },
+      "physics_cpu": {
+        "p50": 0.274667,
+        "p95": 0.489,
+        "p99": 0.806126,
+        "maximum": 5.675168
+      },
+      "physics_off_cpu": {
+        "p50": 0.045414,
+        "p95": 0.581412,
+        "p99": 1.324701,
+        "maximum": 8.927689
+      },
+      "physics_end_to_post": {
+        "p50": 0.053333,
+        "p95": 0.531205,
+        "p99": 1.247037,
+        "maximum": 11.504982
+      },
+      "post_to_next_pre": {
+        "p50": 0.495498,
+        "p95": 1.101287,
+        "p99": 2.085118,
+        "maximum": 101.991247
+      },
+      "step_interval": {
+        "p50": 1.009914,
+        "p95": 2.265199,
+        "p99": 3.607571,
+        "maximum": 102.539078
+      },
+      "socket_delivery": {
+        "p50": 0.093416,
+        "p95": 0.925662,
+        "p99": 2.071074,
+        "maximum": 9.645283
+      }
+    },
+    "gaps_over_100ms": 5,
+    "max_10_step_gap_ms": 126.157885,
+    "slow_steps": [
+      {
+        "iteration": 132154,
+        "sim_ms": 132154.0,
+        "previous_post_s": 7690.453152475,
+        "post_s": 7690.555691553,
+        "wall_ms": 102.539078,
+        "cpu_inside_physics_ms": 0.402583,
+        "dominant": "post_to_next_pre",
+        "phase_ms": {
+          "post_to_next_pre": 101.991247,
+          "pre_to_physics": 0.098541,
+          "physics_wall": 0.404374,
+          "physics_end_to_post": 0.044916
+        }
+      },
+      {
+        "iteration": 45550,
+        "sim_ms": 45550.0,
+        "previous_post_s": 7588.496645346,
+        "post_s": 7588.598489399,
+        "wall_ms": 101.844053,
+        "cpu_inside_physics_ms": 0.387791,
+        "dominant": "post_to_next_pre",
+        "phase_ms": {
+          "post_to_next_pre": 101.307597,
+          "pre_to_physics": 0.114333,
+          "physics_wall": 0.390248,
+          "physics_end_to_post": 0.031875
+        }
+      },
+      {
+        "iteration": 131677,
+        "sim_ms": 131677.0,
+        "previous_post_s": 7689.828337386,
+        "post_s": 7689.929560803,
+        "wall_ms": 101.223417,
+        "cpu_inside_physics_ms": 0.655916,
+        "dominant": "post_to_next_pre",
+        "phase_ms": {
+          "post_to_next_pre": 100.20913,
+          "pre_to_physics": 0.143624,
+          "physics_wall": 0.658247,
+          "physics_end_to_post": 0.212416
+        }
+      },
+      {
+        "iteration": 40229,
+        "sim_ms": 40229.0,
+        "previous_post_s": 7582.035404679,
+        "post_s": 7582.136484652,
+        "wall_ms": 101.079973,
+        "cpu_inside_physics_ms": 0.221,
+        "dominant": "post_to_next_pre",
+        "phase_ms": {
+          "post_to_next_pre": 100.708559,
+          "pre_to_physics": 0.069041,
+          "physics_wall": 0.221749,
+          "physics_end_to_post": 0.080624
+        }
+      },
+      {
+        "iteration": 37116,
+        "sim_ms": 37116.0,
+        "previous_post_s": 7578.707113646,
+        "post_s": 7578.807170583,
+        "wall_ms": 100.056937,
+        "cpu_inside_physics_ms": 0.233125,
+        "dominant": "post_to_next_pre",
+        "phase_ms": {
+          "post_to_next_pre": 99.167525,
+          "pre_to_physics": 0.069167,
+          "physics_wall": 0.804662,
+          "physics_end_to_post": 0.015583
+        }
+      },
+      {
+        "iteration": 40996,
+        "sim_ms": 40996.0,
+        "previous_post_s": 7583.021105585,
+        "post_s": 7583.043297511,
+        "wall_ms": 22.191926,
+        "cpu_inside_physics_ms": 2.944875,
+        "dominant": "pre_to_physics",
+        "phase_ms": {
+          "post_to_next_pre": 1.55095,
+          "pre_to_physics": 17.325785,
+          "physics_wall": 3.193941,
+          "physics_end_to_post": 0.12125
+        }
+      },
+      {
+        "iteration": 138978,
+        "sim_ms": 138978.0,
+        "previous_post_s": 7698.695267518,
+        "post_s": 7698.716994628,
+        "wall_ms": 21.72711,
+        "cpu_inside_physics_ms": 4.250209,
+        "dominant": "physics_wall",
+        "phase_ms": {
+          "post_to_next_pre": 2.48178,
+          "pre_to_physics": 6.01764,
+          "physics_wall": 13.177898,
+          "physics_end_to_post": 0.049792
+        }
+      }
+    ]
+  },
+  "observer": {
+    "samples": 30803,
+    "dropped": 0,
+    "callback_wall_ms": {
+      "p50": 0.043292,
+      "p95": 0.103457,
+      "p99": 0.173916,
+      "maximum": 2.360784
+    },
+    "wall_source_gap_ms": {
+      "p50": 10.647005,
+      "p95": 16.215541,
+      "p99": 21.186515,
+      "maximum": 118.989545
+    },
+    "producer_to_collector_ms": {
+      "p50": 0.146791,
+      "p95": 1.053079,
+      "p99": 2.215697,
+      "maximum": 13.570245
+    }
+  },
+  "guest_heartbeat": {
+    "samples": 79839,
+    "gap_ms": {
+      "p50": 5.000024,
+      "p95": 5.574149,
+      "p99": 6.463608,
+      "maximum": 22.774187
+    },
+    "over_100ms": 0,
+    "worst": [
+      {
+        "wall_ms": 22.774187,
+        "ending_monotonic_s": 7680.486630943,
+        "raw_ms": 22.774375,
+        "boot_ms": 22.774312,
+        "cpu_ms": 0.015834
+      },
+      {
+        "wall_ms": 15.567335,
+        "ending_monotonic_s": 7658.354420184,
+        "raw_ms": 15.568833,
+        "boot_ms": 15.568752,
+        "cpu_ms": 0.013792
+      },
+      {
+        "wall_ms": 14.265644,
+        "ending_monotonic_s": 7746.663117199,
+        "raw_ms": 14.266125,
+        "boot_ms": 14.266103,
+        "cpu_ms": 0.015084
+      },
+      {
+        "wall_ms": 14.048036,
+        "ending_monotonic_s": 7821.132913468,
+        "raw_ms": 14.04825,
+        "boot_ms": 14.048161,
+        "cpu_ms": 0.046458
+      },
+      {
+        "wall_ms": 13.622595,
+        "ending_monotonic_s": 7569.117480363,
+        "raw_ms": 13.6225,
+        "boot_ms": 13.622429,
+        "cpu_ms": 0.015083
+      },
+      {
+        "wall_ms": 13.527474,
+        "ending_monotonic_s": 7538.304582594,
+        "raw_ms": 13.526875,
+        "boot_ms": 13.52714,
+        "cpu_ms": 0.015291
+      },
+      {
+        "wall_ms": 13.420689,
+        "ending_monotonic_s": 7698.707298963,
+        "raw_ms": 13.430583,
+        "boot_ms": 13.430606,
+        "cpu_ms": 0.030208
+      },
+      {
+        "wall_ms": 11.437031,
+        "ending_monotonic_s": 7748.48030206,
+        "raw_ms": 11.436083,
+        "boot_ms": 11.436031,
+        "cpu_ms": 0.018251
+      },
+      {
+        "wall_ms": 11.35174,
+        "ending_monotonic_s": 7798.310224108,
+        "raw_ms": 11.3505,
+        "boot_ms": 11.350448,
+        "cpu_ms": 0.015041
+      },
+      {
+        "wall_ms": 11.178658,
+        "ending_monotonic_s": 7805.455079699,
+        "raw_ms": 11.177417,
+        "boot_ms": 11.177408,
+        "cpu_ms": 0.019041
+      },
+      {
+        "wall_ms": 10.9712,
+        "ending_monotonic_s": 7729.894837857,
+        "raw_ms": 10.97125,
+        "boot_ms": 10.971242,
+        "cpu_ms": 0.012249
+      },
+      {
+        "wall_ms": 10.69968,
+        "ending_monotonic_s": 7808.680132357,
+        "raw_ms": 10.701166,
+        "boot_ms": 10.70093,
+        "cpu_ms": 0.030625
+      },
+      {
+        "wall_ms": 10.492695,
+        "ending_monotonic_s": 7593.619353362,
+        "raw_ms": 10.529292,
+        "boot_ms": 10.529196,
+        "cpu_ms": 0.100416
+      },
+      {
+        "wall_ms": 10.250787,
+        "ending_monotonic_s": 7788.464360655,
+        "raw_ms": 10.25175,
+        "boot_ms": 10.251745,
+        "cpu_ms": 0.014375
+      },
+      {
+        "wall_ms": 10.214113,
+        "ending_monotonic_s": 7585.559067694,
+        "raw_ms": 10.216542,
+        "boot_ms": 10.216572,
+        "cpu_ms": 0.013042
+      }
+    ],
+    "partial_tail_rows": 1
+  },
+  "resources": {
+    "processes": {
+      "gazebo-server": {
+        "cpu_percent_of_one_core": 83.44431720816307,
+        "peak_rss_kib": 219508,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 411280,
+        "involuntary_context_switches": 701695
+      },
+      "robot-stack": {
+        "cpu_percent_of_one_core": 15.659912423597937,
+        "peak_rss_kib": 221500,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 37448,
+        "involuntary_context_switches": 8313
+      },
+      "moveit": {
+        "cpu_percent_of_one_core": 21.670588463707304,
+        "peak_rss_kib": 240892,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 164242,
+        "involuntary_context_switches": 14288
+      },
+      "actuator-watchdog": {
+        "cpu_percent_of_one_core": 11.082095805532473,
+        "peak_rss_kib": 165812,
+        "max_swap_kib": 0,
+        "major_faults": 0,
+        "voluntary_context_switches": 47742,
+        "involuntary_context_switches": 24768
+      }
+    },
+    "server_threads": {
+      "15508": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 45.11578866167357,
+        "runnable_wait_ms": 92808.216272,
+        "scheduled_slices": 1112963,
+        "context_switches": [
+          411277,
+          701693
+        ]
+      },
+      "15532": {
+        "name": "gz-sim-main-ust",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15533": {
+        "name": "gz-sim-main-ust",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15534": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15535": {
+        "name": "ZMQbg/Reaper",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15536": {
+        "name": "ZMQbg/IO/0",
+        "cpu_percent_of_one_core": 3.8561029468398975,
+        "runnable_wait_ms": 47848.012104,
+        "scheduled_slices": 427330,
+        "context_switches": [
+          306086,
+          121247
+        ]
+      },
+      "15537": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.01791876509595859,
+        "runnable_wait_ms": 166.258156,
+        "scheduled_slices": 1548,
+        "context_switches": [
+          1460,
+          88
+        ]
+      },
+      "15538": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.5764892273299808,
+        "runnable_wait_ms": 2035.384004,
+        "scheduled_slices": 9478,
+        "context_switches": [
+          5379,
+          4099
+        ]
+      },
+      "15539": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.6005874443568415,
+        "runnable_wait_ms": 2172.691421,
+        "scheduled_slices": 10961,
+        "context_switches": [
+          5170,
+          5792
+        ]
+      },
+      "15540": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.002210289456193137,
+        "runnable_wait_ms": 78.817684,
+        "scheduled_slices": 717,
+        "context_switches": [
+          709,
+          8
+        ]
+      },
+      "15541": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.002328476947619627,
+        "runnable_wait_ms": 78.305347,
+        "scheduled_slices": 712,
+        "context_switches": [
+          709,
+          3
+        ]
+      },
+      "15648": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.0008565774654449129,
+        "runnable_wait_ms": 8.078754,
+        "scheduled_slices": 74,
+        "context_switches": [
+          71,
+          3
+        ]
+      },
+      "15649": {
+        "name": "dds.shm.wdog",
+        "cpu_percent_of_one_core": 0.003753074017094647,
+        "runnable_wait_ms": 39.666086,
+        "scheduled_slices": 371,
+        "context_switches": [
+          357,
+          14
+        ]
+      },
+      "15650": {
+        "name": "dds.ev.0",
+        "cpu_percent_of_one_core": 0.014609379947725019,
+        "runnable_wait_ms": 229.531233,
+        "scheduled_slices": 2010,
+        "context_switches": [
+          1514,
+          496
+        ]
+      },
+      "15651": {
+        "name": "dds.udp.7418",
+        "cpu_percent_of_one_core": 0.037282766360307404,
+        "runnable_wait_ms": 438.083363,
+        "scheduled_slices": 2179,
+        "context_switches": [
+          1801,
+          378
+        ]
+      },
+      "15652": {
+        "name": "dds.udp.7400",
+        "cpu_percent_of_one_core": 0.008187140988056145,
+        "runnable_wait_ms": 262.458892,
+        "scheduled_slices": 1568,
+        "context_switches": [
+          1548,
+          20
+        ]
+      },
+      "15653": {
+        "name": "dds.shm.7419",
+        "cpu_percent_of_one_core": 4.325610263389325,
+        "runnable_wait_ms": 46444.026784,
+        "scheduled_slices": 895500,
+        "context_switches": [
+          337278,
+          558227
+        ]
+      },
+      "15654": {
+        "name": "dds.udp.7419",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15655": {
+        "name": "dds.asyn.0.0",
+        "cpu_percent_of_one_core": 0.0011624946444049344,
+        "runnable_wait_ms": 5.804913,
+        "scheduled_slices": 80,
+        "context_switches": [
+          20,
+          60
+        ]
+      },
+      "15656": {
+        "name": "dds.tls.request",
+        "cpu_percent_of_one_core": 0.002213868502099892,
+        "runnable_wait_ms": 12.489834,
+        "scheduled_slices": 79,
+        "context_switches": [
+          57,
+          22
+        ]
+      },
+      "15657": {
+        "name": "dds.asyn.0.1",
+        "cpu_percent_of_one_core": 0.002086282806747712,
+        "runnable_wait_ms": 14.030374,
+        "scheduled_slices": 82,
+        "context_switches": [
+          45,
+          37
+        ]
+      },
+      "15658": {
+        "name": "dds.tls.replies",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15659": {
+        "name": "dds.shm.7004",
+        "cpu_percent_of_one_core": 0.007774448140377601,
+        "runnable_wait_ms": 198.754964,
+        "scheduled_slices": 2142,
+        "context_switches": [
+          1690,
+          452
+        ]
+      },
+      "15660": {
+        "name": "dds.udp.7004",
+        "cpu_percent_of_one_core": 0.0,
+        "runnable_wait_ms": 0.0,
+        "scheduled_slices": 0,
+        "context_switches": [
+          0,
+          0
+        ]
+      },
+      "15661": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.001963906175924333,
+        "runnable_wait_ms": 30.31973,
+        "scheduled_slices": 610,
+        "context_switches": [
+          610,
+          0
+        ]
+      },
+      "15662": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.273732229234763,
+        "runnable_wait_ms": 15106.980337,
+        "scheduled_slices": 263212,
+        "context_switches": [
+          232195,
+          31019
+        ]
+      },
+      "15663": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.272674019396566,
+        "runnable_wait_ms": 15104.224357,
+        "scheduled_slices": 262225,
+        "context_switches": [
+          231179,
+          31047
+        ]
+      },
+      "15664": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.2249890698988475,
+        "runnable_wait_ms": 14972.406129,
+        "scheduled_slices": 261212,
+        "context_switches": [
+          230254,
+          30958
+        ]
+      },
+      "15665": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.266686696708564,
+        "runnable_wait_ms": 15234.546104,
+        "scheduled_slices": 262580,
+        "context_switches": [
+          231323,
+          31257
+        ]
+      },
+      "15666": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.5528103090219754,
+        "runnable_wait_ms": 32754.064919,
+        "scheduled_slices": 408669,
+        "context_switches": [
+          402144,
+          6526
+        ]
+      },
+      "15667": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.9877990751963137,
+        "runnable_wait_ms": 47856.540824,
+        "scheduled_slices": 638845,
+        "context_switches": [
+          636691,
+          2156
+        ]
+      },
+      "15668": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.192725389241809,
+        "runnable_wait_ms": 48009.554019,
+        "scheduled_slices": 638586,
+        "context_switches": [
+          636196,
+          2397
+        ]
+      },
+      "15669": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.7795832989538483,
+        "runnable_wait_ms": 34877.461699,
+        "scheduled_slices": 887792,
+        "context_switches": [
+          837587,
+          50206
+        ]
+      },
+      "15670": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.1483929742184007,
+        "runnable_wait_ms": 35386.633534,
+        "scheduled_slices": 885797,
+        "context_switches": [
+          838906,
+          46892
+        ]
+      },
+      "15671": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.6838523910270276,
+        "runnable_wait_ms": 35224.835848,
+        "scheduled_slices": 888988,
+        "context_switches": [
+          835836,
+          53153
+        ]
+      },
+      "15672": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.2479387118392882,
+        "runnable_wait_ms": 35560.263179,
+        "scheduled_slices": 886394,
+        "context_switches": [
+          837388,
+          49009
+        ]
+      },
+      "15673": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 2.1144392034870534,
+        "runnable_wait_ms": 37250.451011,
+        "scheduled_slices": 894430,
+        "context_switches": [
+          825049,
+          69382
+        ]
+      },
+      "15696": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.455811848803043,
+        "runnable_wait_ms": 28958.983908,
+        "scheduled_slices": 427993,
+        "context_switches": [
+          426294,
+          1700
+        ]
+      },
+      "15697": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.4555139451498949,
+        "runnable_wait_ms": 6724.42047,
+        "scheduled_slices": 57695,
+        "context_switches": [
+          40877,
+          16818
+        ]
+      },
+      "15720": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.6698391167024171,
+        "runnable_wait_ms": 46310.261765,
+        "scheduled_slices": 493353,
+        "context_switches": [
+          378973,
+          114382
+        ]
+      },
+      "15721": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.4282166260464547,
+        "runnable_wait_ms": 8156.407465,
+        "scheduled_slices": 55768,
+        "context_switches": [
+          40304,
+          15464
+        ]
+      },
+      "15771": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 1.6361697823364634,
+        "runnable_wait_ms": 39826.06702,
+        "scheduled_slices": 460291,
+        "context_switches": [
+          388375,
+          71917
+        ]
+      },
+      "15772": {
+        "name": "gz-sim-main",
+        "cpu_percent_of_one_core": 0.45644582558326496,
+        "runnable_wait_ms": 9394.383654,
+        "scheduled_slices": 55481,
+        "context_switches": [
+          36566,
+          18915
+        ]
+      }
+    },
+    "min_mem_available_kib": 1878552,
+    "peak_guest_swap_kib": 99180,
+    "vmstat_delta": {
+      "pswpin": 11,
+      "pswpout": 3,
+      "pgmajfault": 23
+    },
+    "guest_steal_ticks": 0,
+    "max_scheduler_sample_gap_ms": 63.38303399934375,
+    "last_cpu_pressure": [
+      "some avg10=42.19 avg60=42.59 avg300=33.50 total=1239146768",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+    ],
+    "last_memory_pressure": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=1200656",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=1004761"
+    ]
+  }
+}

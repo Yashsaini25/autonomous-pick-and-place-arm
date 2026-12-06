@@ -1,0 +1,38 @@
+{
+  "publication": {
+    "sim_ns": 315408000000,
+    "dds_source_ns": 1796577822152678744,
+    "sequence": 30483
+  },
+  "peers": {
+    "native-early": {
+      "dds_source_to_receive_ms": 0.464826,
+      "receive_to_callback_ms": 0.029791,
+      "callback_wall_ns": 6399819162018
+    },
+    "production-early": {
+      "dds_source_to_receive_ms": 0.038624,
+      "receive_to_callback_ms": 0.184414,
+      "callback_wall_ns": 6399818890231
+    },
+    "native-late": {
+      "dds_source_to_receive_ms": 0.408743,
+      "receive_to_callback_ms": 0.030042,
+      "callback_wall_ns": 6399819106228
+    },
+    "production-late": {
+      "dds_source_to_receive_ms": 226.231155,
+      "receive_to_callback_ms": 0.554241,
+      "callback_wall_ns": 6400045452089
+    }
+  },
+  "guest_heartbeat": {
+    "wall_ms": 180.144965,
+    "ending_monotonic_s": 6479.469196537,
+    "raw_ms": 180.150875,
+    "boot_ms": 180.151132,
+    "cpu_ms": 46.394542
+  },
+  "physics_steps_during_heartbeat_gap": 20,
+  "max_physics_step_during_heartbeat_gap_ms": 75.26315600080125
+}

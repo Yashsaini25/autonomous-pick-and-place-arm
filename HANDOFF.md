@@ -11,26 +11,22 @@ durable latch files. The approved local revisions `6c79d94` and
 `1a3b52a` were pushed to `origin/main`. New work stays local until
 approved. Keep motion held pending sustained diagnostics and admission.
 
-Approved commit `3f4a8ba` was verified and pushed to `origin/main`.
-The continuous-subscriber study completed a staged three-object private
-plan and a persistent-reader three-object private plan. A timed-out
-additional plan-only repeat reached managed shutdown without cancellation
-acknowledgment from the shutting-down ROS context. No actuator goals were
-sent. Gazebo is stopped. Preserve all 40 pending guard records. Latest
-session `20261206T171634Z-12811` plus its reviewed list contains the set.
+Approved commit `c2d8b91` was verified and pushed to `origin/main`.
+The 6 GB, four-CPU guarded controller-clock capture completed two
+three-object private plan sets. Gazebo is stopped. Preserve all 41
+pending latches. The latest session `20261206T174235Z-15338` plus its
+reviewed list contains the set.
 
-Both already-connected arm receivers got all 34 consecutive DDS
-publications in a 333 ms interval, with 33 copies of the same simulation
-timestamp. The observed ROS clock and physics observer advanced. The
-late Python reader separately experienced 226 ms DDS delivery latency.
-The guest heartbeat also had a 180 ms interruption. Motion admission is
-closed under the unchanged 100 ms freshness gate. Keep the persistent
-independent scene reader as the candidate and the original path for
-rollback. Next isolate the controller manager's own ROS clock and its
-state timestamp path with stationary, version-matched instrumentation.
-Do not retry motion admission with the current evidence. Ask before
-pushing new work.
-[Subscriber lifecycle study and audit](experiments/cylinder_sorting/2026-12-06_subscriber_lifecycle/README.md)
+All 33,304 traced arm updates used the controller manager's local ROS
+time. 12,343 lagged the supplied physics time by up to 8 ms. The
+historical repeated-stamp episode did not recur, so the exact earlier
+clock-input interruption and measurement acquisition freshness remain
+unresolved. Full arm, ROS clock, physics and observer intervals exceeded
+100 ms. Motion remains held. Upstream PR #3684 proposes using the
+physics-acquisition time and associated period but is open and was not
+applied. Keep the existing readers and original rollback. Do not repeat
+motion admission on this evidence. Ask before pushing new work.
+[Controller-clock study](experiments/cylinder_sorting/2026-12-06_controller_clock/README.md)
 
 The 5 GB VM comparison is complete. The robot and primary diagnostics
 used `579b8eb` with the saved handoff from `5fce875`. Four guarded
