@@ -2,13 +2,19 @@
 
 ## Current workstation state
 
+The operator is restoring the VM allocation from 5 GB to 6 GB with all
+other virtualization settings unchanged. Keep Gazebo stopped and hold
+all investigation until the operator returns after reboot and gives
+fresh direction. This checkpoint was recorded before the reboot.
+
 The 5 GB VM comparison is complete. The robot and primary diagnostics
 used `579b8eb` with the saved handoff from `5fce875`. Four guarded
 Gazebo sessions completed the stationary captures and stopped. The
 last was `20261206T151832Z-8489`. The active manifest directory has
 no `.tsv` sessions. Preserve all 36 pending historical and new latches.
-The base `5fce875` is on origin/main. The study is committed locally
-and requires operator approval before pushing.
+The operator approved study commit `532a62c`. Its committed file
+list was verified, the push succeeded, and `origin/main` resolves
+to that commit.
 
 Both integrated windows breached 100 ms despite guest heartbeat maxima
 under 10 ms. The observer source gap reached 123.12 ms. The separate
