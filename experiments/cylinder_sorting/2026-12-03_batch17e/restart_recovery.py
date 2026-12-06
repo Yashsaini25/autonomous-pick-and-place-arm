@@ -43,6 +43,9 @@ def restore_and_return(identity,watch,pick=None):
  if pick is None:pick=pilot.samples()[1]
  specs=w.objects(w.load(),pick.x,pick.y,pick.color);specs[-1]=replace(specs[-1],name=identity)
  live_restore(w.load(),specs,False)
+ return_prepared_to_start(identity,watch,specs)
+
+def return_prepared_to_start(identity,watch,specs):
  watch.check()
  rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs']);n=w.PlanNode();n.memory_watch=watch;gz=GazeboNode();cycle=None
  try:

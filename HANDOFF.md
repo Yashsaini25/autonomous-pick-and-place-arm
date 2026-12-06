@@ -29,3 +29,12 @@ origin/main. The upload ZIP is `batch19_review.zip` at the workspace
 root. Demonstration visuals still need to be captured. Keep Gazebo
 stopped until a demonstration is requested. Vision, speed optimization,
 hardware calibration and single-servo gripper work remain deferred.
+
+The separate presentation demo sorted green 14, red 16 and blue 13 in
+one Gazebo world in 496.38 s. A pre-pickup monitoring stop was preserved,
+then the unchanged scene and guard passed re-admission. No scene reset
+or intervention occurred after sorting began. The five-object geometry
+check found inadequate separation within the frozen release envelope.
+See the [demo instructions and evidence](experiments/cylinder_sorting/2026-12-06_presentation_multi_object/README.md).
+Gazebo was stopped after the final screenshots. The single-object demo,
+rollback profiles and Batch 19 remain available.

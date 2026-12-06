@@ -1526,3 +1526,30 @@ recovery allowance. The motion planner, controller, validation and
 robot settings were retained. The approved continuation commit 3919112
 is on origin/main. The review ZIP is at the workspace root.
 Demonstration visuals still need to be captured.
+
+## Persistent three-cylinder presentation demonstration
+
+A separate marked pickup platform adds a 10 mm visual grid to the
+existing 60.32 × 197.81 × 40.00 mm collision box. The base, pickup
+surface height and bin poses are unchanged. All three original
+candidates fit with 31.18 mm minimum centre spacing. The private
+planning sequence verified pickup and carry with all three cylinder
+identities and the projected prior drops represented as obstacles.
+
+The initial subscription stopped before the first pickup because the
+cache could contain an active pose before passive monitoring armed.
+The separate runner now waits for the complete set of fresh poses.
+The unchanged scene, saved start and same guard passed re-admission.
+Green 14, red 16 and blue 13 then completed automatically in
+496.38 s with verified containment and return for each cylinder,
+without scene reset or intervention during sorting. Peak recorded
+arm tracking error was 0.01232 rad. The independent closeout verified
+matching Gazebo and MoveIt poses for all three settled identities.
+
+A five-cylinder pickup layout passed geometric spacing using two
+additional positions from archived single-object successes. The
+current 10 mm bin-centred release envelope cannot establish positive
+separation for two 20 mm cylinders in one bin. The five-object run
+was not admitted. Batch 19 and the qualified single-object motion
+and rollback settings remain available. See the [separate demo report](experiments/cylinder_sorting/2026-12-06_presentation_multi_object/REPORT.md)
+for metrics, archive and reproduction instructions.

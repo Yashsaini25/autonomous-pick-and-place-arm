@@ -143,7 +143,7 @@ def verify_pose(name, measured, xyz, yaw):
           f'{measured.position.z:.7f} m, quaternion {q.x:.7f} {q.y:.7f} {q.z:.7f} {q.w:.7f}')
 
 
-def live_restore(config, specs, replace):
+def live_restore(config, specs, replace, *, sdf_factory=sdf):
     sys.path.insert(0, str(ROOT / 'src/robot_arm_control'))
     sys.path.insert(0, str(ROOT / 'experiments/yaw_sweep'))
     import rclpy
@@ -271,7 +271,7 @@ def live_restore(config, specs, replace):
             checked_request(gz, 'remove', Entity(name=name, type=Entity.MODEL), Entity)
         for item in specs:
             if item.name not in existing:
-                req = EntityFactory(name=item.name, sdf=sdf(item), allow_renaming=False)
+                req = EntityFactory(name=item.name, sdf=sdf_factory(item), allow_renaming=False)
                 checked_request(gz, 'create', req, EntityFactory)
 
         available_memory()
