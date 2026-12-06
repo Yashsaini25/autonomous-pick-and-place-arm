@@ -39,17 +39,23 @@ See the [demo instructions and evidence](experiments/cylinder_sorting/2026-12-06
 Gazebo was stopped after the final screenshots. The single-object demo,
 rollback profiles and Batch 19 remain available.
 
-The integrated workstation is separate from the qualified bdcb02b
-rollback on origin/main. Its 430 × 400 mm baseboard, 200 × 90 mm
-pickup deck and dual-slot trays passed scene checks and three private
-plans. Live qualification stopped after the first 5 mm arm lift:
-immediate cylinder rise was 0 mm, later Gazebo readback about 5 mm
-above the MoveIt pickup pose. No carry or placement was attempted.
-The managed Gazebo session 20261206T062919Z-3785 is stopped. Preserve
-its records and latch. Five-object motion was never admitted.
+The integrated workstation baseline 992006f is on origin/main and is
+not live-qualified. Preserve it, the bdcb02b rollback and Batch 19.
+The 430 × 400 mm layout is accepted. The original first-lift stop
+recorded 0 mm rise, then Gazebo later showed about 5 mm.
 
-See the [workstation report](experiments/cylinder_sorting/2026-12-06_workstation/REPORT.md)
-for dimensions, images and raw evidence. Obtain new motion approval
-before diagnosing the first-lift timing in a guarded session. Keep the
-4 mm minimum rise and frozen motion settings. Ask before pushing the
-local workstation commit.
+Fresh session 20261206T070702Z-7555 passed scene synchronization and
+three private plans. Its protected stop captured physical rise of
+about 5.001 mm. The full-state snapshot was 124 ms newer than the
+last action-feedback stamp and exceeded the 100 ms timestamp gate.
+No carry or placement occurred. Five-object planning and motion
+remain gated on a completed three-object qualification.
+
+The local correction dispatches the snapshot at action-result
+observation while the normal endpoint validation proceeds. The same
+time, displacement and tracking limits apply. Four regression tests
+and a read-only scheduling test passed. Gazebo is stopped. New motion
+requires authorization. Start a fresh guarded three-object run with
+the same workstation and preserve both historical stops and latches.
+See the [lift evidence](experiments/cylinder_sorting/2026-12-06_workstation/LIFT_DIAGNOSTIC.md).
+Ask before pushing the qualification follow-up commit.

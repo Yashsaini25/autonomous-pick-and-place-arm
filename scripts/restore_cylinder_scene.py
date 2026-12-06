@@ -143,7 +143,7 @@ def verify_pose(name, measured, xyz, yaw):
           f'{measured.position.z:.7f} m, quaternion {q.x:.7f} {q.y:.7f} {q.z:.7f} {q.w:.7f}')
 
 
-def live_restore(config, specs, replace, *, sdf_factory=sdf, bin_collision=None):
+def live_restore(config, specs, replace, *, sdf_factory=sdf, bin_collision=None, fresh_readback=False):
     sys.path.insert(0, str(ROOT / 'src/robot_arm_control'))
     sys.path.insert(0, str(ROOT / 'experiments/yaw_sweep'))
     import rclpy
@@ -281,8 +281,8 @@ def live_restore(config, specs, replace, *, sdf_factory=sdf, bin_collision=None)
         start = time.monotonic()
         read_poses(gz, new_ids, settle_seconds=3.)
         time.sleep(max(0., 3. - (time.monotonic() - start)))
-        measured = read_poses(gz, new_ids)
-        if gazebo_models(gz) & remove:
+        measured = read_poses(Node() if fresh_readback else gz, new_ids)
+        if (remove or not fresh_readback) and gazebo_models(Node() if fresh_readback else gz) & remove:
             raise RuntimeError('A removed Gazebo object still exists. Inspect the Gazebo log before retrying.')
         print('Independent Gazebo readback')
         for spec in specs:

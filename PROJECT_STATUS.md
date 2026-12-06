@@ -1587,3 +1587,31 @@ screenshots. The [workstation record](experiments/cylinder_sorting/2026-12-06_wo
 contains the exact dimensions, outcomes, timings, reproduction, stills
 and evidence. New motion requires approval and review of the
 post-lift pose timing and synchronization.
+
+## Integrated workstation lift timing diagnosis
+
+The operator-approved 992006f baseline was pushed with the workstation
+marked as unqualified. The geometry remained fixed. The rollback
+comparison found a constant published cylinder pose throughout the
+original closure and lift despite advancing pose-message timestamps.
+The historic one-shot and continuous read used the same published
+pose data. The old record cannot distinguish delayed physical motion
+from stale pose data.
+
+The fresh guarded Gazebo session 20261206T070702Z-7555 reconciled the
+same staged identities after readback timeouts, synchronized MoveIt,
+checked stationary ROS/Gazebo clock agreement and passed three private
+plans. An isolated state reader recorded green cylinder Z at 50.0030,
+51.2059 and 55.0038 mm before, during and after the first lift. The
+matching dynamic samples corroborated the measured rise. The successful
+arm result preceded a snapshot dispatched after endpoint checks. That
+snapshot was 124 ms ahead of the last action feedback, outside the
+100 ms gate. The runner stopped without a carry or placement. No
+five-object planning or motion was admitted.
+
+The follow-up dispatches the independent snapshot on action-result
+observation and preserves endpoint validation and all motion gates.
+A read-only test and four regression tests passed. The managed session
+was stopped with the protected evidence archived. Review the
+[lift diagnostic](experiments/cylinder_sorting/2026-12-06_workstation/LIFT_DIAGNOSTIC.md).
+A fresh motion qualification requires authorization.

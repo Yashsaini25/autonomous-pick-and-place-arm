@@ -116,8 +116,10 @@ leave memory and CPU available to the simulation and guard.
 
 ## Qualification outcome
 
-See the [qualification record and images](REPORT.md) for the protected
-first-lift stop. The commands above reproduce the workflow if a new
+See the [baseline record and images](REPORT.md) and the [lift timing
+investigation](LIFT_DIAGNOSTIC.md) for both protected stops. Commit
+`992006f` preserves the integrated workstation before live qualification.
+Neither integrated run completed a placement. The commands above reproduce the workflow if a new
 motion qualification is authorized. For a design-only image of all five
 cylinder positions, use the same sourced shell and run:
 

@@ -565,10 +565,13 @@ class OneCycle:
         self.arm_hold = None if arm_motion else arm
         self.feedback_error = None
 
+        controller_feedback_sim_s = None
+
         def receive(message):
-            nonlocal last
+            nonlocal last, controller_feedback_sim_s
             values = message.feedback
             last = time.monotonic()
+            controller_feedback_sim_s = values.header.stamp.sec + 1e-9*values.header.stamp.nanosec
             progress['feedback_samples'] += 1
             if values.joint_names != path.joint_names or not all(
                     len(seq) == len(path.joint_names) and all(map(math.isfinite, seq))
@@ -599,6 +602,7 @@ class OneCycle:
                             'Stale arm feedback while recording jaw gap')
                     jaw_gap=1000*self.measured_gap(self.arm_latest[1],values.actual.positions)
                 self.event({'event':'controller_feedback','stage':stage,'sim_stamp':stamp,
+                            'controller_sim_stamp':controller_feedback_sim_s,
                             'joint_names':list(values.joint_names),
                             'commanded_rad':list(values.desired.positions),
                             'actual_rad':list(values.actual.positions),
@@ -677,6 +681,7 @@ class OneCycle:
                 self.check_pose_feed(seated)
                 require(time.monotonic()-last <= 1. and time.monotonic() < deadline,
                         f'{stage} lost feedback or timed out.')
+            result_monotonic = time.monotonic()
             execution_sim_end, _ = self.check_pose_feed(seated)
             if math.isfinite(execution_sim_end) and execution_sim_end > execution_sim_start:
                 progress['execution_sim_s'] = execution_sim_end - execution_sim_start
@@ -685,6 +690,8 @@ class OneCycle:
             response = result.result()
             require(response.status == GoalStatus.STATUS_SUCCEEDED and response.result.error_code == 0
                     and progress['feedback_samples'] > 0, f'{stage} reported a controller error.')
+            self.observe_controller_result(stage, result_monotonic, controller_feedback_sim_s,
+                                           execution_sim_end)
             if closing_axis is not None:
                 require('switch' in progress, 'Closure completed without a measured 23 mm monitor switch.')
             print(f'{stage} controller completed with {progress["peak_rad"]:.6f} rad peak tracking error.', flush=True)
@@ -867,6 +874,12 @@ class OneCycle:
             if hasattr(self.node,'timing'):
                 self.node.timing('Gazebo independent cylinder pose', started)
 
+    def observe_controller_result(self, stage, received_s, feedback_sim_s, pose_sim_s):
+        """Provide a completion fence to runners that correlate Gazebo observations."""
+
+    def lift_observation(self):
+        return self.cylinder_pose()
+
     def sync(self, position):
         scene = self.node.scene()
         obj = next(o for o in scene.world.collision_objects if o.id == self.cylinder_id)
@@ -1045,7 +1058,7 @@ class OneCycle:
         seated = self.cylinder_pose()
         first_duration, extra_duration = LIFT_DURATIONS[getattr(self,'lift_timing','reference')]
         current = self.lift(current,seated,.005,first_duration,True)
-        seen = self.cylinder_pose()
+        seen = self.lift_observation()
         rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['first_lift_mm'] = 1000*rise
         if rise < .004:
@@ -1054,7 +1067,7 @@ class OneCycle:
             raise RuntimeError('Cylinder failed first lift: measured rise below 4 mm.')
         require(rise <= .006, 'Measured first lift exceeded 6 mm; keep the scene still.')
         current = self.lift(current,seen,.020,extra_duration,False)
-        seen = self.cylinder_pose()
+        seen = self.lift_observation()
         rise = seen.position.z-self.models[self.cylinder_id].position.z
         self.record['total_lift_mm'] = 1000*rise
         require(.023 <= rise <= .027, 'Measured cylinder failed to rise to carry height.')

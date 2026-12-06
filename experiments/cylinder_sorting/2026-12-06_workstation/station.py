@@ -14,13 +14,30 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent/'2026-12-06_presentation_multi_object'))
 from demo import (OPTIONS, MultiCycle, check_scene, configure_private, init_ros,
-                  live_restore, pilot, restart_recovery, verify_runtime, w)
+                  live_restore, pilot, restart_recovery, same_pose, verify_runtime, w)
 from layout import (PICK, MARKERS, PICKUPS, SLOT_RELEASE, SLOT_SETTLE, Object,
                     bins, build, make_sdf, tray_collision, validate, wall_clearance)
+from lift_feedback import LiftFeedback
 
 FALL_RADIUS = math.sqrt(2)*.010
 SETTLED_RADIUS = .010*(1. + math.sin(math.radians(3.)))
 PASSIVE_CLEARANCE = .002
+
+
+def check_staged_scene(node, gz, specs):
+    scene, poses = check_scene(node, gz, specs)
+    by_id = {obj.id: obj for obj in scene.world.collision_objects}
+    for spec in specs:
+        kind = w.c.SolidPrimitive.CYLINDER if spec.cylinder else w.c.SolidPrimitive.BOX
+        expected = (tray_collision(spec) if spec.floor_z_m is not None else
+                    w.c.shape(spec.name, spec.xyz, kind, spec.sizes, spec.yaw))
+        observed = by_id[spec.name]
+        w.require(observed.header.frame_id=='world' and observed.primitives==expected.primitives
+                  and len(observed.primitive_poses)==len(expected.primitive_poses)
+                  and all(same_pose(a,b) for a,b in zip(observed.primitive_poses,
+                                                       expected.primitive_poses, strict=True)),
+                  f'Staged collision geometry changed for {spec.name}')
+    return poses
 
 
 class Placement:
@@ -127,6 +144,35 @@ class Cycle(MultiCycle):
             self.trace.fixture_poses.clear()
         self.record.update(identity=active.name, colour=active.color, source=PICKUPS[index][0],
                            slot=placement.slot.key, pickup_xyz_m=active.xyz)
+        self.lift_feedback = None
+        self.verified_lift_pose = None
+
+    def observe_controller_result(self, stage, received_s, feedback_sim_s, pose_sim_s):
+        if self.lift_feedback is not None:
+            self.lift_feedback.controller_result(received_s, feedback_sim_s, pose_sim_s,
+                                                 self.feedback.snapshot())
+
+    def lift(self, scene, observed, height, duration, initial):
+        suffix = '.first-lift.json' if initial else '.carry-lift.json'
+        with LiftFeedback(self.cylinder_id, self.output.with_suffix(suffix)) as observer:
+            self.lift_feedback = observer
+            try:
+                observer.correlate('pre_lift', self.check_pose_feed, expected=observed)
+                if initial:
+                    observer.capture_in_motion(
+                        lambda: self.executing and self.phase=='executing initial 5 mm lift',
+                        self.feedback.snapshot)
+                current = super().lift(scene, observed, height, duration, initial)
+                self.verified_lift_pose = observer.correlate('post_lift', self.check_pose_feed)
+                return current
+            finally:
+                self.lift_feedback = None
+
+    def lift_observation(self):
+        pose = self.verified_lift_pose
+        self.verified_lift_pose = None
+        w.require(pose is not None, 'No timestamped lift observation available')
+        return pose
 
     def validate_release(self, pose):
         self.placement.check_release(w.xyz(pose))
@@ -227,7 +273,7 @@ def execute(node, gz, config, specs, samples, slots, root, poses, journal, forec
             pilot.atomic(root/'status.json', journal)
 
 
-def run(root, count, qualify_from, execute_plan, resume_from=None):
+def run(root, count, qualify_from, execute_plan, resume_from=None, resume_staging=None):
     config, specs, samples, slots = build(count)
     validate(specs, slots)
     slot_metadata = {key: [dict(key=s.key, xy=list(s.xy)) for s in value]
@@ -243,15 +289,26 @@ def run(root, count, qualify_from, execute_plan, resume_from=None):
     lock_dir.mkdir(parents=True, exist_ok=True)
     with (lock_dir/'.runner.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if execute_plan:
-            source = resume_from or root
+        if execute_plan or resume_staging:
+            source = resume_from or resume_staging or root
             journal = json.loads((source/'status.json').read_text())
             saved = json.loads((source/'layout.json').read_text())
-            forecast = json.loads((source/'planning.json').read_text())
-            w.require(journal['count']==count and forecast['complete'] and len(forecast['plans'])==count,
-                      'Execution requires a complete plan for this demonstration')
+            w.require(journal['count']==count, 'Cylinder count changed since staging')
             w.require(saved['slots']==slot_metadata, 'Placement slots changed since planning')
-            if resume_from:
+            if execute_plan:
+                forecast = json.loads((source/'planning.json').read_text())
+                w.require(forecast['complete'] and len(forecast['plans'])==count,
+                          'Execution requires a complete plan for this demonstration')
+            if resume_staging:
+                w.require(journal['state']=='STOPPED' and not journal['objects'] and
+                          journal['reason'].startswith(('Gazebo world empty did not answer',
+                                                        'Gazebo state response was missing')),
+                          'Only a Gazebo readback failure before planning qualifies for staging reconciliation')
+                root.mkdir()
+                pilot.atomic(root/'layout.json', saved)
+                journal.update(state='RECONCILE_STAGING', staging_from=str(source))
+                journal.pop('reason', None)
+            elif resume_from:
                 first = json.loads((source/'object_01.json').read_text())
                 returned = json.loads((source/'restart_return.json').read_text())
                 w.require(count==3 and journal['state']=='STOPPED' and len(journal['objects'])==1 and
@@ -273,8 +330,9 @@ def run(root, count, qualify_from, execute_plan, resume_from=None):
                 w.require(expected.xyz == tuple(actual.xyz) and expected.sizes == tuple(actual.sizes)
                           and expected.color == actual.color and actual.cylinder,
                           'Station pickups changed since planning')
-            w.require([item.name for item in staged[-count:]] ==
-                      [entry['identity'] for entry in forecast['plans']], 'Identity order changed since planning')
+            if execute_plan:
+                w.require([item.name for item in staged[-count:]] ==
+                          [entry['identity'] for entry in forecast['plans']], 'Identity order changed since planning')
             specs = staged
         else:
             root.mkdir()
@@ -294,7 +352,9 @@ def run(root, count, qualify_from, execute_plan, resume_from=None):
             gz = w.GazeboNode()
             if execute_plan:
                 w.require(guard.path.name == journal['guard_session'], 'The checked Gazebo session is no longer active')
-                _, poses = check_scene(node, gz, specs, saved_start=bool(resume_from))
+                poses = check_staged_scene(node, gz, specs)
+                if resume_from:
+                    check_scene(node, gz, specs, poses, saved_start=True)
                 if count == 5:
                     with (qualify_from/'five-attempt.json').open('x') as claim:
                         json.dump(dict(directory=str(root), guard_session=guard.path.name), claim)
@@ -309,21 +369,52 @@ def run(root, count, qualify_from, execute_plan, resume_from=None):
                 execute(node, gz, config, specs, samples, slots, root, poses, journal, forecast['plans'])
                 journal['state'] = 'COMPLETE'
             else:
+                if resume_staging:
+                    w.require(journal['guard_session']==guard.path.name,
+                              'The Gazebo session from staging is no longer active')
                 journal['guard_session'] = guard.path.name
                 backend = pilot.Backend(node, gz, fresh_readback=True)
-                w.require(backend.gazebo_names() == {'robotic_arm','ground_plane'} and
-                          not backend.moveit_names(), 'Use a fresh empty guarded world')
-                node.destroy_node()
-                node = None
-                w.rclpy.shutdown()
-                live_restore(config, specs, False, sdf_factory=lambda item: make_sdf(item, slots),
-                             bin_collision=tray_collision)
+                expected = {'robotic_arm','ground_plane'}
+                moveit_names = backend.moveit_names()
+                synchronized = False
+                if resume_staging:
+                    ids = {item.name for item in specs}
+                    expected.update(ids)
+                    poses = w.read_poses(w.GazeboNode(), ids)
+                    for item in specs:
+                        w.verify_pose(item.name, poses[item.name], item.xyz, item.yaw)
+                    synchronized = moveit_names == ids | {'ground_plane'}
+                w.require(backend.gazebo_names() == expected and (synchronized or not moveit_names),
+                          'Gazebo or MoveIt does not match the required staging boundary')
+                if not synchronized:
+                    node.destroy_node()
+                    node = None
+                    w.rclpy.shutdown()
+                    live_restore(config, specs, False, sdf_factory=lambda item: make_sdf(item, slots),
+                                 bin_collision=tray_collision, fresh_readback=True)
+                    init_ros()
+                    node = w.PlanNode()
+                    node.memory_watch = watch
+                    verify_runtime(node)
                 journal['state'] = 'PLAN_ONLY'
                 pilot.atomic(root/'status.json', journal)
-                init_ros()
-                node = w.PlanNode()
-                node.memory_watch = watch
-                verify_runtime(node)
+                poses = check_staged_scene(node, gz, specs)
+                arm_feedback = pilot.FeedbackMonitor(lambda _: None, lambda: 'lift clock preflight',
+                                                     root/'preflight-feedback.jsonl')
+                try:
+                    arm_feedback.wait_initial()
+                    with LiftFeedback(specs[-count].name, root/'lift-feedback-preflight.json') as observer:
+                        def check_feedback_guard():
+                            node.actuator_guard.check()
+                            watch.check()
+
+                        observer.correlate('stationary_discovery', check_feedback_guard,
+                                           expected=poses[specs[-count].name])
+                        observer.correlate('stationary_preflight', check_feedback_guard,
+                                           expected=poses[specs[-count].name],
+                                           stationary_arm_state=arm_feedback.snapshot)
+                finally:
+                    arm_feedback.close()
                 plan(node, gz, specs, samples, slots, root)
                 journal['state'] = 'PLAN_ONLY_PASSED'
         except BaseException as error:
@@ -345,9 +436,12 @@ if __name__ == '__main__':
     parser.add_argument('--execute-plan', action='store_true')
     parser.add_argument('--qualified-three', type=Path)
     parser.add_argument('--resume-pre-pickup', type=Path)
+    parser.add_argument('--resume-staging', type=Path)
     args = parser.parse_args()
     if args.resume_pre_pickup and not args.execute_plan:
         parser.error('--resume-pre-pickup requires --execute-plan')
+    if args.resume_staging and args.execute_plan:
+        parser.error('--resume-staging runs planning only')
     os.environ.update(OPTIONS)
     run(args.directory.resolve(), args.count, args.qualified_three, args.execute_plan,
-        args.resume_pre_pickup)
+        args.resume_pre_pickup, args.resume_staging)
