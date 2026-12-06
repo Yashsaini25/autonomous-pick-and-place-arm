@@ -1667,3 +1667,26 @@ isolated monitor then rejected an unpaired observation older than
 not captured. No placement or five-object plan was admitted. The
 managed session was stopped after independent scene readback and
 screenshots. See the [full qualification and diagnosis](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_ALIGNMENT.md).
+
+## Native and physics-observer monitoring benches
+
+The approved 3856fee revision was verified and pushed to origin/main.
+Two managed Gazebo benches staged the integrated three-object scene and
+passed private planning. No arm goal was sent. The native subscriber
+reproduced a 116.13 ms dynamic-pose callback gap and burst while arm
+and clock feedback advanced. The gap preceded the Python receiver.
+
+An opt-in read-only physics post-update observer paired 1,140
+consecutive poses at 100 Hz simulation time. Its p99 producer-to-check
+latency was 20.99 ms and its maximum was 25.70 ms. The last comparison
+expired at 103.88 ms when the next pose could no longer get an arm
+bracket and all three inputs fell quiet for 88–94 ms. No evidence of
+attachment movement appeared in the matched comparisons. The source
+of the joint stall remains unresolved. Seventeen offline tests passed.
+Neither sustained simulator benchmark completed, so the simulator fault
+injections and both sorting trials were not admitted.
+
+Gazebo was stopped and both shutdown latches were retained. Further
+work is paused pending operator approval. The qualified narrow-platform
+demonstration remains the presentation fallback. See the
+[feedback record and raw evidence](experiments/cylinder_sorting/2026-12-06_workstation/FEEDBACK_PIPELINE.md).

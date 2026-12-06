@@ -54,6 +54,16 @@ and cancelled. No placement occurred. The five-object gates remain
 closed. Gazebo is stopped. Preserve the latches and evidence.
 See the [carry timing record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_ALIGNMENT.md).
 
-No further motion is authorized. Review the missed observation under
-motion before another trial. Ask before pushing the local correction
-and evidence commit.
+The approved 3856fee is on origin/main. Two read-only guarded benches
+passed three private plans. The native topic reader reproduced a
+116.13 ms callback gap. The passive physics observer paired 1,140
+observations before a shared pose, arm and clock gap made the last
+bracket 103.88 ms old. Both stopped at the existing freshness limit.
+Seventeen offline tests passed. No arm motion or five-object plan was
+admitted. Gazebo is stopped and both shutdown latches are preserved.
+
+Further workstation development is paused pending fresh approval.
+Use the qualified narrow-platform demo for presentation. The
+[bench record](experiments/cylinder_sorting/2026-12-06_workstation/FEEDBACK_PIPELINE.md)
+contains the exact failure, raw evidence and offline reproduction.
+Keep the local investigation commit unpushed until approved.

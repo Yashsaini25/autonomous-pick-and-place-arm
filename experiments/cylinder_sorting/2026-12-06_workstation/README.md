@@ -6,6 +6,10 @@ campaign and single-object demonstration retain their existing entry points.
 Commit `bdcb02b` contains the qualified narrow-platform three-object rollback
 and its evidence.
 
+The integrated station is unqualified. The latest guarded monitoring
+bench stopped at the freshness limit before sorting was admitted. Further
+qualification is paused. [Feedback pipeline and bench evidence](FEEDBACK_PIPELINE.md)
+
 ## Fixture geometry
 
 All dimensions are in millimetres in the unchanged world frame. +X is to
@@ -63,7 +67,9 @@ uses the stated XY and the checked carried centre height, approximately
 
 ## Reproduction
 
-Use a new managed Gazebo session. Supply one `--prior-stopped-guard ID`
+A fresh qualification requires operator approval and a completed
+monitoring workload and fault-injection bench. Use a new managed
+Gazebo session for an authorized trial. Supply one `--prior-stopped-guard ID`
 for each specifically reviewed historical stop that applies to the fresh
 session. The startup preserves the historical latch files.
 
@@ -71,10 +77,18 @@ session. The startup preserves the historical latch files.
 source /opt/ros/lyrical/setup.bash
 source install/local_setup.bash
 export OPENBLAS_NUM_THREADS=1
-scripts/start_sim.sh --no-scene --robot-model realistic --actuator-profile provisional \
-  --controller-profile gain-0.2 --performance-profile velocity-1
-
 station=experiments/cylinder_sorting/2026-12-06_workstation
+cmake -S "$station/pose_reader" -B logs/workstation-pose-reader-build -DCMAKE_BUILD_TYPE=Release
+cmake --build logs/workstation-pose-reader-build -j2
+observer_dir=$(mktemp -d /tmp/workstation-observer-XXXXXX)
+export WORKSTATION_OBSERVER_SOCKET="$observer_dir/poses.sock"
+python3 "$station/prepare_feedback_world.py" \
+  /opt/ros/lyrical/opt/gz_sim_vendor/share/gz/gz-sim/worlds/empty.sdf \
+  "$observer_dir/empty.sdf" logs/workstation-pose-reader-build/libworkstation_pose_observer.so \
+  "$WORKSTATION_OBSERVER_SOCKET"
+scripts/start_sim.sh --no-scene --robot-model realistic --actuator-profile provisional \
+  --controller-profile gain-0.2 --performance-profile velocity-1 \
+  --observer-world "$observer_dir/empty.sdf"
 three="logs/workstation-three-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 "$station/station.py" "$three"
 python3 "$station/capture.py" "$three" before

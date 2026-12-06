@@ -20,7 +20,8 @@ from demo import (OPTIONS, MultiCycle, check_scene, configure_private, init_ros,
 from layout import (PICK, MARKERS, PICKUPS, SLOT_RELEASE, SLOT_SETTLE, Object,
                     bins, build, make_sdf, tray_collision, validate, wall_clearance)
 from lift_feedback import LiftFeedback
-from carry_feedback import Alignment, Arm, CarryFeedbackError, PoseFeed, SimulationClock
+from carry_feedback import Arm, CarryFeedbackError, CarryWorker, SimulationClock
+from pipeline_feedback import IsolatedTrace
 
 FALL_RADIUS = math.sqrt(2)*.010
 SETTLED_RADIUS = .010*(1. + math.sin(math.radians(3.)))
@@ -135,8 +136,13 @@ class Cycle(MultiCycle):
         self.carry_arm_lock = Lock()
         self.carry_arm_error = None
         fixtures = [item for item in specs if not item.cylinder]
+        cylinder_ids = {item.name for item in specs if item.cylinder}
+
+        def make_trace(_transport, fixture_ids, *, cylinder_id):
+            return IsolatedTrace(cylinder_id,fixture_ids,cylinder_ids)
+
         w.OneCycle.__init__(self, node, gz, output, config, index, cylinder_id=active.name,
-                            samples=samples, specs=[*fixtures, active])
+                            samples=samples, specs=[*fixtures, active],trace_factory=make_trace)
         self.carry_clock = SimulationClock(self.feedback.node)
         self.all_specs = specs
         self.passive_poses = {name: pose for name, pose in poses.items() if name != active.name}
@@ -170,36 +176,53 @@ class Cycle(MultiCycle):
     def execute(self, stage, path, scene, **options):
         if stage != 'free-space carry':
             return super().execute(stage, path, scene, **options)
-        self.carry_alignment = Alignment()
+        self.carry_worker = None
         failure = None
         try:
-            with PoseFeed(self.cylinder_id) as feed:
-                self.carry_feed = feed
-                return super().execute(stage, path, scene, **options)
+            return super().execute(stage, path, scene, **options)
         except BaseException as error:
             failure = str(error)
             raise
         finally:
-            self.record['maximum_carry_attachment_error_mm'] = 1000*self.carry_alignment.peak_m
+            worker = self.carry_worker
+            if worker is not None:
+                worker.__exit__()
+            peak = None if worker is None else 1000*worker.alignment.peak_m
+            self.record['maximum_carry_attachment_error_mm'] = peak
             pilot.atomic(self.output.with_suffix('.carry-feedback.json'), dict(
-                error=failure, peak_mm=1000*self.carry_alignment.peak_m,
-                comparisons=list(self.carry_alignment.rows)))
+                error=failure, peak_mm=peak, comparisons=[] if worker is None else list(worker.alignment.rows),
+                failure_context=None if worker is None else worker.failure_context))
 
-    def check_carry_attachment(self, latest):
+    def carry_sources(self):
         with self.carry_arm_lock:
             if self.carry_arm_error:
                 raise CarryFeedbackError(self.carry_arm_error)
             arms = tuple(self.carry_arms)
-        poses = self.carry_feed.snapshot()
-        relation, grip = self.carry_watch
+        poses, static_sim_s = self.trace.snapshot()
+        return arms, poses, static_sim_s, self.carry_clock.sample()
 
-        def expected(arm):
-            values = dict(zip(w.p.ARM+w.p.GRIPPER, (*arm,*grip), strict=True))
-            frames = self.preview.kin.transforms(values)
-            return (frames[w.c.held.TOOL_LINK] @ relation)[:3,3]
+    def check_pose_feed(self, seated=False):
+        self.trace.check_sources(self.carry_clock.sample()[0])
+        return super().check_pose_feed(seated)
 
-        clock = self.carry_clock.sample()
-        self.carry_alignment.check(arms, poses, time.monotonic(), expected, latest[0], clock)
+    def check_carry_attachment(self, latest):
+        if self.carry_worker is None:
+            relation, grip = self.carry_watch
+
+            def expected(arm):
+                values = dict(zip(w.p.ARM+w.p.GRIPPER, (*arm,*grip), strict=True))
+                frames = self.preview.kin.transforms(values)
+                return (frames[w.c.held.TOOL_LINK] @ relation)[:3,3]
+
+            self.carry_worker = CarryWorker(self.carry_sources,expected)
+            self.carry_worker.__enter__()
+        self.carry_worker.check()
+
+    def close(self):
+        try:
+            pilot.atomic(self.output.with_suffix('.pose-pipeline.json'), self.trace.evidence())
+        finally:
+            super().close()
 
     def observe_controller_result(self, stage, received_s, feedback_sim_s, pose_sim_s):
         if self.lift_feedback is not None:
@@ -328,6 +351,9 @@ def execute(node, gz, config, specs, samples, slots, root, poses, journal, forec
 
 
 def run(root, count, qualify_from, execute_plan, resume_from=None, resume_staging=None):
+    if execute_plan:
+        w.require(os.environ.get('WORKSTATION_OBSERVER_SOCKET'),
+                  'Workstation motion requires the qualified physics pose observer')
     config, specs, samples, slots = build(count)
     validate(specs, slots)
     slot_metadata = {key: [dict(key=s.key, xy=list(s.xy)) for s in value]

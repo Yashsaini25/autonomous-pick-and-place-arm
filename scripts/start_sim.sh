@@ -13,6 +13,7 @@ prior_guards=()
 headless=1
 skip_scene=0
 dry=0
+world=empty.sdf
 while (( $# )); do
     case $1 in
         --headless) headless=1 ;;
@@ -24,6 +25,11 @@ while (( $# )); do
         --gui) headless=0 ;;
         --no-scene) skip_scene=1 ;;
         --dry-run) dry=1 ;;
+        --observer-world)
+            (( $# >= 2 )) || fail "Give the generated Gazebo observer world path."
+            world=$(realpath -e -- "$2") || fail "Observer world is missing."
+            [[ -f $world && $world == *.sdf ]] || fail "Observer world must be an SDF file."
+            shift ;;
         --scene)
             (( $# >= 2 )) || fail "Give --scene cube or --scene cylinder."
             scene=$2
@@ -45,7 +51,7 @@ while (( $# )); do
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--performance-profile reference|velocity-0.75|velocity-1|velocity-1.5|velocity-2|velocity-3] [--controller-profile reference|gain-0.2] [--prior-stopped-guard ID] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--performance-profile reference|velocity-0.75|velocity-1|velocity-1.5|velocity-2|velocity-3] [--controller-profile reference|gain-0.2] [--prior-stopped-guard ID] [--observer-world FILE] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -77,7 +83,7 @@ log_begin start-sim
 if (( dry )); then
     printf '%s\n' "Would source $ROS_SETUP and $ROOT/install/local_setup.bash." \
         'Would refuse duplicate Gazebo, MoveIt or controller processes.' \
-        'Would start the server with: gz sim -s -r empty.sdf'
+        "Would start the server with: gz sim -s -r $world"
     printf 'Would use robot mass profile: %s; actuator profile: %s\n' "$robot_model" "$actuator_profile"
     printf 'Would use performance profile: %s; controller profile: %s\n' "$performance_profile" "$controller_profile"
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
@@ -158,7 +164,7 @@ spawn() {
     fail "$name failed to start as an owned process. Check $LOG_ROOT/$timestamp-$name.log and use scripts/stop_sim.sh."
 }
 
-spawn gazebo-server gz sim -s -r empty.sdf
+spawn gazebo-server gz sim -s -r "$world"
 wait_for_probe gazebo 75 Gazebo || fail "Gazebo did not respond. Read its server log, then run scripts/stop_sim.sh before retrying."
 if (( ! headless )); then spawn gazebo-client gz sim -g; fi
 spawn robot-stack ros2 launch "$SCRIPTS/split_gazebo_robot.launch.py"

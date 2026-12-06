@@ -190,7 +190,7 @@ LIFT_DURATIONS = {'reference': (8., 18.), 'half': (4., 9.), 'quarter': (2., 4.5)
 
 
 class OneCycle:
-    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False, *, samples=None, specs=None):
+    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False, *, samples=None, specs=None, trace_factory=PoseTrace):
         self.node, self.gz, self.output = node, gz, output
         setup_started = time.monotonic()
         active_profile = read_profile(node)
@@ -246,7 +246,7 @@ class OneCycle:
             verify_pose(obj.name, self.models[obj.name], obj.xyz, obj.yaw)
             verify_pose(obj.name, world_objects[obj.name].pose, obj.xyz, obj.yaw)
         self.fixed = {name: self.models[name] for name in self.fixture_ids}
-        self.trace = PoseTrace(gz, self.fixture_ids, cylinder_id=cylinder_id)
+        self.trace = trace_factory(gz, self.fixture_ids, cylinder_id=cylinder_id)
         self.record = dict(stages=[], tracking_trips=[], complete=False, speed_scaling=[.30,.60])
         self.arm_hold = None
         self.feedback_error = None

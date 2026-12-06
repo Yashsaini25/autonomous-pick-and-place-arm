@@ -64,10 +64,10 @@ class Alignment:
 
     def __init__(self):
         self.last = None
-        self.rows = deque(maxlen=4096)
+        self.rows = deque(maxlen=8192)
         self.peak_m = 0.
 
-    def check(self, arms, poses, now, project, legacy_sim_s=None, clock=None):
+    def check(self, arms, poses, now, project, fixture_sim_s=None, clock=None):
         if not arms or not 0 <= now-arms[-1].wall_s <= MAX_AGE:
             raise CarryFeedbackError('Carry arm feedback exceeds 100 ms wall freshness')
         if not poses or not 0 <= now-poses[-1].producer_s <= MAX_AGE:
@@ -115,7 +115,7 @@ class Alignment:
                                   pose_received_monotonic_s=pose.wall_s, checked_monotonic_s=now,
                                   latest_arm_sim_s=latest.sim_s,
                                   latest_arm_received_monotonic_s=latest.wall_s,
-                                  legacy_pose_sim_s=legacy_sim_s,
+                                  fixture_pose_sim_s=fixture_sim_s,
                                   clock=clock,
                                   bracket_sim_s=bracket, arm_joints_rad=joints,
                                   observed_xyz_m=pose.xyz, expected_xyz_m=expected,
@@ -136,16 +136,71 @@ class SimulationClock:
         from rosgraph_msgs.msg import Clock
 
         self.latest = None
+        self.error = None
         node.create_subscription(Clock, '/clock', self.receive,
                                  QoSProfile(depth=1,reliability=ReliabilityPolicy.BEST_EFFORT))
 
     def receive(self, message):
-        self.latest = (message.clock.sec+message.clock.nanosec*1e-9,time.monotonic())
+        stamp = message.clock.sec+message.clock.nanosec*1e-9
+        if self.latest is None or stamp > self.latest[0]:
+            self.latest = (stamp,time.monotonic())
+        elif stamp < self.latest[0]:
+            self.error = 'Independent carry simulation clock regressed'
 
     def sample(self):
+        if self.error:
+            raise CarryFeedbackError(self.error)
         if self.latest is None:
             raise CarryFeedbackError('Independent carry simulation clock is unavailable')
         return self.latest
+
+
+class CarryWorker:
+    """Continue consuming bounded pairs while the action executor handles ROS."""
+
+    def __init__(self, sources, project):
+        self.sources = sources
+        self.project = project
+        self.alignment = Alignment()
+        self.ready = Event()
+        self.stop = Event()
+        self.error = None
+        self.failure_context = None
+        self.thread = Thread(target=self.compare, name='workstation-carry-correlator', daemon=True)
+
+    def __enter__(self):
+        self.thread.start()
+        if not self.ready.wait(MAX_AGE) or self.error:
+            self.__exit__()
+            raise CarryFeedbackError(self.error or 'No fresh matched pose at carry admission')
+        return self
+
+    def compare(self):
+        arms, poses, clock = (), (), None
+        try:
+            while not self.stop.is_set():
+                arms, poses, fixture_sim_s, clock = self.sources()
+                self.alignment.check(arms,poses,time.monotonic(),self.project,fixture_sim_s,clock)
+                self.ready.set()
+                self.stop.wait(.005)
+        except Exception as error:
+            self.failure_context = dict(wall_s=time.monotonic(),clock=clock,
+                                        arm=[vars(x) for x in arms[-12:]],
+                                        poses=[vars(x) for x in poses[-12:]])
+            self.error = str(error)
+        finally:
+            self.ready.set()
+
+    def check(self):
+        if self.error:
+            raise CarryFeedbackError(self.error)
+        last = self.alignment.last
+        if not self.thread.is_alive() or last is None or time.monotonic()-last.producer_s > MAX_AGE:
+            raise CarryFeedbackError('Carry correlator has no verified comparison younger than 100 ms')
+
+    def __exit__(self, *_):
+        self.stop.set()
+        self.thread.join(timeout=.5)
 
 
 class PoseFeed:
