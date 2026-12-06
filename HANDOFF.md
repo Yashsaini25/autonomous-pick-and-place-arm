@@ -39,22 +39,21 @@ See the [demo instructions and evidence](experiments/cylinder_sorting/2026-12-06
 Gazebo was stopped after the final screenshots. The single-object demo,
 rollback profiles and Batch 19 remain available.
 
-Workstation baseline 992006f and lift correction 2853e1a are on
-origin/main. Preserve the accepted geometry, both earlier failure
-archives, bdcb02b and Batch 19. The integrated workstation has no
-completed sorting qualification.
+Workstation baseline 992006f, lift fix 2853e1a and prior carry
+evidence a846108 are on origin/main. Preserve the accepted geometry,
+all earlier archives, bdcb02b and Batch 19.
 
-The authorized early-dispatch run in Gazebo session
-20261206T072252Z-9959 passed both lift gates (4.996 and 24.983 mm).
-Its first snapshot was 66 ms ahead of last action feedback. Carry
-was cancelled and became stationary after the 4 mm attachment
-monitor recorded 4.110104 mm. Carry pose stamps lagged controller
-feedback by 826–1767 ms. Time-aligned offline comparisons gave
-0.0058–0.0073 mm residuals, with a 0.020 mm stopped-pose residual.
-No cylinder was placed. Five-object planning and motion were not
-admitted. Gazebo is stopped and the evidence is preserved.
+The aligned carry monitor passed offline replay and 580 stationary
+comparisons. It retains the 4 mm limit, 100 ms carry freshness and lift
+timestamp checks, and 0.02 rad arm tracking limit. During the one
+authorized run in 20261206T101231Z-14035, the green cylinder passed both
+lifts and 147 synchronized carry comparisons. Peak attachment error
+was 0.04362 mm. The active legacy stream lagged by up to 1817 ms.
+The isolated path detected an unpaired observation older than 100 ms
+and cancelled. No placement occurred. The five-object gates remain
+closed. Gazebo is stopped. Preserve the latches and evidence.
+See the [carry timing record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_ALIGNMENT.md).
 
-See the [carry stop record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_STOP.md).
-Before requesting a fresh qualification, review a time-aligned carry
-monitor with the unchanged 4 mm threshold. New motion requires approval.
-Ask before pushing the qualification evidence commit.
+No further motion is authorized. Review the missed observation under
+motion before another trial. Ask before pushing the local correction
+and evidence commit.

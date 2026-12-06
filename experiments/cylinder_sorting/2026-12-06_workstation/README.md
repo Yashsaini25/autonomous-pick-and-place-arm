@@ -121,7 +121,9 @@ investigation](LIFT_DIAGNOSTIC.md) for both protected stops. Commit
 `992006f` preserves the integrated workstation before live qualification.
 The [corrected lift timing run](CARRY_STOP.md) passed both lift gates
 and stopped on the existing attachment check during carry. The
-integrated workstation has no completed placement. The commands above reproduce the workflow if a new
+integrated workstation has no completed placement. The [carry timing
+investigation](CARRY_ALIGNMENT.md) records the isolated monitor,
+stationary commissioning and protected live freshness stop. The commands above reproduce the workflow if a new
 motion qualification is authorized. For a design-only image of all five
 cylinder positions, use the same sourced shell and run:
 

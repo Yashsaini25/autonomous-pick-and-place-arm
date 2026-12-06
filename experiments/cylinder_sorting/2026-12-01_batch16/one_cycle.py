@@ -371,18 +371,21 @@ class OneCycle:
             self.record['held_xy_drift_from_closure_end_mm']=1000*drift
             require(drift<=.0005,'Held cylinder moved more than 0.5 mm in XY from closure end.')
         if getattr(self,'carry_watch',None) is not None:
-            require(self.arm_latest is not None and time.monotonic()-self.arm_latest[0] <= 1.,
-                    'Lost arm feedback while checking carried cylinder.')
-            relation,grip=self.carry_watch
-            values=dict(zip(p.ARM+p.GRIPPER,(*self.arm_latest[1],*grip),strict=True))
-            frames=self.preview.kin.transforms(values)
-            expected=(frames[c.held.TOOL_LINK] @ relation)[:3,3]
-            displacement=float(np.linalg.norm(np.asarray(xyz(latest[1]))-expected))
-            self.record['maximum_carry_attachment_error_mm']=max(
-                self.record.get('maximum_carry_attachment_error_mm',0.),1000*displacement)
-            require(displacement<=.004,'Cylinder departed the monitored attachment by more than 4 mm during carry.')
+            self.check_carry_attachment(latest)
         require(self.feedback_error is None, self.feedback_error)
         return latest
+
+    def check_carry_attachment(self, latest):
+        require(self.arm_latest is not None and time.monotonic()-self.arm_latest[0] <= 1.,
+                'Lost arm feedback while checking carried cylinder.')
+        relation,grip=self.carry_watch
+        values=dict(zip(p.ARM+p.GRIPPER,(*self.arm_latest[1],*grip),strict=True))
+        frames=self.preview.kin.transforms(values)
+        expected=(frames[c.held.TOOL_LINK] @ relation)[:3,3]
+        displacement=float(np.linalg.norm(np.asarray(xyz(latest[1]))-expected))
+        self.record['maximum_carry_attachment_error_mm']=max(
+            self.record.get('maximum_carry_attachment_error_mm',0.),1000*displacement)
+        require(displacement<=.004,'Cylinder departed the monitored attachment by more than 4 mm during carry.')
 
     def gap(self, arm, grip, grasp_axis):
         frames = self.preview.kin.transforms(dict(zip(p.ARM+p.GRIPPER, (*arm,*grip), strict=True)))

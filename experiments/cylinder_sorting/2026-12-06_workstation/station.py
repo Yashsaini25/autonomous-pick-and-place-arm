@@ -1,6 +1,7 @@
 """Stage, privately plan and qualify the integrated Gazebo workstation."""
 
 import argparse
+from collections import deque
 from copy import deepcopy
 import fcntl
 import json
@@ -8,6 +9,7 @@ import math
 import os
 from pathlib import Path
 import sys
+from threading import Lock
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -18,6 +20,7 @@ from demo import (OPTIONS, MultiCycle, check_scene, configure_private, init_ros,
 from layout import (PICK, MARKERS, PICKUPS, SLOT_RELEASE, SLOT_SETTLE, Object,
                     bins, build, make_sdf, tray_collision, validate, wall_clearance)
 from lift_feedback import LiftFeedback
+from carry_feedback import Alignment, Arm, CarryFeedbackError, PoseFeed, SimulationClock
 
 FALL_RADIUS = math.sqrt(2)*.010
 SETTLED_RADIUS = .010*(1. + math.sin(math.radians(3.)))
@@ -128,9 +131,13 @@ class Preview(w.drop.Preview):
 
 class Cycle(MultiCycle):
     def __init__(self, node, gz, output, config, index, samples, active, specs, snapshot, poses, placement):
+        self.carry_arms = deque(maxlen=128)
+        self.carry_arm_lock = Lock()
+        self.carry_arm_error = None
         fixtures = [item for item in specs if not item.cylinder]
         w.OneCycle.__init__(self, node, gz, output, config, index, cylinder_id=active.name,
                             samples=samples, specs=[*fixtures, active])
+        self.carry_clock = SimulationClock(self.feedback.node)
         self.all_specs = specs
         self.passive_poses = {name: pose for name, pose in poses.items() if name != active.name}
         self.placement = placement
@@ -146,6 +153,53 @@ class Cycle(MultiCycle):
                            slot=placement.slot.key, pickup_xyz_m=active.xyz)
         self.lift_feedback = None
         self.verified_lift_pose = None
+
+    def arm_state(self, message):
+        super().arm_state(message)
+        joints = dict(zip(message.joint_names, message.feedback.positions))
+        if set(joints) != set(w.p.ARM) or not all(map(math.isfinite, joints.values())):
+            return
+        stamp = message.header.stamp.sec + message.header.stamp.nanosec*1e-9
+        sample = Arm(stamp, time.monotonic(), tuple(joints[name] for name in w.p.ARM))
+        with self.carry_arm_lock:
+            if self.carry_arms and stamp < self.carry_arms[-1].sim_s:
+                self.carry_arm_error = 'Carry arm simulation timestamps regressed'
+            elif stamp > 0 and (not self.carry_arms or stamp > self.carry_arms[-1].sim_s):
+                self.carry_arms.append(sample)
+
+    def execute(self, stage, path, scene, **options):
+        if stage != 'free-space carry':
+            return super().execute(stage, path, scene, **options)
+        self.carry_alignment = Alignment()
+        failure = None
+        try:
+            with PoseFeed(self.cylinder_id) as feed:
+                self.carry_feed = feed
+                return super().execute(stage, path, scene, **options)
+        except BaseException as error:
+            failure = str(error)
+            raise
+        finally:
+            self.record['maximum_carry_attachment_error_mm'] = 1000*self.carry_alignment.peak_m
+            pilot.atomic(self.output.with_suffix('.carry-feedback.json'), dict(
+                error=failure, peak_mm=1000*self.carry_alignment.peak_m,
+                comparisons=list(self.carry_alignment.rows)))
+
+    def check_carry_attachment(self, latest):
+        with self.carry_arm_lock:
+            if self.carry_arm_error:
+                raise CarryFeedbackError(self.carry_arm_error)
+            arms = tuple(self.carry_arms)
+        poses = self.carry_feed.snapshot()
+        relation, grip = self.carry_watch
+
+        def expected(arm):
+            values = dict(zip(w.p.ARM+w.p.GRIPPER, (*arm,*grip), strict=True))
+            frames = self.preview.kin.transforms(values)
+            return (frames[w.c.held.TOOL_LINK] @ relation)[:3,3]
+
+        clock = self.carry_clock.sample()
+        self.carry_alignment.check(arms, poses, time.monotonic(), expected, latest[0], clock)
 
     def observe_controller_result(self, stage, received_s, feedback_sim_s, pose_sim_s):
         if self.lift_feedback is not None:

@@ -1640,3 +1640,30 @@ The episode ended after 140.51 s, with zero placements and no
 five-object planning or execution. Gazebo was shut down after
 readback and the stopped-scene photos. The [qualification record](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_STOP.md)
 links both live views and the raw timestamped evidence.
+
+## Isolated, timestamp-aligned carry feedback and protected live stop
+
+The approved a846108 evidence commit was pushed. Earlier asynchronous
+carry poses had advanced 2.131 s in 1.374 wall s while action stamps
+advanced 1.191 s, consistent with delayed delivery catching up. The
+integrated full publication measured 505 poses and 30.4 kB, versus
+19 poses and 1.5 kB for the dynamic topic. Both ran near 58 Hz at rest.
+A bounded local interpreter stall reproduced old deliveries even
+on the smaller in-process topic.
+
+The workstation-specific monitor uses a separate dynamic pose reader,
+bounded controller-state history, a latest ROS sim clock, and joint
+interpolation between close samples. It rejects missing, stale,
+out-of-sequence, and unbracketed observations. Existing grasp, lift,
+attachment, controller, actuator and memory protections remain active.
+Eight regression checks and 580 stationary comparisons passed.
+
+One authorized live run in 20261206T101231Z-14035 passed three private
+plans and both green-cylinder lift gates. The aligned carry monitor
+recorded 147 matched comparisons with peak error 0.04362 mm. Legacy
+pose stamps still lagged the independent clock by 352–1817 ms. The
+isolated monitor then rejected an unpaired observation older than
+100 ms and acknowledged cancellation. The exact expiry component was
+not captured. No placement or five-object plan was admitted. The
+managed session was stopped after independent scene readback and
+screenshots. See the [full qualification and diagnosis](experiments/cylinder_sorting/2026-12-06_workstation/CARRY_ALIGNMENT.md).
