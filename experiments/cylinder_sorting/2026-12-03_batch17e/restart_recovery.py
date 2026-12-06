@@ -45,9 +45,12 @@ def restore_and_return(identity,watch,pick=None):
  live_restore(w.load(),specs,False)
  return_prepared_to_start(identity,watch,specs)
 
-def return_prepared_to_start(identity,watch,specs):
+def return_prepared_to_start(identity,watch,specs,*,node=None):
  watch.check()
- rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs']);n=w.PlanNode();n.memory_watch=watch;gz=GazeboNode();cycle=None
+ if node is None:
+  rclpy.init(args=['--ros-args','--disable-external-lib-logs','--disable-rosout-logs'])
+ n=node if node is not None else w.PlanNode()
+ n.memory_watch=watch;gz=GazeboNode();cycle=None
  try:
   profile=w.read_profile(n)
   if profile=='provisional_actuators':
@@ -79,7 +82,7 @@ def return_prepared_to_start(identity,watch,specs):
   if cycle is not None:
    if hasattr(cycle,'feedback'):cycle.feedback.close()
    if hasattr(cycle,'trace'):cycle.trace.close()
-  n.destroy_node();rclpy.shutdown()
+  if node is None:n.destroy_node();rclpy.shutdown()
 def main(resume_stopped=False):
  state=json.loads(pilot.STATE.read_text());ledger=IdentityLedger(pilot.LEDGER);item=ledger._load()['instances'][OLD]
  if resume_stopped:

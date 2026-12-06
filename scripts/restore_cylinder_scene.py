@@ -143,7 +143,7 @@ def verify_pose(name, measured, xyz, yaw):
           f'{measured.position.z:.7f} m, quaternion {q.x:.7f} {q.y:.7f} {q.z:.7f} {q.w:.7f}')
 
 
-def live_restore(config, specs, replace, *, sdf_factory=sdf):
+def live_restore(config, specs, replace, *, sdf_factory=sdf, bin_collision=None):
     sys.path.insert(0, str(ROOT / 'src/robot_arm_control'))
     sys.path.insert(0, str(ROOT / 'experiments/yaw_sweep'))
     import rclpy
@@ -163,7 +163,8 @@ def live_restore(config, specs, replace, *, sdf_factory=sdf):
 
     def collision_object(spec, measured=None):
         if spec.floor_z_m is not None:
-            obj = bins.collision_object(spec.name, spec.xyz[:2], spec.floor_z_m, spec.yaw)
+            obj = (bin_collision(spec) if bin_collision else
+                   bins.collision_object(spec.name, spec.xyz[:2], spec.floor_z_m, spec.yaw))
         else:
             obj = CollisionObject(id=spec.name, operation=CollisionObject.ADD)
             obj.header.frame_id = 'world'
@@ -256,7 +257,9 @@ def live_restore(config, specs, replace, *, sdf_factory=sdf):
             raise RuntimeError('MoveIt predicts a collision at saved start or the live arm pose. Review the layout before any scene change.')
         for spec in specs:
             if spec.floor_z_m is not None:
-                distance = bins.saved_arm_clearance(pick, model, before, saved, spec.xyz[:2], spec.yaw)
+                envelope = {'size': spec.sizes} if bin_collision else {}
+                distance = bins.saved_arm_clearance(pick, model, before, saved, spec.xyz[:2], spec.yaw,
+                                                    **envelope)
                 if distance < .040:
                     raise RuntimeError(f'{spec.name} has only {1000*distance:.2f} mm confirmed saved-start '
                                        'arm clearance. Correct the layout.')

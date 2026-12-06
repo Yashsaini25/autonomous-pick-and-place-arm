@@ -266,11 +266,12 @@ class Preview:
                  .50, 1.)
         return opened.millimetres()
 
-    def evaluate(self, location, pickup, extra_objects=(), yaw=0.):
+    def evaluate(self, location, pickup, extra_objects=(), yaw=0., *, placement=None):
         radius, azimuth, x, y = location
         row = dict(radius_mm=radius, azimuth_deg=azimuth, x_m=x, y_m=y, ik_result=False,
                    cap_only=False, full_preview=False, bin_yaw_deg=math.degrees(yaw))
-        outline = bins.rectangle((x, y), (bins.OUTER, bins.OUTER), yaw)
+        outline = (placement.outline if placement else
+                   bins.rectangle((x, y), (bins.OUTER, bins.OUTER), yaw))
         table_gap = bins.planar_gap(self.table_outline, outline)
         row['bin_table_gap_mm'] = 1000 * table_gap
         ik, start, state, _, _ = pickup
@@ -282,7 +283,7 @@ class Preview:
         world = deepcopy(self.world)
         world.world.collision_objects.extend(extra_objects or (fixture,))
         world.robot_state = state
-        if table_gap > 0.:
+        if table_gap > 0. and placement is None:
             row['saved_start_arm_clearance_lower_bound_mm'] = 1000*bins.saved_arm_clearance(
                 P, self.model, self.live, self.initial, (x, y), yaw)
         endpoint_scene = P.local_scene(world, self.model)
@@ -308,6 +309,8 @@ class Preview:
         targets = [(center_target + [dx, dy, 0.], axis)
                    for index, (dx, dy) in enumerate(near_offsets)
                    for axis in (axes if index == 0 else offset_axes)]
+        if placement is not None:
+            targets = [(center_target, axis) for axis in axes]
         if table_gap <= 0.:
             # The fixture rules already reject this site. Still record
             # whether centered IK at the inherited or upright axis exists.
@@ -374,6 +377,9 @@ class Preview:
                 continue
             try:
                 opening = self.opening(world, state, end)
+                if placement is not None:
+                    placement.check_release(center)
+                    placement.check_return(self, world, end, center)
             except c.Rejected as error:
                 reasons.append('Opening: ' + str(error))
                 continue

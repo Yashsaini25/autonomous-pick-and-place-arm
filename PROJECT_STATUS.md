@@ -1553,3 +1553,37 @@ separation for two 20 mm cylinders in one bin. The five-object run
 was not admitted. Batch 19 and the qualified single-object motion
 and rollback settings remain available. See the [separate demo report](experiments/cylinder_sorting/2026-12-06_presentation_multi_object/REPORT.md)
 for metrics, archive and reproduction instructions.
+
+## Integrated workstation build and protected qualification stop
+
+The separate workstation configuration uses a 430 × 400 × 8 mm
+baseboard, 128 mm square arm mount and a 200 × 90 mm pickup platform
+at Z 40 mm. Three 5 mm walled colour trays have proposed slot centres
+38 mm apart. Colour, coordinate grid, slot markings and four camera
+reference patterns are visual only. The previous one- and three-object
+demonstrations and Batch 19 evidence remain available. The qualified
+three-object rollback is bdcb02b on origin/main.
+
+The initial red tray failed the saved-start clearance requirement before
+staging. The revised outward-facing tray and enlarged baseboard passed
+both live and saved-start collision checks and synchronized the three
+pickup identities. All three private pickup, carry, opening, retreat
+and timed return plans passed. The five-position visual preview used an
+isolated static Gazebo world with no controllers or physics.
+
+The first live run stopped on a ROS-context failure before pickup.
+The same intact scene and guard were verified and re-admitted. The
+robot completed closure and the commanded first 5 mm arm lift. The
+immediate cylinder readback showed 0.00 mm cylinder rise below the
+mandatory 4 mm threshold. The runner stopped after 156.33 s without
+a carry, release or return. Later independent readback showed the
+green cylinder approximately 5.00 mm higher in Gazebo than its last
+synchronized MoveIt pickup pose. The subsequent observation cannot
+validate the original lift boundary or authorize continuing from it.
+
+No live placement completed and the five-cylinder motion was never
+admitted. The managed simulator was stopped after readback and
+screenshots. The [workstation record](experiments/cylinder_sorting/2026-12-06_workstation/REPORT.md)
+contains the exact dimensions, outcomes, timings, reproduction, stills
+and evidence. New motion requires approval and review of the
+post-lift pose timing and synchronization.

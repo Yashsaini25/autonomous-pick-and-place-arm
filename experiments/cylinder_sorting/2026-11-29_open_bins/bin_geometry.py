@@ -111,7 +111,7 @@ def collision_object(name, xy, floor=FLOOR, yaw=0.):
     return obj
 
 
-def saved_arm_clearance(pick, model, scene, state, xy, yaw=0.):
+def saved_arm_clearance(pick, model, scene, state, xy, yaw=0., *, size=None):
     """Conservative Euclidean distance from the saved arm to the bin."""
     from geometry_msgs.msg import Pose
     from moveit_msgs.msg import CollisionObject
@@ -121,7 +121,7 @@ def saved_arm_clearance(pick, model, scene, state, xy, yaw=0.):
     envelope.pose.position.z = RIM / 2
     envelope.pose.orientation.z = math.sin(yaw/2)
     envelope.pose.orientation.w = math.cos(yaw/2)
-    measures = (OUTER, OUTER, RIM)
+    measures = (OUTER, OUTER, RIM) if size is None else size
     half = tuple(size/2 for size in measures)
 
     def geometry(radius):

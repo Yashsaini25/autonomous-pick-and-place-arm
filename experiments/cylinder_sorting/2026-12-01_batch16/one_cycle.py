@@ -190,7 +190,7 @@ LIFT_DURATIONS = {'reference': (8., 18.), 'half': (4., 9.), 'quarter': (2., 4.5)
 
 
 class OneCycle:
-    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False, *, samples=None):
+    def __init__(self, node, gz, output, config, sample_index=0, reset_to_same_sample=False, cylinder_id=CYLINDER_ID, recovery_preclosed=False, *, samples=None, specs=None):
         self.node, self.gz, self.output = node, gz, output
         setup_started = time.monotonic()
         active_profile = read_profile(node)
@@ -214,7 +214,7 @@ class OneCycle:
             first = samples[sample_index]
             following = min(sample_index + 1, len(samples) - 1)
             self.next_pick = first if reset_to_same_sample else samples[following]
-        self.specs = objects(config,first.x,first.y,first.color)
+        self.specs = list(specs) if specs is not None else objects(config,first.x,first.y,first.color)
         self.specs[-1] = replace(self.specs[-1],name=cylinder_id)
         self.pick = self.specs[-1]
         self.destination = next(spec for spec in self.specs
@@ -884,7 +884,7 @@ class OneCycle:
         self.node.private_world = []
         return after
 
-    def staged_return(self, scene):
+    def plan_staged_return(self, scene):
         arm, _ = self.joints(scene)
         kin = self.preview.kin
         origin, axis, *_ = kin.fk(arm)
@@ -907,14 +907,24 @@ class OneCycle:
         cylinder = next(o for o in scene.world.collision_objects if o.id == self.cylinder_id)
         to_home, _ = p.plan_transit(self.node, risen, cylinder, np.asarray(c.reset.INITIAL),
                                     lambda q: local(p.state_at(risen.robot_state,q)))
-        current = self.execute('40 mm staged retreat',p.timed_path(knots,p.ARM,11.),scene,
-                               collision=inspect)
+        return origin, p.timed_path(knots,p.ARM,11.), to_home, inspect, risen
+
+    def staged_return(self, scene):
+        origin, retreat, to_home, inspect, _ = self.plan_staged_return(scene)
+        kin = self.preview.kin
+        current = self.execute('40 mm staged retreat',retreat,scene,collision=inspect)
         actual_retreat = kin.fk(self.joints(current)[0])[0]-origin
         self.record['return_rise_mm'] = 1000*float(actual_retreat[2])
         self.execute('OMPL return',to_home,current,free=True)
         final_error = max(abs(self.joints(self.node.scene())[0]-c.reset.INITIAL))
         self.record['saved_start_error_rad'] = float(final_error)
         require(final_error <= .002, 'The returned arm is outside the saved-start tolerance.')
+
+    def validate_release(self, pose):
+        """Optional scene-specific constraint before sending the opening goal."""
+
+    def validate_settled(self, pose):
+        """Optional scene-specific constraint before starting retreat."""
 
     def respawn_next(self):
         self.phase='scene reset preflight'
@@ -1086,6 +1096,7 @@ class OneCycle:
         require(gap >= 0. and distance <= .010 and
                 drop.bins.RIM+.005 <= bottom <= self.destination.floor_z_m+.040,
                 'Measured release pose fails the XY, rim or drop-height requirement.')
+        self.validate_release(released)
         self.record['release_error_mm'] = 1000*distance
         self.record['release_xyz_m'] = xyz(released)
         self.record['release_drop_mm'] = 1000*(bottom-self.destination.floor_z_m)
@@ -1108,6 +1119,7 @@ class OneCycle:
         result = test_result(self.destination,(0.,0.),samples,settled)
         self.record['drop'] = result
         require(result['contained'], 'The cylinder did not settle in the correct bin.')
+        self.validate_settled(samples[-1][1])
         self.staged_return(self.sync(samples[-1][1]))
         self.sync(self.cylinder_pose())
         self.respawn_next()

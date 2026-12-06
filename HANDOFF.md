@@ -38,3 +38,18 @@ check found inadequate separation within the frozen release envelope.
 See the [demo instructions and evidence](experiments/cylinder_sorting/2026-12-06_presentation_multi_object/README.md).
 Gazebo was stopped after the final screenshots. The single-object demo,
 rollback profiles and Batch 19 remain available.
+
+The integrated workstation is separate from the qualified bdcb02b
+rollback on origin/main. Its 430 × 400 mm baseboard, 200 × 90 mm
+pickup deck and dual-slot trays passed scene checks and three private
+plans. Live qualification stopped after the first 5 mm arm lift:
+immediate cylinder rise was 0 mm, later Gazebo readback about 5 mm
+above the MoveIt pickup pose. No carry or placement was attempted.
+The managed Gazebo session 20261206T062919Z-3785 is stopped. Preserve
+its records and latch. Five-object motion was never admitted.
+
+See the [workstation report](experiments/cylinder_sorting/2026-12-06_workstation/REPORT.md)
+for dimensions, images and raw evidence. Obtain new motion approval
+before diagnosing the first-lift timing in a guarded session. Keep the
+4 mm minimum rise and frozen motion settings. Ask before pushing the
+local workstation commit.
