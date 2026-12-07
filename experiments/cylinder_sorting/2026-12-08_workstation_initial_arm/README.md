@@ -62,3 +62,26 @@ over 100 ms. First receive time includes discovery and delivery. Use the
 recorded simulation stamp and earliest physics marker to bound trace
 coverage. For older captures without the server launch marker, the
 server-relative measurements are null.
+
+## Initial-world result
+
+Session `20261207T193913Z-51914` verified all six listeners before
+startup and verified the live arm pose at `(0, 0, 0.05)` m with zero
+rotation. The first Gazebo Transport clock arrived 2226.473 ms after
+server launch. The native and production ROS receivers logged their
+first clocks at 2217.240 and 2226.853 ms.
+
+The initial world still exhibited a 2.604 s gap after the clock started
+advancing. The Gazebo clock's system stamps separated by 2603.916 ms
+and consecutive ROS DDS source stamps separated by 2603.983 ms,
+both between 0.054 and 0.055 s of simulation time. Controller-manager
+loading and hardware readiness occurred during the gap. The guest
+heartbeat continued. Phase coverage began at iteration 55, so there is
+no callback attribution for the gap.
+
+Joint-state broadcaster, arm and gripper activation confirmations arrived
+26.453, 28.508 and 30.677 s after server launch. The managed launcher
+confirmed guard readiness at 55.914 s. Verified shutdown preserved
+all 55 existing latches and the new shutdown latch. Raw evidence,
+first-clock and gap summaries, and the shutdown verification are in
+the local `logs/workstation-initial-arm-live-20261207T193910Z/` directory.
