@@ -5,14 +5,32 @@ import importlib.util
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
+
+
+def separate_visual_names(model):
+    """Give visuals names distinct from collision elements in the world file."""
+    for link in model.findall('link'):
+        names = {part.get('name') for part in link if 'name' in part.attrib}
+        collisions = {part.get('name') for part in link.findall('collision')}
+        for visual in link.findall('visual'):
+            name = visual.get('name')
+            if name in collisions:
+                replacement = f'{name}_visual'
+                if replacement in names:
+                    raise ValueError(f'Visual name {replacement} already exists in {model.get("name")}')
+                visual.set('name', replacement)
+                names.add(replacement)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('observer_world', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--initial-fixtures', action='store_true',
+                        help='Include the six static fixtures from the three-color layout')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     spec = importlib.util.spec_from_file_location(
@@ -45,8 +63,29 @@ def main():
         raise ValueError('Expected the passive empty world without the arm')
     if world.findall('include'):
         raise ValueError('Review relative model includes before moving this world')
+    models = [model]
+    if args.initial_fixtures:
+        sorting = root / 'experiments/cylinder_sorting'
+        sys.path[:0] = [str(sorting / '2026-12-06_workstation'),
+                        str(sorting / '2026-12-06_presentation_multi_object')]
+        from layout import build, make_sdf, validate
+
+        _, specs, _, slots = build(3)
+        validate(specs, slots)
+        fixtures = [item for item in specs if not item.cylinder]
+        existing_names = {item.get('name') for item in world.findall('model')}
+        if len(fixtures) != 6 or existing_names & {item.name for item in fixtures}:
+            raise ValueError('Expected six distinct new workstation fixtures')
+        for item in fixtures:
+            fixture, = ET.fromstring(make_sdf(item, slots)).findall('model')
+            if fixture.get('name') != item.name or fixture.findtext('static') != 'true':
+                raise ValueError(f'Expected the static fixture {item.name}')
+            separate_visual_names(fixture)
+            models.append(fixture)
+            print(f'Initial fixture {item.name} pose {fixture.findtext("pose")}')
+    additions = b''.join(ET.tostring(item, encoding='utf-8') + b'\n  ' for item in models)
     args.output.write_bytes(world_text.replace(
-        b'</world>', ET.tostring(model, encoding='utf-8') + b'\n  </world>'))
+        b'</world>', additions + b'</world>'))
     print('Initial world contains robotic_arm at the standard spawn pose (z = 0.05 m).')
 
 
