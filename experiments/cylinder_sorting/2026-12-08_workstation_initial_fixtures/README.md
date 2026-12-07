@@ -46,3 +46,30 @@ GREEN-1 included 24.313 ms after Update at iteration 62264 and a
 The capture has phase-level Update wall and CPU timing and lacks
 individual Update callback coverage. The guest heartbeat continued
 through both intervals.
+
+## Stationary initial-fixture result
+
+Session `20261207T201438Z-57407` verified six preloaded fixture poses
+before exactly three accepted cylinder create requests. The complete
+Gazebo and MoveIt checks, live observer preflight at iteration 55450,
+and all three private plans and return paths passed.
+
+The worst staging physics gap fell from 282.015 to 169.778 ms. The
+worst arm DDS-source gap fell from 366.615 to 208.529 ms. Staging
+still exceeded 100 ms, with two physics gaps and three arm publication
+gaps. The largest physics gap included a UserCommands callback with
+164.853 ms wall time and 154.581 ms thread CPU during cylinder creation.
+The largest arm gap ended before the first cylinder create.
+
+Two BLUE-1 gaps also remained. Arm DDS-source gaps were 132.754 and
+122.366 ms, and observer source gaps were 132.330 and 105.311 ms.
+Iteration 115034 spent 28.399 ms in Update with 7.470 ms CPU and
+44.274 ms after Update. In the second window, iterations 115675 and
+115679 spent 24.136 and 27.403 ms in Update, with 20.687 and 19.778 ms
+CPU respectively. There were no matching PreUpdate callback packets.
+
+Managed shutdown verified the pause and all five registered process
+stops. It preserved the original 58 latches and the new shutdown latch.
+Raw logs, independent fixture staging verification, and the phase
+comparison are in the local
+`logs/workstation-initial-fixtures-live-20261207T201435Z/` directory.
