@@ -47,7 +47,7 @@ def sample(pid, output, seconds, pids=None):
     group = Path('/sys/fs/cgroup')/(proc/'cgroup').read_text().strip().split(':',2)[2].lstrip('/')
     ancestors = [p for p in (group,*group.parents) if p.is_relative_to('/sys/fs/cgroup')]
     limits = {str(p):(p/'cpu.max').read_text().strip() for p in ancestors if (p/'cpu.max').exists()}
-    with output.open('x') as stream:
+    with output.open('x', buffering=1) as stream:
         stream.write(json.dumps(dict(cpu_limits=limits,ticks_per_second=os.sysconf('SC_CLK_TCK')))+'\n')
         start = next_host = time.monotonic()
         while time.monotonic()-start<seconds:
