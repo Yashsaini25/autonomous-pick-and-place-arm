@@ -67,11 +67,29 @@ def init_ros():
     w.rclpy.init(args=['--ros-args', '--disable-external-lib-logs', '--disable-rosout-logs'])
 
 
-def verify_runtime(node):
+def verify_runtime(node, *, joint_axis_audit=None):
     from rcl_interfaces.srv import GetParameters
-    w.require(w.read_profile(node) == 'provisional_actuators' and node.performance_profile == 'velocity-1',
+    guard = None
+    if joint_axis_audit is None:
+        profile = w.read_profile(node)
+    else:
+        guard = w.attach_active(ROOT, 'provisional_actuators')
+        w.require((guard.path/'stationary-clock-study').is_file(),
+                  'Audited joint-axis retry requires a stationary-only managed session')
+
+        def check():
+            guard.check()
+            node.memory_watch.check()
+
+        with joint_axis_audit.open('x', buffering=1) as stream:
+            def audit(row):
+                print(json.dumps(row, allow_nan=False), file=stream)
+
+            profile = w.read_profile(node, audit=audit, check=check)
+    w.require(profile == 'provisional_actuators' and node.performance_profile == 'velocity-1',
               'Active mass, actuator or velocity profile differs from the frozen profile')
-    guard = w.attach_active(ROOT, 'provisional_actuators')
+    if guard is None:
+        guard = w.attach_active(ROOT, 'provisional_actuators')
     guard.check()
     node.actuator_guard = guard
     node.actuator_guard_required = True
