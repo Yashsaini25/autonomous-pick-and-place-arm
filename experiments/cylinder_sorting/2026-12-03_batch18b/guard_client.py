@@ -17,11 +17,16 @@ class GuardClient:
   except (OSError,ValueError) as error:raise RuntimeError('Actuator guard heartbeat unavailable') from error
   if data.get('pid')!=self.pid or time.monotonic()-data.get('wall_monotonic_s',0)>self.max_age:raise RuntimeError('Actuator guard heartbeat stale')
 
+ def require_motion_admission(self):
+  if (self.path/'stationary-clock-study').exists():
+   raise RuntimeError('Controller clock study permits stationary planning only')
+
  def submit(self,node,client,goal,callback):
   """Serialize admission until goal acknowledgement; faults pause independently."""
   import rclpy
   with self.interlock.locked(timeout=6.):
    self.check()
+   self.require_motion_admission()
    sent=client.send_goal_async(goal,feedback_callback=callback)
    rclpy.spin_until_future_complete(node,sent,timeout_sec=5.)
    if not sent.done() or sent.result() is None:raise RuntimeError('Guarded goal acknowledgement unknown')

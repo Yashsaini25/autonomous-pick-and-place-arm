@@ -1,10 +1,12 @@
 """Read live Gazebo and ROS status without writing to either scene."""
 
 import argparse
+import importlib.util
 import json
 import math
 from pathlib import Path
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/robot_arm_control'))
@@ -18,10 +20,10 @@ def gazebo_models(transport):
     return {model.name for model in gazebo_scene(transport).model}
 
 
-def gazebo_scene(transport):
+def gazebo_scene(transport, *, timeout_ms=4000):
     from gz.msgs.empty_pb2 import Empty
     from gz.msgs.scene_pb2 import Scene
-    ok, result = transport.request('/world/empty/scene/info', Empty(), Empty, Scene, 4000)
+    ok, result = transport.request('/world/empty/scene/info', Empty(), Empty, Scene, timeout_ms)
     if not ok:
         raise RuntimeError('Gazebo world empty did not answer. Check the Gazebo server log.')
     return result
@@ -40,10 +42,45 @@ def moveit_scene(node):
     return node.scene()
 
 
+def robot_description_ready():
+    import rclpy
+    from rclpy.qos import DurabilityPolicy, QoSProfile
+    from std_msgs.msg import String
+
+    spec = importlib.util.spec_from_file_location(
+        'split_robot_launch', ROOT / 'scripts/split_gazebo_robot.launch.py')
+    launch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(launch)
+    _, expected, _ = launch.load_robot_launch().build_robot_descriptions()
+    rclpy.init()
+    node = rclpy.create_node('sorting_robot_description_probe')
+    try:
+        received = []
+        node.create_subscription(
+            String, '/robot_description', lambda msg: received.append(msg.data),
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        deadline = time.monotonic() + 9
+        while time.monotonic() < deadline:
+            rclpy.spin_once(node, timeout_sec=0.1)
+            publishers = node.get_publishers_info_by_topic('/robot_description')
+            if received and len(publishers) == 1 and publishers[0].node_name == 'robot_state_publisher':
+                if received[-1] != expected:
+                    raise RuntimeError('Published robot description differs from the expected startup model.')
+                print('The robot state publisher supplied the expected latched robot description.')
+                return
+        raise TimeoutError('The expected robot description publisher did not become ready.')
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('probe', choices=('gazebo', 'gazebo-models', 'controllers', 'moveit', 'status'))
+    parser.add_argument('probe', choices=('gazebo', 'gazebo-models', 'controllers', 'moveit', 'robot-description', 'status'))
     args = parser.parse_args()
+    if args.probe == 'robot-description':
+        robot_description_ready()
+        return
     if args.probe in ('gazebo', 'gazebo-models'):
         from gz.transport import Node
         names = gazebo_models(Node())

@@ -17,8 +17,7 @@ from robot_arm_control.mass_profile import apply as apply_mass_profile
 from robot_arm_control.actuator_profile import apply as apply_actuator_profile, apply_velocity
 
 
-def generate_launch_description():
-
+def build_robot_descriptions():
     share = Path(
         get_package_share_directory('six_dof_robot_description')
     )
@@ -60,7 +59,14 @@ def generate_launch_description():
     tf_origin.attrib.clear()
     tf_origin.attrib.update(planning_origin.attrib)
     robot_description = ET.tostring(tf_model, encoding='unicode')
+    return gazebo_description, robot_description, controller_path
 
+
+def generate_launch_description(robot_mode='spawn'):
+    if robot_mode not in ('spawn', 'description', 'controllers'):
+        raise ValueError(f'Unknown robot launch mode: {robot_mode}')
+    gazebo_description, robot_description, controller_path = build_robot_descriptions()
+    share = controller_path.parent.parent
     robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
@@ -95,6 +101,9 @@ def generate_launch_description():
         output='screen',
     )
 
+    if robot_mode == 'description':
+        return LaunchDescription([robot_state_publisher, clock_bridge])
+
     spawn_robot = Node(
         package='ros_gz_sim',
         executable='create',
@@ -123,6 +132,17 @@ def generate_launch_description():
             output='screen',
         )
 
+    controller_timers = [
+        TimerAction(period=delay, actions=[controller_spawner(name)])
+        for delay, name in (
+            (10.0, 'joint_state_broadcaster'),
+            (12.0, 'arm_controller'),
+            (14.0, 'gripper_controller'),
+        )
+    ]
+    if robot_mode == 'controllers':
+        return LaunchDescription(controller_timers)
+
     return LaunchDescription([
         SetEnvironmentVariable(
             name='GZ_SIM_RESOURCE_PATH',
@@ -138,24 +158,5 @@ def generate_launch_description():
             actions=[spawn_robot],
         ),
 
-        TimerAction(
-            period=10.0,
-            actions=[
-                controller_spawner('joint_state_broadcaster')
-            ],
-        ),
-
-        TimerAction(
-            period=12.0,
-            actions=[
-                controller_spawner('arm_controller')
-            ],
-        ),
-
-        TimerAction(
-            period=14.0,
-            actions=[
-                controller_spawner('gripper_controller')
-            ],
-        ),
+        *controller_timers,
     ])
