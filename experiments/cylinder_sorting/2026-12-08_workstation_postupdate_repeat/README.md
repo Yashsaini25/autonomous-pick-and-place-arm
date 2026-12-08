@@ -40,3 +40,16 @@ the possibility of a shorter completion barrier, a start-barrier delay
 without a slow completion packet, or other work. Sampled futex sleep shows
 the main thread was blocked at that instant. The scheduler record alone
 does not identify its wait site or lock owner.
+
+## Passive repeat
+
+To measure the same workload with passive timing only, change the profiler
+argument to `--passive` and use the completed PostUpdate run as
+`reference_run`. Its measured post-plan interval was 1,537,567,126 ns.
+The runner keeps the observer, physics phase recorder, Gazebo clock,
+both DDS receivers, and heartbeat active through managed shutdown. It
+checks the DDS setup and default CPU masks from the managed registry,
+and writes `freshness-audit.json` with DDS publication, receipt and
+callback timing. The PostUpdate worker profiler and scheduler sampler
+are omitted. Use a fresh output directory and the current reviewed latch
+list for the dry run. A live run requires authorization.

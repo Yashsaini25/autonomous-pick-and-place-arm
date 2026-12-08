@@ -15,7 +15,7 @@ from analyze_progression import samples
 LIMIT = 100_000_000
 
 
-def analyze(run):
+def analyze(run, *, dds_receipt_gaps=False):
     timeline = dict((label, int(stamp)) for stamp, label in
                     map(str.split, (run/'timeline.txt').read_text().splitlines()))
     labels = {
@@ -82,13 +82,16 @@ def analyze(run):
                         metric(stream, 'source_to_dds_receive', source_mono, callback, received-source,
                                sequence=sequence)
                 if previous is not None:
-                    prior_stamp, prior_cb, prior_wall, prior_source, _, prior_seq = previous
+                    prior_stamp, prior_cb, prior_wall, prior_source, prior_received, prior_seq = previous
                     context = dict(before_sim_ns=prior_stamp, after_sim_ns=stamp,
                                    before_sequence=prior_seq, after_sequence=sequence)
                     metric(stream, 'callback_gap', prior_cb, callback, **context)
                     if prior_source > 0 and source > 0:
                         metric(stream, 'dds_source_gap', prior_cb-(prior_wall-prior_source),
                                callback-(wall-source), source-prior_source, **context)
+                    if dds_receipt_gaps and 0 < prior_received <= prior_wall and 0 < received <= wall:
+                        metric(stream, 'dds_receipt_gap', prior_cb-(prior_wall-prior_received),
+                               callback-(wall-received), received-prior_received, **context)
                     if values is not None and prior_seq > 0 and sequence > 0:
                         skipped = max(0, sequence-prior_seq-1)
                         values['missing_dds_sequences'] = values.get('missing_dds_sequences', 0)+skipped
@@ -143,4 +146,6 @@ def analyze(run):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', type=Path)
-    print(json.dumps(analyze(parser.parse_args().run), indent=2))
+    parser.add_argument('--dds-receipt-gaps', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(analyze(args.run, dds_receipt_gaps=args.dds_receipt_gaps), indent=2))
