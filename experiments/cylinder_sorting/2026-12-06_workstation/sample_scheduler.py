@@ -88,8 +88,8 @@ if __name__=='__main__':
     cli.add_argument('--seconds',type=int,default=90)
     cli.add_argument('--resources',action='store_true',help='Sample process and server-thread counters')
     args = cli.parse_args()
-    if not 1<=args.seconds<=180:
-        cli.error('--seconds must be between 1 and 180')
+    if not 1<=args.seconds<=420:
+        cli.error('--seconds must be between 1 and 420')
     pids = {name:int(pid) for name,pid,_ in
             (line.split() for line in args.manifest.read_text().splitlines())}
     sample(pids['gazebo-server'],args.output,args.seconds,pids if args.resources else None)

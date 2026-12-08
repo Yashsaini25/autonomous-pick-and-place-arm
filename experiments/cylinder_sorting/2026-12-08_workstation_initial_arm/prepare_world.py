@@ -34,9 +34,13 @@ def main():
                         help='Include the six static fixtures from the three-color layout')
     parser.add_argument('--initial-scene-layout', type=Path,
                         help='Also include the three cylinders and save the expected scene')
+    parser.add_argument('--reuse-initial-scene-layout', type=Path,
+                        help='Reuse the verified IDs and poses from a previous initial scene')
     args = parser.parse_args()
     if args.initial_scene_layout is not None and not args.initial_fixtures:
         parser.error('--initial-scene-layout requires --initial-fixtures')
+    if args.reuse_initial_scene_layout is not None and args.initial_scene_layout is None:
+        parser.error('--reuse-initial-scene-layout requires an output layout')
     root = Path(__file__).resolve().parents[3]
     spec = importlib.util.spec_from_file_location(
         'split_robot_launch', root / 'scripts/split_gazebo_robot.launch.py')
@@ -73,9 +77,10 @@ def main():
         sorting = root / 'experiments/cylinder_sorting'
         sys.path[:0] = [str(sorting / '2026-12-06_workstation'),
                         str(sorting / '2026-12-06_presentation_multi_object')]
-        from layout import build, make_sdf, scene_layout, validate
+        from layout import build, load_initial_scene, make_sdf, scene_layout, validate
 
-        _, specs, _, slots = build(3)
+        _, specs, _, slots = (load_initial_scene(args.reuse_initial_scene_layout)
+                              if args.reuse_initial_scene_layout is not None else build(3))
         validate(specs, slots)
         fixtures = [item for item in specs if not item.cylinder]
         existing_names = {item.get('name') for item in world.findall('model')}
