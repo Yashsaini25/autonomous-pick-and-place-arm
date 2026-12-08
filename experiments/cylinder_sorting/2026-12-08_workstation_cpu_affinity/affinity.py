@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 
 
 def allowed():
@@ -101,8 +102,15 @@ def configure(config, manifest, coverage, output, *, verify_only=False):
     if allowed() != config['allowed']:
         raise RuntimeError('The effective guest CPU set changed since the affinity plan was written')
     server, moveit = session_ids(manifest)
-    fields = coverage.read_text().split()
-    if fields[4] != 'update_coverage' or int(fields[1]) != server or int(fields[6]) != server:
+    record = coverage.read_text()
+    fields = record.split()
+    if fields[4] == 'postupdate_coverage' and config['case'] == 'default':
+        # PostUpdate coverage is emitted only by the server main barrier hook.
+        sys.path.insert(0, str(Path(__file__).resolve().parent.with_name('2026-12-06_workstation_memory_5gb')))
+        from analyze_workers import report
+        if report(record)['pid'] != server:
+            raise RuntimeError('PostUpdate coverage does not identify the managed server')
+    elif fields[4] != 'update_coverage' or int(fields[1]) != server or int(fields[6]) != server:
         raise RuntimeError('Update coverage does not identify the managed main simulation thread')
     before = dict(gazebo=server_masks(server), moveit=moveit_masks(moveit))
     cpu = config['simulation_cpu']

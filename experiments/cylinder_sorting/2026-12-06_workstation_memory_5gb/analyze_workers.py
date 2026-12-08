@@ -23,6 +23,7 @@ def report(line):
         if not entry <= wake <= begin <= finish <= arrival <= end:
             raise ValueError(f'Invalid worker timing for cycle {cycle}, TID {tid}')
         workers.append(dict(tid=tid, iteration=iteration, callback=callback, arrival_ns=arrival,
+                            wake_ns=wake, callback_start_ns=begin, callback_end_ns=finish,
                             wake_after_main_start_ms=(wake-entry)/NS_PER_MS,
                             before_callback_ms=(begin-wake)/NS_PER_MS,
                             callback_wall_ms=(finish-begin)/NS_PER_MS,
@@ -32,6 +33,7 @@ def report(line):
         raise ValueError(f'Worker iteration or thread mismatch for cycle {cycle}')
     workers.sort(key=lambda w: w['arrival_ns'], reverse=True)
     return dict(kind=kind, pid=pid, cycle=cycle, iteration=workers[0]['iteration'],
+                main_start_barrier_entry_ns=entry, main_start_barrier_release_ns=release,
                 main_wait_start_ns=start, main_wait_end_ns=end,
                 main_wait_ms=(end-start)/NS_PER_MS,
                 start_barrier_ms=(release-entry)/NS_PER_MS,
