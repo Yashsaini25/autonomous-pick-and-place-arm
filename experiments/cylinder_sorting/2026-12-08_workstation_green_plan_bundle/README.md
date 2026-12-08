@@ -40,3 +40,28 @@ observed start. The offline exercise also verifies rejection after a
 0.003 rad joint change and after a 1 mm shift of the target or either
 passive cylinder. The archive is suitable for nominal plan review and
 for evaluating reuse after measured-state validation.
+
+## Separate entry trajectory
+
+The entry tool plans from the archived, near-zero, same-iteration observer
+state to the nominal GREEN-1 bundle start. It keeps the archived gripper
+joint positions and uses the detached saved planning scene. The tool
+uses private in-process OMPL through the existing plan-only transit
+request, then applies the return routine's free-space retiming and
+replays the retimed path with collision and joint-limit checks.
+
+```bash
+mkdir -p "$entry_log_dir"
+ROS_LOG_DIR="$entry_log_dir" ROS_AUTOMATIC_DISCOVERY_RANGE=OFF \
+  python3 "$study/entry.py" "$bundle_directory" "$saved_capture" "$new_entry_directory"
+```
+
+The output contains a separate CDR trajectory, its decoded points, the
+reconstructed URDF/SRDF, and validation evidence. The archive identifies
+the profile used to reconstruct the model. It does not contain byte-exact
+copies of the original live MoveIt URDF and SRDF parameters. Collision
+replay covers every segment at a maximum 5 ms sample period and checks
+both endpoint junctions. The report also records analytic velocity and
+acceleration extrema. Sampled collision results give no continuous
+clearance guarantee. Any future use requires fresh scene and joint
+verification and the existing admission and guard checks.
