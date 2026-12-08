@@ -11,7 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.with_name('2026-12-08_workstation_initial_arm_three_color')))
 from audit import analyze
-from check_env import verify
+from check_env import LONG_RUNNING, verify
 
 
 def readback(run):
@@ -74,9 +74,13 @@ def compare(default, udp):
             if environment['case'] != case or not required <= participants.keys():
                 raise ValueError(f'{case} has unexpected participant environments')
             verify(case, participants)
-            if file == 'dds-managed-before-staging.json' and not any(
-                    name.startswith('gazebo-server[') for name in participants):
-                raise ValueError(f'{case} has no verified Gazebo server environment')
+            if file == 'dds-managed-before-staging.json':
+                robot_stack = environment.get('robot_stack') or {}
+                identities = environment.get('identities', {})
+                if (robot_stack.get('status') != 'exited_cleanly' or not robot_stack.get('controllers_active')
+                        or not all(any(label.startswith(f'{name}[') for label in identities)
+                                   for name in LONG_RUNNING)):
+                    raise ValueError(f'{case} has incomplete managed environment and identity evidence')
         for file in ('affinity-before-staging.json','affinity-after-workload.json'):
             if json.loads((path/file).read_text())['config']['case'] != 'default':
                 raise ValueError(f'{case} did not use default affinity')

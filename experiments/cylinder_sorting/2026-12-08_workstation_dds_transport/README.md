@@ -21,8 +21,13 @@ bash experiments/cylinder_sorting/2026-12-08_workstation_startup_clock/run.sh \
 Use `default-dds` to leave `FASTDDS_BUILTIN_TRANSPORTS` unset and `udpv4` to
 set it to `UDPv4`. Both use `rmw_fastrtps_cpp`. The launcher sets the case
 before running either ROS receiver or starting the managed stack. It records
-the inherited environment of both live receiver processes before launch and
-checks the registered processes and their children before staging.
+the inherited environment and PID/start tick of both receivers before launch.
+The managed launcher records the one-shot robot-stack process while it is
+alive and saves its exit status. Before staging, the audit verifies the live
+identities and DDS settings of the same receivers and the managed processes.
+It accepts the exited robot-stack launcher only when the startup record
+matches the registry, all three spawner logs confirm clean activation and
+exit, and a fresh controller-manager probe confirms all three are active.
 
 Use `--launch` only after approval. After the first case, verify the managed
 pause and full shutdown and review the new latch before preparing the exact

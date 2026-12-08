@@ -19,6 +19,7 @@ wait_socket=
 sim_controller_clock=
 sim_transport=
 initial_arm=0
+dds_audit=()
 while (( $# )); do
     case $1 in
         --headless) headless=1 ;;
@@ -30,6 +31,14 @@ while (( $# )); do
         --gui) headless=0 ;;
         --no-scene) skip_scene=1 ;;
         --initial-arm) initial_arm=1 ;;
+        --audit-robot-stack-dds)
+            (( $# >= 3 )) || fail "Give the DDS case and the capture directory."
+            [[ $2 == default-dds || $2 == udpv4 ]] || fail "Unknown DDS case."
+            dds_audit_dir=$(realpath -e -- "$3") || fail "Missing DDS capture directory."
+            [[ -d $dds_audit_dir && $dds_audit_dir == "$ROOT"/logs/* ]] ||
+                fail "The DDS capture directory must be under the workspace logs."
+            dds_audit=(python3 "$ROOT/experiments/cylinder_sorting/2026-12-08_workstation_dds_transport/check_env.py" "$2")
+            shift 2 ;;
         --dry-run) dry=1 ;;
         --sim-controller-clock)
             (( $# >= 2 )) || fail "Give the tested simulation controller manager library."
@@ -76,7 +85,7 @@ while (( $# )); do
             robot_model=$2
             shift ;;
         --help|-h)
-            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--performance-profile reference|velocity-0.75|velocity-1|velocity-1.5|velocity-2|velocity-3] [--controller-profile reference|gain-0.2] [--prior-stopped-guard ID] [--observer-world FILE] [--server-wait-profiler LIBRARY SOCKET] [--sim-controller-clock LIBRARY] [--sim-transport-library LIBRARY] [--initial-arm] [--dry-run]\n' "$0"
+            printf 'Usage: %s [--headless|--gui] [--guarded] [--no-scene] [--scene cube|cylinder] [--robot-model baseline|realistic] [--actuator-profile baseline|provisional] [--performance-profile reference|velocity-0.75|velocity-1|velocity-1.5|velocity-2|velocity-3] [--controller-profile reference|gain-0.2] [--prior-stopped-guard ID] [--observer-world FILE] [--server-wait-profiler LIBRARY SOCKET] [--sim-controller-clock LIBRARY] [--sim-transport-library LIBRARY] [--initial-arm] [--audit-robot-stack-dds CASE DIRECTORY] [--dry-run]\n' "$0"
             exit 0 ;;
         *) fail "Unknown option $1. Run start_sim.sh --help." ;;
     esac
@@ -94,13 +103,19 @@ if [[ -n $sim_controller_clock ]]; then
 fi
 [[ -z $sim_transport || -n $sim_controller_clock ]] ||
     fail "The Gazebo Transport candidate requires the stationary --sim-controller-clock study."
+(( ${#dds_audit[@]} == 0 || initial_arm )) ||
+    fail "The DDS spawner audit requires the stationary initial-arm launch."
+server_args=(-s -r)
 if (( initial_arm )); then
     [[ -n $sim_controller_clock && $world != empty.sdf &&
        $controller_profile == gain-0.2 && $performance_profile == velocity-1 ]] ||
         fail "The initial arm requires the stationary clock study, generated observer world and matched startup profiles."
     grep -q '<model name="robotic_arm">' "$world" ||
         fail "The initial world does not contain robotic_arm."
+    # Configure the world and its model plugins before the clock can advance.
+    server_args+=(--wait-for-assets)
 fi
+server_args+=("$world")
 case $performance_profile in
     reference) ;;
     velocity-0.75|velocity-1|velocity-1.5|velocity-2|velocity-3)
@@ -125,7 +140,9 @@ if (( dry )); then
         printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py robot_mode:=description first." \
             'Would require the expected transient-local /robot_description before starting the server.'
     fi
-    printf '%s\n' "Would timestamp and start the server with: gz sim -s -r $world"
+    printf '%s' 'Would timestamp and start the server with: gz sim'
+    printf ' %q' "${server_args[@]}"
+    printf '\n'
     printf 'Would use robot mass profile: %s; actuator profile: %s\n' "$robot_model" "$actuator_profile"
     printf 'Would use performance profile: %s; controller profile: %s\n' "$performance_profile" "$controller_profile"
     if [[ -n $wait_profiler ]]; then printf 'Would enable passive condition-wait timing in Gazebo only.\n'; fi
@@ -138,11 +155,14 @@ if (( dry )); then
     if (( ! headless )); then printf '%s\n' 'Would start the separate window with: gz sim -g'; fi
     if (( initial_arm )); then
         printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py robot_mode:=controllers and wait for all controllers."
+        if (( ${#dds_audit[@]} )); then
+            printf '%s\n' 'Would record the live robot-stack launcher identity and DDS environment, then require its clean exit.'
+        fi
     else
         printf '%s\n' "Would launch $SCRIPTS/split_gazebo_robot.launch.py and wait for all controllers."
     fi
     printf '%s\n' 'Would run: ros2 launch six_dof_robot_moveit_config move_group.launch.py allow_trajectory_execution:=false'
-    if (( skip_scene )); then printf '%s\n' 'Would leave the user scene empty.'
+    if (( skip_scene )); then printf '%s\n' 'Would skip automatic scene restoration.'
     else printf 'Would restore the %s scene after MoveIt responds.\n' "$scene"; fi
     exit 0
 fi
@@ -237,11 +257,26 @@ if (( initial_arm )); then
     robot_launch+=(robot_mode:=controllers)
 fi
 python3 -c 'import time; print("gazebo_launch_mono_ns", time.monotonic_ns())'
-spawn gazebo-server env "${server_env[@]}" gz sim -s -r "$world"
+spawn gazebo-server env "${server_env[@]}" gz sim "${server_args[@]}"
 wait_for_probe gazebo 75 Gazebo || fail "Gazebo did not respond. Read its server log, then run scripts/stop_sim.sh before retrying."
 if (( ! headless )); then spawn gazebo-client gz sim -g; fi
 spawn robot-stack ros2 launch "${robot_launch[@]}"
+if (( ${#dds_audit[@]} )); then
+    robot_stack_pid=$(awk '$1 == "robot-stack" { print $2 }' "$manifest")
+    "${dds_audit[@]}" "$dds_audit_dir/dds-robot-stack-live.json" --manifest "$manifest" --capture-robot-stack
+fi
 wait_for_probe controllers 150 'all three controllers' || fail "The three controllers did not become active. Read the robot-stack and server logs and stop this session before retrying."
+if (( ${#dds_audit[@]} )); then
+    deadline=$((SECONDS+10))
+    while kill -0 "$robot_stack_pid" 2>/dev/null; do
+        (( SECONDS < deadline )) || fail "The one-shot robot-stack launcher did not exit."
+        sleep .05
+    done
+    robot_stack_status=0
+    wait "$robot_stack_pid" || robot_stack_status=$?
+    (set -o noclobber; printf '%s\n' "$robot_stack_status" > "$dds_audit_dir/dds-robot-stack-exit.txt")
+    (( robot_stack_status == 0 )) || fail "The one-shot robot-stack launcher exited with status $robot_stack_status."
+fi
 verify_server_library() {
     local expected=$1 pattern=$2 server_pid
     local -a loaded
