@@ -16,6 +16,17 @@ class Tests(unittest.TestCase):
   def shutdown(p,t):called.append(p);return {'terminated':True}
   result=shutdown_manifest(self.p,shutdown=shutdown,identity=identity,members=lambda p:[])
   self.assertFalse(result['terminated']);self.assertEqual(sorted(called),[12,13])
+ def test_initial_arm_shutdown_handles_exited_controller_launcher(self):
+  self.p.write_text(self.p.read_text()+'robot-description\t14\t114\n')
+  for leader,children in ((None,[]),(None,[15]),({'pgrp':12,'start_tick':0},[])):
+   with self.subTest(leader=leader,children=children):
+    called=[]
+    def identity(pid):return leader if pid==12 else {'pgrp':pid,'start_tick':pid+100}
+    def shutdown(pid,tick):called.append(pid);return {'terminated':True}
+    result=shutdown_manifest(self.p,shutdown=shutdown,identity=identity,
+                             members=lambda pid:children if pid==12 else [])
+    self.assertEqual(result['terminated'],leader is None and not children)
+    self.assertEqual(sorted(called),[11,13,14])
  def test_incomplete_rejected(self):
   self.p.write_text('gazebo-server\t11\t111\n')
   with self.assertRaises(RuntimeError):read_manifest(self.p)
