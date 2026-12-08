@@ -125,8 +125,19 @@ def analyze(run, *, dds_receipt_gaps=False):
         observer = [(r[0],r[4],r[3],r[2]) for line in trace
                     if (r := list(map(int, line.split(maxsplit=10)[:10])))[1] == 3]
     with (run/'guest-clock.txt').open() as trace:
-        column = next(trace).split().index('mono_ns')
-        guest = [(int(line.split()[column]),None,None) for line in trace]
+        header = next(trace).split()
+        column = header.index('mono_ns')
+        guest = []
+        incomplete_heartbeat_rows = 0
+        for line in trace:
+            fields = line.split()
+            if not line.endswith('\n'):
+                # Managed shutdown can terminate the recorder partway through its final write.
+                incomplete_heartbeat_rows += 1
+                continue
+            if len(fields) != len(header):
+                raise ValueError('Malformed complete row in guest heartbeat capture')
+            guest.append((int(fields[column]), None, None))
     for stream, rows in [('physics', physics), ('observer', [r[1:] for r in observer]),
                          ('guest_heartbeat', guest)]:
         for stamp, sim, seq in rows:
@@ -140,7 +151,8 @@ def analyze(run, *, dds_receipt_gaps=False):
         metric('observer', 'source_to_receipt', source, receive, sim_ns=sim, sequence=seq)
     for a, b in pairwise(observer):
         metric('observer', 'receipt_gap', a[0], b[0], before_sim_ns=a[2], after_sim_ns=b[2])
-    return dict(timeline_ns=timeline, phase_summaries=report, gaps_over_100_ms=violations)
+    return dict(timeline_ns=timeline, phase_summaries=report, gaps_over_100_ms=violations,
+                incomplete_heartbeat_rows=incomplete_heartbeat_rows)
 
 
 if __name__ == '__main__':
