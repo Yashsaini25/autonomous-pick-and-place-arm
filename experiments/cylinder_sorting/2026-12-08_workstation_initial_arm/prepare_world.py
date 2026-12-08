@@ -2,6 +2,7 @@
 
 import argparse
 import importlib.util
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -31,7 +32,11 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--initial-fixtures', action='store_true',
                         help='Include the six static fixtures from the three-color layout')
+    parser.add_argument('--initial-scene-layout', type=Path,
+                        help='Also include the three cylinders and save the expected scene')
     args = parser.parse_args()
+    if args.initial_scene_layout is not None and not args.initial_fixtures:
+        parser.error('--initial-scene-layout requires --initial-fixtures')
     root = Path(__file__).resolve().parents[3]
     spec = importlib.util.spec_from_file_location(
         'split_robot_launch', root / 'scripts/split_gazebo_robot.launch.py')
@@ -68,21 +73,27 @@ def main():
         sorting = root / 'experiments/cylinder_sorting'
         sys.path[:0] = [str(sorting / '2026-12-06_workstation'),
                         str(sorting / '2026-12-06_presentation_multi_object')]
-        from layout import build, make_sdf, validate
+        from layout import build, make_sdf, scene_layout, validate
 
         _, specs, _, slots = build(3)
         validate(specs, slots)
         fixtures = [item for item in specs if not item.cylinder]
         existing_names = {item.get('name') for item in world.findall('model')}
-        if len(fixtures) != 6 or existing_names & {item.name for item in fixtures}:
+        if len(fixtures) != 6 or existing_names & {item.name for item in specs}:
             raise ValueError('Expected six distinct new workstation fixtures')
-        for item in fixtures:
-            fixture, = ET.fromstring(make_sdf(item, slots)).findall('model')
-            if fixture.get('name') != item.name or fixture.findtext('static') != 'true':
-                raise ValueError(f'Expected the static fixture {item.name}')
-            separate_visual_names(fixture)
-            models.append(fixture)
-            print(f'Initial fixture {item.name} pose {fixture.findtext("pose")}')
+        for item in specs if args.initial_scene_layout is not None else fixtures:
+            model, = ET.fromstring(make_sdf(item, slots)).findall('model')
+            static = model.findtext('static') == 'true'
+            if model.get('name') != item.name or static != (not item.cylinder):
+                raise ValueError(f'Unexpected initial model identity or static state: {item.name}')
+            separate_visual_names(model)
+            models.append(model)
+            kind = 'cylinder' if item.cylinder else 'fixture'
+            print(f'Initial {kind} {item.name} pose {model.findtext("pose")}')
+        if args.initial_scene_layout is not None:
+            with args.initial_scene_layout.open('x') as stream:
+                json.dump(scene_layout(specs, slots), stream, indent=2)
+                stream.write('\n')
     additions = b''.join(ET.tostring(item, encoding='utf-8') + b'\n  ' for item in models)
     args.output.write_bytes(world_text.replace(
         b'</world>', additions + b'</world>'))

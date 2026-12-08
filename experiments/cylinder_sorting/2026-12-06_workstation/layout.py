@@ -2,7 +2,9 @@
 
 from copy import deepcopy
 from dataclasses import dataclass, replace
+import json
 import math
+import re
 from uuid import uuid4
 from xml.etree import ElementTree as ET
 
@@ -51,7 +53,7 @@ class Slot:
         return replace(self.tray, xyz=(*self.xy, 0.))
 
 
-def build(count):
+def build(count, *, cylinder_names=None):
     config = w.load()
     fixtures = [DECK, MOUNT, PICK]
     slots = {}
@@ -65,12 +67,33 @@ def build(count):
         fixtures.append(tray)
         slots[color] = tuple(Slot(tray, i, xy) for i, xy in enumerate((first, second), 1))
     samples, objects = [], []
-    for source, color, x, y in PICKUPS[:count]:
+    if cylinder_names is not None and len(cylinder_names) != count:
+        raise ValueError('The initial layout has the wrong number of cylinder IDs')
+    for index, (source, color, x, y) in enumerate(PICKUPS[:count]):
         sample = Sample(x, y, .050, color, slots[color][0].xy)
         samples.append(sample)
-        name = f'sorting_cylinder_station_{source.lower().replace("-", "_")}_{uuid4().hex}'
+        prefix = f'sorting_cylinder_station_{source.lower().replace("-", "_")}_'
+        name = prefix + uuid4().hex if cylinder_names is None else cylinder_names[index]
+        if not re.fullmatch(re.escape(prefix) + '[0-9a-f]{32}', name):
+            raise ValueError(f'Unexpected initial cylinder ID for {source}: {name}')
         objects.append(pilot.mk_spec(sample, name))
     return config, fixtures + objects, samples, slots
+
+
+def scene_layout(specs, slots):
+    return dict(objects=[vars(item) for item in specs],
+                slots={color: [dict(key=slot.key, xy=list(slot.xy)) for slot in values]
+                       for color, values in slots.items()},
+                reference_markers_m=MARKERS)
+
+
+def load_initial_scene(path):
+    saved = json.loads(path.read_text())
+    names = [item['name'] for item in saved['objects'] if item['cylinder']]
+    config, specs, samples, slots = build(3, cylinder_names=names)
+    if saved != json.loads(json.dumps(scene_layout(specs, slots))):
+        raise ValueError('The initial-world scene differs from the approved workstation layout')
+    return config, specs, samples, slots
 
 
 def validate(specs, slots):
